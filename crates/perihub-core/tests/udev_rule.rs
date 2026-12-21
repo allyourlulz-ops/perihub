@@ -67,7 +67,10 @@ const UNIFYING_RULE: &str = include_str!("../../../packaging/linux/73-perihub-un
 fn the_optional_unifying_rule_opens_only_their_hidpp_interface() {
     let lines: Vec<&str> = UNIFYING_RULE.lines().filter(|line| line.contains("TAG+=")).collect();
     for line in &lines {
-        assert!(line.contains(r#"ENV{ID_USB_INTERFACE_NUM}=="02""#), "{line}");
+        // The Nano receivers (fork addition) have their HID++ collection on interface 01.
+        let nano = perihub_core::hidpp::receiver::NANO.iter().any(|id| line.contains(&format!("{id:04X}")));
+        let interface = if nano { r#"ENV{ID_USB_INTERFACE_NUM}=="01""# } else { r#"ENV{ID_USB_INTERFACE_NUM}=="02""# };
+        assert!(line.contains(interface), "{line}");
         assert!(line.contains(r#"KERNELS=="0003:046D:"#), "{line}");
     }
     let in_rule = lines.iter().map(|line| line.split("0003:046D:").nth(1).unwrap()[..4].to_lowercase()).collect();

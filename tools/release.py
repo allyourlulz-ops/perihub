@@ -172,7 +172,8 @@ def cargo_version() -> str:
 
 def check_metainfo() -> None:
     dated = {r.name: r.date for r in releases() if r.date}
-    problems = metainfo_problems(METAINFO.read_text(encoding="utf-8"), cargo_version(), dated)
+    # Fork builds (0.16.0-logi.1) are checked against the upstream release they are based on.
+    problems = metainfo_problems(METAINFO.read_text(encoding="utf-8"), cargo_version().split("-")[0], dated)
     if problems:
         fail("\n  ".join(problems))
     print(f"{METAINFO.name}: ok")

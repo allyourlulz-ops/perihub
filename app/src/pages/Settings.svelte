@@ -442,6 +442,8 @@
       <div class="row wrap about">
         <div class="col about-text">
           <strong>PeriHub {version}</strong>
+          <span class="chip accent">{t("settings.fork.title")}</span>
+          <span class="small muted">{t("settings.fork.text", { version: `PeriHub ${version} (allyourlulz-ops/perihub)` })}</span>
           {#if settings?.build}<span class="small muted">{t("settings.page.testBuild", { build: settings.build })}</span>{/if}
           <span class="small muted">{t("settings.page.free")}</span>
         </div>

@@ -37,6 +37,8 @@
         saved.high_resolution !== null ||
         saved.wheel_inverted !== null ||
         saved.thumb_inverted !== null ||
+        (saved.hires_scrolling ?? null) !== null ||
+        (saved.fn_swapped ?? null) !== null ||
         saved.remaps.length > 0 || !!saved.actions?.length),
   );
   /** The "No warranty" box is asked once per model, apart from the DPI's. */
@@ -49,6 +51,9 @@
   let highRes = $state<boolean | null>(null);
   let wheelInverted = $state<boolean | null>(null);
   let thumbInverted = $state<boolean | null>(null);
+  // Fork additions: the older high-resolution scrolling switch and the Fn key swap.
+  let legacyHires = $state<boolean | null>(null);
+  let fnSwapped = $state<boolean | null>(null);
 
   $effect(() => {
     const s = controls.smartshift;
@@ -63,6 +68,8 @@
       wheelInverted = w.inverted;
     }
     if (controls.thumbwheel && thumbInverted === null) thumbInverted = controls.thumbwheel.inverted;
+    if (controls.hires_scrolling != null && legacyHires === null) legacyHires = controls.hires_scrolling;
+    if (controls.fn_swap && fnSwapped === null) fnSwapped = controls.fn_swap.swapped;
   });
 
   let busy = $state<string | null>(null);
@@ -85,7 +92,7 @@
     }
     await changed();
     // Shown again from what the device reports now.
-    freeSpin = highRes = thumbInverted = null;
+    freeSpin = highRes = thumbInverted = legacyHires = fnSwapped = null;
   }
 
   function guarded(task: () => void) {
@@ -124,6 +131,16 @@
   function setThumb() {
     if (thumbInverted === null) return;
     send({ kind: "thumbwheel", inverted: thumbInverted }, t("devices.mx.thumbSet"));
+  }
+
+  function setLegacyHires() {
+    if (legacyHires === null) return;
+    send({ kind: "hires_scrolling", on: legacyHires }, t("receivers.controls.hiresSet"));
+  }
+
+  function setFnSwap() {
+    if (fnSwapped === null) return;
+    send({ kind: "fn_swap", swapped: fnSwapped }, t("receivers.controls.fnSet"));
   }
 
   function remap(control: MouseControl, to: number) {
@@ -223,6 +240,40 @@
         <button class="primary" disabled={!!busy || readOnly.on} onclick={setScroll}>{t("devices.mx.setScrolling")}</button>
       </div>
       <p class="small muted">{t("devices.mx.highResHint")}</p>
+    {/if}
+  {/if}
+
+  {#if controls.pointer}
+    {@const p = controls.pointer}
+    <h3>{t("receivers.controls.pointerTitle")}</h3>
+    <p class="small muted">
+      {t("receivers.controls.pointerNow", { dpi: p.dpi, acceleration: t(["receivers.controls.accNone", "receivers.controls.accLow", "receivers.controls.accMedium", "receivers.controls.accHigh"][p.acceleration] as "receivers.controls.accNone") })}
+    </p>
+  {/if}
+
+  {#if controls.hires_scrolling != null}
+    <h3>{t("receivers.controls.hiresTitle")}</h3>
+    <p class="small muted">
+      {t("receivers.controls.hiresNow", { state: t(controls.hires_scrolling ? "devices.mx.on" : "devices.mx.off") })}
+    </p>
+    {#if changeable}
+      <div class="row field">
+        <label class="row inline"><input type="checkbox" bind:checked={legacyHires} disabled={!!busy} /> {t("devices.mx.highRes")}</label>
+        <button class="primary" disabled={!!busy || readOnly.on} onclick={setLegacyHires}>{t("devices.mx.setScrolling")}</button>
+      </div>
+    {/if}
+  {/if}
+
+  {#if controls.fn_swap}
+    <h3>{t("receivers.controls.fnTitle")}</h3>
+    <p class="small muted">
+      {t(controls.fn_swap.swapped ? "receivers.controls.fnSwapped" : "receivers.controls.fnMedia")}
+    </p>
+    {#if changeable}
+      <div class="row field">
+        <label class="row inline"><input type="checkbox" bind:checked={fnSwapped} disabled={!!busy} /> {t("receivers.controls.fnLabel")}</label>
+        <button class="primary" disabled={!!busy || readOnly.on} onclick={setFnSwap}>{t("receivers.controls.fnApply")}</button>
+      </div>
     {/if}
   {/if}
 

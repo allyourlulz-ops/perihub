@@ -41,6 +41,8 @@ jobs:
   # The website, built as pages.yml builds it (site/build.py checks every model has its row and page).
   site:
     name: Website builds
+    # Fork: the site needs the upstream assets branch and releases, which a fork does not have.
+    if: github.repository == 'hex-dump/perihub'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

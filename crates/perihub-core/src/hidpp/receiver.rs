@@ -2,8 +2,9 @@
 //! with the receiver's slot (1–6) as the HID++ device index.
 //!
 //! PeriHub only talks to the mice behind a receiver, with the same rules as for a mouse on a
-//! cable. It never sends the receiver's own commands (HID++ 1.0 registers), which also pair and
-//! unpair devices. Receiver ids: Linux's hid-logitech-dj and Solaar (ids only, no code).
+//! cable. Outside the fork's Receivers page (`super::pairing`, which pairs and unpairs only when the
+//! user asks) it never sends the receiver's own commands (HID++ 1.0 registers). Receiver ids: Linux's
+//! hid-logitech-dj and Solaar (ids only, no code).
 
 use std::collections::HashMap;
 use std::ffi::{CStr, CString};
@@ -20,14 +21,39 @@ use super::{
 };
 use crate::error::{Error, Result};
 
-pub const RECEIVERS: &[u16] =
-    &[0xC539, 0xC53A, 0xC53D, 0xC53F, 0xC541, 0xC543, 0xC545, 0xC547, 0xC54D, BOLT, UNIFYING[0], UNIFYING[1]];
+pub const RECEIVERS: &[u16] = &[
+    0xC539,
+    0xC53A,
+    0xC53D,
+    0xC53F,
+    0xC541,
+    0xC543,
+    0xC545,
+    0xC547,
+    0xC54D,
+    BOLT,
+    UNIFYING[0],
+    UNIFYING[1],
+    NANO[0],
+    NANO[1],
+];
 
-/// Unifying receivers, for the MX, M and K mice and keyboards (ids from Linux's hid-logitech-dj).
-/// On Linux their HID++ interface also carries what is typed on the keyboards paired with them
-/// (hid-logitech-dj puts them in DJ mode), so PeriHub's udev rule does not open it: see
-/// `packaging/linux/70-perihub.rules`, and the optional `73-perihub-unifying.rules`.
-pub const UNIFYING: [u16; 2] = [0xC52B, 0xC532];
+/// Unifying receivers, for the MX, M and K mice and keyboards (ids from Linux's hid-logitech-dj), and the Nano
+/// receivers that speak HID++ the same way (fork addition, below). On Linux their HID++ interface also carries what is
+/// typed on the keyboards paired with them (hid-logitech-dj puts them in DJ mode), so PeriHub's udev rule does not open
+/// it: see `packaging/linux/70-perihub.rules`, and the optional `73-perihub-unifying.rules`.
+pub const UNIFYING: [u16; 4] = [0xC52B, 0xC532, NANO[0], NANO[1]];
+
+/// Nano receivers that speak HID++ (fork addition): `c534`, sold with budget mice and combos (two slots, one
+/// keyboard and one mouse; the M220 and M185 ship with it), and `c52f`, the older mouse-only one. Linux's
+/// hid-logitech-dj drives both as HID++ receivers; Solaar lists both as Nano receivers that pair again but never
+/// unpair (ids and these facts only). Their HID++ interface is interface 1. Not tried on hardware by the fork.
+pub const NANO: [u16; 2] = [0xC534, 0xC52F];
+
+/// The USB interface of a receiver's HID++ collection (used on Linux when the usage page is not known).
+pub fn hidpp_interface(product_id: u16) -> i32 {
+    if NANO.contains(&product_id) { 1 } else { 2 }
+}
 
 /// The Logi Bolt receiver, for the MX and other office mice and keyboards. The devices behind it are read
 /// by their features (see [`UnsupportedDevice`] and `crate::logitech`): issues #17 and #179.
@@ -77,6 +103,8 @@ pub fn is_unifying(product_id: u16) -> bool {
 pub fn name(product_id: u16) -> &'static str {
     if product_id == BOLT {
         "Logi Bolt receiver"
+    } else if NANO.contains(&product_id) {
+        "Nano receiver"
     } else if is_unifying(product_id) {
         "Unifying receiver"
     } else {

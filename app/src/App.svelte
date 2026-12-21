@@ -8,6 +8,7 @@
   import { followReadOnly, readOnly, setReadOnly } from "./lib/readOnly.svelte";
   import Keyboard from "./pages/Keyboard.svelte";
   import AppProfiles from "./pages/AppProfiles.svelte";
+  import Receivers from "./pages/Receivers.svelte";
   import GameLighting from "./pages/GameLighting.svelte";
   import Mouse from "./pages/Mouse.svelte";
   import CorsairDevice from "./pages/CorsairDevice.svelte";
@@ -46,6 +47,7 @@
     | "wizard"
     | "tester"
     | "profiles"
+    | "receivers"
     | "game-lighting"
     | "settings";
   const PAGES: Page[] = [
@@ -60,6 +62,7 @@
     "wizard",
     "tester",
     "profiles",
+    "receivers",
     "game-lighting",
     "settings",
   ];
@@ -614,6 +617,10 @@
       <Icon name="profiles" />
       <span class="name">{t("shell.nav.appProfiles")}</span>
     </button>
+    <button class:active={page === "receivers"} aria-current={page === "receivers" ? "page" : undefined} onclick={() => go("receivers")}>
+      <Icon name="mouse" />
+      <span class="name">{t("receivers.nav")}</span>
+    </button>
     <button class:active={page === "game-lighting"} aria-current={page === "game-lighting" ? "page" : undefined} onclick={() => go("game-lighting")}>
       <Icon name="star" />
       <span class="name">{t("gameLighting.nav")}</span>
@@ -750,6 +757,8 @@
         <MouseTester />
       {:else if page === "profiles"}
         <AppProfiles {status} />
+      {:else if page === "receivers"}
+        <Receivers />
       {:else if page === "game-lighting"}
         <GameLighting />
       {:else if page === "settings"}

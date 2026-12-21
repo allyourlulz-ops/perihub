@@ -159,6 +159,13 @@ pub const MODELS: &[Model] = &[
     keyboard(0x320F, &[0x5078], "RGB keyboard 320f 5078", READ),
     keyboard(0x320F, &[0x5084], "RGB keyboard 320f 5084", READ),
     keyboard(0x320F, &[0x5041], "RGB keyboard 320f 5041", PROFILED),
+    // Fork addition: the Redragon K708 Pro (Flekact Pro, K708-RGB-PRO and its colour variants), with its cable (511b) and
+    // through its 2.4 GHz dongle (511c), on interface 1, usage page ff1c, from the MIT SignalRGB plugin of
+    // Hamza-ELAKLY/Redragon-K708-signalrgb-plugin (ids and collection only). Its lighting is driven there with
+    // command 0x12, which PeriHub does not send: only read, like the other ids no source checked. Another Redragon
+    // keyboard (K711GBP-WL) is reported with the same id, hence the generic name.
+    keyboard(0x320F, &[0x511B], "RGB keyboard 320f 511b (Redragon K708 Pro, cable)", READ),
+    keyboard(0x320F, &[0x511C], "RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle)", READ),
     keyboard(0x0C45, &[0x5004], "RGB keyboard 0c45 5004", READ),
     keyboard(0x0C45, &[0x5104], "RGB keyboard 0c45 5104", READ),
     keyboard(0x0C45, &[0x5204], "RGB keyboard 0c45 5204", READ),

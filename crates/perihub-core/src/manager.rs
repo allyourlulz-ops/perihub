@@ -298,7 +298,8 @@ fn corsair_answers<'a>(devices: &'a [DeviceInfo], of: &DeviceInfo) -> Option<&'a
 fn receiver_collection(d: &DeviceInfo, usage: u16) -> bool {
     d.vendor_id() == LOGITECH
         && receiver::is_receiver(d.product_id())
-        && ((d.usage_page() == 0xFF00 && d.usage() == usage) || (d.usage_page() == 0 && d.interface_number() == 2))
+        && ((d.usage_page() == 0xFF00 && d.usage() == usage)
+            || (d.usage_page() == 0 && d.interface_number() == receiver::hidpp_interface(d.product_id())))
 }
 
 /// A Logitech device PeriHub reads on its own USB connection (see [`direct`]).

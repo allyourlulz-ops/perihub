@@ -6,5 +6,6 @@ import mouse from "./mouse";
 import devices from "./devices";
 import gameLighting from "./gameLighting";
 import ledMap from "./ledMap";
+import receivers from "./receivers";
 
-export default { ...shell, ...dialogs, ...settings, ...mouse, ...devices, ...gameLighting, ...ledMap } as const;
+export default { ...shell, ...dialogs, ...settings, ...mouse, ...devices, ...gameLighting, ...ledMap, ...receivers } as const;

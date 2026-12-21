@@ -4,6 +4,23 @@
 Added, Performance, Changed, Fixed, Security, Removed, Known limitations. The release notes on
 GitHub are made from them (python3 tools/release.py notes X.Y.Z); CI checks the sections. -->
 
+## Unreleased
+
+Fork build 0.16.0-logi.1 (allyourlulz-ops/perihub, not an upstream release): Logitech receiver pairing, more settings for Logitech office mice and keyboards, the Redragon K708 Pro and device IDs found by comparing with OpenMouse.
+
+### New devices
+- **Logitech Nano receivers `046d:c534` and `046d:c52f`**: listed as receivers, with pairing and a matching udev rule.
+- **Logitech M220 (`4091`) and M325/M325c (`400a`)**, experimental, through a Unifying or Nano receiver.
+- **Redragon K708 Pro (`320f:511b`, `320f:511c`)**, read-only EVision keyboard.
+- **24 IDs from a comparison with OpenMouse** (Razer, Logitech G102 `c089`, PRO X 2 `c09b`, ASUS), added through `tools/auto-add.json`.
+
+### Added
+- **Receivers page**: pair and unpair devices on Logitech Unifying, Nano and Bolt receivers (ported from OpenLogi, MIT), with texts in every language. See `docs/protocols/logitech-receiver-pairing.md`.
+- **Office device options**: high-resolution scrolling (`0x2120`), the pointer speed read only (`0x2200`) and the Fn key swap (`0x40a0`, `0x40a2`, `0x40a3`).
+
+### Changed
+- The About page marks this as a fork build, and the updater checks the fork's releases.
+
 ## 0.16.0 — 2026-12-20
 
 PeriHub 0.16.0 adds read-only support for the Logitech G309 LIGHTSPEED, G915 X and G910, reads the alternate key table of EVision 320f:505b keyboards, and fixes G305 profile saving and undo with 1 ms intervals and unwritten macro sectors. It also prevents duplicate GitHub report submissions, distinguishes the Logitech PRO Gaming Keyboard from the PRO K/DA, uses the active connection polling rate in Test my device, and keeps SteelSeries Apex brightness diagnostics across refreshes.

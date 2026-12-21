@@ -13,6 +13,7 @@ mod key_access;
 mod led_map_files;
 mod logfile;
 mod macro_files;
+mod pairing;
 mod qmk_access;
 mod quick;
 mod save_test;
@@ -328,6 +329,11 @@ fn main() {
             qmk_access::qmk_revoke_access,
             commands::qmk_set_enabled,
             unifying_access::unifying_access,
+            pairing::receivers_pairing,
+            pairing::receiver_pair_start,
+            pairing::receiver_pair_select,
+            pairing::receiver_pair_cancel,
+            pairing::receiver_unpair,
             unifying_access::unifying_grant_access,
             unifying_access::unifying_revoke_access,
             commands::mouse_get_state,

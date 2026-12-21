@@ -154,7 +154,7 @@ class Repository(unittest.TestCase):
     def test_the_metadata_of_this_repository_lists_the_version_being_built(self):
         text = release.METAINFO.read_text(encoding="utf-8")
         dated = {r.name: r.date for r in release.releases() if r.date}
-        self.assertEqual(release.metainfo_problems(text, release.cargo_version(), dated), [])
+        self.assertEqual(release.metainfo_problems(text, release.cargo_version().split("-")[0], dated), [])
 
 
 class Check(unittest.TestCase):
