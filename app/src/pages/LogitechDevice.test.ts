@@ -95,6 +95,29 @@ function dpiBox() {
   return screen.getByRole("spinbutton", { name: "DPI" }) as HTMLInputElement;
 }
 
+describe("an office mouse the fork supports (M325 behind a Nano receiver)", () => {
+  const m325: UnsupportedReceiverDevice = {
+    ...device,
+    name: "M325",
+    protocol: "2.0",
+    wireless_id: 0x400a,
+    office: "M325 / M325c",
+    features: [0x0001, 0x0003, 0x0005, 0x1000, 0x2120].map((id) => ({ id, kind: 0, version: 0 })),
+    dpi: null,
+  };
+  const nano: ReceiverReport = { ...receiver, product_id: 0xc52f, name: "Nano receiver", bolt: false, unifying: true, unsupported: [m325] };
+
+  it("is supported, with its battery, and never called not supported", async () => {
+    live = { ...live, dpi: null, battery: { percent: 80, estimated: false, state: "discharging" } };
+    await open({ receiver: nano, device: m325 });
+    expect(screen.getByText("Supported (fork build):")).toBeTruthy();
+    expect(screen.getByText(/PeriHub supports the M325 through your Nano receiver/)).toBeTruthy();
+    expect(screen.getAllByText("80%").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Not supported yet:")).toBeNull();
+    expect(screen.queryByText("Not supported yet.")).toBeNull();
+  });
+});
+
 describe("a Logitech keyboard's lighting", () => {
   const lighting = {
     brightness: { min: 0, max: 100, steps: 5, on_off: true },

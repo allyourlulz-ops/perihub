@@ -14,7 +14,7 @@
 //!   of a pairing session and the value found put back at the end;
 //! - register `0x02` (connections): read, for the number of paired devices;
 //! - long register `0xB5` (receiver information): read, for the serial number, a slot's pairing information and its
-//!   name;
+//!   name (the detection also reads a slot's pairing information, see [`slot_pairing_info`]);
 //! - register `0xB2` (Unifying and Nano receivers): open the pairing lock (`01`), close it (`02`), unpair a slot (`03`,
 //!   Unifying only: Nano receivers do not unpair, a new pairing replaces the device of the same kind);
 //! - Bolt: short register `0xC0` (discovery start `01` and stop `02`) and long register `0xC1` (pair `01`, cancel
@@ -704,6 +704,19 @@ pub fn parse_pairing_info(family: Family, info: &[u8]) -> Option<(u16, u8)> {
     (id != 0 && id != 0xFFFF).then_some((id, kind))
 }
 
+/// What a Unifying or Nano receiver keeps for `slot` (long register 0xB5, 0x20 + slot - 1): the wireless id and the
+/// kind of the device paired there. Only reads. The detection asks it for a device that does not tell its wireless id
+/// itself, such as the M325 (HID++ 2.0) behind a Nano receiver. `None` for a Bolt or LIGHTSPEED receiver, for a
+/// slot out of range, and when the receiver refuses or does not answer.
+pub fn slot_pairing_info(io: &mut ReceiverIo<'_>, product_id: u16, slot: u8) -> Option<(u16, u8)> {
+    let family = Family::of(product_id)?;
+    if family == Family::Bolt || !(1..=6).contains(&slot) {
+        return None;
+    }
+    let info = io.read_info(0x20 + slot - 1).ok()?;
+    parse_pairing_info(family, &info)
+}
+
 /// A Unifying name register answer: `[sub, length, bytes…]`.
 pub fn parse_name(info: &[u8]) -> Option<String> {
     let len = usize::from(*info.get(1)?).min(info.len().saturating_sub(2));
@@ -1109,6 +1122,60 @@ mod tests {
         assert_eq!(parse_name(&name).as_deref(), Some("M325"));
         assert_eq!(parse_name(&[0x40, 200, b'A']).as_deref(), Some("A"), "a length past the end is cut");
         assert_eq!(parse_name(&[0x40, 0]), None);
+    }
+
+    /// A Nano or Unifying receiver that answers the pairing information of its slots: an M325 (wireless id 400a,
+    /// a mouse) in slot 1, nothing elsewhere.
+    struct PairingInfo {
+        queue: Arc<Mutex<VecDeque<Vec<u8>>>>,
+        written: Arc<Mutex<Vec<Vec<u8>>>>,
+    }
+
+    impl Transport for PairingInfo {
+        fn write(&self, data: &[u8]) -> Result<()> {
+            self.written.lock().unwrap().push(data.to_vec());
+            let mut q = self.queue.lock().unwrap();
+            if data[2] == sub::GET_LONG_REGISTER && data[3] == register::RECEIVER_INFO && data[4] == 0x20 {
+                let mut r = vec![REPORT_LONG, 0xFF, sub::GET_LONG_REGISTER, register::RECEIVER_INFO];
+                r.extend_from_slice(&[0x20, 0x08, 0x08, 0x40, 0x0A, 0x04, 0x02, 0x02, 0x07, 0, 0, 0, 0, 0, 0, 0]);
+                q.push_back(r);
+            } else {
+                q.push_back(vec![REPORT_SHORT, 0xFF, sub::ERROR, data[2], data[3], 0x02, 0]);
+            }
+            Ok(())
+        }
+
+        fn read_timeout(&self, buf: &mut [u8], _millis: i32) -> Result<usize> {
+            match self.queue.lock().unwrap().pop_front() {
+                Some(r) => {
+                    buf[..r.len()].copy_from_slice(&r);
+                    Ok(r.len())
+                }
+                None => Ok(0),
+            }
+        }
+    }
+
+    #[test]
+    fn a_slots_pairing_information_is_read_on_nano_and_unifying_receivers_only() {
+        for receiver in [0xC52F, 0xC534, 0xC52B, 0xC532] {
+            let r = PairingInfo { queue: Arc::default(), written: Arc::default() };
+            let mut io = ReceiverIo::new(&r, None, None);
+            assert_eq!(slot_pairing_info(&mut io, receiver, 1), Some((0x400A, 2)), "{receiver:04x}");
+            assert_eq!(slot_pairing_info(&mut io, receiver, 2), None, "{receiver:04x}: refused");
+            // Two reads, nothing else: a short request for long register 0xB5.
+            let w = r.written.lock().unwrap();
+            assert_eq!(w[0], vec![REPORT_SHORT, 0xFF, sub::GET_LONG_REGISTER, register::RECEIVER_INFO, 0x20, 0, 0]);
+            assert_eq!(w.len(), 2);
+            assert!(w.iter().all(|m| m[2] == sub::GET_LONG_REGISTER));
+        }
+        let r = PairingInfo { queue: Arc::default(), written: Arc::default() };
+        let mut io = ReceiverIo::new(&r, None, None);
+        assert_eq!(slot_pairing_info(&mut io, 0xC548, 1), None, "Bolt keeps it elsewhere");
+        assert_eq!(slot_pairing_info(&mut io, 0xC539, 1), None, "LIGHTSPEED");
+        assert_eq!(slot_pairing_info(&mut io, 0xC52F, 0), None);
+        assert_eq!(slot_pairing_info(&mut io, 0xC52F, 7), None);
+        assert!(r.written.lock().unwrap().is_empty());
     }
 
     #[test]

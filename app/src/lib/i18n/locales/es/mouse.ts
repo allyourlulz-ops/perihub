@@ -144,6 +144,7 @@ export default {
   "mouse.page.asleepNamed": "El {name} está apagado o en reposo.",
   "mouse.page.asleepHint": "Enciéndelo o muévelo: PeriHub volverá a detectarlo en unos segundos.",
   "mouse.page.unsupportedPaired": "{device} está emparejado con tu {receiver}.",
+  "mouse.page.officePaired": "{device} está conectado a través de tu {receiver}. PeriHub lo admite ahí: su página en la barra lateral muestra su batería y sus ajustes.",
   "mouse.page.aDevice": "Un dispositivo",
   "mouse.page.unsupportedHint": "PeriHub aún no es compatible, así que solo lo lee y no cambia nada. Su página en la barra lateral muestra sus funciones, y un informe de prueba ayuda a añadir compatibilidad.",
   "mouse.page.receiverReportWhy": "Un informe de prueba de tu {receiver} en la página de PeriHub en GitHub ayudaría a averiguar por qué.",

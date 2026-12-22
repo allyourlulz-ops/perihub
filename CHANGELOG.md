@@ -6,7 +6,7 @@ GitHub are made from them (python3 tools/release.py notes X.Y.Z); CI checks the 
 
 ## Unreleased
 
-Fork build 0.16.0-logi.2 (allyourlulz-ops/perihub, not an upstream release): Logitech receiver pairing, more settings for Logitech office mice and keyboards, the Redragon K708 Pro with experimental lighting control, colours per key for the SteelSeries Apex 7 TKL, and device IDs found by comparing with OpenMouse.
+Fork build 0.16.0-logi.3 (allyourlulz-ops/perihub, not an upstream release): Logitech receiver pairing, more settings for Logitech office mice and keyboards, the Redragon K708 Pro with experimental lighting control, colours per key for the SteelSeries Apex 7 TKL, and device IDs found by comparing with OpenMouse.
 
 ### New devices
 - **Logitech Nano receivers `046d:c534` and `046d:c52f`**: listed as receivers, with pairing and a matching udev rule.
@@ -22,6 +22,9 @@ Fork build 0.16.0-logi.2 (allyourlulz-ops/perihub, not an upstream release): Log
 
 ### Changed
 - The About page marks this as a fork build, and the updater checks the fork's releases.
+
+### Fixed
+- **Logitech M325/M325c through a Nano receiver (0.16.0-logi.3)**: it was shown as "paired with your Nano receiver, not supported yet". The M325 (HID++ 2.0) lists no receiver id of its own, so it never matched the fork's office device table: PeriHub now reads its wireless id (`400a`) and kind from the Unifying or Nano receiver (`c52f`, `c534`, `c52b`, `c532`; long register `0xB5`, a read only) and supports it there, experimental, on Windows too: battery (`0x1000`, else `0x1004` or `0x1001`), its high-resolution scrolling, pointer and buttons as far as it reports them.
 
 ## 0.16.0 — 2026-12-20
 

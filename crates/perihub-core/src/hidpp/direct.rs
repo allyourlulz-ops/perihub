@@ -254,6 +254,7 @@ pub fn not_read(model: &DirectModel, why: String) -> UnsupportedDevice {
         led_zones: Vec::new(),
         battery: None,
         battery_reply: None,
+        office: None,
         read_only: true,
         read_errors: vec![why],
         transcript: String::new(),

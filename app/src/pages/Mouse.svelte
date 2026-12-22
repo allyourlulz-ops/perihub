@@ -407,7 +407,12 @@
   {#each receivers as receiver, r (r)}
     {#each receiver.unsupported as device, d (d)}
       <div class="notice info">
-        <b>{t("mouse.page.unsupportedPaired", { device: device.name ?? t("mouse.page.aDevice"), receiver: receiver.name })}</b> {t("mouse.page.unsupportedHint")}
+        {#if device.office}
+          <!-- Fork addition: an office device PeriHub supports through the receiver, on a page of its own. -->
+          {t("mouse.page.officePaired", { device: device.name ?? device.office, receiver: receiver.name })}
+        {:else}
+          <b>{t("mouse.page.unsupportedPaired", { device: device.name ?? t("mouse.page.aDevice"), receiver: receiver.name })}</b> {t("mouse.page.unsupportedHint")}
+        {/if}
       </div>
     {/each}
     {#if receiver.unifying}

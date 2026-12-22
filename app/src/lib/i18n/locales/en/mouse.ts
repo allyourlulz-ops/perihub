@@ -144,6 +144,7 @@ export default {
   "mouse.page.asleepNamed": "The {name} is turned off or asleep.",
   "mouse.page.asleepHint": "Turn it on or move it: PeriHub finds it again within a few seconds.",
   "mouse.page.unsupportedPaired": "{device} is paired with your {receiver}.",
+  "mouse.page.officePaired": "{device} is connected through your {receiver}. PeriHub supports it there: its page in the sidebar shows its battery and settings.",
   "mouse.page.aDevice": "A device",
   "mouse.page.unsupportedHint": "PeriHub does not support it yet, so it only reads it and changes nothing. Its page in the sidebar shows what it can do, with a test report that helps add it.",
   "mouse.page.receiverReportWhy": "A test report of your {receiver} on PeriHub's GitHub page helps find out why.",

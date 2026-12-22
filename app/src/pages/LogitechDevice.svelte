@@ -51,8 +51,10 @@
   const drivable = $derived(!!device && lightsDrivable(device));
   /** PeriHub can get the keyboard's G keys and run software macros with them (experimental). */
   const hasGkeys = $derived(!!device && gkeysUsable(device));
+  /** Fork addition: an office device (such as the M325) that PeriHub supports through its receiver. */
+  const office = $derived(!!device?.office && !receiver?.direct);
   /** Any experimental control is offered on this device. */
-  const experimental = $derived(changeable || drivable || hasGkeys);
+  const experimental = $derived(changeable || drivable || hasGkeys || office);
   /** The "No warranty" box is asked once per model. */
   const warrantyKey = $derived(`dpi:${name}`);
 
@@ -201,13 +203,15 @@
 
 {#if device && receiver && found}
   <ExperimentalNotice
-    lead={experimental ? t("devices.peripheral.leadExperimental") : receiver.direct ? t("devices.peripheral.leadReadOnly") : t("devices.logitech.leadNotSupported")}
+    lead={office ? t("devices.logitech.leadOffice") : experimental ? t("devices.peripheral.leadExperimental") : receiver.direct ? t("devices.peripheral.leadReadOnly") : t("devices.logitech.leadNotSupported")}
     summary={experimental ? t("devices.peripheral.summaryEditable") : t(closed ? "devices.logitech.summaryClosed" : "devices.logitech.summaryReads")}
   >
     {#snippet actions()}
       <DeviceTestReport compact fields={(version, system) => receiverTest(receiver!, device!, version, system, live)} />
     {/snippet}
-    {#if changeable}
+    {#if office}
+      <b>{t("devices.peripheral.experimental")}</b> {t("devices.logitech.noticeOffice", { name, kind, receiver: receiver.name })}
+    {:else if changeable}
       <b>{t("devices.peripheral.experimental")}</b> {t(live?.controls_changeable ? "devices.logitech.noticeControls" : "devices.logitech.noticeDpi", { name, kind })}
     {:else if drivable}
       <b>{t("devices.peripheral.experimental")}</b> {t("devices.logitech.noticeLights", { name, kind })}

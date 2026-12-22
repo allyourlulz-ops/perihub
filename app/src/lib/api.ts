@@ -590,8 +590,11 @@ export interface UnsupportedReceiverDevice {
   kind: number | null;
   /** HID++ version, such as "4.5". */
   protocol: string;
-  /** The id it reports through a LIGHTSPEED receiver, if it lists one. */
+  /** The id it reports through a LIGHTSPEED receiver, if it lists one, or the one its Unifying or Nano receiver keeps. */
   wireless_id: number | null;
+  /** Fork addition: the office device it is (such as "M325 / M325c"), which PeriHub supports through its receiver
+   * (experimental): battery, and the wheel, pointer and button settings its features offer. */
+  office?: string | null;
   /** HID++ 0x0003 function 0 as read, in hex, with the unit id left out ("xx"). */
   device_info: string | null;
   firmware: string[];

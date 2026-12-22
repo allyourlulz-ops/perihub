@@ -21,6 +21,7 @@ use crate::hidpp::controls::ControlsWanted;
 use crate::hidpp::direct::{self, DirectModel};
 use crate::hidpp::host::Look;
 use crate::hidpp::models::{self, MouseModel};
+use crate::hidpp::pairing;
 use crate::hidpp::receiver::{self, Presence, UnsupportedDevice};
 use crate::hidpp::{HidppDevice, Transport};
 use crate::keyboard::{KeyInterfaces, KeyboardInfo, KeyboardTask};
@@ -535,8 +536,50 @@ fn identify(
     };
     match model {
         Some(model) => Ok(Ok(model)),
-        None => Ok(Err(UnsupportedDevice::read_recorded(&mut dev, slot, paths.0.product_id())?)),
+        None => {
+            let mut device = UnsupportedDevice::read_recorded(&mut dev, slot, paths.0.product_id())?;
+            drop(dev);
+            // Fork addition: an older HID++ 2.0 device (the M325 behind a Nano receiver) lists no receiver id of its
+            // own; the receiver keeps it for the slot. A read of a receiver register, nothing else.
+            let pairing = if device.wireless_id.is_none() || device.kind.is_none() {
+                slot_pairing_info(api, paths, slot)
+            } else {
+                None
+            };
+            device.complete_from_receiver(pairing);
+            if let Some(office) = device.office {
+                log::info!(
+                    "{}, slot {slot}: {office} ({:04x}), supported through the receiver (experimental)",
+                    receiver::name(paths.0.product_id()),
+                    device.wireless_id.unwrap_or_default()
+                );
+            }
+            Ok(Err(device))
+        }
     }
+}
+
+/// What a Unifying or Nano receiver keeps for `slot`: the wireless id and kind of the device paired there (see
+/// [`pairing::slot_pairing_info`]). `None` for other receivers, or when it cannot be read.
+fn slot_pairing_info(api: &HidApi, (long, short): &ReceiverPaths, slot: u8) -> Option<(u16, u8)> {
+    let product_id = long.product_id();
+    pairing::Family::of(product_id).filter(|f| *f != pairing::Family::Bolt)?;
+    let long_dev = open_channel(api, long).ok()?;
+    let short_dev = match short {
+        Some(info) => Some(open_channel(api, info).ok()?),
+        None => None,
+    };
+    // On Windows the request goes to the short collection and the answer, a long report, comes on the long one.
+    let (channel, long_channel): (&dyn Transport, Option<&dyn Transport>) = match &short_dev {
+        Some(dev) => (dev, Some(&long_dev)),
+        None => (&long_dev, None),
+    };
+    let mut io = pairing::ReceiverIo::new(channel, long_channel, Some(receiver::bus(long.path())));
+    let info = pairing::slot_pairing_info(&mut io, product_id, slot);
+    if info.is_none() {
+        log::debug!("{}, slot {slot}: no pairing information", receiver::name(product_id));
+    }
+    info
 }
 
 /// The HID collections of every Logitech receiver connected, by product id, for test reports:

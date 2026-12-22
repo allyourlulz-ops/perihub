@@ -519,7 +519,7 @@
             {:else}
               <Status kind="asleep" label={receiver.direct ? t("shell.status.notAnswering") : t("shell.status.asleep")} />
             {/if}
-          {:else if device.dpi && !device.onboard && !device.read_only}
+          {:else if (device.dpi && !device.onboard && !device.read_only) || (device.office && !receiver.direct)}
             <Status kind="experimental" label={t("shell.status.experimental")} />
           {:else}
             <Status kind="readonly" label={t("shell.status.readOnly")} />
