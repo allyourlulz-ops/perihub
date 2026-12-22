@@ -86,6 +86,12 @@ pub trait Driver: Send {
     fn model_variant(&self) -> Option<&'static str> {
         None
     }
+    /// Work repeated while the device is open, such as keeping a lighting state the device drops after a moment
+    /// without news (the dynamic colours of an EVision keyboard). Called at every pass of the device's thread;
+    /// returns how long until it is due again, `None`: nothing to repeat now.
+    fn keep_alive(&mut self, _io: &mut Io) -> Result<Option<Duration>> {
+        Ok(None)
+    }
     /// Where the protocol is documented, for the page and the test report.
     fn source(&self) -> &'static str;
     fn profiles(&self) -> u8;
@@ -111,6 +117,7 @@ pub fn driver(model: &'static Model) -> Box<dyn Driver> {
         Protocol::CorsairLegacyMouse => Box::new(corsair_legacy_mouse::CorsairLegacyMouse::new()),
         Protocol::Nordic(params) => Box::new(nordic::Nordic::new(params)),
         Protocol::Evga(params) => Box::new(evga::Evga::new(params)),
+        Protocol::Evision(params) if params.direct => Box::new(evision::k708::K708::new(params)),
         Protocol::Evision(params) => Box::new(evision::Evision::new(params)),
         Protocol::Yjx(params) => Box::new(yjx::Yjx::new(params)),
         Protocol::Wraith(params) => Box::new(wraith::Wraith::new(params)),
@@ -665,7 +672,11 @@ impl DeviceTask for PeripheralTask {
             // A device that stops answering is gone: the manager opens it again when it is back.
             self.read()?;
         }
-        Ok(self.undo.wait(REFRESH))
+        let mut wait = self.undo.wait(REFRESH);
+        if let Some(next) = self.driver.keep_alive(&mut self.io)? {
+            wait = wait.min(next);
+        }
+        Ok(wait)
     }
 }
 

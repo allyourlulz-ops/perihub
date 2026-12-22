@@ -586,9 +586,12 @@ SOFTWARE.
 
 <https://github.com/Hamza-ELAKLY/Redragon-K708-signalrgb-plugin> (commit bc0ce62), MIT license: that the Redragon K708
 Pro is an EVision keyboard with the ids `320f:511b` (cable) and `320f:511c` (2.4 GHz dongle), driven on interface 1,
-usage page `ff1c` (`plugin/Redragon_K708_Pro.js`), read in `crates/perihub-core/src/peripheral/evision.rs`. Only these
-facts were taken: the plugin's protocol code, which it says derives from SignalRGB's EVision plugin, was not used.
-Added by the `logitech-unifying` fork.
+usage page `ff1c` (`plugin/Redragon_K708_Pro.js`), read in `crates/perihub-core/src/peripheral/evision.rs`; and, for
+the lighting of `crates/perihub-core/src/peripheral/evision/k708.rs` (fork build 0.16.0-logi.2), that its colours go
+with command `0x12`, 3 bytes an LED at offset `LED * 3` in requests of 24 bytes, and its LED map (16 LEDs a row, the
+LED under each of the 81 keys, the slots with no LED), which PeriHub's key table in that file restates. Only these
+facts were taken: the plugin's protocol code, which it says derives from SignalRGB's EVision plugin and which its
+license does not cover, was not used. Added by the `logitech-unifying` fork.
 
 ```
 MIT License
@@ -665,7 +668,8 @@ was copied.
 - [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB) (GPL-2.0-or-later), its SteelSeries Apex controller
   (`Controllers/SteelSeriesController`, commit 6b681e3c): the USB ids and interface of the Apex Pro, Apex 7, Apex 7 TKL and
   Apex 5, the report sizes, the firmware, brightness, colour and "back to the keyboard's own lighting" commands, their
-  answers, and the keys of the colour frame (see `docs/protocols/steelseries-apex.md`). No code was copied.
+  answers, and the keys of the colour frame, which the fork's colours per key (0.16.0-logi.2) also send (see
+  `docs/protocols/steelseries-apex.md`). Facts only; no code was copied.
 - [apex-tux](https://github.com/not-jan/apex-tux) (Unlicense), commit d0911fe: the picture the display of
   these keyboards takes (128 x 40 pixels, one bit each) and the feature report it is sent in (see
   `docs/protocols/steelseries-apex.md`). Public domain, credited although nothing requires it. No code was copied.

@@ -738,23 +738,57 @@ impl Io {
         timeout: Duration,
         answers: impl Fn(&[u8]) -> bool,
     ) -> Result<()> {
+        self.numbered_exchange(report, reply, timeout, answers, false)
+    }
+
+    /// [`Io::numbered_output_exchange`] for a request a driver repeats several times a second only to keep a state
+    /// the device was put in (the dynamic colours of an EVision keyboard): checked against the list and refused in
+    /// read-only mode like every other, but not kept in the write log or in the lines of the test report, which it
+    /// would fill.
+    pub fn numbered_output_exchange_quiet(
+        &mut self,
+        report: &[u8],
+        reply: &mut [u8],
+        timeout: Duration,
+        answers: impl Fn(&[u8]) -> bool,
+    ) -> Result<()> {
+        self.numbered_exchange(report, reply, timeout, answers, true)
+    }
+
+    fn numbered_exchange(
+        &mut self,
+        report: &[u8],
+        reply: &mut [u8],
+        timeout: Duration,
+        answers: impl Fn(&[u8]) -> bool,
+        quiet: bool,
+    ) -> Result<()> {
         if report.first().is_none_or(|&id| id == 0) {
             return Err(Error::Invalid("a numbered output report needs its number".into()));
         }
         let command = self.command(report)?;
-        self.logged(&command, report, self.hid.write(report).map(|_| ()))?;
+        let written = self.hid.write(report).map(|_| ());
+        if quiet {
+            written?;
+        } else {
+            self.logged(&command, report, written)?;
+        }
         let mut scratch = [0u8; 256];
         let end = Instant::now() + timeout;
         loop {
             let left = end.saturating_duration_since(Instant::now());
             if left.is_zero() {
-                self.note(format!("{} → no answer", hex(&report[..report.len().min(6)])));
+                if !quiet {
+                    self.note(format!("{} → no answer", hex(&report[..report.len().min(6)])));
+                }
                 return Err(Error::Timeout);
             }
             let n = self.hid.read_timeout(&mut scratch, left.as_millis().clamp(1, 1000) as i32)?;
             if n == reply.len() && answers(&scratch[..n]) {
                 reply.copy_from_slice(&scratch[..n]);
-                self.note(format!("{} → {}", hex(&report[..report.len().min(6)]), hex(reply)));
+                if !quiet {
+                    self.note(format!("{} → {}", hex(&report[..report.len().min(6)]), hex(reply)));
+                }
                 return Ok(());
             }
         }

@@ -514,6 +514,11 @@ interface 1 (usage page `ffc0`), the only interface PeriHub opens: the others ca
   arrows, number pad, modifiers, the other keys), sent as one frame of the 112 keys OpenRGB lists, and **back to the keyboard's own
   lighting**. The keyboard cannot report what it shows, so these are sent one at a time under a warning, cannot be read back or
   undone, and last until the keyboard is told to go back or is unplugged.
+- **Colours per key** (fork 0.16.0-logi.2, 🧪 experimental, made for the Apex 7 TKL): a "Per key (PeriHub)" lighting mode with
+  a colour for each key on a full-size grid (the keyboard lights the keys it has), sent as the same 112-key frame, and back to the
+  keyboard's own lighting with the other mode. A backup, the read-back of what was sent and the 15-second undo, like the brightness.
+  PeriHub keeps the colours in its settings folder and sends them again once when the keyboard is connected again: nothing is
+  stored in the keyboard. No built-in effects: the sources document none for this generation.
 - **The display** (OLED): clear it, light every pixel, or a test pattern.
 - Left out, waiting for a recording of SteelSeries GG made by a tester (docs/captures.md): per-key actuation points (OmniPoint),
   key remapping, macros, onboard profiles and the lighting effects of the keyboard's own profiles, which no public source documents,
@@ -1147,8 +1152,8 @@ so only they may be changed.
 | RGB keyboard 320f 5078 | `320f:5078` | — | 👁 Read-only |
 | RGB keyboard 320f 5084 | `320f:5084` | — | 👁 Read-only |
 | RGB keyboard 320f 5041 | `320f:5041` | — | 👁 Read-only |
-| RGB keyboard 320f 511b (Redragon K708 Pro, cable) | `320f:511b` | — | 👁 Read-only |
-| RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle) | `320f:511c` | — | 👁 Read-only |
+| RGB keyboard 320f 511b (Redragon K708 Pro, cable) | `320f:511b` | — | 🧪 Experimental |
+| RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle) | `320f:511c` | — | 🧪 Experimental |
 | RGB keyboard 0c45 5004 | `0c45:5004` | — | 👁 Read-only |
 | RGB keyboard 0c45 5104 | `0c45:5104` | — | 👁 Read-only |
 | RGB keyboard 0c45 5204 | `0c45:5204` | — | 👁 Read-only |

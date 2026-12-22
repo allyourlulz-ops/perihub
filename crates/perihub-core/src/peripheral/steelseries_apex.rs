@@ -4,19 +4,29 @@
 //! display, apex-tux (Unlicense). Windows reports: Apex Pro (#111) and Apex 7 TKL (#364).
 //!
 //! What it reads: the two firmware versions and the brightness. What it changes, as an experimental feature:
-//! the brightness (read back, backed up and undone like every other change), and, for the session only, the
-//! colours of the keys, the display and the way back to the keyboard's own lighting. Those cannot be read, so
-//! they are sent one at a time under a warning. Nothing is stored in the keyboard: no command that stores
-//! anything is listed. The commands of the later generations, and the serial number, are never sent.
+//! - the brightness and the lighting mode with a colour per key ("Per key (PeriHub)", in the `3a` frame, or the
+//!   keyboard's own lighting with `3b`), backed up and undone like every other change. The keyboard cannot be asked
+//!   what it shows, so PeriHub reads back what it sent. It keeps the colours per key and whether they are on in its
+//!   settings folder, and sends them again once when the keyboard is connected again: the keyboard forgets them at
+//!   power off, and nothing of them is stored in it.
+//! - for the session only, one colour for the whole keyboard or for a group of keys, the display and the way back to
+//!   the keyboard's own lighting, sent one at a time under a warning (game lighting uses them too).
+//!
+//! No built-in effect is offered: the sources document none for this generation, only the direct colours. Nothing is
+//! stored in the keyboard: no command that stores anything is listed. The commands of the later generations, and the
+//! serial number, are never sent.
 //!
 //! Only interface 1 is opened: the others carry what is typed.
 
+use std::sync::Mutex;
 use std::time::Duration;
+
+use serde::{Deserialize, Serialize};
 
 use super::task::Driver;
 use super::{
-    BlindKind, BlindSetting, BlindValue, Command, Effect, Io, Kind, Led, LedLimits, Limits, Model, Protocol, Reading,
-    Settings,
+    BlindKind, BlindSetting, BlindValue, Command, Effect, Io, KeyAction, KeyColorLimits, Kind, Led, LedLimits, Limits,
+    Model, Protocol, Reading, Settings,
 };
 use crate::color::Rgb;
 use crate::error::{Error, Result};
@@ -110,6 +120,64 @@ const DISPLAY_CLEAR: &str = "Clear the display";
 const DISPLAY_FILL: &str = "Light every pixel";
 const DISPLAY_TEST: &str = "Test pattern (frame, a big square top left, a small one top right)";
 
+/// The lighting modes of the page. Neither number is sent: the keyboard's own lighting is `3b`, the colours per key
+/// the `3a` frame.
+pub const OWN_MODE: u8 = 0;
+pub const PER_KEY: u8 = 0xFF;
+const OWN_NAME: &str = "Keyboard's own lighting";
+const PER_KEY_NAME: &str = "Per key (PeriHub)";
+
+/// The colours per key on the page: a grid of a full-size ANSI/ISO keyboard, 22 columns (the main block, the
+/// navigation keys, the number pad) and 6 rows, each cell the HID usage of its key (0: no key). PeriHub's own map,
+/// from the key list above: the keyboard picks the keys it has, so the Apex 7 TKL shows no number pad.
+pub const COLUMNS: usize = 22;
+const ROWS: usize = 6;
+pub const SLOTS: usize = COLUMNS * ROWS;
+#[rustfmt::skip]
+pub const LAYOUT: [[u8; COLUMNS]; ROWS] = [
+    // Esc, F1 … F12; Print Screen, Scroll Lock, Pause.
+    [0x29, 0, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0, 0x46, 0x47, 0x48, 0, 0, 0, 0],
+    // `, 1 … 0, -, =, Backspace; Insert, Home, Page Up; Num Lock, /, *, -.
+    [0x35, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x2D, 0x2E, 0x2A, 0, 0x49, 0x4A, 0x4B, 0x53, 0x54, 0x55, 0x56],
+    // Tab, Q … P, [, ], \ (ANSI); Delete, End, Page Down; 7, 8, 9, +.
+    [0x2B, 0x14, 0x1A, 0x08, 0x15, 0x17, 0x1C, 0x18, 0x0C, 0x12, 0x13, 0x2F, 0x30, 0x31, 0, 0x4C, 0x4D, 0x4E, 0x5F, 0x60, 0x61, 0x57],
+    // Caps Lock, A … L, ;, ', # (ISO), Enter; 4, 5, 6.
+    [0x39, 0x04, 0x16, 0x07, 0x09, 0x0A, 0x0B, 0x0D, 0x0E, 0x0F, 0x33, 0x34, 0x32, 0x28, 0, 0, 0, 0, 0x5C, 0x5D, 0x5E, 0],
+    // Left Shift, \ (ISO), Z … /, right Shift; Up; 1, 2, 3, Enter.
+    [0xE1, 0x64, 0x1D, 0x1B, 0x06, 0x19, 0x05, 0x11, 0x10, 0x36, 0x37, 0x38, 0xE5, 0, 0, 0, 0x52, 0, 0x59, 0x5A, 0x5B, 0x58],
+    // Left Ctrl, Win, Alt, Space, right Alt, right Win, the SteelSeries key, right Ctrl; Left, Down, Right; 0, .
+    [0xE0, 0xE3, 0xE2, 0, 0, 0, 0x2C, 0, 0, 0xE6, 0xE7, 0xF0, 0xE4, 0, 0, 0x50, 0x51, 0x4F, 0x62, 0, 0x63, 0],
+];
+/// The keys of the frame that are not on the grid (the Japanese keys, media play/pause) take the colour of the key
+/// given here: the frame always carries all 112 keys.
+const OFF_GRID: [(u8, u8); 6] = [(0x87, 0x2C), (0x88, 0x2C), (0x89, 0x2C), (0x8A, 0x2C), (0x8B, 0x2C), (0xFB, 0x48)];
+
+/// The key under each cell of the grid, in its order: what the page names the cells by.
+pub fn led_keys() -> Vec<Option<KeyAction>> {
+    LAYOUT
+        .iter()
+        .flatten()
+        .map(|&usage| match usage {
+            0 => None,
+            0xF0 => Some(KeyAction::Fn),
+            u if (0xE0..=0xE7).contains(&u) => Some(KeyAction::Modifier { bit: 1 << (u - 0xE0) }),
+            usage => Some(KeyAction::Key { usage }),
+        })
+        .collect()
+}
+
+/// The cell of the grid a key is in.
+fn slot_of(usage: u8) -> Option<usize> {
+    LAYOUT.iter().flatten().position(|&u| u != 0 && u == usage)
+}
+
+/// The colour a key of the frame gets from the colours per key.
+fn per_key_colour(colors: &[Rgb], usage: u8) -> Rgb {
+    let slot =
+        slot_of(usage).or_else(|| OFF_GRID.iter().find(|(k, _)| *k == usage).and_then(|&(_, like)| slot_of(like)));
+    slot.and_then(|i| colors.get(i).copied()).unwrap_or(Rgb::BLACK)
+}
+
 /// The index in [GROUPS] of the group a key is in.
 pub fn group_of(usage: u8) -> usize {
     match usage {
@@ -123,17 +191,65 @@ pub fn group_of(usage: u8) -> usize {
     }
 }
 
-/// The feature report that gives every key the colour of its group.
-fn colour_frame(groups: &[Rgb; GROUPS.len()]) -> Vec<u8> {
+/// The direct lighting feature report: all 112 keys, each with the colour `colour` gives it.
+fn frame_of(colour: impl Fn(u8) -> Rgb) -> Vec<u8> {
     let mut frame = vec![0u8; FEATURE_LEN];
     frame[0] = DIRECT;
     frame[1] = KEYS.len() as u8;
     for (i, &key) in KEYS.iter().enumerate() {
         let at = 2 + 4 * i;
         frame[at] = key;
-        frame[at + 1..at + 4].copy_from_slice(&groups[group_of(key)].to_bytes());
+        frame[at + 1..at + 4].copy_from_slice(&colour(key).to_bytes());
     }
     frame
+}
+
+/// The feature report that gives every key the colour of its group.
+fn colour_frame(groups: &[Rgb; GROUPS.len()]) -> Vec<u8> {
+    frame_of(|key| groups[group_of(key)])
+}
+
+/// The feature report that gives every key its colour per key (one for each cell of [LAYOUT]).
+pub fn per_key_frame(colors: &[Rgb]) -> Vec<u8> {
+    frame_of(|key| per_key_colour(colors, key))
+}
+
+/// What PeriHub keeps of a keyboard's colours per key, by its key ("vvvv:pppp"), to send them again when it is
+/// connected again.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+struct Kept {
+    on: bool,
+    /// 3 bytes a cell of the grid.
+    colors: Vec<u8>,
+}
+
+const FILE: &str = "steelseries-apex-colours.json";
+static LOCK: Mutex<()> = Mutex::new(());
+
+fn kept_path() -> std::path::PathBuf {
+    crate::config::config_dir().join(FILE)
+}
+
+fn load_all() -> std::collections::BTreeMap<String, Kept> {
+    std::fs::read(kept_path()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+}
+
+fn load(device: &str) -> Option<Kept> {
+    let _guard = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    load_all().remove(device)
+}
+
+fn store(device: &str, kept: &Kept) {
+    let _guard = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut all = load_all();
+    all.insert(device.to_string(), kept.clone());
+    let written = serde_json::to_vec_pretty(&all).map_err(|e| e.to_string()).and_then(|json| {
+        std::fs::create_dir_all(crate::config::config_dir()).map_err(|e| e.to_string())?;
+        std::fs::write(kept_path(), json).map_err(|e| e.to_string())
+    });
+    if let Err(e) = written {
+        log::warn!("{device}: the colours per key could not be kept for the next connection: {e}");
+    }
 }
 
 const WIDTH: usize = 128;
@@ -211,11 +327,34 @@ pub struct Apex {
     brightness: BrightnessAccess,
     /// The colour of each group as it was sent: the keyboard cannot be asked what it shows. A group never sent is dark.
     groups: [Rgb; GROUPS.len()],
+    /// "vvvv:pppp", for the colours per key kept between connections.
+    device: String,
+    /// The colours per key, one for each cell of [LAYOUT].
+    colors: Vec<Rgb>,
+    /// The colours per key are wanted on.
+    on: bool,
+    /// They are to be sent once, in full, as soon as the keyboard answered (it was connected again).
+    due: bool,
 }
 
 impl Apex {
     pub fn new(_: Params) -> Self {
-        Self { versions: None, brightness: BrightnessAccess::Unknown, groups: [Rgb::BLACK; GROUPS.len()] }
+        Self {
+            versions: None,
+            brightness: BrightnessAccess::Unknown,
+            groups: [Rgb::BLACK; GROUPS.len()],
+            device: String::new(),
+            colors: vec![Rgb::WHITE; SLOTS],
+            on: false,
+            due: false,
+        }
+    }
+
+    fn keep(&self) {
+        if !self.device.is_empty() {
+            let colors = self.colors.iter().flat_map(|c| c.to_bytes()).collect();
+            store(&self.device, &Kept { on: self.on, colors });
+        }
     }
 
     fn ask(io: &mut Io, bytes: &[u8], answers: impl Fn(&[u8]) -> bool) -> Result<[u8; OUTPUT_LEN]> {
@@ -311,6 +450,9 @@ impl Driver for Apex {
                 let groups = [*color; GROUPS.len()];
                 io.send(&colour_frame(&groups), true)?;
                 self.groups = groups;
+                // The group colours take over the keys for this session; the colours per key kept for the next
+                // connection stay as they are.
+                self.on = false;
             }
             (group, BlindValue::Color(color)) if GROUPS.iter().any(|(g, _)| *g == group) => {
                 let index = GROUPS.iter().position(|(g, _)| *g == group).expect("found above");
@@ -318,12 +460,14 @@ impl Driver for Apex {
                 groups[index] = *color;
                 io.send(&colour_frame(&groups), true)?;
                 self.groups = groups;
+                self.on = false;
             }
             (id, BlindValue::Choice(name)) => {
                 self.send_blind_choice(io, id, name)?;
                 // The keyboard's own lighting is back: the colours sent before are gone with it.
                 if id == ONBOARD_ID {
                     self.groups = [Rgb::BLACK; GROUPS.len()];
+                    self.on = false;
                 }
             }
             (id, _) => {
@@ -365,24 +509,15 @@ impl Driver for Apex {
             details.push(("LED controller firmware".into(), led));
         }
         let mut reading = Reading { firmware: Some(firmware), ..Default::default() };
+        let mut level = None;
         // The brightness is asked every time (the keys of the keyboard change it), once it answered.
         let readable = matches!(self.brightness, BrightnessAccess::Readable);
         if first || readable {
             match Self::ask(io, &[READ_BRIGHTNESS], |r| r[0] == READ_BRIGHTNESS) {
                 Ok(reply) => match brightness(&reply) {
-                    Brightness::Level(level) => {
+                    Brightness::Level(l) => {
                         self.brightness = BrightnessAccess::Readable;
-                        reading.settings.leds =
-                            vec![Led { mode: 0, brightness: Some(level * 10), color: Rgb::default() }];
-                        reading.limits = Limits {
-                            leds: vec![LedLimits {
-                                name: "Backlight".into(),
-                                modes: Vec::new(),
-                                brightness_step: Some(10),
-                                color: false,
-                            }],
-                            ..Default::default()
-                        };
+                        level = Some(l * 10);
                     }
                     Brightness::Unsupported => {
                         self.brightness = BrightnessAccess::Unavailable("not read: the keyboard says it has none");
@@ -403,17 +538,46 @@ impl Driver for Apex {
         if let BrightnessAccess::Unavailable(reason) = self.brightness {
             details.push(("Brightness".into(), reason.into()));
         }
+        if reading.problem.is_none() {
+            // What PeriHub sent is what the keyboard shows: it cannot be asked.
+            let live = self.on && io.changes_allowed() && !crate::writes::read_only();
+            let mode = if live { PER_KEY } else { OWN_MODE };
+            reading.settings.leds = vec![Led { mode, brightness: level, color: Rgb::default() }];
+            reading.settings.key_colors = self.colors.clone();
+            reading.limits = Limits {
+                leds: vec![LedLimits {
+                    name: "Lighting".into(),
+                    modes: vec![(OWN_MODE, OWN_NAME), (PER_KEY, PER_KEY_NAME)],
+                    brightness_step: level.map(|_| 10),
+                    color: false,
+                }],
+                key_colors: Some(KeyColorLimits {
+                    columns: COLUMNS as u8,
+                    keys: led_keys(),
+                    note: "Keys on PeriHub's map of a full-size keyboard (the keyboard lights the keys it has: no number pad on the Apex 7 TKL). The colours show in the \"Per key (PeriHub)\" mode, sent in one frame and sent again when the keyboard is connected again; nothing of it is stored in the keyboard.".into(),
+                    map: None,
+                    show_mode: Some(PER_KEY),
+                }),
+                ..Default::default()
+            };
+        }
         reading.details = details;
         Ok(reading)
     }
 
     fn apply(&mut self, io: &mut Io, from: &Settings, to: &Settings) -> Result<()> {
         let (Some(old), Some(new)) = (from.leds.first(), to.leds.first()) else {
-            return Err(Error::Invalid("this keyboard has only its brightness to change".into()));
+            return Err(Error::Invalid("this keyboard has only its lighting to change".into()));
         };
         if from.leds.len() != 1 || to.leds.len() != 1 || from.dpi_levels != to.dpi_levels || from.options != to.options
         {
-            return Err(Error::Invalid("this keyboard has only its brightness to change".into()));
+            return Err(Error::Invalid("this keyboard has only its lighting to change".into()));
+        }
+        if !matches!(new.mode, OWN_MODE | PER_KEY) {
+            return Err(Error::Invalid(format!("lighting mode {}", new.mode)));
+        }
+        if to.key_colors.len() != SLOTS {
+            return Err(Error::Invalid(format!("this keyboard has {SLOTS} colours per key")));
         }
         if new.brightness != old.brightness {
             let percent = new.brightness.ok_or_else(|| Error::Invalid("brightness".into()))?;
@@ -423,11 +587,52 @@ impl Driver for Apex {
             Self::send_output(io, &[SET_BRIGHTNESS, percent / 10])?;
             std::thread::sleep(SETTLE);
         }
+        let want_on = new.mode == PER_KEY;
+        let changed = to.key_colors != self.colors;
+        let was_on = self.on || old.mode == PER_KEY;
+        self.colors = to.key_colors.clone();
+        if was_on && !want_on {
+            Self::send_output(io, &[ONBOARD])?;
+            self.on = false;
+        }
+        if want_on && (!self.on || changed || self.due) {
+            io.send(&per_key_frame(&self.colors), true)?;
+            self.on = true;
+            self.due = false;
+        }
+        self.keep();
         Ok(())
     }
 
     fn save(&mut self, _io: &mut Io) -> Result<()> {
         Err(Error::Invalid("PeriHub does not save anything to the memory of this keyboard".into()))
+    }
+
+    fn identify(&mut self, vendor_id: u16, product_id: u16) {
+        self.device = format!("{vendor_id:04x}:{product_id:04x}");
+        if let Some(kept) = load(&self.device) {
+            if kept.colors.len() == SLOTS * 3 {
+                self.colors = kept.colors.as_chunks::<3>().0.iter().map(|c| Rgb::from_bytes(c)).collect();
+            }
+            self.on = kept.on;
+            self.due = kept.on;
+        }
+    }
+
+    /// Connected again with the colours per key on: they are sent once, in full, as soon as the keyboard answered.
+    fn keep_alive(&mut self, io: &mut Io) -> Result<Option<Duration>> {
+        if !self.due || self.versions.is_none() || !io.changes_allowed() || crate::writes::read_only() {
+            return Ok(None);
+        }
+        self.due = false;
+        match io.send(&per_key_frame(&self.colors), true) {
+            Ok(()) => log::info!("SteelSeries Apex {}: the colours per key were sent again", self.device),
+            Err(e @ (Error::Timeout | Error::Protocol(_) | Error::Invalid(_) | Error::ReadOnly)) => {
+                log::warn!("SteelSeries Apex {}: the colours per key could not be sent again: {e}", self.device);
+            }
+            Err(e) => return Err(e),
+        }
+        Ok(None)
     }
 }
 
@@ -511,10 +716,25 @@ mod tests {
     }
 
     fn open(state: &Shared, name: &str, changes: bool) -> (super::super::task::PeripheralTask, FakeHid) {
+        open_as(0x1610, state, name, changes)
+    }
+
+    fn open_as(id: u16, state: &Shared, name: &str, changes: bool) -> (super::super::task::PeripheralTask, FakeHid) {
         let hid = keyboard(state.clone());
-        let model = find(STEELSERIES, 0x1610).unwrap();
-        let task = start_for_test(Box::new(hid.clone()), model, 0x1610, changes, temp(name)).unwrap();
+        let model = find(STEELSERIES, id).unwrap();
+        let task = start_for_test(Box::new(hid.clone()), model, id, changes, temp(name)).unwrap();
         (task, hid)
+    }
+
+    fn forget_kept() {
+        let _ = std::fs::remove_file(kept_path());
+    }
+
+    /// The colour of a key in a `3a` frame.
+    fn colour_in(frame: &[u8], key: u8) -> Rgb {
+        let i = KEYS.iter().position(|&k| k == key).unwrap();
+        assert_eq!(frame[2 + 4 * i], key);
+        Rgb::from_bytes(&frame[3 + 4 * i..6 + 4 * i])
     }
 
     /// The reports sent that change something: feature reports, and the output reports that are not reads.
@@ -568,7 +788,10 @@ mod tests {
             assert!(info.details.contains(&("LED controller firmware".into(), "4.5.6".into())), "{:?}", info.details);
             assert_eq!(info.settings.leds, [Led { mode: 0, brightness: Some(80), color: Rgb::default() }]);
             assert_eq!(info.limits.leds[0].brightness_step, Some(10));
-            assert!(info.limits.leds[0].modes.is_empty() && !info.limits.leds[0].color);
+            assert_eq!(info.limits.leds[0].modes, [(OWN_MODE, OWN_NAME), (PER_KEY, PER_KEY_NAME)]);
+            assert!(!info.limits.leds[0].color, "no built-in effect or colour of its own");
+            assert_eq!(info.settings.key_colors.len(), SLOTS);
+            assert_eq!(info.limits.key_colors.as_ref().unwrap().keys.len(), SLOTS);
             assert_eq!(info.problem, None);
             assert!(info.editable && info.readable && !info.can_save && !info.changes_stay);
             assert!(changes(&hid).is_empty());
@@ -586,6 +809,9 @@ mod tests {
         assert!(!task.info.editable);
         let mut wanted = task.info.settings.clone();
         wanted.leds[0].brightness = Some(30);
+        assert!(task.change(&wanted, false, None).is_err());
+        let mut wanted = task.info.settings.clone();
+        wanted.leds[0].mode = PER_KEY;
         assert!(task.change(&wanted, false, None).is_err());
         for (id, value) in [
             (ALL_ID, BlindValue::Color(RED)),
@@ -654,7 +880,8 @@ mod tests {
         let before = hid.sent().len();
         let refreshed = task.info().unwrap();
         assert!(refreshed.details.contains(&("Brightness".into(), "not read: no answer".into())));
-        assert!(refreshed.settings.leds.is_empty() && refreshed.limits.leds.is_empty());
+        assert_eq!(refreshed.settings.leds[0].brightness, None);
+        assert_eq!(refreshed.limits.leds[0].brightness_step, None, "the brightness is not offered");
         assert_eq!(hid.sent().len(), before);
         let _ = std::fs::remove_dir_all(task.backups());
     }
@@ -664,7 +891,8 @@ mod tests {
         let s = state();
         s.lock().unwrap().status = UNSUPPORTED;
         let (mut task, hid) = open(&s, "nobrightness", true);
-        assert!(task.info.settings.leds.is_empty() && task.info.limits.leds.is_empty());
+        assert_eq!(task.info.settings.leds[0].brightness, None);
+        assert_eq!(task.info.limits.leds[0].brightness_step, None, "the brightness is not offered");
         assert!(task.info.details.iter().any(|(k, _)| k == "Brightness"), "{:?}", task.info.details);
         assert_eq!(task.info.problem, None);
         assert!(task.info.editable);
@@ -816,6 +1044,117 @@ mod tests {
         assert!(task.set_blind(ONBOARD_ID, &BlindValue::Choice(DISPLAY_CLEAR.into())).is_err());
         assert!(task.set_blind(ALL_ID, &BlindValue::Number(3)).is_err());
         assert!(task.set_blind("nothing", &BlindValue::Color(RED)).is_err());
+        assert!(changes(&hid).is_empty());
+        let _ = std::fs::remove_dir_all(task.backups());
+    }
+
+    #[test]
+    fn the_grid_holds_every_key_of_the_frame_once_but_the_six_it_lends_a_colour_to() {
+        let on_grid: Vec<u8> = LAYOUT.iter().flatten().copied().filter(|&u| u != 0).collect();
+        let mut sorted = on_grid.clone();
+        sorted.sort_unstable();
+        sorted.dedup();
+        assert_eq!(sorted.len(), on_grid.len(), "a key twice on the grid");
+        assert!(on_grid.iter().all(|u| KEYS.contains(u)), "a key the frame does not carry");
+        let off: Vec<u8> = KEYS.iter().copied().filter(|k| !on_grid.contains(k)).collect();
+        assert_eq!(off, OFF_GRID.map(|(k, _)| k));
+        assert!(OFF_GRID.iter().all(|&(_, like)| slot_of(like).is_some()));
+        assert_eq!((on_grid.len(), SLOTS, led_keys().len()), (106, 132, 132));
+        let keys = led_keys();
+        assert_eq!(keys[0], Some(KeyAction::Key { usage: 0x29 }), "Esc top left");
+        assert_eq!(keys[slot_of(0xF0).unwrap()], Some(KeyAction::Fn), "the SteelSeries key");
+        assert_eq!(keys[slot_of(0xE1).unwrap()], Some(KeyAction::Modifier { bit: 0x02 }), "left Shift");
+        assert_eq!(keys[1], None);
+    }
+
+    #[test]
+    fn the_per_key_frame_carries_all_112_keys_with_their_own_colour() {
+        let colors: Vec<Rgb> = (0..SLOTS).map(|i| Rgb::new(i as u8, 255 - i as u8, 7)).collect();
+        let frame = per_key_frame(&colors);
+        assert_eq!((frame.len(), frame[0], frame[1]), (FEATURE_LEN, DIRECT, 112));
+        assert!(frame[2 + 4 * 112..].iter().all(|&b| b == 0), "zeros after the keys");
+        for &key in &KEYS {
+            if let Some(slot) = slot_of(key) {
+                assert_eq!(colour_in(&frame, key), colors[slot], "{key:02x}");
+            }
+        }
+        // Esc is cell 0, A is row 3, column 1.
+        assert_eq!(colour_in(&frame, 0x29), colors[0]);
+        assert_eq!(colour_in(&frame, 0x04), colors[3 * COLUMNS + 1]);
+        assert_eq!(&frame[2..6], &[0x04, 3 * COLUMNS as u8 + 1, 255 - (3 * COLUMNS as u8 + 1), 7]);
+        // Off the grid: the Japanese keys as Space, media play/pause as Pause.
+        assert_eq!(colour_in(&frame, 0x87), colors[slot_of(0x2C).unwrap()]);
+        assert_eq!(colour_in(&frame, 0xFB), colors[slot_of(0x48).unwrap()]);
+        // Too few colours: the keys without one are dark, never a panic.
+        assert_eq!(colour_in(&per_key_frame(&[]), 0x04), Rgb::BLACK);
+    }
+
+    #[test]
+    fn the_apex_7_tkl_takes_colours_per_key_undone_kept_and_sent_again_on_the_next_connection() {
+        forget_kept();
+        let s = state();
+        let (mut task, hid) = open_as(0x1618, &s, "tkl-per-key", true);
+        assert_eq!(task.info.settings.leds[0].mode, OWN_MODE);
+        let green = Rgb::new(0, 255, 0);
+        // Colours changed outside the per-key mode are only kept.
+        let mut wanted = task.info.settings.clone();
+        wanted.key_colors = vec![green; SLOTS];
+        task.change(&wanted, false, None).unwrap();
+        task.keep_changes();
+        assert!(changes(&hid).is_empty());
+        // The per-key mode sends one frame with every key.
+        wanted.leds[0].mode = PER_KEY;
+        let info = task.change(&wanted, false, None).unwrap();
+        assert_eq!(info.settings.leds[0].mode, PER_KEY, "read back");
+        let sent = changes(&hid);
+        assert_eq!(sent.len(), 1);
+        assert!(KEYS.iter().all(|&k| colour_in(&sent[0], k) == green));
+        // Not kept: undone with the way back to the keyboard's own lighting.
+        task.expire_undo();
+        crate::worker::DeviceTask::tick(&mut task).unwrap();
+        let sent = changes(&hid);
+        assert_eq!((sent.len(), sent[1].len(), sent[1][0]), (2, OUTPUT_LEN, ONBOARD));
+        assert_eq!(task.info.settings.leds[0].mode, OWN_MODE);
+        // On again and kept, with one key changed.
+        let mut wanted = task.info.settings.clone();
+        wanted.leds[0].mode = PER_KEY;
+        wanted.key_colors[slot_of(0x29).unwrap()] = RED;
+        task.change(&wanted, false, None).unwrap();
+        task.keep_changes();
+        let _ = std::fs::remove_dir_all(task.backups());
+        drop(task);
+        // Connected again: the colours are sent once, in full, after the keyboard answered.
+        let s = state();
+        let (mut task, hid) = open_as(0x1618, &s, "tkl-per-key-2", true);
+        assert_eq!(task.info.settings.leds[0].mode, PER_KEY);
+        assert_eq!(task.info.settings.key_colors[slot_of(0x29).unwrap()], RED);
+        crate::worker::DeviceTask::tick(&mut task).unwrap();
+        crate::worker::DeviceTask::tick(&mut task).unwrap();
+        let sent = changes(&hid);
+        assert_eq!(sent.len(), 1, "once");
+        assert_eq!((colour_in(&sent[0], 0x29), colour_in(&sent[0], 0x04)), (RED, green));
+        let _ = std::fs::remove_dir_all(task.backups());
+        drop(task);
+        // A connection that may not change anything sends nothing again.
+        let s = state();
+        let (mut task, hid) = open_as(0x1618, &s, "tkl-per-key-3", false);
+        crate::worker::DeviceTask::tick(&mut task).unwrap();
+        assert!(changes(&hid).is_empty());
+        let _ = std::fs::remove_dir_all(task.backups());
+        forget_kept();
+    }
+
+    #[test]
+    fn a_lighting_mode_that_is_not_offered_is_refused() {
+        forget_kept();
+        let s = state();
+        let (mut task, hid) = open_as(0x1618, &s, "tkl-mode", true);
+        let mut wanted = task.info.settings.clone();
+        wanted.leds[0].mode = 3;
+        assert!(task.change(&wanted, false, None).is_err());
+        let mut wanted = task.info.settings.clone();
+        wanted.key_colors.push(RED);
+        assert!(task.change(&wanted, false, None).is_err());
         assert!(changes(&hid).is_empty());
         let _ = std::fs::remove_dir_all(task.backups());
     }

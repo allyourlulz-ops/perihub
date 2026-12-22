@@ -1862,12 +1862,12 @@
         {
           "name": "RGB keyboard 320f 511b (Redragon K708 Pro, cable)",
           "kind": "keyboard",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle)",
           "kind": "keyboard",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "RGB keyboard 0c45 5004",

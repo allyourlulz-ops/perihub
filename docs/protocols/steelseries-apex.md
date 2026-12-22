@@ -116,6 +116,19 @@ of the 642.
   cannot be asked what it shows, so PeriHub cannot read it back or undo it, and says so: unplugging the keyboard brings back its own
   lighting. A group never sent is dark.
 - **Back to the keyboard's own lighting** with `3b`.
+- **Colours per key** (fork 0.16.0-logi.2, experimental, for the Apex 7 TKL and the other three): the page's lighting has two
+  modes, "Keyboard's own lighting" (`3b`) and "Per key (PeriHub)" (the `3a` frame); neither number on the page (0 and 255) is
+  sent. The colours are edited on PeriHub's own grid of a full-size keyboard, 22 columns by 6 rows (main block, navigation keys,
+  number pad), each cell a HID usage of the frame's list; the keyboard lights the keys it has, so the TKL shows no number pad.
+  The six keys of the frame that are not on the grid take the colour of a neighbour (the Japanese keys `87` to `8b` that of
+  Space, `fb` that of Pause), so the frame always carries all 112 keys. A change in this mode is backed up, read back from what
+  was sent (the keyboard cannot be asked) and undone after 15 seconds unless kept, like the brightness. PeriHub keeps the colours
+  per key and whether the mode is on in `steelseries-apex-colours.json` in its settings folder, by USB id, and sends the frame
+  again once when the keyboard is connected again and has answered the firmware read; a connection that may not change
+  anything sends nothing. The session-only colours above (whole keyboard, groups, game lighting) take the keys over and show the
+  per-key mode as off until it is chosen again; the kept colours come back at the next connection.
+- **No built-in effects**: OpenRGB's controller for this generation has only its direct mode, and no source documents the
+  keyboard's own effects, so none are offered. No new command was added: the list stays the three reads, `23`, `3a`, `3b` and `61`.
 - **The display**: clear it, light every pixel, or a test pattern, as one 128 x 40 picture.
 
 Never sent: any command of the other generations (`40`, `41`, `4b`, `f5`, the wireless `61` colour frame, which is the same

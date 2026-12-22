@@ -4345,7 +4345,7 @@
       "kind": "keyboard",
       "family": "evision",
       "page": "devices/evision-rgb-keyboard-320f-511b-redragon-k708-pro-cable.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "320f:511b"
       ],
@@ -4361,13 +4361,13 @@
             "kind": "closed",
             "open_by_default": false
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -4385,7 +4385,7 @@
       "kind": "keyboard",
       "family": "evision",
       "page": "devices/evision-rgb-keyboard-320f-511c-redragon-k708-pro-2-4-ghz-dongle.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "320f:511c"
       ],
@@ -4401,13 +4401,13 @@
             "kind": "closed",
             "open_by_default": false
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]

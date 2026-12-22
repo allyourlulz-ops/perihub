@@ -6179,7 +6179,7 @@
       "brand": "EVision",
       "name": "RGB keyboard 320f 511b (Redragon K708 Pro, cable)",
       "kind": "keyboard",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/evision-rgb-keyboard-320f-511b-redragon-k708-pro-cable.html",
       "usb_ids": [
         "320f:511b"
@@ -6193,7 +6193,7 @@
       "brand": "EVision",
       "name": "RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle)",
       "kind": "keyboard",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/evision-rgb-keyboard-320f-511c-redragon-k708-pro-2-4-ghz-dongle.html",
       "usb_ids": [
         "320f:511c"
