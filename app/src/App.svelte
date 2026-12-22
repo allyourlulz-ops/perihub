@@ -8,6 +8,7 @@
   import { followReadOnly, readOnly, setReadOnly } from "./lib/readOnly.svelte";
   import Keyboard from "./pages/Keyboard.svelte";
   import AppProfiles from "./pages/AppProfiles.svelte";
+  import Receivers from "./pages/Receivers.svelte";
   import GameLighting from "./pages/GameLighting.svelte";
   import Mouse from "./pages/Mouse.svelte";
   import CorsairDevice from "./pages/CorsairDevice.svelte";
@@ -46,6 +47,7 @@
     | "wizard"
     | "tester"
     | "profiles"
+    | "receivers"
     | "game-lighting"
     | "settings";
   const PAGES: Page[] = [
@@ -60,6 +62,7 @@
     "wizard",
     "tester",
     "profiles",
+    "receivers",
     "game-lighting",
     "settings",
   ];
@@ -516,7 +519,7 @@
             {:else}
               <Status kind="asleep" label={receiver.direct ? t("shell.status.notAnswering") : t("shell.status.asleep")} />
             {/if}
-          {:else if device.dpi && !device.onboard && !device.read_only}
+          {:else if (device.dpi && !device.onboard && !device.read_only) || (device.office && !receiver.direct)}
             <Status kind="experimental" label={t("shell.status.experimental")} />
           {:else}
             <Status kind="readonly" label={t("shell.status.readOnly")} />
@@ -613,6 +616,10 @@
     <button class:active={page === "profiles"} aria-current={page === "profiles" ? "page" : undefined} onclick={() => go("profiles")}>
       <Icon name="profiles" />
       <span class="name">{t("shell.nav.appProfiles")}</span>
+    </button>
+    <button class:active={page === "receivers"} aria-current={page === "receivers" ? "page" : undefined} onclick={() => go("receivers")}>
+      <Icon name="mouse" />
+      <span class="name">{t("receivers.nav")}</span>
     </button>
     <button class:active={page === "game-lighting"} aria-current={page === "game-lighting" ? "page" : undefined} onclick={() => go("game-lighting")}>
       <Icon name="star" />
@@ -750,6 +757,8 @@
         <MouseTester />
       {:else if page === "profiles"}
         <AppProfiles {status} />
+      {:else if page === "receivers"}
+        <Receivers />
       {:else if page === "game-lighting"}
         <GameLighting />
       {:else if page === "settings"}

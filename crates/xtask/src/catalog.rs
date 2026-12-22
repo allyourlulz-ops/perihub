@@ -243,6 +243,8 @@ pub fn devices_with(confirmed: &dyn Fn(u16, u16) -> bool) -> Vec<Device> {
     for &id in receiver::RECEIVERS {
         let (family, name, access) = if id == receiver::BOLT {
             ("bolt", "Logi Bolt receiver", Access::ReceiverHidpp)
+        } else if receiver::NANO.contains(&id) {
+            ("unifying", "Nano receiver", Access::Closed)
         } else if receiver::UNIFYING.contains(&id) {
             ("unifying", "Unifying receiver", Access::Closed)
         } else {

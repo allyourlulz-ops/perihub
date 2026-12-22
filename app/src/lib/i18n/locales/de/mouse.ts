@@ -144,6 +144,7 @@ export default {
   "mouse.page.asleepNamed": "Die {name} ist aus oder im Ruhemodus.",
   "mouse.page.asleepHint": "Schalte sie ein oder bewege sie: PeriHub findet sie innerhalb weniger Sekunden wieder.",
   "mouse.page.unsupportedPaired": "{device} ist mit deinem {receiver} gekoppelt.",
+  "mouse.page.officePaired": "{device} ist über deinen {receiver} verbunden. PeriHub unterstützt es dort: Seine Seite in der Seitenleiste zeigt Akku und Einstellungen.",
   "mouse.page.aDevice": "Ein Gerät",
   "mouse.page.unsupportedHint": "PeriHub unterstützt es noch nicht, liest es daher nur und ändert nichts. Seine Seite in der Seitenleiste zeigt, was es kann, mit einem Testbericht, der hilft, es hinzuzufügen.",
   "mouse.page.receiverReportWhy": "Ein Testbericht deines {receiver} auf der GitHub-Seite von PeriHub hilft, den Grund zu finden.",

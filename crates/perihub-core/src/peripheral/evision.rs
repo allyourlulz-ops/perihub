@@ -28,6 +28,8 @@ use crate::config::AppConfig;
 use crate::error::{Error, Result};
 use crate::ledmap;
 
+pub mod k708;
+
 /// The vendor collection: interface 1, usage page ff1c.
 const INTERFACE: i32 = 1;
 const USAGE_PAGE: u16 = 0xFF1C;
@@ -130,12 +132,20 @@ pub struct Params {
     /// #341): when the keyboard does not answer as documented (a mode no source names, the key table in the second
     /// form), the capabilities read of OpenRGB's newer controller is tried once, for the test report.
     pub shared: bool,
+    /// The keyboard takes dynamic colours per key (command 12, OpenRGB's newer controller): driven by [`k708`],
+    /// where `edit` says whether the lighting header may be written too.
+    pub direct: bool,
 }
 
-const READ: Params = Params { layout: Layout::One, edit: false, all_modes: false, shared: false };
-const EDIT: Params = Params { layout: Layout::One, edit: true, all_modes: false, shared: false };
-const OPENEVISION: Params = Params { layout: Layout::One, edit: true, all_modes: true, shared: true };
-const PROFILED: Params = Params { layout: Layout::Two, edit: false, all_modes: false, shared: false };
+const READ: Params = Params { layout: Layout::One, edit: false, all_modes: false, shared: false, direct: false };
+const EDIT: Params = Params { layout: Layout::One, edit: true, all_modes: false, shared: false, direct: false };
+const OPENEVISION: Params = Params { layout: Layout::One, edit: true, all_modes: true, shared: true, direct: false };
+const PROFILED: Params = Params { layout: Layout::Two, edit: false, all_modes: false, shared: false, direct: false };
+/// The Redragon K708 Pro on its cable: dynamic colours per key, and the lighting header of the profile in use where
+/// the reads of the newer layout answer as documented (see [`k708`]).
+const K708_CABLE: Params = Params { layout: Layout::Two, edit: true, all_modes: false, shared: false, direct: true };
+/// Through its 2.4 GHz dongle: only the dynamic colours per key, which the SignalRGB plugin drives there too.
+const K708_DONGLE: Params = Params { layout: Layout::Two, edit: false, all_modes: false, shared: false, direct: true };
 
 const fn keyboard(vendor_id: u16, product_ids: &'static [u16], name: &'static str, params: Params) -> Model {
     Model {
@@ -159,6 +169,14 @@ pub const MODELS: &[Model] = &[
     keyboard(0x320F, &[0x5078], "RGB keyboard 320f 5078", READ),
     keyboard(0x320F, &[0x5084], "RGB keyboard 320f 5084", READ),
     keyboard(0x320F, &[0x5041], "RGB keyboard 320f 5041", PROFILED),
+    // Fork addition: the Redragon K708 Pro (Flekact Pro, K708-RGB-PRO and its colour variants), with its cable (511b) and
+    // through its 2.4 GHz dongle (511c), on interface 1, usage page ff1c, from the MIT SignalRGB plugin of
+    // Hamza-ELAKLY/Redragon-K708-signalrgb-plugin (ids, collection, the dynamic colour command 12 and the LED of each
+    // key, facts only). Driven by `k708`: dynamic colours per key on both, the lighting header on the cable where the
+    // reads answer as documented. Another Redragon keyboard (K711GBP-WL) is reported with the same id, hence the
+    // generic name.
+    keyboard(0x320F, &[0x511B], "RGB keyboard 320f 511b (Redragon K708 Pro, cable)", K708_CABLE),
+    keyboard(0x320F, &[0x511C], "RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle)", K708_DONGLE),
     keyboard(0x0C45, &[0x5004], "RGB keyboard 0c45 5004", READ),
     keyboard(0x0C45, &[0x5104], "RGB keyboard 0c45 5104", READ),
     keyboard(0x0C45, &[0x5204], "RGB keyboard 0c45 5204", READ),
@@ -1555,10 +1573,17 @@ mod tests {
         // issue #218) may have their lighting changed; the newer layout is only read.
         let edits: Vec<_> = MODELS
             .iter()
-            .filter(|m| matches!(m.protocol, Protocol::Evision(p) if p.edit))
+            .filter(|m| matches!(m.protocol, Protocol::Evision(p) if p.edit && !p.direct))
             .map(|m| (m.vendor_id, m.product_ids[0]))
             .collect();
         assert_eq!(edits, [(0x320F, 0x505B), (0x320F, 0x5000), (0x320F, 0x5064)]);
+        // The K708 Pro has its own driver (`k708`): dynamic colours on both ids, the header on the cable only.
+        let direct: Vec<_> = MODELS
+            .iter()
+            .filter(|m| matches!(m.protocol, Protocol::Evision(p) if p.direct))
+            .map(|m| (m.product_ids[0], matches!(m.protocol, Protocol::Evision(p) if p.edit)))
+            .collect();
+        assert_eq!(direct, [(0x511B, true), (0x511C, false)]);
         // Every mode only where OpenEVision sets them all.
         let all: Vec<_> = MODELS.iter().filter(|m| matches!(m.protocol, Protocol::Evision(p) if p.all_modes)).collect();
         assert_eq!(all.len(), 1);

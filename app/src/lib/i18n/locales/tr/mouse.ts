@@ -144,6 +144,7 @@ export default {
   "mouse.page.asleepNamed": "{name} kapalı veya uykuda.",
   "mouse.page.asleepHint": "Açın veya hareket ettirin. PeriHub birkaç saniye içinde yeniden bulur.",
   "mouse.page.unsupportedPaired": "{device}, {receiver} alıcınızla eşleştirildi.",
+  "mouse.page.officePaired": "{device}, {receiver} üzerinden bağlı. PeriHub onu orada destekler: kenar çubuğundaki sayfası pilini ve ayarlarını gösterir.",
   "mouse.page.aDevice": "Bir cihaz",
   "mouse.page.unsupportedHint": "PeriHub bu cihazı henüz desteklemiyor. Cihazı yalnızca okur ve hiçbir ayarını değiştirmez. Kenar çubuğundaki cihaz sayfasında özelliklerini görebilir ve desteğin eklenmesine yardımcı olacak bir test raporu gönderebilirsiniz.",
   "mouse.page.receiverReportWhy": "PeriHub'ın GitHub sayfasına göndereceğiniz {receiver} test raporu, nedenini belirlemeye yardımcı olur.",

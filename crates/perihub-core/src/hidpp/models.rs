@@ -70,6 +70,9 @@ pub const MODELS: &[MouseModel] = &[
     model(0xC084, "G102/G103/G203"),
     model(0xC092, "G102/G103/G203"),
     model(0xC09D, "G102/G103/G203"),
+    // Fork addition: another G102 LIGHTSYNC id, from OpenMouse's device table (a fact only; AGPL, no code). Its level
+    // follows its memory format like the others.
+    model(0xC089, "G102/G103/G203"),
     model(0xC07F, "G302"),
     model(0xC080, "G303"),
     // Wireless id from a test report (issue #34); libratbag lists the cable id only.
@@ -92,7 +95,8 @@ pub const MODELS: &[MouseModel] = &[
     wireless(0xC0A0, 0x40B8, "PRO X 2 DEX"),
     // Issue #207: the PRO X 2 (not the DEX) through a c54d receiver, format 7 as the two above. Its cable id was
     // not in the report, so it is known by its wireless id only until a report from a cable tells it.
-    receiver_only(0x40A9, "PRO X 2"),
+    // Fork addition: its cable id, c09b ("PRO X SUPERLIGHT 2" in OpenMouse's device table, a fact only; AGPL, no code).
+    wireless(0xC09B, 0x40A9, "PRO X 2"),
     // Issue #353: the G304 X LIGHTSPEED through a c547 receiver, profile format 7 as the three above, which
     // PeriHub only reads. Its device info (0x0003) gives both its wireless id 0x40BC and its cable id 0xC0A7.
     wireless(0xC0A7, 0x40BC, "G304 X LIGHTSPEED"),
@@ -119,6 +123,40 @@ pub fn find_wireless(wireless_id: u16) -> Option<&'static MouseModel> {
 /// The model of a mouse connected over Bluetooth Low Energy, from the product id it has there.
 pub fn find_bluetooth(bluetooth_id: u16) -> Option<&'static MouseModel> {
     MODELS.iter().find(|m| m.bluetooth_id == Some(bluetooth_id))
+}
+
+/// An office mouse or keyboard (no onboard profiles) behind a Unifying or Nano receiver, that the fork names by its
+/// wireless id. Such devices get the generic page every HID++ device behind a receiver gets (read from the features
+/// it reports); this table only names them, also while they are asleep, and marks them experimental.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct OfficeModel {
+    pub wireless_id: u16,
+    pub name: &'static str,
+    /// The receiver it ships with.
+    pub receiver: u16,
+    /// Where the id comes from.
+    pub source: &'static str,
+}
+
+/// Fork addition: the owner's own office mice first. Not tried on the real devices yet: experimental.
+pub const OFFICE: &[OfficeModel] = &[
+    OfficeModel {
+        wireless_id: 0x4091,
+        name: "M220 Silent",
+        receiver: 0xC534,
+        source: "Ubuntu bug 2151217 (an M220 that reports wireless id 4091, HID++ 4.5)",
+    },
+    OfficeModel {
+        wireless_id: 0x400A,
+        name: "M325 / M325c",
+        receiver: 0xC52B,
+        source: "Solaar's device files (Wireless Mouse M325, 400A, HID++ 2.0); the M325c is the same mouse with a non-Unifying receiver",
+    },
+];
+
+/// The name of an office device from its wireless id.
+pub fn office_name(wireless_id: u16) -> Option<&'static str> {
+    OFFICE.iter().find(|m| m.wireless_id == wireless_id).map(|m| m.name)
 }
 
 #[cfg(test)]
@@ -182,5 +220,17 @@ mod tests {
         assert_eq!(find(G502_HERO).unwrap().backup_dir(), "g502");
         assert_eq!(find(G502_X_WIRELESS).unwrap().backup_dir(), "logitech-c098");
         assert_eq!(find(0xC094).unwrap().backup_dir(), "logitech-c094");
+    }
+
+    #[test]
+    fn office_models_are_named_and_apart_from_the_gaming_mice() {
+        assert_eq!(office_name(0x4091), Some("M220 Silent"));
+        assert_eq!(office_name(0x400A), Some("M325 / M325c"));
+        assert_eq!(office_name(0x4093), None);
+        for (i, m) in OFFICE.iter().enumerate() {
+            assert!(find_wireless(m.wireless_id).is_none(), "{:04x}", m.wireless_id);
+            assert!(OFFICE[i + 1..].iter().all(|o| o.wireless_id != m.wireless_id));
+            assert!(super::super::receiver::is_receiver(m.receiver));
+        }
     }
 }

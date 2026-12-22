@@ -235,7 +235,48 @@ From OpenRGB's detection lists, interface 1 and usage page `ff1c` for each:
 - The test report lists the changes sent with the keyboard's answer to each, and the entries that differ from the
   table PeriHub first read.
 - Never sent: the live colours (`12`/`13`, RAM only: the colours per key are written as they are kept, with no
-  preview), offsets `0f` and `11`, any other offset, and anything on the other ids.
+  preview) on these ids (only the Redragon K708 Pro gets them, below), offsets `0f` and `11`, any other offset, and
+  anything on the other ids.
+
+## Dynamic colours: the Redragon K708 Pro (`320f:511b` cable, `320f:511c` 2.4 GHz dongle)
+
+Sources, facts only:
+
+- [Redragon-K708-signalrgb-plugin](https://github.com/Hamza-ELAKLY/Redragon-K708-signalrgb-plugin) (MIT, commit
+  bc0ce62, `plugin/Redragon_K708_Pro.js`, tried by its author on a K708AK-RGB-PRO over the cable and the dongle): the
+  two ids, interface 1 and usage page `ff1c`, that the colours go with command `12` in requests of this page's format
+  (report `04`, checksum, `12`, data size, offset, then the data), 3 bytes an LED at offset `LED * 3`, LEDs 16 to a
+  row, which LED is under each of the 81 keys, that slots 13 to 15, 76 and 86 have no LED, that the dongle takes about
+  10 updates a second at most and that Bluetooth is not supported. Its default request carries 24 bytes (8 LEDs). The
+  plugin says its protocol code derives from SignalRGB's EVision plugin and is not covered by its MIT license: none of
+  its code was used.
+- OpenRGB's newer EVision controller (GPL-2.0, commit e4ed1f9, 20 December 2026, no code copied): `12` is "send dynamic
+  colours" and `13` "end dynamic colours" (the keyboard's own effect is back); while its software mode is on it writes
+  one byte to an LED with no key whenever nothing was sent for 200 ms, which keeps the colours. OpenRGB does not list
+  `511b` or `511c`.
+
+What PeriHub does on these two ids, as an **experimental** feature, with its own driver (`peripheral/evision/k708.rs`):
+
+- **Per key (PeriHub)**, on the cable and through the dongle: a lighting mode shown as 255 that PeriHub never writes.
+  Choosing it sends the colours per key as 12 requests of 24 bytes at offsets 0, 24 … 264 (the LEDs no key sits on
+  are sent black), then one byte `00` at LED 13 (offset 39) every 200 ms while PeriHub runs. The keep-alive is not
+  kept in the write log or the test report lines. Leaving the mode sends `13`. Nothing of it is stored in the keyboard:
+  unplugging it or quitting PeriHub brings its own effect back. PeriHub keeps the colours and whether the mode is on in
+  `evision-dynamic-colours.json` in its settings folder, by the keyboard's id, and sends them again in full when the
+  keyboard is connected again (not in read-only mode). Colours changed in another mode are only kept, not sent.
+- **Built-in effects**, on the cable only: the reads of the newer layout (capabilities `03`, which must answer `aa 55`;
+  the profile in use at `00`; its header of 8 bytes at `01 + 40 * profile`). When they answer as documented, the mode
+  (the older controller's list, without Custom, Starlight (slow) and Surmount), brightness, speed, direction, random
+  colour and colour are changed by writing the 8 bytes of the header at its own offset, between `01` and `02`, as on
+  the other ids. When they do not, the page says why and only "Per key" and "The keyboard's own effect" are offered.
+  Through the dongle the header is only shown.
+- The command list holds only: the reads `03` and `05`; `12` with 24 bytes at each of the 12 offsets; `12` with 1 byte at
+  offset 39; `13`; and on the cable `01`, `02` and `06` with 8 bytes at `01`, `41` or `81`. Every change goes through
+  the backup, the reading again and the 15-second undo; no firmware command, no key table, no custom colours (`0a`/`0b`)
+  and no other offset is ever sent.
+- Not checked on a keyboard yet: whether the K708 Pro answers the reads of the newer layout, whether it answers `12`
+  and `13` (PeriHub waits for the answer, as OpenRGB does), and whether it needs the keep-alive. A test report from
+  the keyboard settles them.
 
 ## Seen on a keyboard
 

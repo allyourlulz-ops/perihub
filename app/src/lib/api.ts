@@ -590,8 +590,11 @@ export interface UnsupportedReceiverDevice {
   kind: number | null;
   /** HID++ version, such as "4.5". */
   protocol: string;
-  /** The id it reports through a LIGHTSPEED receiver, if it lists one. */
+  /** The id it reports through a LIGHTSPEED receiver, if it lists one, or the one its Unifying or Nano receiver keeps. */
   wireless_id: number | null;
+  /** Fork addition: the office device it is (such as "M325 / M325c"), which PeriHub supports through its receiver
+   * (experimental): battery, and the wheel, pointer and button settings its features offer. */
+  office?: string | null;
   /** HID++ 0x0003 function 0 as read, in hex, with the unit id left out ("xx"). */
   device_info: string | null;
   firmware: string[];
@@ -790,6 +793,12 @@ export interface MouseControls {
   } | null;
   thumbwheel: { diverted: boolean; inverted: boolean } | null;
   controls: MouseControl[];
+  /** Fork: the older high-resolution scrolling switch (0x2120). */
+  hires_scrolling?: boolean | null;
+  /** Fork: the pointer (0x2200), read only. Acceleration 0 none to 3 high. */
+  pointer?: { dpi: number; acceleration: number; override_os_ballistics: boolean } | null;
+  /** Fork: the Fn key swap (0x40a0, 0x40a2 or 0x40a3): true when F1–F12 send F1–F12 without Fn. */
+  fn_swap?: { swapped: boolean; feature: number } | null;
   /** Every reply as it came, for test reports. */
   replies: string[];
   read_errors: string[];
@@ -802,6 +811,9 @@ export interface ControlsWanted {
   wheel_inverted: boolean | null;
   thumb_inverted: boolean | null;
   remaps: { control: number; to: number }[];
+  /** Fork additions. */
+  hires_scrolling?: boolean | null;
+  fn_swapped?: boolean | null;
   actions?: ButtonRule[];
 }
 
@@ -829,7 +841,57 @@ export type ControlChange =
   | { kind: "smart_shift"; free_spin: boolean; threshold: number }
   | { kind: "hires_wheel"; high_resolution: boolean; inverted: boolean }
   | { kind: "thumbwheel"; inverted: boolean }
-  | { kind: "remap"; control: number; to: number };
+  | { kind: "remap"; control: number; to: number }
+  | { kind: "hires_scrolling"; on: boolean }
+  | { kind: "fn_swap"; swapped: boolean };
+
+/** Fork: the Receivers page (pairing and unpairing). */
+export interface PairedSlot {
+  slot: number;
+  presence: "online" | "asleep" | "empty" | "unknown";
+  wireless_id: number | null;
+  kind: number | null;
+  name: string | null;
+}
+
+export interface ReceiverPairing {
+  product_id: number;
+  name: string;
+  family: "unifying" | "nano" | "bolt";
+  can_unpair: boolean;
+  slot_count: number;
+  serial: string | null;
+  paired: number | null;
+  slots: PairedSlot[];
+  errors: string[];
+}
+
+export interface ReceiversPairing {
+  receivers: ReceiverPairing[];
+  refused: string[];
+  session: number | null;
+}
+
+export interface Discovered {
+  address: number[];
+  authentication: number;
+  kind: number;
+  name: string;
+}
+
+export type PairingError = { kind: string; code?: number | string };
+
+export type PairingEvent =
+  | { state: "searching" }
+  | { state: "found"; device: Discovered }
+  | { state: "passkey"; digits: string; clicks: string[] | null }
+  | { state: "paired"; slot: number; wireless_id: number | null }
+  | { state: "failed"; error: PairingError };
+
+export interface PairingProgress {
+  product_id: number;
+  event: PairingEvent;
+}
 
 export interface LightsLog {
   taken: number;
@@ -1432,6 +1494,14 @@ export const api = {
   grantQmkAccess: (key: string) => invoke<void>("qmk_grant_access", { key }),
   revokeQmkAccess: (key: string) => invoke<void>("qmk_revoke_access", { key }),
   unifyingAccess: () => invoke<UnifyingAccess>("unifying_access"),
+  /** Fork: what is paired with each Unifying, Nano and Logi Bolt receiver (reads only). */
+  receiversPairing: () => invoke<ReceiversPairing>("receivers_pairing"),
+  receiverPairStart: (productId: number) => invoke<void>("receiver_pair_start", { productId }),
+  receiverPairSelect: (device: Discovered) => invoke<void>("receiver_pair_select", { device }),
+  receiverPairCancel: () => invoke<void>("receiver_pair_cancel"),
+  receiverUnpair: (productId: number, slot: number) => invoke<void>("receiver_unpair", { productId, slot }),
+  onPairing: (handler: (progress: PairingProgress) => void): Promise<UnlistenFn> =>
+    listen<PairingProgress>("pairing", (event) => handler(event.payload)),
   grantUnifyingAccess: () => invoke<void>("unifying_grant_access"),
   revokeUnifyingAccess: () => invoke<void>("unifying_revoke_access"),
   logitechLive: (receiverId: number, slot: number) =>

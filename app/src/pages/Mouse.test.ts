@@ -296,6 +296,16 @@ describe("a device on a receiver that PeriHub does not support", () => {
     expect(screen.queryByText(note)).toBeNull();
   });
 
+  it("calls an M325 behind a Nano receiver supported, not unsupported", async () => {
+    const m325 = { ...bolt.unsupported[0], name: "M325", protocol: "2.0", wireless_id: 0x400a, office: "M325 / M325c" };
+    const nano = { ...bolt, product_id: 0xc52f, name: "Nano receiver", bolt: false, unifying: true, unsupported: [m325] };
+    render(Mouse, { props: { info: null, error: null, asleep: null, receivers: [nano] } });
+    await wait(0);
+    expect(screen.getByText(/M325 is connected through your Nano receiver\. PeriHub supports it there/)).toBeTruthy();
+    expect(screen.queryByText(/is paired with your/)).toBeNull();
+    expect(screen.queryByText(/does not support it yet/)).toBeNull();
+  });
+
   it("explains why a Unifying receiver stays closed on Linux", async () => {
     const unifying = {
       ...bolt,

@@ -549,12 +549,90 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### OpenLogi
+
+<https://github.com/AprilNEA/OpenLogi> (commit 51f444d), MIT license (the project is dual-licensed MIT or Apache-2.0;
+this fork takes it under MIT): the pairing state machine and the parser of the receivers' pairing notifications
+(`crates/openlogi-device/src/pairing.rs`, `pairing/notification.rs`, `pairing/registers.rs`), ported to
+`crates/perihub-core/src/hidpp/pairing.rs` with their copyright header kept, and the receiver registers it documents
+(see `docs/protocols/logitech-receiver-pairing.md`). Added by the `logitech-unifying` fork. OpenLogi's name, logo and
+brand assets are reserved by its author and are not used.
+
+```
+MIT License
+
+Copyright (c) 2026 AprilNEA
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Redragon-K708-signalrgb-plugin
+
+<https://github.com/Hamza-ELAKLY/Redragon-K708-signalrgb-plugin> (commit bc0ce62), MIT license: that the Redragon K708
+Pro is an EVision keyboard with the ids `320f:511b` (cable) and `320f:511c` (2.4 GHz dongle), driven on interface 1,
+usage page `ff1c` (`plugin/Redragon_K708_Pro.js`), read in `crates/perihub-core/src/peripheral/evision.rs`; and, for
+the lighting of `crates/perihub-core/src/peripheral/evision/k708.rs` (fork build 0.16.0-logi.2), that its colours go
+with command `0x12`, 3 bytes an LED at offset `LED * 3` in requests of 24 bytes, and its LED map (16 LEDs a row, the
+LED under each of the 81 keys, the slots with no LED), which PeriHub's key table in that file restates. Only these
+facts were taken: the plugin's protocol code, which it says derives from SignalRGB's EVision plugin and which its
+license does not cover, was not used. Added by the `logitech-unifying` fork.
+
+```
+MIT License
+
+Copyright (c) 2026 Hamza ELAKLY
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Facts only, no code
 
 These projects are under the GPL. PeriHub took only facts from them (commands, byte layouts, USB ids,
 interface numbers), described in its own words in `docs/protocols`, and wrote its own code. No code
 was copied.
 
+- [OpenMouse mouse-protocol](https://github.com/OpenMouse-Project/mouse-protocol) (AGPL-3.0), commit 7f0c253: added by
+  the `logitech-unifying` fork, USB ids and figures only: the Logitech G102 LIGHTSYNC id `046d:c089` and the PRO X
+  SUPERLIGHT 2 cable id `046d:c09b`, the ASUS ROG Gladius III Wireless AimPoint (`0b05:1a70`, `1a72`) and ROG Harpe Ace
+  Mini (`0b05:1b63`) with their DPI ranges and number of profiles, and the list of Razer wireless mice it drives, which
+  were then added through OpenRazer's facts and `tools/auto-add.json`. OpenMouse Bridge's own drivers say they are ported
+  from this AGPL code, so nothing of Bridge was used either. No code was copied.
+- [Solaar](https://github.com/pwr-Solaar/Solaar) (GPL-2.0), for the `logitech-unifying` fork: the HID++ Nano receivers,
+  their interface and that they never unpair, the Unifying pairing-information and name sub-registers, and how the Fn
+  key swap (0x40a0, 0x40a2, 0x40a3) and high-resolution scrolling (0x2120) features are read and set (see
+  `docs/protocols/logitech-receiver-pairing.md`). No code was copied.
 - [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB) (GPL-2.0-or-later): the Apex 8-zone lighting
   protocol, the interface and usage page of each ASUS mouse's configuration collection, and for the
   Glorious mice the usage page of theirs, how their reports are split over collections on Windows, and
@@ -591,7 +669,8 @@ was copied.
   (`Controllers/SteelSeriesController`, commits 6b681e3c and e4ed1f93): the USB ids and interface of the Apex Pro,
   Apex 7, Apex 7 TKL, Apex 5 and Apex 9 TKL, the report sizes, the firmware, brightness, colour, Gen 3 initialisation
   and "back to the keyboard's own lighting" commands, the firmware threshold, their answers, and the keys of the
-  colour frame (see `docs/protocols/steelseries-apex.md`). No code was copied.
+  colour frame, which the fork's colours per key (0.16.0-logi.2) also send (see `docs/protocols/steelseries-apex.md`).
+  No code was copied.
 - [apex-tux](https://github.com/not-jan/apex-tux) (Unlicense), commit d0911fe: the picture the display of
   these keyboards takes (128 x 40 pixels, one bit each) and the feature report it is sent in (see
   `docs/protocols/steelseries-apex.md`). Public domain, credited although nothing requires it. No code was copied.

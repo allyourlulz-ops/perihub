@@ -144,6 +144,7 @@ export default {
   "mouse.page.asleepNamed": "{name} est hors tension ou en veille.",
   "mouse.page.asleepHint": "Allumez la souris ou déplacez-la. PeriHub la retrouvera sous quelques secondes.",
   "mouse.page.unsupportedPaired": "{device} est associé à votre récepteur {receiver}.",
+  "mouse.page.officePaired": "{device} est connecté via votre {receiver}. PeriHub le prend en charge : sa page dans la barre latérale montre sa batterie et ses réglages.",
   "mouse.page.aDevice": "Un périphérique",
   "mouse.page.unsupportedHint": "PeriHub se contente de le lire et ne le modifie pas, car il ne le prend pas encore en charge. Sa page dans la barre latérale présente ses fonctions et propose un rapport de test pour faciliter sa prise en charge.",
   "mouse.page.receiverReportWhy": "Un rapport de test de votre récepteur {receiver} sur le GitHub de PeriHub aidera à trouver la cause.",

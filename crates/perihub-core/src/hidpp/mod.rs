@@ -12,6 +12,7 @@ pub mod light_memory;
 pub mod lighting;
 pub mod macros;
 pub mod models;
+pub mod pairing;
 pub mod profile;
 pub mod receiver;
 
@@ -82,6 +83,14 @@ pub mod feature {
     /// SmartShift, newer version: the same settings, read with function 1 and set with function 2.
     pub const SMART_SHIFT_ENHANCED: u16 = 0x2111;
     pub const HIRES_WHEEL: u16 = 0x2121;
+    /// Fork addition: the older high-resolution scrolling switch (M325 and other office mice).
+    pub const HIRES_SCROLLING: u16 = 0x2120;
+    /// Fork addition: the pointer's resolution and acceleration, read only (0x2200, office mice).
+    pub const MOUSE_POINTER: u16 = 0x2200;
+    /// Fork addition: the Fn key swap of the office keyboards (F1–F12 first or media keys first).
+    pub const FN_INVERSION: u16 = 0x40A0;
+    pub const NEW_FN_INVERSION: u16 = 0x40A2;
+    pub const K375S_FN_INVERSION: u16 = 0x40A3;
     pub const THUMBWHEEL: u16 = 0x2150;
 }
 
@@ -142,6 +151,11 @@ const ALLOWED_FEATURES: &[u16] = &[
     feature::SMART_SHIFT_ENHANCED,
     feature::HIRES_WHEEL,
     feature::THUMBWHEEL,
+    feature::HIRES_SCROLLING,
+    feature::MOUSE_POINTER,
+    feature::FN_INVERSION,
+    feature::NEW_FN_INVERSION,
+    feature::K375S_FN_INVERSION,
 ];
 
 /// The only (feature, function) pairs allowed on a read-only device: they read state and
@@ -220,6 +234,13 @@ const READ_ONLY_CALLS: &[(u16, u8)] = &[
     (feature::REPROG_CONTROLS_V4, 0),
     (feature::REPROG_CONTROLS_V4, 1),
     (feature::REPROG_CONTROLS_V4, 2),
+    // Fork addition: the older high-resolution scrolling switch (0), the pointer's resolution (0) and the Fn key
+    // swap (0; 0x40A3 asks it with the byte ff) of the office devices.
+    (feature::HIRES_SCROLLING, 0),
+    (feature::MOUSE_POINTER, 0),
+    (feature::FN_INVERSION, 0),
+    (feature::NEW_FN_INVERSION, 0),
+    (feature::K375S_FN_INVERSION, 0),
 ];
 
 /// The reporting flags PeriHub may send with 0x1B04 function 3: none (a remapping only), give back (0x02) or divert

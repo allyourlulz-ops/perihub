@@ -4,6 +4,28 @@
 Added, Performance, Changed, Fixed, Security, Removed, Known limitations. The release notes on
 GitHub are made from them (python3 tools/release.py notes X.Y.Z); CI checks the sections. -->
 
+## Unreleased
+
+Fork build 0.17.0-logi.1 (allyourlulz-ops/perihub, not an upstream release, based on upstream 0.17.0): Logitech receiver pairing, more settings for Logitech office mice and keyboards, the Redragon K708 Pro with experimental lighting control, colours per key for the SteelSeries Apex 7 TKL, and device IDs found by comparing with OpenMouse.
+
+### New devices
+- **Logitech Nano receivers `046d:c534` and `046d:c52f`**: listed as receivers, with pairing and a matching udev rule.
+- **Logitech M220 (`4091`) and M325/M325c (`400a`)**, experimental, through a Unifying or Nano receiver.
+- **Redragon K708 Pro (`320f:511b`, `320f:511c`)**, EVision keyboard with experimental lighting (see Added).
+- **24 IDs from a comparison with OpenMouse** (Razer, Logitech G102 `c089`, PRO X 2 `c09b`, ASUS), added through `tools/auto-add.json`.
+
+### Added
+- **Receivers page**: pair and unpair devices on Logitech Unifying, Nano and Bolt receivers (ported from OpenLogi, MIT), with texts in every language. See `docs/protocols/logitech-receiver-pairing.md`.
+- **Redragon K708 Pro lighting (experimental, 0.16.0-logi.2)**: colours per key, sent as dynamic colours and kept alive while PeriHub runs (cable and 2.4 GHz dongle, sent again on reconnect, never stored in the keyboard), and on the cable the built-in effects (mode, colour, brightness, speed, direction, random colour) when the keyboard answers the newer EVision layout's reads. From the MIT Redragon-K708-signalrgb-plugin and OpenRGB (facts only). See `docs/protocols/evision.md`.
+- **SteelSeries Apex 7 TKL colours per key (experimental, 0.16.0-logi.2)**: a "Per key (PeriHub)" lighting mode with a colour for each key, next to the brightness, with backup, read-back and undo, sent again on reconnect and never stored in the keyboard. Also on the Apex Pro, Apex 7 and Apex 5, which share the protocol. Same commands as before (OpenRGB, facts only); no built-in effects, which no source documents. See `docs/protocols/steelseries-apex.md`.
+- **Office device options**: high-resolution scrolling (`0x2120`), the pointer speed read only (`0x2200`) and the Fn key swap (`0x40a0`, `0x40a2`, `0x40a3`).
+
+### Changed
+- The About page marks this as a fork build, and the updater checks the fork's releases.
+
+### Fixed
+- **Logitech M325/M325c through a Nano receiver (0.16.0-logi.3)**: it was shown as "paired with your Nano receiver, not supported yet". The M325 (HID++ 2.0) lists no receiver id of its own, so it never matched the fork's office device table: PeriHub now reads its wireless id (`400a`) and kind from the Unifying or Nano receiver (`c52f`, `c534`, `c52b`, `c532`; long register `0xB5`, a read only) and supports it there, experimental, on Windows too: battery (`0x1000`, else `0x1004` or `0x1001`), its high-resolution scrolling, pointer and buttons as far as it reports them.
+
 ## 0.17.0 — 2026-12-21
 
 PeriHub 0.17.0 adds experimental support for the SteelSeries Apex 9 TKL and Razer Tartarus V2, read-only support for the Corsair HARPOON RGB, Logitech G304 X LIGHTSPEED, G316 X 75 and Signature M650 L, and reading of YJX mice that use report number f0. It also fixes Windows split HID collections on Glorious SinoWealth mice and strengthens duplicate protection for in-app GitHub reports.

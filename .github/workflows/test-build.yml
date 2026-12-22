@@ -190,7 +190,8 @@ jobs:
   notify:
     name: Tell the issues
     needs: [windows, linux]
-    if: github.ref_type == 'branch' && startsWith(github.ref_name, 'test/')
+    # Fork: the issues named by "Test: #N" are upstream's (hex-dump/perihub), which a fork may not comment on.
+    if: github.repository == 'hex-dump/perihub' && github.ref_type == 'branch' && startsWith(github.ref_name, 'test/')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

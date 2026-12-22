@@ -2,8 +2,11 @@
 //! with the receiver's slot (1–6) as the HID++ device index.
 //!
 //! PeriHub only talks to the mice behind a receiver, with the same rules as for a mouse on a
-//! cable. It never sends the receiver's own commands (HID++ 1.0 registers), which also pair and
-//! unpair devices. Receiver ids: Linux's hid-logitech-dj and Solaar (ids only, no code).
+//! cable. Outside the fork's Receivers page (`super::pairing`, which pairs and unpairs only when the
+//! user asks) it sends the receiver's own commands (HID++ 1.0 registers) only to read a Unifying or Nano
+//! receiver's pairing information for a slot whose device does not tell its wireless id itself (fork addition,
+//! see [`UnsupportedDevice::complete_from_receiver`]): a read, never a write. Receiver ids: Linux's
+//! hid-logitech-dj and Solaar (ids only, no code).
 
 use std::collections::HashMap;
 use std::ffi::{CStr, CString};
@@ -20,14 +23,39 @@ use super::{
 };
 use crate::error::{Error, Result};
 
-pub const RECEIVERS: &[u16] =
-    &[0xC539, 0xC53A, 0xC53D, 0xC53F, 0xC541, 0xC543, 0xC545, 0xC547, 0xC54D, BOLT, UNIFYING[0], UNIFYING[1]];
+pub const RECEIVERS: &[u16] = &[
+    0xC539,
+    0xC53A,
+    0xC53D,
+    0xC53F,
+    0xC541,
+    0xC543,
+    0xC545,
+    0xC547,
+    0xC54D,
+    BOLT,
+    UNIFYING[0],
+    UNIFYING[1],
+    NANO[0],
+    NANO[1],
+];
 
-/// Unifying receivers, for the MX, M and K mice and keyboards (ids from Linux's hid-logitech-dj).
-/// On Linux their HID++ interface also carries what is typed on the keyboards paired with them
-/// (hid-logitech-dj puts them in DJ mode), so PeriHub's udev rule does not open it: see
-/// `packaging/linux/70-perihub.rules`, and the optional `73-perihub-unifying.rules`.
-pub const UNIFYING: [u16; 2] = [0xC52B, 0xC532];
+/// Unifying receivers, for the MX, M and K mice and keyboards (ids from Linux's hid-logitech-dj), and the Nano
+/// receivers that speak HID++ the same way (fork addition, below). On Linux their HID++ interface also carries what is
+/// typed on the keyboards paired with them (hid-logitech-dj puts them in DJ mode), so PeriHub's udev rule does not open
+/// it: see `packaging/linux/70-perihub.rules`, and the optional `73-perihub-unifying.rules`.
+pub const UNIFYING: [u16; 4] = [0xC52B, 0xC532, NANO[0], NANO[1]];
+
+/// Nano receivers that speak HID++ (fork addition): `c534`, sold with budget mice and combos (two slots, one
+/// keyboard and one mouse; the M220 and M185 ship with it), and `c52f`, the older mouse-only one. Linux's
+/// hid-logitech-dj drives both as HID++ receivers; Solaar lists both as Nano receivers that pair again but never
+/// unpair (ids and these facts only). Their HID++ interface is interface 1. Not tried on hardware by the fork.
+pub const NANO: [u16; 2] = [0xC534, 0xC52F];
+
+/// The USB interface of a receiver's HID++ collection (used on Linux when the usage page is not known).
+pub fn hidpp_interface(product_id: u16) -> i32 {
+    if NANO.contains(&product_id) { 1 } else { 2 }
+}
 
 /// The Logi Bolt receiver, for the MX and other office mice and keyboards. The devices behind it are read
 /// by their features (see [`UnsupportedDevice`] and `crate::logitech`): issues #17 and #179.
@@ -77,6 +105,8 @@ pub fn is_unifying(product_id: u16) -> bool {
 pub fn name(product_id: u16) -> &'static str {
     if product_id == BOLT {
         "Logi Bolt receiver"
+    } else if NANO.contains(&product_id) {
+        "Nano receiver"
     } else if is_unifying(product_id) {
         "Unifying receiver"
     } else {
@@ -176,8 +206,13 @@ pub struct UnsupportedDevice {
     pub kind: Option<u8>,
     /// HID++ version, such as "4.5".
     pub protocol: String,
-    /// The id it reports through a LIGHTSPEED receiver, if it lists one.
+    /// The id it reports through a LIGHTSPEED receiver, if it lists one, or else the one its Unifying or Nano
+    /// receiver keeps for its slot (see [`Self::complete_from_receiver`]).
     pub wireless_id: Option<u16>,
+    /// Fork addition: the name of the office device of [`super::models::OFFICE`] it is, by its wireless id. PeriHub
+    /// supports it through its receiver (experimental): its battery, and the wheel, pointer and button settings
+    /// its features offer. `None` for any other device.
+    pub office: Option<&'static str>,
     /// Its unit id (0x0003 function 0, bytes 1 to 4), which tells two devices of the same model
     /// apart: the key its settings are saved under on this PC. Never shown or reported.
     #[serde(skip)]
@@ -245,6 +280,7 @@ impl UnsupportedDevice {
             kind: None,
             protocol: format!("{major}.{minor}"),
             wireless_id: None,
+            office: None,
             unit_id: None,
             device_info: None,
             firmware: Vec::new(),
@@ -367,6 +403,7 @@ impl UnsupportedDevice {
                 Err(error) => failed("Easy-Switch (0x1814)", error)?,
             }
         }
+        device.office = device.wireless_id.and_then(super::models::office_name);
         if let Some(entry) = device.features.iter().find(|f| f.id == feature::BACKLIGHT2) {
             match dev.backlight(entry.version) {
                 Ok(backlight) => device.backlight = Some(backlight),
@@ -380,6 +417,31 @@ impl UnsupportedDevice {
             device.lighting = Some(Lighting::read(dev, |id| ids.contains(&id))?);
         }
         Ok(device)
+    }
+
+    /// Fork addition: completes what the device did not tell about itself with what its Unifying or Nano receiver
+    /// keeps for its slot (long register 0xB5, 0x20 + slot - 1, see [`super::pairing::slot_pairing_info`]): its
+    /// wireless id and kind. Older HID++ 2.0 devices, such as the M325 (wireless id 400a) behind a Nano receiver,
+    /// list no receiver id in 0x0003, so without it they could not be told apart from a device PeriHub does not
+    /// know. Then names it when it is one of the fork's office devices.
+    pub fn complete_from_receiver(&mut self, pairing: Option<(u16, u8)>) {
+        if let Some((id, kind)) = pairing {
+            if self.wireless_id.is_none() {
+                self.wireless_id = Some(id);
+            }
+            if self.kind.is_none() {
+                self.kind = kind_from_receiver(kind);
+            }
+            if self.office.is_none() {
+                self.office = super::models::office_name(id);
+            }
+        }
+        if self.office.is_none() {
+            self.office = self.wireless_id.and_then(super::models::office_name);
+        }
+        if self.name.is_none() {
+            self.name = self.office.map(str::to_string);
+        }
     }
 
     /// The key its settings are saved under: its unit id, or else its name and wireless id.
@@ -397,6 +459,20 @@ impl UnsupportedDevice {
             Some(id) => format!("{name} ({id:04x})"),
             None => name,
         }
+    }
+}
+
+/// The HID++ 2.0 kind (0x0005 function 2) of the kind a Unifying or Nano receiver keeps in a slot's pairing
+/// information: 1 keyboard, 2 mouse, 3 numpad, 4 presenter, 8 trackball, 9 touchpad.
+pub fn kind_from_receiver(kind: u8) -> Option<u8> {
+    match kind {
+        1 => Some(0),
+        2 => Some(3),
+        3 => Some(2),
+        4 => Some(6),
+        8 => Some(5),
+        9 => Some(4),
+        _ => None,
     }
 }
 
@@ -676,6 +752,124 @@ mod tests {
             let (index, function) = (request[2], request[3] >> 4);
             assert!(index != 3 || function == 0, "function {function} of 0x4540");
         }
+    }
+
+    /// A Nano (or Unifying) receiver with an M325 in slot 1, as Solaar describes it (facts only): HID++ 2.0, wireless
+    /// id 400a, battery through 0x1000, the older high-resolution scrolling switch (0x2120), and a device information
+    /// feature (0x0003) that lists no receiver id. The receiver answers its pairing information (long register 0xB5).
+    fn nano_with_m325() -> FakeDevice {
+        use super::super::feature;
+        const FEATURES: &[u16] = &[
+            feature::ROOT,
+            feature::FEATURE_SET,
+            feature::DEVICE_INFO,
+            feature::DEVICE_NAME,
+            feature::BATTERY_STATUS,
+            feature::HIRES_SCROLLING,
+        ];
+        FakeDevice::new(|request| {
+            if request[1] == 0xFF {
+                // The receiver itself: only the pairing information of slot 1 (0xB5, 0x20).
+                if request[2] == 0x83 && request[3] == 0xB5 && request[4] == 0x20 {
+                    let mut r = vec![REPORT_LONG, 0xFF, 0x83, 0xB5];
+                    r.extend_from_slice(&[0x20, 0x08, 0x08, 0x40, 0x0A, 0x04, 0x02, 0x02, 0x07, 0, 0, 0, 0, 0, 0, 0]);
+                    return vec![r];
+                }
+                return vec![vec![REPORT_SHORT, 0xFF, 0x8F, request[2], request[3], 0x02, 0]];
+            }
+            if request[1] != 1 {
+                return vec![receiver_error(request, 0x08)];
+            }
+            let (index, function, param) = (request[2] as usize, request[3] >> 4, request[4] as usize);
+            let payload: Vec<u8> = match (FEATURES.get(index).copied(), function) {
+                (Some(feature::ROOT), 1) => vec![2, 0, request[6]],
+                (Some(feature::ROOT), 0) => {
+                    let id = u16::from_be_bytes([request[4], request[5]]);
+                    vec![FEATURES.iter().position(|&f| f == id).unwrap_or(0) as u8]
+                }
+                (Some(feature::FEATURE_SET), 0) => vec![FEATURES.len() as u8 - 1],
+                (Some(feature::FEATURE_SET), 1) => {
+                    let [high, low] = FEATURES[param].to_be_bytes();
+                    vec![high, low, 0, 0]
+                }
+                // One firmware entity, no unit id and no transport bits (an older device).
+                (Some(feature::DEVICE_INFO), 0) => vec![1],
+                (Some(feature::DEVICE_INFO), 1) => vec![0, b'R', b'Q', b'M', 0x12, 0x00, 0x00, 0x12],
+                (Some(feature::DEVICE_NAME), 0) => vec![4],
+                (Some(feature::DEVICE_NAME), 1) => b"M325"[param.min(4)..].to_vec(),
+                (Some(feature::DEVICE_NAME), 2) => vec![3],
+                // 80 %, next level 50 %, discharging.
+                (Some(feature::BATTERY_STATUS), 0) => vec![80, 50, 0],
+                (Some(feature::HIRES_SCROLLING), 0) => vec![0],
+                _ => {
+                    let mut error = vec![0u8; 20];
+                    error[..6].copy_from_slice(&[REPORT_LONG, 1, 0xFF, request[2], request[3], 0x02]);
+                    return vec![error];
+                }
+            };
+            vec![reply(request, &payload)]
+        })
+    }
+
+    #[test]
+    fn an_m325_behind_a_nano_receiver_is_found_named_and_gives_its_battery() {
+        for receiver in NANO.into_iter().chain([0xC52B]) {
+            let fake = nano_with_m325();
+            assert_eq!(ping(&fake, None, 1).unwrap(), Presence::Online, "{receiver:04x}");
+            assert_eq!(ping_answer(&fake, None, 1).unwrap().1, "HID++ 2.0");
+            assert_eq!(ping(&fake, None, 2).unwrap(), Presence::Empty);
+
+            let mut dev = HidppDevice::behind_receiver(nano_with_m325(), None, 1, true).unwrap();
+            let mut device = UnsupportedDevice::read(&mut dev, 1).unwrap();
+            assert_eq!(device.protocol, "2.0");
+            assert_eq!(device.name.as_deref(), Some("M325"));
+            // The device does not tell its wireless id: not known as an office device yet.
+            assert_eq!((device.wireless_id, device.office), (None, None));
+            let battery = device.battery.unwrap();
+            assert_eq!(
+                (battery.percent, battery.estimated, battery.state),
+                (80, false, super::super::BatteryState::Discharging)
+            );
+            assert_eq!(device.battery_reply.as_deref(), Some("1000: 50 32 00 00"));
+            assert!(device.read_errors.is_empty(), "{:?}", device.read_errors);
+
+            // The receiver keeps it for the slot.
+            let io_fake = nano_with_m325();
+            let mut io = super::super::pairing::ReceiverIo::new(&io_fake, None, None);
+            let pairing = super::super::pairing::slot_pairing_info(&mut io, receiver, 1);
+            assert_eq!(pairing, Some((0x400A, 2)), "{receiver:04x}");
+            device.complete_from_receiver(pairing);
+            assert_eq!(device.wireless_id, Some(0x400A));
+            assert_eq!(device.office, Some("M325 / M325c"));
+            assert_eq!(device.kind, Some(3));
+            assert_eq!(device.label(), "M325 (400a)");
+            assert_eq!(device.settings_key(), "name-M325-400a");
+            // PeriHub opens it by its features, with its scroll switch changeable (experimental).
+            assert!(crate::logitech::controls_changeable(&device));
+            assert!(serde_json::to_string(&device).unwrap().contains(r#""office":"M325 / M325c""#));
+        }
+    }
+
+    #[test]
+    fn the_receiver_fills_in_what_a_device_does_not_tell() {
+        let mut dev = HidppDevice::behind_receiver(nano_with_m325(), None, 1, true).unwrap();
+        let mut device = UnsupportedDevice::read(&mut dev, 1).unwrap();
+        device.name = None;
+        device.kind = None;
+        device.complete_from_receiver(Some((0x400A, 2)));
+        assert_eq!(device.name.as_deref(), Some("M325 / M325c"));
+        assert_eq!(device.kind, Some(3));
+        // A device that tells its own id keeps it; an unknown one is no office device.
+        let mut other =
+            UnsupportedDevice::read(&mut HidppDevice::behind_receiver(nano_with_m325(), None, 1, true).unwrap(), 1)
+                .unwrap();
+        other.wireless_id = Some(0x4093);
+        other.complete_from_receiver(None);
+        assert_eq!((other.wireless_id, other.office), (Some(0x4093), None));
+        assert_eq!(
+            [1, 2, 3, 4, 8, 9, 7].map(kind_from_receiver),
+            [Some(0), Some(3), Some(2), Some(6), Some(5), Some(4), None]
+        );
     }
 
     #[test]

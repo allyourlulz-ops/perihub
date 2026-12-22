@@ -80,6 +80,22 @@ export const creditGroups: CreditGroup[] = [
         notes: ["(commit ed9e0e9) How the mice on the YJX receiver take their reports, the version and settings commands and the layout of the settings (docs/protocols/yjx-mice.md)."],
       },
       {
+        name: "OpenLogi",
+        link: "https://github.com/AprilNEA/OpenLogi",
+        license: "MIT license (dual MIT or Apache-2.0, taken under MIT)",
+        copyright: ["Copyright (c) 2026 AprilNEA"],
+        notes: [
+          "(commit 51f444d, fork addition) The pairing state machine and the parser of the receivers' pairing notifications, ported to Rust, and the receiver registers it documents (docs/protocols/logitech-receiver-pairing.md). Its name, logo and brand assets are not used.",
+        ],
+      },
+      {
+        name: "Redragon-K708-signalrgb-plugin",
+        link: "https://github.com/Hamza-ELAKLY/Redragon-K708-signalrgb-plugin",
+        license: "MIT license",
+        copyright: ["Copyright (c) 2026 Hamza ELAKLY"],
+        notes: ["(commit bc0ce62, fork addition) The Redragon K708 Pro's EVision ids (320f:511b, 320f:511c), interface and usage page. Its protocol code was not used."],
+      },
+      {
         name: "Phosphor Icons",
         link: "https://github.com/phosphor-icons/core",
         license: "MIT license",
@@ -177,6 +193,14 @@ export const creditGroups: CreditGroup[] = [
         license: "GPL-2.0-or-later",
         notes: [
           "The Apex 8-zone lighting protocol, the interface and usage page of each ASUS mouse's configuration collection, and for the Glorious mice the usage page of theirs, how their reports are split over collections on Windows, and that a reading right after a write is incomplete, and the interface and usage page of the Logitech G600's, and the name and USB id of a white Corsair K70 PRO MINI WIRELESS (docs/protocols/corsair-bragi.md), and the values of the Corsair keyboards' physical layout property and how it reads a Logitech keyboard's layout code (docs/protocols/keyboard-layouts.md), and the Logitech G213's USB id, the collection that takes its lighting commands, its five lighting areas, the bytes of its lighting commands and that its answer is read after each (docs/protocols/logitech-g213.md), and that the Logitech G815's HID++ collections are on interface 1, usage page ff43, usages 0602 (20-byte reports) and 0604 (64-byte reports) (docs/protocols/logitech-usb-hidpp.md), and the Corsair K55 RGB's interface and usage page, its zone lighting packet and the feature report fallback of its identification (docs/protocols/corsair-legacy.md), and the Corsair SCIMITAR RGB's and HARPOON RGB's interface, usage page and legacy controller detection, and the SCIMITAR RGB's lighting switch (docs/protocols/corsair-legacy-mouse.md). " + NO_CODE,
+        ],
+      },
+      {
+        name: "Solaar (fork additions)",
+        link: "https://github.com/pwr-Solaar/Solaar",
+        license: "GPL-2.0",
+        notes: [
+          "The HID++ Nano receivers and that they never unpair, the Unifying pairing-information and name sub-registers, and how the Fn key swap (0x40a0, 0x40a2, 0x40a3) and high-resolution scrolling (0x2120) features are read and set (docs/protocols/logitech-receiver-pairing.md). " + NO_CODE,
         ],
       },
       {
@@ -307,6 +331,7 @@ export const creditGroups: CreditGroup[] = [
         license: "AGPL-3.0",
         notes: [
           "The battery request of the YJX mice and where their settings hold the lift-off distance (docs/protocols/yjx-mice.md). " + NO_CODE,
+          "(commit 7f0c253, fork addition) USB ids and figures only: the Logitech G102 LIGHTSYNC (046d:c089) and PRO X SUPERLIGHT 2 cable (046d:c09b) ids, the ASUS ROG Gladius III Wireless AimPoint and ROG Harpe Ace Mini, and its list of Razer wireless mice. " + NO_CODE,
         ],
       },
       {

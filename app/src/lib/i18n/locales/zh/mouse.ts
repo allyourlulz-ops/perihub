@@ -144,6 +144,7 @@ export default {
   "mouse.page.asleepNamed": "{name} 已关闭或处于休眠状态。",
   "mouse.page.asleepHint": "请将其打开或移动它：PeriHub 会在几秒钟内重新找到它。",
   "mouse.page.unsupportedPaired": "{device} 已与你的 {receiver} 配对。",
+  "mouse.page.officePaired": "{device} 已通过你的 {receiver} 连接。PeriHub 在此支持它：侧边栏中它的页面显示电量和设置。",
   "mouse.page.aDevice": "某台设备",
   "mouse.page.unsupportedHint": "PeriHub 尚不支持它，因此只读取而不做任何更改。侧边栏中它的页面会显示它能做什么，并附有有助于添加支持的测试报告。",
   "mouse.page.receiverReportWhy": "在 PeriHub 的 GitHub 页面上提交 {receiver} 的测试报告有助于查明原因。",

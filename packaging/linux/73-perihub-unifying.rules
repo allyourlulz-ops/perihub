@@ -1,4 +1,5 @@
-# PeriHub, optional: the Unifying receivers (046d:c52b, 046d:c532), for the devices paired with them.
+# PeriHub, optional: the Unifying receivers (046d:c52b, 046d:c532) and, in this fork, the HID++ Nano receivers
+# (046d:c534, 046d:c52f, interface 01), for the devices paired with them.
 #
 # WARNING: Linux puts these receivers in DJ mode, where what is typed on the keyboards paired with
 # them, and what the paired mice do, arrives on the same interface (02) as the HID++ messages
@@ -18,3 +19,5 @@
 KERNEL=="hidraw*", SUBSYSTEMS=="usb", ENV{ID_USB_INTERFACE_NUM}=="", IMPORT{builtin}="usb_id"
 KERNEL=="hidraw*", KERNELS=="0003:046D:C52B.*", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
 KERNEL=="hidraw*", KERNELS=="0003:046D:C532.*", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+KERNEL=="hidraw*", KERNELS=="0003:046D:C534.*", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", KERNELS=="0003:046D:C52F.*", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
