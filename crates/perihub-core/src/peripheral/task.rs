@@ -14,8 +14,7 @@ use super::{
     BlindSetting, BlindValue, Command, Hid, Io, Model, PeripheralInfo, Protocol, Reading, Settings, asus,
     check_settings, coolermaster, corsair_legacy, corsair_legacy_mouse, evga, evision, logitech_g213, logitech_g600,
     logitech_hidpp10, logitech_pro_kda, memory, nordic, openrgb, pulsar, qmk, razer, razer_keyboard, roccat,
-    sinowealth,
-    steelseries, steelseries_apex, wraith, yjx,
+    sinowealth, steelseries, steelseries_apex, wraith, yjx,
 };
 use crate::config;
 use crate::error::{Error, Result};

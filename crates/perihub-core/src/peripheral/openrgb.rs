@@ -116,12 +116,7 @@ pub struct OpenRgb {
 
 impl OpenRgb {
     pub fn new(p: Params) -> Self {
-        Self {
-            p,
-            mouse: [Rgb::BLACK; MOUSE_LEDS],
-            keyboard: [Rgb::BLACK; KEYBOARD_KEYS],
-            initialised: false,
-        }
+        Self { p, mouse: [Rgb::BLACK; MOUSE_LEDS], keyboard: [Rgb::BLACK; KEYBOARD_KEYS], initialised: false }
     }
 
     fn mouse_control(io: &mut Io, data: u8) -> Result<()> {
