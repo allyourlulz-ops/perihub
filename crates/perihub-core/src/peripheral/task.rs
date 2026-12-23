@@ -122,7 +122,7 @@ pub fn driver(model: &'static Model) -> Box<dyn Driver> {
         Protocol::Yjx(params) => Box::new(yjx::Yjx::new(params)),
         Protocol::Wraith(params) => Box::new(wraith::Wraith::new(params)),
         Protocol::OpenRgb(params) => Box::new(openrgb::OpenRgb::new(params)),
-        Protocol::OpenRgbFamily(params) => Box::new(openrgb_families::OpenRgbFamily::new(params)),
+        Protocol::OpenRgbFamily(params) => openrgb_families::driver(params),
     }
 }
 

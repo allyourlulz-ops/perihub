@@ -23,6 +23,7 @@ pub mod memory;
 pub mod nordic;
 pub mod openrgb;
 pub mod openrgb_families;
+pub mod openrgb_roccat;
 pub mod pulsar;
 pub mod qmk;
 pub mod razer;

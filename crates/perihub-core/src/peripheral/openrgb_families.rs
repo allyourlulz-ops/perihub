@@ -12,6 +12,7 @@
 use std::collections::HashSet;
 use std::sync::OnceLock;
 
+use super::openrgb_roccat;
 use super::task::Driver;
 use super::{Command, Effect, Io, Kind, Model, Protocol, Reading};
 use crate::error::{Error, Result};
@@ -27,6 +28,10 @@ pub enum Family {
     /// QMK Keychron keyboards: PeriHub's existing QMK/VIA page drives them; the catalogue entry carries the
     /// OpenRGB ids so the model is no longer only "recognized".
     QmkKeychron,
+    /// Roccat mice whose lighting can be read back and changed by `peripheral/openrgb_roccat.rs`.
+    RoccatKoneXp,
+    RoccatBurst { leds: u8 },
+    RoccatKonePro { leds: u8 },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -66,10 +71,16 @@ fn reason(controller: &str) -> &'static str {
             "OpenRGB's SteelSeries Apex controllers have no read-back of the per-key lighting. PeriHub's Apex driver covers the models it lists, and leaves these additional Apex models read-only."
         }
         "EVGA USB Keyboard" => {
-            "OpenRGB reads a mode's saved settings on request and writes checksummed feature reports, but the direct per-key report and the mode read have no acknowledgement that can be checked. PeriHub lists the Z15 and Z20 read-only until its EVGA driver can verify the round trip."
+            "OpenRGB's EVGA keyboard controller defines a checksummed mode write and a mode-status read, but its own controller never calls the read, and the direct per-key colour report has no read-back. PeriHub lists the Z15 and Z20 read-only until a capture confirms the mode-status answer."
         }
-        "Roccat Kone XP Mouse" | "Roccat Kone Pro Mouse" | "Roccat Kone Pro Air Mouse" | "Roccat Burst Mouse" => {
-            "OpenRGB reads the flash block before writing a checksummed mode block, but does not read it back afterwards. PeriHub lists this Roccat family read-only so it does not overwrite a profile without a verified round trip."
+        "Roccat Kone XP Mouse" => {
+            "PeriHub drives this mouse's lighting through its own clean-room Roccat driver, reading and writing the 0xAE-byte mode block."
+        }
+        "Roccat Burst Mouse" | "Roccat Kone Pro Mouse" => {
+            "PeriHub drives this mouse's stored lighting through its own clean-room Roccat driver, reading and writing the checksummed flash block."
+        }
+        "Roccat Kone Pro Air Mouse" => {
+            "OpenRGB reads a 42-byte settings packet from this mouse before writing, but that packet holds other settings: the lighting mode, brightness and colours go out in a separate 16-byte report that OpenRGB never reads back. PeriHub lists it read-only rather than change lighting it cannot verify."
         }
         "Coolermaster Master Mouse" => {
             "PeriHub's Cooler Master driver covers the MM530, MM711, MM720 and MM730. OpenRGB's controller for this model uses another USB interface; it is listed read-only until that family is verified."
@@ -84,7 +95,7 @@ fn reason(controller: &str) -> &'static str {
             "OpenRGB's Lenovo controllers send a full lighting state packet and do not read the current lighting back. PeriHub lists the device read-only rather than writing blind."
         }
         "Sinowealth Keyboard; Sinowealth Keyboard 16" => {
-            "OpenRGB reads the Sinowealth 0x0016 keyboard's mode and colour configuration through two collections, but writes need the LEDs turned off and a delay, and its 132-LED map varies between models. PeriHub lists it read-only until that two-collection round trip is verified."
+            "OpenRGB's Sinowealth keyboard controllers are write-only: the 010C controller sends 520-byte direct-colour reports and needs a keepalive stream, and OpenRGB has disabled its 0016 controller because the id is shared with Redragon keyboards. PeriHub lists this 258a:010c keyboard read-only rather than write its lighting blind or risk another model."
         }
         "HyperX Pulsefire Dart" | "HyperX Pulsefire Haste" => {
             "OpenRGB detects this HyperX mouse on more than one interface or firmware variant. PeriHub lists it read-only until the interface is fixed by a test report."
@@ -92,6 +103,23 @@ fn reason(controller: &str) -> &'static str {
         _ => {
             "OpenRGB's controller for this family sends lighting as write-only reports and has no command that reads the current colours, effects or brightness back. PeriHub therefore leaves the device read-only rather than changing something it cannot verify or undo."
         }
+    }
+}
+
+/// The driver of a generated OpenRGB model: the Roccat lighting driver for the mice whose lighting can be read
+/// back, the QMK placeholder or the read-only page for the rest.
+pub fn driver(params: Params) -> Box<dyn Driver> {
+    match params.family {
+        Family::RoccatKoneXp => {
+            Box::new(openrgb_roccat::RoccatLighting::new(openrgb_roccat::Params::KoneXp))
+        }
+        Family::RoccatBurst { leds } => {
+            Box::new(openrgb_roccat::RoccatLighting::new(openrgb_roccat::Params::Burst { leds }))
+        }
+        Family::RoccatKonePro { leds } => {
+            Box::new(openrgb_roccat::RoccatLighting::new(openrgb_roccat::Params::KonePro { leds }))
+        }
+        Family::ReadOnly | Family::QmkKeychron => Box::new(OpenRgbFamily::new(params)),
     }
 }
 
@@ -103,7 +131,7 @@ impl Driver for OpenRgbFamily {
             Family::QmkKeychron => {
                 vec![Command { prefix: &[0x07], at: 0, effect: Effect::Change, name: "QMK VIA lighting" }]
             }
-            Family::ReadOnly => Vec::new(),
+            _ => Vec::new(),
         }
     }
 
@@ -147,6 +175,16 @@ fn transport(kind: Kind, controller: &str, vendor_id: u16, product_id: u16) -> (
     if controller == "QMK Keychron" {
         // Never opened by the peripheral thread: the QMK/VIA page owns the raw HID collection.
         return (None, None, false);
+    }
+    if matches!(controller, "Roccat Burst Mouse" | "Roccat Kone Pro Mouse" | "Roccat Kone XP Mouse") {
+        // The vendor collection on interface 3 (usage page FF01, usage 1), not the mouse's interface 0.
+        return (Some(3), Some(0xFF01), true);
+    }
+    if controller == "Roccat Kone Pro Air Mouse" {
+        return match product_id {
+            0x2C92 => (Some(1), Some(0xFF13), true),
+            _ => (Some(2), Some(0xFF00), true),
+        };
     }
     if vendor_id == 0x1B1C {
         // Corsair's control collection is interface 1 for both the legacy and the V2 protocol.
@@ -199,7 +237,7 @@ fn transport(kind: Kind, controller: &str, vendor_id: u16, product_id: u16) -> (
         "Razer" => (Some(0), None, false),
         "Roccat Horde Aimo" => (Some(1), Some(0x0B), true),
         "Roccat Vulcan Keyboard" => (Some(1), None, true),
-        "Sinowealth Keyboard; Sinowealth Keyboard 16" => (Some(1), None, true),
+        "Sinowealth Keyboard; Sinowealth Keyboard 16" => (Some(1), Some(0xFF00), true),
         "Steel Series APEX" | "Steel Series APEX; Steel Series Apex (Old)" => match product_id {
             0x1202 | 0x1206 => (Some(0), None, false),
             0x0616 => (Some(2), None, true),
@@ -309,7 +347,15 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
             continue;
         }
         let controller_static = leak(controller.to_string());
-        let family = if controller == "QMK Keychron" { Family::QmkKeychron } else { Family::ReadOnly };
+        let family = match (controller, kind) {
+            ("QMK Keychron", _) => Family::QmkKeychron,
+            ("Roccat Kone XP Mouse", _) => Family::RoccatKoneXp,
+            ("Roccat Burst Mouse", _) => {
+                Family::RoccatBurst { leds: if ids.contains(&0x2DE1) { 2 } else { 1 } }
+            }
+            ("Roccat Kone Pro Mouse", _) => Family::RoccatKonePro { leds: 2 },
+            _ => Family::ReadOnly,
+        };
         let (interface, usage_page, linux) = transport(kind, controller_static, vendor_id, ids[0]);
         let product_ids: &'static [u16] = Box::leak(ids.into_boxed_slice());
         let model = Model {
@@ -392,5 +438,27 @@ mod tests {
         assert_eq!(p.family, Family::QmkKeychron);
         let other = super::super::openrgb::find(0x09DA, 0xFA60).expect("a Bloody model");
         assert!(matches!(other.protocol, Protocol::OpenRgb(_)));
+    }
+
+    #[test]
+    fn roccat_mice_are_driven_on_their_vendor_collection_and_the_rest_stay_on_their_interfaces() {
+        for (id, leds) in [(0x2C8Bu16, None), (0x2DE6, Some(1u8)), (0x2DE1, Some(2u8))] {
+            let model = crate::peripheral::find(0x1E7D, id).expect("a Roccat model");
+            assert_eq!((model.interface, model.usage_page), (Some(3), Some(0xFF01)), "{id:04x}");
+            let Protocol::OpenRgbFamily(p) = model.protocol else { panic!("not an OpenRGB family") };
+            match (p.family, leds) {
+                (Family::RoccatKoneXp, None) => {}
+                (Family::RoccatBurst { leds: got }, Some(want)) => assert_eq!(got, want),
+                (family, _) => panic!("{id:04x}: {family:?}"),
+            }
+        }
+        let kone_pro = crate::peripheral::find(0x1E7D, 0x2C88).unwrap();
+        let Protocol::OpenRgbFamily(p) = kone_pro.protocol else { panic!("not an OpenRGB family") };
+        assert_eq!(p.family, Family::RoccatKonePro { leds: 2 });
+        assert_eq!((kone_pro.interface, kone_pro.usage_page), (Some(3), Some(0xFF01)));
+        let air = crate::peripheral::find(0x1E7D, 0x2C8E).unwrap();
+        assert_eq!((air.interface, air.usage_page), (Some(2), Some(0xFF00)));
+        let wired = crate::peripheral::find(0x1E7D, 0x2C92).unwrap();
+        assert_eq!((wired.interface, wired.usage_page), (Some(1), Some(0xFF13)));
     }
 }

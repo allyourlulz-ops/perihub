@@ -7,13 +7,16 @@ software was used. OpenLogi and OpenMouse Bridge were not used for these familie
 
 The device table is `crates/perihub-core/data/openrgb-mice-keyboards.tsv`, imported from OpenRGB's detector
 list as facts only. `peripheral/openrgb_families.rs` turns the rows not already listed by a PeriHub driver
-into read-only catalogue entries. Each family's page states why it is read-only: an OpenRGB controller that
+into catalogue entries: Roccat mice whose lighting can be read back are driven by `peripheral/openrgb_roccat.rs`
+(described below), the QMK Keychron keyboards carry their OpenRGB ids for PeriHub's QMK page, and every other
+family is a read-only page whose family entry states why. An OpenRGB controller that
 sends lighting without a command that reads the current colours, effect or brightness back cannot be verified
 after a change, so PeriHub does not write it blind. Safe changes in PeriHub go through the standard backup,
 read-back and 15-second undo. Every keyboard is kept off its typing interface: on Linux the peripheral
 thread reads the node's report descriptor and refuses a node that carries typed keys, and the generated udev
 rule names the vendor collection interface OpenRGB uses, and leaves keyboards whose configuration shares interface
-0 closed on Linux. Mice are opened on interface 0, which carries only movements and clicks. No pairing command is
+0 closed on Linux. Mice are opened on interface 0, which carries only movements and clicks, except the Roccat
+mice whose vendor collection is on interface 1, 2 or 3 as stated below. No pairing command is
 sent.
 
 ## QMK Keychron
@@ -31,6 +34,44 @@ feature report number `07` introduced in `docs/protocols/openrgb-bloody.md` (hea
 command `01`, direct colour `02` on mice, six per-channel key reports `07` to `0c` on the B820R). The mice
 and the keyboard have no read command; the existing PeriHub driver sends one LED at a time as blind settings.
 `MP 50RS` is a 10-LED mouse mat layout of the same protocol.
+
+## Roccat Kone XP, Burst and Kone Pro
+
+These three mice are driven by PeriHub's own clean-room driver. All open the vendor collection on interface 3,
+usage page `FF01`, usage 1 (not the mouse's interface 0). Their lighting lives in a block that can be read
+back from feature report `06`, so PeriHub reads it, writes changes with the documented checksum and verifies
+them with the standard read-back and undo. Their modes, brightness and per-LED colours are offered together,
+and the mode and brightness are shared by every LED of the mouse.
+
+- **Kone XP** (`1e7d:2c8b`): feature report `05` (4 bytes) returns the active profile in byte 2; feature report
+  `04` (`04 profile 80 ff`) selects the profile whose settings the next read returns, and reading report `04`
+  returns status byte 1 = 1 when ready (waited for up to 100 times, 200 ms apart). Feature report `06` is the
+  174-byte mode block: profile, DPI and polling facts, mode in byte 30, speed in byte 31, brightness in byte 32,
+  and 20 LED colour entries at bytes `36 + 6i` (brightness byte `37 + 6i`, RGB at `38 + 6i`..`40 + 6i`). Writing
+  the block uses feature report `06`, sets byte 1 to `AE`, writes the same fields, and puts the 16-bit sum of
+  bytes 0..171 little-endian at bytes 172 and 173. Feature report `0e` (`0e 06 01 on 00 ff`) switches direct
+  lighting; feature report `0d` (`0d 7a`, 122 bytes) carries direct colours, six bytes per LED
+  (RGB, then `ff ff ff`) for 20 LEDs. Modes: `0b` direct, `00` off, `01` static, `02` blinking, `03` breathing,
+  `04` heartbeat, `05` photon FX, `09` default, `0a` rainbow wave; speed codes 1..11 (1 fastest, 11 slowest).
+  OpenRGB's controller reads the active profile and mode block when it connects, so PeriHub does too. Direct
+  lighting is written into the mode block as well as the direct packet, and its brightness is full, matching
+  OpenRGB's controller; all changes stay in the mouse's memory.
+- **Burst Core** (`1e7d:2de6`, one LED), **Burst Pro** (`1e7d:2de1`, two LEDs) and **Kone Pro** (`1e7d:2c88`,
+  two LEDs): feature report `06` is a 63-byte (Burst) or 69-byte (Kone Pro) flash block; mode is byte 30, speed
+  byte 31, brightness byte 32. Burst colour entries are at bytes `38 + 10i` (RGB); Kone Pro uses five-byte
+  entries at `0x24 + 5i` (`14 ff R G B`, with `14 ff` also at `2e`/`2f`). The block is written back with report
+  `06` (Burst sets bytes 1, 3, 4, 5 to `3f 06 06 1f` and `ff` at byte 34; Kone Pro sets `45 06 06 1f`) and the
+  16-bit sum of all bytes but the last two little-endian at the end. After writing, the driver sends the
+  6-byte `0e 06 01 00 00 ff` control report and waits 10 ms as OpenRGB does. Modes: `00` direct, `01` static,
+  `02` blinking, `03` breathing, `04` heartbeat, `0a` rainbow. PeriHub changes the stored modes and reads them
+  back from report `06`; a mouse that reports direct mode (whose live colours are not stored in the block) or an
+  unknown mode is shown read-only with the reason. Direct colour packets (`0d 0b`, 11 bytes) are left alone.
+- **Kone Pro Air** (`1e7d:2c8e` wireless, interface 2, usage page `FF00`; `1e7d:2c92` wired, interface 1,
+  usage page `FF13`): OpenRGB writes a request and reads a 42-byte settings packet (`[0] == 90`,
+  `[2] == 26`) before copying bytes 10..28 and 41 into its 25-byte settings write (`10 50 14`), then sends a
+  16-byte RGB report (`10 10` direct or `10 50` mode) with mode, brightness, speed and two LED colours. That
+  settings packet holds other settings, not the lighting, and the RGB report has no read; PeriHub therefore
+  lists it read-only.
 
 ## Keyboards and mice whose OpenRGB controller is write-only
 
@@ -62,9 +103,9 @@ OpenRGB never asks the device for its current state. PeriHub lists them read-onl
   lighting state is read.
 - **Roccat** (`Roccat Vulcan Keyboard`, `Roccat Horde Aimo`, `Roccat Kone Aimo`): feature reports for mode
   and colour channels; the Vulcan/Horde keyboards and the Kone Aimo mouse have no read-back of the current
-  lighting in OpenRGB. `Roccat Burst Mouse`, `Roccat Kone Pro Mouse`, `Roccat Kone Pro Air Mouse` and
-  `Roccat Kone XP Mouse` use checksummed flash blocks (the XP reads a 0xAE-byte mode block and the others
-  read their flash packet before writing); PeriHub lists them read-only until that write sequence is verified.
+  lighting in OpenRGB. `Roccat Kone XP Mouse` (`1e7d:2c8b`) and `Roccat Burst Mouse` (`1e7d:2de6`,
+  `1e7d:2de1`) and `Roccat Kone Pro Mouse` (`1e7d:2c88`) are driven by PeriHub's own clean-room Roccat driver
+  above; `Roccat Kone Pro Air Mouse` (`1e7d:2c8e`, `1e7d:2c92`) is listed read-only with its reason.
 - **Lenovo** (`Lenovo 4 Zone USB`, `Lenovo USB`, `Lenovo Legion K510`, `Lenovo Legion M300`): full-state
   packets; the 4-zone controller sends a 20-byte state packet (effect, speed, brightness, four zone colours,
   wave directions), the USB controller sends instruction packets (`B2` software mode, zone LED colours,
@@ -82,10 +123,13 @@ OpenRGB never asks the device for its current state. PeriHub lists them read-onl
   Series Apex (Old)`: Apex OG/Fnatic, Apex 350): vendor-collection reports (`FFC0` or output reports) with
   brightness and direct per-key frames; these models are not in PeriHub's Apex table and have no lighting
   read-back in OpenRGB.
-- **EVGA keyboards** (`EVGA USB Keyboard`: Z15/Z20): interface 1 usage `0008`; feature reports beginning
-  `06 EA 02` or `07 EA 02 0C` with a checksum over the colour bytes, direct per-key `04 EA 02 01` frames.
-  OpenRGB reads per-mode brightness/speed/colours with a mode status read (report `07 EA 02 0C 01`); PeriHub
-  currently lists them read-only until its EVGA driver is extended from the X12/X20 mice.
+- **EVGA keyboards** (`EVGA USB Keyboard`: Z15/Z20): interface 1 usage `0008` usage `4b`; feature reports
+  beginning `06 EA 02` or `07 EA 02 0C` with a negative-sum checksum over the colour bytes at byte 7, direct
+  per-key `06 EA 02 01` frames, `04 EA 02 12` to save a mode, `08 EA 02 01 FE` after the `04 EA 02 33`/
+  `04 EA 02 06 01` pair to read the current mode at byte 1289 of a 1597-byte report, and `07 EA 02 0C 01`
+  plus the mode number to read that mode's settings from a 136-byte report. OpenRGB's own controller never
+  calls those reads (its status calls are commented out) and the direct per-key frame has no read-back, so
+  PeriHub lists the Z15 and Z20 read-only until a capture confirms the mode-status answer.
 - **Corsair V2 hardware** is listed above with the older Corsair family.
 
 ## Single-protocol and regional families
@@ -148,9 +192,12 @@ facts. They send colour/effect packets and have no lighting read-back.
   per-key colour and effects; write-only.
 - **SayoDevice** (`SayoDevice E1`): vendor HID feature reports for colour/effect; write-only.
 - **Sinowealth** (`Sinowealth 1007 Mouse/Mice`: Everest GT-100; `Sinowealth Keyboard; Sinowealth Keyboard
-  16` 258a:010c): the mouse uses the generic SinoWealth 1007 configuration block; the 0x0016 keyboard uses two
-  collections (command `05` and data) with 64-byte registers and a 132-LED per-key map. OpenRGB reads the
-  keyboard's mode/colour configuration; PeriHub lists it read-only until the two-collection layout is added.
+  16` 258a:010c): the mouse uses the generic SinoWealth 1007 configuration block. The 010C keyboard controller
+  sends 520-byte direct-colour feature reports (`06 08`, `01` at byte 4, `7a 01` at bytes 6–7, then RGB in
+  three-byte steps from byte 8) and needs a keepalive stream because the keyboard leaves direct mode after a
+  second without one; it has no lighting read. OpenRGB's separate 0016 controller reads mode and colour tables
+  through two collections but is disabled there because the USB ids are shared with Redragon keyboards, which
+  were bricked by its writes. PeriHub lists the 258a:010c keyboard read-only with that reason.
 - **Thermaltake** (`Thermaltake Poseidon Z RGB`): 64-byte feature reports for per-key and effect colours;
   write-only.
 - **Valkyrie** (`Valkyrie VK99`, `VK99 Pro`): interface 2/3 usage page `FF13` usage 1; 64-byte feature
@@ -169,6 +216,8 @@ facts. They send colour/effect packets and have no lighting read-back.
 PeriHub's peripheral framework reads only through commands listed by the driver. For the families above the
 OpenRGB facts give no command that returns the current lighting; writing without read-back would break the
 backup/read-back/timed-undo contract. Their pages therefore show the controller family and the reason, and
-leave the device unchanged. Devices with a PeriHub driver (QMK Keychron, A4Tech Bloody, the listed Corsair,
+leave the device unchanged. The Roccat Kone XP, Burst and Kone Pro are driven from the protocol facts above:
+their lighting is read, changes are checksummed, read back and undone unless kept, and their pages show the
+lighting controls. Devices with another PeriHub driver (QMK Keychron, A4Tech Bloody, the listed Corsair,
 ASUS, SteelSeries, Razer, EVGA, Cooler Master and other families) keep their existing pages and controls.
 No pairing commands are part of any of these drivers.

@@ -1,0 +1,43 @@
+name: Generate OpenRGB Roccat catalogue (temporary)
+
+on:
+  push:
+    branches: [openrgb-catalogue-bloody]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libudev-dev libxkbcommon-dev
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - name: Format
+        run: cargo fmt --all
+      - name: Clippy
+        run: cargo clippy -p perihub-core --all-targets -- -D warnings
+      - name: OpenRGB tests
+        run: cargo test -p perihub-core --lib openrgb
+      - name: Generate
+        run: cargo xtask gen
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate catalogue and formatting"
+            git push
+          fi
