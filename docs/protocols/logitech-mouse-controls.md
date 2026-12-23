@@ -62,9 +62,13 @@ All of these are in `READ_ONLY_CALLS` (`crates/perihub-core/src/hidpp/mod.rs`) a
   PeriHub reads at most 32 controls.
 - **`0x1814` function 0**: byte 0 how many computers the device can be paired with, byte 1 the one it is on
   (from 0). A count of 0, or a current one past the count, is read as an error.
-- **`0x2111` function 1**: the same three bytes as `0x2110` function 0. Function 0 says what the wheel can do
-  (bit `0x01` of byte 0: its torque can be tuned); PeriHub does not ask it and leaves the torque alone.
-- `0x1815` is not asked: it holds the names of the paired computers, which a public test report must not carry.
+- **`0x2111` function 1**: the same three bytes as `0x2110` function 0 (mode, threshold, torque when the wheel
+  offers it). Function 0 says what the wheel can do (bit `0x01` of byte 0: its torque can be tuned); function 2 sets
+  the mode, threshold and torque (1 to 100; 0 for the fields that stay).
+- **`0x1815` HostsInfo**: functions 0, 1, 3 and 7 read the paired computers, their names and OS. The names are shown
+  on the device page and are not copied into public test reports (see `logitech-keyboard-state.md`).
+- **`0x8061` `EXTENDED_REPORT_RATE`**: function 0 the supported polling rates on this connection, function 2 the
+  current one; `0x8060` `REPORT_RATE` function 0 and 1 when the device has that older feature instead.
 
 A control can be remapped to the control ids of every group its mask has (a control of group *g* is in mask bit
 *g* - 1), and to its own id, which gives its own action back; PeriHub offers nothing for a control without the
@@ -72,13 +76,19 @@ reprogrammable flag or with an empty mask, and never for the left button (`0x005
 
 ## What PeriHub changes (experimental)
 
-Only on a mouse behind a receiver that PeriHub does not only read, that has no onboard profiles, and whose
-lights PeriHub does not drive (`controls_changeable` in `logitech.rs`), after the **No warranty** box:
+Only on a mouse behind a receiver or on its own connection that PeriHub does not only read, that has no onboard
+profiles, and whose lights PeriHub does not drive (`controls_changeable` in `logitech.rs`), after the **No warranty**
+box:
 
 - **`0x2110` function 1**, `[mode, threshold, 0]`: mode 1 free spin or 2 ratchet, the threshold 1 to 255. A 0
   leaves that value as it is, so the third byte, the default threshold, is never changed.
-- **`0x2111` function 2**, the same bytes as `0x2110` function 1, on a device that lists `0x2111`: PeriHub
-  uses it instead of `0x2110` when a device lists both.
+- **`0x2111` function 2**, the same three bytes as `0x2110` function 1, on a device that lists `0x2111`: PeriHub
+  uses it instead of `0x2110` when a device lists both. Its third byte sets the ratchet's torque (1 to 100), then
+  function 1 is read back.
+- **`0x8061` function 3**, `[index]` of the chosen rate in the extended table, or **`0x8060` function 2**, `[ms]`
+  of the chosen rate: read back after the write. Only the rates the device reports on this connection are offered.
+- **Easy-Switch and backlight features**: see `logitech-keyboard-state.md` (`0x1814` function 1 switches host;
+  `0x1815` function 4 renames a host; `0x1982` function 1 sets the backlight).
 - **`0x2121` function 2**, `[mode]`: the high-resolution and inverted bits as chosen, the diverted bit sent back
   as it was read (PeriHub never takes the wheel's movement).
 - **`0x2150` function 2**, `[diverted, inverted]`: the diverted byte sent back as it was read.
@@ -94,7 +104,8 @@ report asks.
 
 ## Buttons done by PeriHub (experimental)
 
-On the MX Master 3S For Business, Back, Forward and Gesture (`0x00c3`) are eligible; on the MX Master 4, its thumb Action Ring button (`0x01a0`, which reports the same divertable and raw XY flags) is eligible too. A control the device says is divertable (control flag `0x20`) can send its presses to PeriHub instead of doing
+On a device PeriHub may change, Back, Forward and Gesture (`0x00c3`) are eligible; on the MX Master 4, its thumb
+Action Ring button (`0x01a0`, which reports the same divertable and raw XY flags) is eligible too. A control the device says is divertable (control flag `0x20`) can send its presses to PeriHub instead of doing
 its own action: PeriHub then does what the user chose (a key or shortcut, a media key, a mouse button, a DPI
 change), as Logi Options+ does. It only works while PeriHub runs.
 
@@ -134,8 +145,8 @@ for a control it did not write down.
 
 ## The thumb wheel done by PeriHub (experimental)
 
-Only where the button actions are allowed (the MX Master 3S For Business, see below), the thumb wheel can be given
-actions like a button, for every app or per app: **scroll sideways**, **zoom** (Ctrl held around one notch of the
+Only where the button actions are allowed (devices with `0x1B04` that PeriHub may change, see below), the thumb
+wheel can be given actions like a button, for every app or per app: **scroll sideways**, **zoom** (Ctrl held around one notch of the
 scroll wheel) or **volume** (the media keys volume up `0xE9` and down `0xEA`), or nothing. In the rules and in the
 list of what PeriHub took, the id `0x2150` stands for it (no 0x1B04 control has such an id).
 
@@ -158,10 +169,11 @@ back as read): if PeriHub stopped without giving it back, the mouse could not sc
 
 - **Logitech Flow** (moving the pointer and the clipboard between computers) needs a program on each computer
   talking over the network; PeriHub only talks to the devices of this computer.
-- **Easy-Switch**: read and shown (`0x1814` function 0), never switched (function 1 takes the device away).
-- **MX Keys backlight (`0x1982`)**: read and shown; writing it is not offered, because no public source says
-  whether function 1 is kept in the keyboard's memory, and no report shows a write and a power cycle
-  ([logitech-keyboard-state.md](logitech-keyboard-state.md)).
+- **Easy-Switch**: read, shown and changed: `0x1814` function 1 switches to another computer (sent without waiting
+  for a reply, since the device leaves this one), and `0x1815` function 4 renames a paired host
+  (`logitech-keyboard-state.md`).
+- **Backlight (`0x1982`)**: read, shown and changed through function 1, keeping the bytes a change does not touch
+  and reading the result back ([logitech-keyboard-state.md](logitech-keyboard-state.md)).
 - **Fn keys of the MX Keys**: no public source documents how the MX Keys swaps them, and the reports of #173 and
   #181 show no feature for it.
 
@@ -169,8 +181,10 @@ back as read): if PeriHub stopped without giving it back, the mouse could not sc
 
 The capture supplies the feature indexes and DPI range. The tester verified setting and restoring DPI. The same tester, on an MX Master 3S For Business through a Logi Bolt receiver, also confirmed a software action on the Gesture button (Ctrl-Shift-V), the thumb wheel set to volume instead of sideways scroll, and that PeriHub put these settings back after the mouse was turned off and on. The tester also confirmed the thumb wheel set to zoom, that Back to the device's own wheels and buttons removed the assignments (device behaviour restored), and that closing PeriHub removed them and opening it again set them again.
 Wheel settings, control flags, diversion notifications and restore failures are exercised with synthetic replies.
-The Easy-Switch reply added to the replay is synthetic. Wheel speed scaling, Flow and switching hosts have no implementation here; thumb-wheel actions are synthetic too. MX Keys (#173) and MX Keys Mini (#181) keep their read-only
-keyboard capabilities; neither report demonstrates Fn assignments or writable backlight settings.
+The Easy-Switch reply added to the replay is synthetic. Wheel speed scaling and Flow have no implementation here.
+Host switching and renaming, backlight writes, SmartShift torque and polling rate are exercised with synthetic
+replies too. MX Keys (#173) and MX Keys Mini (#181) keep their read-only keyboard capabilities; neither report
+demonstrates Fn assignments, and the backlight writes use the layout re-created from published protocol facts.
 
 PeriHub reads the wheel and remap values before changing them and compares each write with a fresh read.
 A failed restore keeps the session backup for retry. Before taking a button, PeriHub checks its reporting
@@ -184,11 +198,12 @@ focus backend; if it cannot identify an app, only the actions for every app coun
 
 `HidppDevice` refuses these whatever the access, before anything reaches the device:
 
-- `0x1814` function 1 and up: switching to another computer would take the device away from this one.
+- `0x1814` function 2 and up (the host cookies): only function 0 (read) and function 1 (switch) are sent.
 - `0x1b04` function 3 with a flags byte other than `0x00` (remap only), `0x02`/`0x03` (give back or divert) and
   `0x22`/`0x33` (the same with raw XY), or with anything after the remapping: a persistent divert, the "force raw
   XY" flag and the analytics flags are never sent.
-- Diverting any control other than Back, Forward and Gesture.
+- Diverting any control other than Back, Forward, Gesture and the Action Ring thumb button.
 
-Button and thumb wheel actions are offered only on the MX Master 3S For Business, the model of #179's test report
-(`actions_changeable` in `logitech.rs`); on other MX models the page says they need a test report first.
+Button and thumb wheel actions are offered on any device with `0x1B04` that PeriHub may change (`actions_changeable` in
+`logitech.rs`), including the MX Master 3S For Business of #179's test report; the controls that can be taken are the
+ones listed above.
