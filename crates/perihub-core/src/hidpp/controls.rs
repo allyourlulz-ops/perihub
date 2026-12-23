@@ -76,8 +76,9 @@ pub struct Pointer {
 /// Fork addition: the Fn key swap of an office keyboard, and the feature it is read from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub struct FnSwap {
-    /// The F1–F12 keys send F1–F12 without Fn (their media actions need Fn).
-    pub swapped: bool,
+    /// Bit 0 of the feature's state: set, the F1–F12 keys do their media (special) actions and Fn gives the standard
+    /// F keys; clear, the other way round (Solaar's `FnSwap`, `NewFnSwap` and `K375sFnSwap`).
+    pub media_first: bool,
     pub feature: u16,
 }
 
@@ -217,8 +218,10 @@ pub struct ControlsWanted {
     pub remaps: Vec<Remap>,
     /// Fork addition: the older high-resolution scrolling switch (0x2120).
     pub hires_scrolling: Option<bool>,
-    /// Fork addition: the Fn key swap.
-    pub fn_swapped: Option<bool>,
+    /// Fork addition: the Fn key swap, as the device's "media first" bit. Saved by 0.17.0-logi.1 and before as
+    /// `fn_swapped`, which held the same bit under a name that read the other way round.
+    #[serde(alias = "fn_swapped")]
+    pub fn_media_first: Option<bool>,
     /// The buttons PeriHub takes and what they do while it runs (see [`super::buttons`]).
     pub actions: Vec<ButtonRule>,
 }
@@ -259,7 +262,7 @@ pub enum ControlChange {
     },
     /// Fork addition: the Fn key swap.
     FnSwap {
-        swapped: bool,
+        media_first: bool,
     },
 }
 
@@ -274,7 +277,7 @@ impl ControlChange {
             }
             Self::Thumbwheel { inverted } => wanted.thumb_inverted = Some(inverted),
             Self::HiresScrolling { on } => wanted.hires_scrolling = Some(on),
-            Self::FnSwap { swapped } => wanted.fn_swapped = Some(swapped),
+            Self::FnSwap { media_first } => wanted.fn_media_first = Some(media_first),
             Self::Remap { control, to } => {
                 wanted.remaps.retain(|r| r.control != control);
                 if to != control {
@@ -425,13 +428,13 @@ impl MouseControls {
     }
 
     fn fn_swap_read(&mut self, dev: &mut HidppDevice, id: u16) -> Result<FnSwap> {
-        let swapped = if id == feature::K375S_FN_INVERSION {
+        let media_first = if id == feature::K375S_FN_INVERSION {
             let r = self.call(dev, id, 0, &[K375S_PREFIX], 2)?;
             r[1] & 0x01 != 0
         } else {
             self.call(dev, id, 0, &[], 1)?[0] & 0x01 != 0
         };
-        Ok(FnSwap { swapped, feature: id })
+        Ok(FnSwap { media_first, feature: id })
     }
 
     fn thumb(&mut self, dev: &mut HidppDevice) -> Result<Thumbwheel> {
@@ -549,14 +552,14 @@ pub fn set_hires_scrolling(dev: &mut HidppDevice, on: bool) -> Result<()> {
 }
 
 /// Fork addition: sets the Fn key swap (function 1 of the feature it was read from), then reads it back.
-pub fn set_fn_swap(dev: &mut HidppDevice, now: &FnSwap, swapped: bool) -> Result<()> {
-    let v = u8::from(swapped);
+pub fn set_fn_swap(dev: &mut HidppDevice, now: &FnSwap, media_first: bool) -> Result<()> {
+    let v = u8::from(media_first);
     if now.feature == feature::K375S_FN_INVERSION {
         dev.call(now.feature, 1, &[K375S_PREFIX, v])?;
-        verify((dev.call(now.feature, 0, &[K375S_PREFIX])?[1] & 0x01 != 0) == swapped, "Fn key swap")
+        verify((dev.call(now.feature, 0, &[K375S_PREFIX])?[1] & 0x01 != 0) == media_first, "Fn key swap")
     } else {
         dev.call(now.feature, 1, &[v])?;
-        verify((dev.call(now.feature, 0, &[])?[0] & 0x01 != 0) == swapped, "Fn key swap")
+        verify((dev.call(now.feature, 0, &[])?[0] & 0x01 != 0) == media_first, "Fn key swap")
     }
 }
 
@@ -668,7 +671,7 @@ pub fn own(now: &MouseControls) -> ControlsWanted {
             .map(|c| Remap { control: c.cid, to: c.mapped_to })
             .collect(),
         hires_scrolling: now.hires_scrolling,
-        fn_swapped: now.fn_swap.map(|f| f.swapped),
+        fn_media_first: now.fn_swap.map(|f| f.media_first),
         actions: Vec::new(),
     }
 }
@@ -713,8 +716,8 @@ pub fn apply(dev: &mut HidppDevice, now: &MouseControls, wanted: &ControlsWanted
     if let (Some(on), Some(_)) = (wanted.hires_scrolling, now.hires_scrolling) {
         check("high-resolution scrolling".into(), set_hires_scrolling(dev, on))?;
     }
-    if let (Some(swapped), Some(f)) = (wanted.fn_swapped, now.fn_swap) {
-        check("Fn key swap".into(), set_fn_swap(dev, &f, swapped))?;
+    if let (Some(media_first), Some(f)) = (wanted.fn_media_first, now.fn_swap) {
+        check("Fn key swap".into(), set_fn_swap(dev, &f, media_first))?;
     }
     Ok(failed)
 }
@@ -1118,27 +1121,30 @@ pub(crate) mod tests {
     fn fork_office_options_parse_and_are_kept() {
         let p = parse_pointer(&[0x03, 0x20, 0x05]);
         assert_eq!(p, Pointer { dpi: 800, acceleration: 1, override_os_ballistics: true });
-        let wanted = ControlChange::FnSwap { swapped: true }.into_wanted(ControlsWanted::default());
-        assert_eq!(wanted.fn_swapped, Some(true));
+        let wanted = ControlChange::FnSwap { media_first: true }.into_wanted(ControlsWanted::default());
+        assert_eq!(wanted.fn_media_first, Some(true));
         let wanted = ControlChange::HiresScrolling { on: false }.into_wanted(wanted);
         assert_eq!(wanted.hires_scrolling, Some(false));
         assert!(!wanted.is_empty());
         // The page sends them by these names.
-        let c: ControlChange = serde_json::from_str(r#"{"kind":"fn_swap","swapped":true}"#).unwrap();
-        assert_eq!(c, ControlChange::FnSwap { swapped: true });
+        let c: ControlChange = serde_json::from_str(r#"{"kind":"fn_swap","media_first":true}"#).unwrap();
+        assert_eq!(c, ControlChange::FnSwap { media_first: true });
         let c: ControlChange = serde_json::from_str(r#"{"kind":"hires_scrolling","on":true}"#).unwrap();
         assert_eq!(c, ControlChange::HiresScrolling { on: true });
         // Settings saved before the fork still load.
         let old: ControlsWanted = serde_json::from_str(r#"{"high_resolution":true}"#).unwrap();
-        assert_eq!((old.fn_swapped, old.hires_scrolling), (None, None));
+        assert_eq!((old.fn_media_first, old.hires_scrolling), (None, None));
+        // The fork's earlier name held the same bit, so the device keeps the state it was set to.
+        let old: ControlsWanted = serde_json::from_str(r#"{"fn_swapped":true}"#).unwrap();
+        assert_eq!(old.fn_media_first, Some(true));
         // own() carries what was read.
         let now = MouseControls {
             hires_scrolling: Some(true),
-            fn_swap: Some(FnSwap { swapped: false, feature: feature::K375S_FN_INVERSION }),
+            fn_swap: Some(FnSwap { media_first: false, feature: feature::K375S_FN_INVERSION }),
             ..Default::default()
         };
         let own = own(&now);
-        assert_eq!((own.hires_scrolling, own.fn_swapped), (Some(true), Some(false)));
+        assert_eq!((own.hires_scrolling, own.fn_media_first), (Some(true), Some(false)));
         assert!(any(&[feature::NEW_FN_INVERSION]) && any(&[feature::HIRES_SCROLLING]));
     }
 }

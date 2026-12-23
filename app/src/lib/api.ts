@@ -797,8 +797,8 @@ export interface MouseControls {
   hires_scrolling?: boolean | null;
   /** Fork: the pointer (0x2200), read only. Acceleration 0 none to 3 high. */
   pointer?: { dpi: number; acceleration: number; override_os_ballistics: boolean } | null;
-  /** Fork: the Fn key swap (0x40a0, 0x40a2 or 0x40a3): true when F1–F12 send F1–F12 without Fn. */
-  fn_swap?: { swapped: boolean; feature: number } | null;
+  /** Fork: the Fn key swap (0x40a0, 0x40a2 or 0x40a3): media_first when F1–F12 do their media actions without Fn. */
+  fn_swap?: { media_first: boolean; feature: number } | null;
   /** Every reply as it came, for test reports. */
   replies: string[];
   read_errors: string[];
@@ -813,7 +813,7 @@ export interface ControlsWanted {
   remaps: { control: number; to: number }[];
   /** Fork additions. */
   hires_scrolling?: boolean | null;
-  fn_swapped?: boolean | null;
+  fn_media_first?: boolean | null;
   actions?: ButtonRule[];
 }
 
@@ -843,7 +843,7 @@ export type ControlChange =
   | { kind: "thumbwheel"; inverted: boolean }
   | { kind: "remap"; control: number; to: number }
   | { kind: "hires_scrolling"; on: boolean }
-  | { kind: "fn_swap"; swapped: boolean };
+  | { kind: "fn_swap"; media_first: boolean };
 
 /** Fork: the Receivers page (pairing and unpairing). */
 export interface PairedSlot {

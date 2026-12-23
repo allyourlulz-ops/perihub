@@ -48,7 +48,7 @@ PeriHub sets the lighting, DPI, polling rate, buttons, key remapping and macros 
 
 ## This fork
 
-This is a fork of [hex-dump/perihub](https://github.com/hex-dump/perihub) (build `0.17.0-logi.1`). It adds pairing and unpairing on Logitech Unifying, Nano and Bolt receivers (a Receivers page, ported from [OpenLogi](https://github.com/AprilNEA/OpenLogi), MIT), high-resolution scrolling and Fn key swap for Logitech office devices, the M220 and M325 (experimental; the M325 through a Nano receiver too, with its battery), the Redragon K708 Pro (experimental lighting: built-in effects and per-key colours), per-key colours for the SteelSeries Apex 7 TKL (experimental) and device IDs found by comparing with OpenMouse. Its builds are unsigned; report problems with this fork here, not upstream. See the CHANGELOG's Unreleased section.
+This is a fork of [hex-dump/perihub](https://github.com/hex-dump/perihub) (build `0.17.0-logi.2`). It adds pairing and unpairing on Logitech Unifying, Nano and Bolt receivers (a Receivers page, ported from [OpenLogi](https://github.com/AprilNEA/OpenLogi), MIT), high-resolution scrolling and Fn key swap for Logitech office devices, the M220 and M325 (experimental; the M325 through a Nano receiver too, with its battery), the Redragon K708 Pro (experimental lighting: built-in effects and per-key colours), per-key colours for the SteelSeries Apex 7 TKL (experimental) and device IDs found by comparing with OpenMouse. Its builds are unsigned; report problems with this fork here, not upstream. See the CHANGELOG's Unreleased section.
 
 ## Tested on real hardware
 

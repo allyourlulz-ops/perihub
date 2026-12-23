@@ -1121,7 +1121,7 @@ impl LogitechTask {
             thumb_inverted: wanted.thumb_inverted.and(own.thumb_inverted),
             remaps: own.remaps.into_iter().filter(|r| wanted.remap_of(r.control).is_some()).collect(),
             hires_scrolling: wanted.hires_scrolling.and(own.hires_scrolling),
-            fn_swapped: wanted.fn_swapped.and(own.fn_swapped),
+            fn_media_first: wanted.fn_media_first.and(own.fn_media_first),
             actions: Vec::new(),
         };
         match controls::apply(&mut self.dev, &now, &self.wanted_controls) {
@@ -1191,7 +1191,8 @@ impl LogitechTask {
                     Some(own.hires_scrolling.ok_or(Error::FeatureMissing(feature::HIRES_SCROLLING))?)
             }
             ControlChange::FnSwap { .. } => {
-                self.restore.fn_swapped = Some(own.fn_swapped.ok_or(Error::FeatureMissing(feature::FN_INVERSION))?)
+                self.restore.fn_media_first =
+                    Some(own.fn_media_first.ok_or(Error::FeatureMissing(feature::FN_INVERSION))?)
             }
         }
         let result = match change {
@@ -1212,9 +1213,9 @@ impl LogitechTask {
                 now.hires_scrolling.ok_or(Error::FeatureMissing(crate::hidpp::feature::HIRES_SCROLLING))?;
                 controls::set_hires_scrolling(&mut self.dev, on)
             }
-            ControlChange::FnSwap { swapped } => {
+            ControlChange::FnSwap { media_first } => {
                 let f = now.fn_swap.ok_or(Error::FeatureMissing(crate::hidpp::feature::FN_INVERSION))?;
-                controls::set_fn_swap(&mut self.dev, &f, swapped)
+                controls::set_fn_swap(&mut self.dev, &f, media_first)
             }
         };
         if let Err(e) = result {

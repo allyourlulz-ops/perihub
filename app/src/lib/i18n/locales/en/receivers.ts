@@ -53,7 +53,7 @@ export default {
   "receivers.controls.hiresNow": "High-resolution scrolling is {state}.",
   "receivers.controls.hiresSet": "Scrolling set.",
   "receivers.controls.fnTitle": "F keys",
-  "receivers.controls.fnSwapped": "F1–F12 act as standard F keys; hold Fn for their media actions.",
+  "receivers.controls.fnStandard": "F1–F12 act as standard F keys; hold Fn for their media actions.",
   "receivers.controls.fnMedia": "F1–F12 do their media actions; hold Fn for the standard F keys.",
   "receivers.controls.fnLabel": "Use F1–F12 as standard function keys",
   "receivers.controls.fnApply": "Set the F keys",

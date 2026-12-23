@@ -78,5 +78,8 @@ put back.
 | `40a0`, `40a2` Fn swap | function 0: bit 0 of byte 0 | function 1 `[on]`, read back |
 | `40a3` Fn swap (K375s and newer) | function 0 `[ff]`: bit 0 of byte 1 | function 1 `[ff on]`, read back |
 
+For the Fn swap, bit 0 set means F1–F12 do their media (special) actions and Fn gives the standard F keys; clear, the
+other way round (as Solaar's `FnSwap` settings have it). Builds up to 0.17.0-logi.1 read it the other way round.
+
 Like the other wheel and button settings, they stay in the device's RAM: PeriHub sets them again every time the
 device connects, and **Back to the device's own wheels and buttons** puts back what it read when it connected.

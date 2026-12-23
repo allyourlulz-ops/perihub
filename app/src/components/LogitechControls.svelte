@@ -38,7 +38,7 @@
         saved.wheel_inverted !== null ||
         saved.thumb_inverted !== null ||
         (saved.hires_scrolling ?? null) !== null ||
-        (saved.fn_swapped ?? null) !== null ||
+        (saved.fn_media_first ?? null) !== null ||
         saved.remaps.length > 0 || !!saved.actions?.length),
   );
   /** The "No warranty" box is asked once per model, apart from the DPI's. */
@@ -53,7 +53,8 @@
   let thumbInverted = $state<boolean | null>(null);
   // Fork additions: the older high-resolution scrolling switch and the Fn key swap.
   let legacyHires = $state<boolean | null>(null);
-  let fnSwapped = $state<boolean | null>(null);
+  /** F1–F12 give the standard F keys without Fn: the opposite of the device's "media first" bit. */
+  let standardF = $state<boolean | null>(null);
 
   $effect(() => {
     const s = controls.smartshift;
@@ -69,7 +70,7 @@
     }
     if (controls.thumbwheel && thumbInverted === null) thumbInverted = controls.thumbwheel.inverted;
     if (controls.hires_scrolling != null && legacyHires === null) legacyHires = controls.hires_scrolling;
-    if (controls.fn_swap && fnSwapped === null) fnSwapped = controls.fn_swap.swapped;
+    if (controls.fn_swap && standardF === null) standardF = !controls.fn_swap.media_first;
   });
 
   let busy = $state<string | null>(null);
@@ -92,7 +93,7 @@
     }
     await changed();
     // Shown again from what the device reports now.
-    freeSpin = highRes = thumbInverted = legacyHires = fnSwapped = null;
+    freeSpin = highRes = thumbInverted = legacyHires = standardF = null;
   }
 
   function guarded(task: () => void) {
@@ -139,8 +140,8 @@
   }
 
   function setFnSwap() {
-    if (fnSwapped === null) return;
-    send({ kind: "fn_swap", swapped: fnSwapped }, t("receivers.controls.fnSet"));
+    if (standardF === null) return;
+    send({ kind: "fn_swap", media_first: !standardF }, t("receivers.controls.fnSet"));
   }
 
   function remap(control: MouseControl, to: number) {
@@ -267,11 +268,11 @@
   {#if controls.fn_swap}
     <h3>{t("receivers.controls.fnTitle")}</h3>
     <p class="small muted">
-      {t(controls.fn_swap.swapped ? "receivers.controls.fnSwapped" : "receivers.controls.fnMedia")}
+      {t(controls.fn_swap.media_first ? "receivers.controls.fnMedia" : "receivers.controls.fnStandard")}
     </p>
     {#if changeable}
       <div class="row field">
-        <label class="row inline"><input type="checkbox" bind:checked={fnSwapped} disabled={!!busy} /> {t("receivers.controls.fnLabel")}</label>
+        <label class="row inline"><input type="checkbox" bind:checked={standardF} disabled={!!busy} /> {t("receivers.controls.fnLabel")}</label>
         <button class="primary" disabled={!!busy || readOnly.on} onclick={setFnSwap}>{t("receivers.controls.fnApply")}</button>
       </div>
     {/if}
