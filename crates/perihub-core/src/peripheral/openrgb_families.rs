@@ -167,6 +167,42 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
         }
         known_names.insert((m.brand.to_lowercase(), m.name.to_lowercase()));
     }
+    // The other tables of the catalogue that are not in `peripheral::models()` (Corsair, Logitech HID++,
+    // receivers, the G300 and the Apex keyboards) already list these models: skip them too so a page is never
+    // shared by two entries.
+    for m in crate::corsair::models::MODELS {
+        known_ids.insert((0x1B1C, m.product_id));
+        known_names.insert(("corsair".into(), m.name.to_lowercase()));
+    }
+    for &(id, name) in crate::corsair::models::RECEIVERS {
+        known_ids.insert((0x1B1C, id));
+        known_names.insert(("corsair".into(), name.to_lowercase()));
+    }
+    for m in crate::hidpp::models::MODELS {
+        known_ids.insert((0x046D, m.product_id));
+        if let Some(id) = m.wireless_id {
+            known_ids.insert((0x046D, id));
+        }
+        if let Some(id) = m.bluetooth_id {
+            known_ids.insert((0x046D, id));
+        }
+        known_names.insert(("logitech".into(), m.name.to_lowercase()));
+    }
+    for m in crate::hidpp::direct::DIRECT {
+        known_ids.insert((0x046D, m.product_id));
+        known_names.insert(("logitech".into(), m.name.to_lowercase()));
+    }
+    for &id in crate::hidpp::receiver::RECEIVERS {
+        known_ids.insert((0x046D, id));
+    }
+    known_ids.insert((0x046D, crate::g300::PRODUCT_ID));
+    for (id, name) in [
+        (crate::manager::APEX_3_TKL, "Apex 3 TKL"),
+        (crate::manager::APEX_3, "Apex 3"),
+    ] {
+        known_ids.insert((0x1038, id));
+        known_names.insert(("steelseries".into(), name.to_lowercase()));
+    }
     let mut generated: HashSet<(String, String)> = HashSet::new();
     let mut generated_ids: HashSet<(u16, u16)> = HashSet::new();
     let mut out: Vec<&'static Model> = Vec::new();
