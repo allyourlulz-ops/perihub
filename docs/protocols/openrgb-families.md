@@ -13,8 +13,8 @@ family is a read-only page whose family entry states why. An OpenRGB controller 
 sends lighting without a command that reads the current colours, effect or brightness back cannot be verified
 after a change, so PeriHub does not write it blind. Safe changes in PeriHub go through the standard backup,
 read-back and 15-second undo. Every keyboard is kept off its typing interface: on Linux the peripheral
-thread reads the node's report descriptor and refuses a node that carries typed keys, and the generated udev
-rule names the vendor collection interface OpenRGB uses, and leaves keyboards whose configuration shares interface
+thread reads the node's report descriptor and refuses a node that carries typed keys; the generated udev
+rule names the vendor collection interface OpenRGB uses and leaves keyboards whose configuration shares interface
 0 closed on Linux. Mice are opened on interface 0, which carries only movements and clicks, except the Roccat
 mice whose vendor collection is on interface 1, 2 or 3 as stated below. No pairing command is
 sent.
@@ -61,8 +61,8 @@ and the mode and brightness are shared by every LED of the mouse.
   byte 31, brightness byte 32. Burst colour entries are at bytes `38 + 10i` (RGB); Kone Pro uses five-byte
   entries at `0x24 + 5i` (`14 ff R G B`, with `14 ff` also at `2e`/`2f`). The block is written back with report
   `06` (Burst sets bytes 1, 3, 4, 5 to `3f 06 06 1f` and `ff` at byte 34; Kone Pro sets `45 06 06 1f`) and the
-  16-bit sum of all bytes but the last two little-endian at the end. After writing, the driver sends the
-  6-byte `0e 06 01 00 00 ff` control report and waits 10 ms as OpenRGB does. Modes: `00` direct, `01` static,
+  16-bit sum of all bytes but the last two little-endian at the end. After writing, the driver sleeps 10 ms as
+  OpenRGB does and then sends the 6-byte `0e 06 01 00 00 ff` control report. Modes: `00` direct, `01` static,
   `02` blinking, `03` breathing, `04` heartbeat, `0a` rainbow. PeriHub changes the stored modes and reads them
   back from report `06`; a mouse that reports direct mode (whose live colours are not stored in the block) or an
   unknown mode is shown read-only with the reason. Direct colour packets (`0d 0b`, 11 bytes) are left alone.
