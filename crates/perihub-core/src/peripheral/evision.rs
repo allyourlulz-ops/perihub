@@ -1,4 +1,4 @@
-//! EVision keyboards (320f and 0c45 ids), reached through their vendor collection (usage page `ff1c`).
+//! EVision keyboards (320f and 0c45 ids, and the Endorfy Omnis 3299:0012), reached through their vendor collection (usage page `ff1c`).
 //! The protocol is in `docs/protocols/evision.md`, from facts found in OpenRGB (GPL-2.0) and OpenEVision
 //! (GPL-2.0), which tried it on a `320f:505b`. No code was copied. A Redragon K580 (`320f:5000`, issue #117)
 //! has answered the reads with PeriHub 0.9.7 as documented. A `320f:505b` with other firmware (issues #220 and #341: a
@@ -169,6 +169,11 @@ pub const MODELS: &[Model] = &[
     keyboard(0x320F, &[0x5078], "RGB keyboard 320f 5078", READ),
     keyboard(0x320F, &[0x5084], "RGB keyboard 320f 5084", READ),
     keyboard(0x320F, &[0x5041], "RGB keyboard 320f 5041", PROFILED),
+    // More ids of OpenRGB's newer controller (the X-Bows / Wobkey Rainy 75 5055, the KeebMonkey WK870 50f6 added on
+    // 2026-12-06, and the Endorfy Omnis, another maker's vendor id): read like 5041, nothing is written.
+    keyboard(0x320F, &[0x5055], "RGB keyboard 320f 5055", PROFILED),
+    keyboard(0x320F, &[0x50F6], "RGB keyboard 320f 50f6", PROFILED),
+    keyboard(0x3299, &[0x0012], "RGB keyboard 3299 0012", PROFILED),
     // Fork addition: the Redragon K708 Pro (Flekact Pro, K708-RGB-PRO and its colour variants), with its cable (511b) and
     // through its 2.4 GHz dongle (511c), on interface 1, usage page ff1c, from the MIT SignalRGB plugin of
     // Hamza-ELAKLY/Redragon-K708-signalrgb-plugin (ids, collection, the dynamic colour command 12 and the LED of each
@@ -183,6 +188,7 @@ pub const MODELS: &[Model] = &[
     keyboard(0x0C45, &[0x652F], "RGB keyboard 0c45 652f", READ),
     keyboard(0x0C45, &[0x7672], "RGB keyboard 0c45 7672", READ),
     keyboard(0x0C45, &[0x7698], "RGB keyboard 0c45 7698", READ),
+    keyboard(0x0C45, &[0x8513], "RGB keyboard 0c45 8513", READ),
     keyboard(0x0C45, &[0x8520], "RGB keyboard 0c45 8520", READ),
 ];
 

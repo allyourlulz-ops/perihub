@@ -113,8 +113,10 @@ pub const DIRECT: &[DirectModel] = &[
     },
     // The G515 LS TKL on its USB cable: the id (0xC355) comes from OpenRGB's list of Logitech devices (a #define only,
     // GPL-2.0, facts only); no report or capture of one on a cable has reached PeriHub. Its LIGHTSPEED id is 0x40b4 (issue
-    // #253). Interface 1 with typing is the G815's and the PRO K/DA's layout: **unconfirmed**, so the keyboard is only
-    // read, and its test report says what its interfaces hold.
+    // #253). Interface 1 with typing is the G815's and the PRO K/DA's layout: **unconfirmed**, so it stays closed on Linux,
+    // and its test report says what its interfaces hold. Behind its receiver the same keyboard already gets its lights
+    // driven by its features (issue #253, the G915 X LS's set); on its cable it gets the same, experimental, as the
+    // G815 does (issue #451). A collection that does not answer leaves it unread, nothing is sent.
     DirectModel {
         product_id: 0xC355,
         name: "G515 LS TKL",
@@ -123,7 +125,7 @@ pub const DIRECT: &[DirectModel] = &[
         connection: "USB cable",
         typing: true,
         bluetooth: false,
-        drive: false,
+        drive: true,
     },
     // Issue #377 (Linux): interface 0 keyboard; interface 1 mouse, system and consumer collections; interface 2
     // only HID++ (ff00/0001 id 10, ff00/0002 id 11), so no typing shares it.
@@ -145,6 +147,106 @@ pub const DIRECT: &[DirectModel] = &[
         name: "G910",
         kind: DirectKind::Keyboard,
         interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    // Older G keyboards on their USB cable, from OpenRGB's list of Logitech ids (GPL-2.0, facts only: at release 0.9 its
+    // G810 and G910 controllers open them on interface 1, usage page ff43, as on the G910 of issue #374) and g810-led's
+    // (GPL-3.0, facts only), which drives the same lighting commands on every one of them. Solaar gives the G512 RGB
+    // c33c on interface 1 too; g810-led calls that id the G513. No report or capture of any has reached PeriHub: they are
+    // only read, and kept closed on Linux (`typing`) until a descriptor shows what interface 1 carries.
+    DirectModel {
+        product_id: 0xC342,
+        name: "G512",
+        kind: DirectKind::Keyboard,
+        interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    DirectModel {
+        product_id: 0xC33C,
+        name: "G512 RGB",
+        kind: DirectKind::Keyboard,
+        interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    DirectModel {
+        product_id: 0xC333,
+        name: "G610 Orion",
+        kind: DirectKind::Keyboard,
+        interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    DirectModel {
+        product_id: 0xC338,
+        name: "G610 Orion",
+        kind: DirectKind::Keyboard,
+        interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    DirectModel {
+        product_id: 0xC331,
+        name: "G810 Orion Spectrum",
+        kind: DirectKind::Keyboard,
+        interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    DirectModel {
+        product_id: 0xC337,
+        name: "G810 Orion Spectrum",
+        kind: DirectKind::Keyboard,
+        interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    // The first G910 (the G910 Orion Spark): its second id, after c335 above (g810-led and usb.ids list both).
+    DirectModel {
+        product_id: 0xC32B,
+        name: "G910 Orion Spark",
+        kind: DirectKind::Keyboard,
+        interface: 1,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    // The G915 and G915 TKL on their USB cable: OpenRGB opens them on interface 2, usage page ff00, usage 0002, the
+    // layout of the G915 X above (issue #377); usb.ids names c33e the G915 and Solaar gives c343 to the G915 TKL. Behind
+    // their LIGHTSPEED receiver PeriHub already knows them by their features. Whether interface 2 also carries typing is
+    // **unconfirmed**, so they are only read and kept closed on Linux until a descriptor shows it.
+    DirectModel {
+        product_id: 0xC33E,
+        name: "G915",
+        kind: DirectKind::Keyboard,
+        interface: 2,
+        connection: "USB cable",
+        typing: true,
+        bluetooth: false,
+        drive: false,
+    },
+    DirectModel {
+        product_id: 0xC343,
+        name: "G915 TKL",
+        kind: DirectKind::Keyboard,
+        interface: 2,
         connection: "USB cable",
         typing: true,
         bluetooth: false,
@@ -463,7 +565,7 @@ mod tests {
         assert_eq!((g815.interface, g815.typing, g815.bluetooth), (1, true, false));
         // Issue #253: the G515 LS TKL on its cable (the id is OpenRGB's): read only, on the G815's layout.
         let g515 = find(0xC355).unwrap();
-        assert_eq!((g515.interface, g515.typing, g515.drive), (1, true, false));
+        assert_eq!((g515.interface, g515.typing, g515.drive), (1, true, true));
         // Issue #377: Linux descriptor confirms G915 X interface 2 carries only HID++ (ff00), no typing.
         let g915x = find(0xC359).unwrap();
         assert_eq!((g915x.interface, g915x.typing, g915x.drive), (2, false, false));
@@ -519,9 +621,9 @@ mod tests {
     }
 
     #[test]
-    fn only_the_g815_is_driven_every_other_direct_device_is_only_read() {
+    fn only_the_g815_and_the_g515_ls_tkl_are_driven_every_other_direct_device_is_only_read() {
         let driven: Vec<&str> = DIRECT.iter().filter(|m| m.drive).map(|m| m.name).collect();
-        assert_eq!(driven, ["G815"]);
+        assert_eq!(driven, ["G815", "G515 LS TKL"]);
     }
 
     #[test]
