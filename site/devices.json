@@ -6501,6 +6501,1582 @@
       }
     },
     {
+      "family": "openmouse",
+      "brand": "Zaunkoenig",
+      "name": "M3K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/zaunkoenig-m3k.html",
+      "usb_ids": [
+        "0483:a462"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Zaunkoenig",
+      "name": "M2K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/zaunkoenig-m2k.html",
+      "usb_ids": [
+        "0483:a3cf"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Ultralight X (wireless)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-ultralight-x-wireless.html",
+      "usb_ids": [
+        "361d:0100"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Ultralight X (wired)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-ultralight-x-wired.html",
+      "usb_ids": [
+        "361d:0102"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Starlight X (wireless)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-starlight-x-wireless.html",
+      "usb_ids": [
+        "361d:0300",
+        "361d:0301"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Starlight X (wired)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-starlight-x-wired.html",
+      "usb_ids": [
+        "361d:0310",
+        "361d:0311"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "OP1we",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-op1we.html",
+      "usb_ids": [
+        "3367:1962",
+        "3367:1972"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "OP1we receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-op1we-receiver.html",
+      "usb_ids": [
+        "3367:1961",
+        "3367:1970"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "XM2we receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-xm2we-receiver.html",
+      "usb_ids": [
+        "3367:1960",
+        "3367:1968",
+        "3367:1982"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "OP1 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-op1-8k.html",
+      "usb_ids": [
+        "3367:1964",
+        "3367:1966",
+        "3367:1976",
+        "3367:1978",
+        "3367:1980"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Teevolution",
+      "name": "Terra Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/teevolution-terra-pro.html",
+      "usb_ids": [
+        "3554:f520",
+        "3554:f522"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Teevolution",
+      "name": "Terra Pro receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/teevolution-terra-pro-receiver.html",
+      "usb_ids": [
+        "3554:f523"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Teevolution",
+      "name": "Terra Pro 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/teevolution-terra-pro-8k.html",
+      "usb_ids": [
+        "3554:f5bb"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VGN",
+      "name": "Dragonfly F2 Master+ receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vgn-dragonfly-f2-master-plus-receiver.html",
+      "usb_ids": [
+        "3554:fb56"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VGN",
+      "name": "Dragonfly F2 Master+",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vgn-dragonfly-f2-master-plus.html",
+      "usb_ids": [
+        "3554:fb57"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8S",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8s.html",
+      "usb_ids": [
+        "3554:f515"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8S (Turbo 8K receiver)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8s-turbo-8k-receiver.html",
+      "usb_ids": [
+        "3554:f517"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8.html",
+      "usb_ids": [
+        "3554:f5f6"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8 (8K receiver)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8-8k-receiver.html",
+      "usb_ids": [
+        "3554:f5f7"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Pulsar",
+      "name": "4K Wireless Receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/pulsar-4k-wireless-receiver.html",
+      "usb_ids": [
+        "3554:f509"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast X V2",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-x-v2.html",
+      "usb_ids": [
+        "36a7:a856",
+        "36a7:a857"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast G",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-g.html",
+      "usb_ids": [
+        "36a7:a860",
+        "36a7:a861"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Huan",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-huan.html",
+      "usb_ids": [
+        "36a7:a863",
+        "36a7:a864"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Miao",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-miao.html",
+      "usb_ids": [
+        "36a7:a866",
+        "36a7:a867"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Mini Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-mini-pro.html",
+      "usb_ids": [
+        "36a7:a868",
+        "36a7:a869"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast X Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-x-pro.html",
+      "usb_ids": [
+        "36a7:a870",
+        "36a7:a871"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Strider",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-strider.html",
+      "usb_ids": [
+        "36a7:a872",
+        "36a7:a873"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Ying",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-ying.html",
+      "usb_ids": [
+        "36a7:a874",
+        "36a7:a875"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Sword X",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-sword-x.html",
+      "usb_ids": [
+        "36a7:a878",
+        "36a7:a879"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Max",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-max.html",
+      "usb_ids": [
+        "36a7:a880",
+        "36a7:a881"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "1K receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-1k-receiver.html",
+      "usb_ids": [
+        "36a7:a882"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast X",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-x.html",
+      "usb_ids": [
+        "36a7:a883",
+        "36a7:a884"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Mini",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-mini.html",
+      "usb_ids": [
+        "36a7:a885",
+        "36a7:a886"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Maya X V2",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-maya-x-v2.html",
+      "usb_ids": [
+        "373e:0016"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Maya X",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-maya-x.html",
+      "usb_ids": [
+        "373e:001c",
+        "373e:001d",
+        "373e:001e"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "CRDRAKO",
+      "name": "KO-ONE",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/crdrako-ko-one.html",
+      "usb_ids": [
+        "373e:006a",
+        "373e:006b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "LunaFury",
+      "name": "LUNA33",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lunafury-luna33.html",
+      "usb_ids": [
+        "373e:0032",
+        "373e:0033"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "LunaFury",
+      "name": "TYPE33",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lunafury-type33.html",
+      "usb_ids": [
+        "373e:0054",
+        "373e:0084"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "R5 Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-r5-ultra.html",
+      "usb_ids": [
+        "373e:0046",
+        "373e:0047"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "R6",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-r6.html",
+      "usb_ids": [
+        "373e:0021",
+        "373e:0022"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "R8",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-r8.html",
+      "usb_ids": [
+        "373e:003a",
+        "373e:003b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Vancer",
+      "name": "Akitsu Medium 3950",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vancer-akitsu-medium-3950.html",
+      "usb_ids": [
+        "373e:0066",
+        "373e:0067"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Vancer",
+      "name": "Akitsu 3395",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vancer-akitsu-3395.html",
+      "usb_ids": [
+        "373e:0009",
+        "373e:000a"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "RAWM",
+      "name": "Leviathan V4 GT",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/rawm-leviathan-v4-gt.html",
+      "usb_ids": [
+        "373e:0098",
+        "373e:0099"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Inca 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-inca-8k.html",
+      "usb_ids": [
+        "37b0:0009",
+        "37b0:000f",
+        "37b0:0010"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Paro Aurora",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-paro-aurora.html",
+      "usb_ids": [
+        "37b0:0007",
+        "37b0:000d",
+        "37b0:000e"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Tachi",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-tachi.html",
+      "usb_ids": [
+        "37b0:0005",
+        "37b0:000b",
+        "37b0:000c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Maya",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-maya.html",
+      "usb_ids": [
+        "37b0:0011",
+        "37b0:0013",
+        "37b0:0015"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Thorn",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-thorn.html",
+      "usb_ids": [
+        "37b0:0017",
+        "37b0:0019",
+        "37b0:001b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Atlantis OG Champion",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-atlantis-og-champion.html",
+      "usb_ids": [
+        "37b0:0025",
+        "37b0:0027"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Atlantis Mini",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-atlantis-mini.html",
+      "usb_ids": [
+        "37b0:0028",
+        "37b0:002a",
+        "37b0:002b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "moddoMOUSE",
+      "name": "moddoMOUSE",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/moddomouse-moddomouse.html",
+      "usb_ids": [],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "X11",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-x11.html",
+      "usb_ids": [
+        "1d57:fa55",
+        "1d57:fa60",
+        "1d57:fa61"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Delux",
+      "name": "M600 Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/delux-m600-pro.html",
+      "usb_ids": [
+        "1d57:fa71"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Delux",
+      "name": "M800 Pro",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/delux-m800-pro.html",
+      "usb_ids": [
+        "248a:5b2e",
+        "248a:5b2f"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V2",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v2.html",
+      "usb_ids": [
+        "1915:ae11",
+        "1915:ae12",
+        "1915:ae13",
+        "1915:ae14",
+        "1915:ae15",
+        "1915:ae16"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V2 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v2-receiver.html",
+      "usb_ids": [
+        "1915:ae1c",
+        "1915:ae8c",
+        "1915:ae8a"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V3",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v3.html",
+      "usb_ids": [
+        "093a:e010"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V3 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v3-receiver.html",
+      "usb_ids": [
+        "093a:eb02"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "TEN / TEN AIR",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-ten-ten-air.html",
+      "usb_ids": [
+        "093a:e020",
+        "093a:ea01"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "TEN / TEN AIR receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-ten-ten-air-receiver.html",
+      "usb_ids": [
+        "093a:eb01"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Ghost / Pathfinder V2",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-ghost-pathfinder-v2.html",
+      "usb_ids": [
+        "1915:080c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Ghost / Pathfinder V2 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-ghost-pathfinder-v2-receiver.html",
+      "usb_ids": [
+        "1915:080b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Pathfinder V1",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-pathfinder-v1.html",
+      "usb_ids": [
+        "1915:0747"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Pathfinder V1 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-pathfinder-v1-receiver.html",
+      "usb_ids": [
+        "1915:0746"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 PRO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-pro.html",
+      "usb_ids": [
+        "373b:1014"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 PRO MAX",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-pro-max.html",
+      "usb_ids": [
+        "373b:1015"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "X1 PRO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-x1-pro.html",
+      "usb_ids": [
+        "373b:1016"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "X1 PRO MAX",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-x1-pro-max.html",
+      "usb_ids": [
+        "373b:1017"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-ultra.html",
+      "usb_ids": [
+        "373b:102e",
+        "373b:103c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 Ultimate 2.0",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-ultimate-2-0.html",
+      "usb_ids": [
+        "373b:11e4",
+        "373b:129c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "ZERO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-zero.html",
+      "usb_ids": [
+        "373b:1154",
+        "373b:124e"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "PHANTOM ULTIMATE",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-phantom-ultimate.html",
+      "usb_ids": [
+        "373b:1296",
+        "373b:12ce",
+        "373b:12f5"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "A9 Pro Max",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-a9-pro-max.html",
+      "usb_ids": [
+        "373b:1117"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "A9 Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-a9-ultra.html",
+      "usb_ids": [
+        "373b:1119"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VXE",
+      "name": "R1",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vxe-r1.html",
+      "usb_ids": [
+        "373b:1271"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VXE",
+      "name": "R1 PRO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vxe-r1-pro.html",
+      "usb_ids": [
+        "373b:1272"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VXE",
+      "name": "R1 PRO MAX",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vxe-r1-pro-max.html",
+      "usb_ids": [
+        "373b:1273"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "Duckbill Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-duckbill-ultra.html",
+      "usb_ids": [
+        "373b:11a6"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "GearHub mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/attack-shark-gearhub-mouse.html",
+      "usb_ids": [],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m3.html",
+      "usb_ids": [
+        "3434:d033"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M1",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m1.html",
+      "usb_ids": [
+        "3434:d035",
+        "3434:d059"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3 Mini",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m3-mini.html",
+      "usb_ids": [
+        "3434:d036",
+        "3434:d04f"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m2.html",
+      "usb_ids": [
+        "3434:d03b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2 Mini",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m2-mini.html",
+      "usb_ids": [
+        "3434:d03d",
+        "3434:d04d"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M6",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m6.html",
+      "usb_ids": [
+        "3434:d03f",
+        "3434:d060",
+        "3434:d064",
+        "3434:d067"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M4",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m4.html",
+      "usb_ids": [
+        "3434:d043"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M7",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m7.html",
+      "usb_ids": [
+        "3434:d044",
+        "3434:d056"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M5 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m5-8k.html",
+      "usb_ids": [
+        "3434:d048"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M6 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m6-8k.html",
+      "usb_ids": [
+        "3434:d049"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m3-8k.html",
+      "usb_ids": [
+        "3434:d050",
+        "3434:d076"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3 Mini 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m3-mini-8k.html",
+      "usb_ids": [
+        "3434:d051"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m2-8k.html",
+      "usb_ids": [
+        "3434:d052"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M4 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m4-8k.html",
+      "usb_ids": [
+        "3434:d053"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M1 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m1-8k.html",
+      "usb_ids": [
+        "3434:d054"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2 Mini 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-m2-mini-8k.html",
+      "usb_ids": [
+        "3434:d055"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "4K mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-4k-mouse.html",
+      "usb_ids": [
+        "3434:d040",
+        "3434:d046",
+        "3434:d03c",
+        "3434:d037",
+        "3434:d041",
+        "3434:d045"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "8K Nordic mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-8k-nordic-mouse.html",
+      "usb_ids": [
+        "3434:d077",
+        "3434:2801",
+        "3434:d05b",
+        "3434:d078"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "Nape Pro",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/keychron-nape-pro.html",
+      "usb_ids": [
+        "3434:0440",
+        "3434:d026",
+        "3434:d029"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Fantech",
+      "name": "WG14P Yari Pro Wireless 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/fantech-wg14p-yari-pro-wireless-8k.html",
+      "usb_ids": [
+        "3151:503d"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Wooting",
+      "name": "Analog keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/wooting-analog-keyboard.html",
+      "usb_ids": [
+        "31e3:1100",
+        "31e3:1200",
+        "31e3:1210",
+        "31e3:1220",
+        "31e3:1230",
+        "31e3:1300",
+        "31e3:1310",
+        "31e3:1320",
+        "31e3:1322",
+        "31e3:1340",
+        "31e3:1400",
+        "31e3:1410",
+        "31e3:1500",
+        "31e3:1510"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Microsoft",
+      "name": "Classic mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/microsoft-classic-mouse.html",
+      "usb_ids": [
+        "045e:0823"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Microsoft",
+      "name": "Pro mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/microsoft-pro-mouse.html",
+      "usb_ids": [
+        "045e:082a"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WALLHACK",
+      "name": "M-001",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wallhack-m-001.html",
+      "usb_ids": [
+        "3879:1110"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WALLHACK",
+      "name": "K-001",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/wallhack-k-001.html",
+      "usb_ids": [
+        "3879:0806"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WALLHACK",
+      "name": "K-001",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/wallhack-k-001.html",
+      "usb_ids": [
+        "1caa:0806"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
       "family": "evga",
       "brand": "EVGA",
       "name": "X12",

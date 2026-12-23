@@ -2,10 +2,10 @@
   "schema_version": 1,
   "about": "Unified PeriHub device catalog search index, generated from the driver tables (cargo xtask index).",
   "counts": {
-    "models": 786,
-    "records": 822,
-    "usb_ids": 1042,
-    "brands": 55
+    "models": 891,
+    "records": 928,
+    "usb_ids": 1240,
+    "brands": 76
   },
   "models": [
     {
@@ -3244,6 +3244,464 @@
       ]
     },
     {
+      "id": "atk-a9-pro-max",
+      "brand": "ATK",
+      "name": "A9 Pro Max",
+      "full_name": "ATK A9 Pro Max",
+      "aliases": [
+        "A9ProMax"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-a9-pro-max.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1117"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1117"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-a9-ultra",
+      "brand": "ATK",
+      "name": "A9 Ultra",
+      "full_name": "ATK A9 Ultra",
+      "aliases": [
+        "A9Ultra"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-a9-ultra.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1119"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1119"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-duckbill-ultra",
+      "brand": "ATK",
+      "name": "Duckbill Ultra",
+      "full_name": "ATK Duckbill Ultra",
+      "aliases": [
+        "DuckbillUltra"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-duckbill-ultra.html",
+      "level": "experimental",
+      "ids": [
+        "373b:11a6"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:11a6"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-f1-pro",
+      "brand": "ATK",
+      "name": "F1 PRO",
+      "full_name": "ATK F1 PRO",
+      "aliases": [
+        "F1PRO"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-f1-pro.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1014"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1014"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-f1-pro-max",
+      "brand": "ATK",
+      "name": "F1 PRO MAX",
+      "full_name": "ATK F1 PRO MAX",
+      "aliases": [
+        "F1PROMAX"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-f1-pro-max.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1015"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1015"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-f1-ultimate-2-0",
+      "brand": "ATK",
+      "name": "F1 Ultimate 2.0",
+      "full_name": "ATK F1 Ultimate 2.0",
+      "aliases": [
+        "F1Ultimate20"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-f1-ultimate-2-0.html",
+      "level": "experimental",
+      "ids": [
+        "373b:11e4",
+        "373b:129c"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:11e4",
+            "373b:129c"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-f1-ultra",
+      "brand": "ATK",
+      "name": "F1 Ultra",
+      "full_name": "ATK F1 Ultra",
+      "aliases": [
+        "F1Ultra"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-f1-ultra.html",
+      "level": "experimental",
+      "ids": [
+        "373b:102e",
+        "373b:103c"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:102e",
+            "373b:103c"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-phantom-ultimate",
+      "brand": "ATK",
+      "name": "PHANTOM ULTIMATE",
+      "full_name": "ATK PHANTOM ULTIMATE",
+      "aliases": [
+        "PHANTOMULTIMATE"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-phantom-ultimate.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1296",
+        "373b:12ce",
+        "373b:12f5"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1296",
+            "373b:12ce",
+            "373b:12f5"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-x1-pro",
+      "brand": "ATK",
+      "name": "X1 PRO",
+      "full_name": "ATK X1 PRO",
+      "aliases": [
+        "X1PRO"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-x1-pro.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1016"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1016"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-x1-pro-max",
+      "brand": "ATK",
+      "name": "X1 PRO MAX",
+      "full_name": "ATK X1 PRO MAX",
+      "aliases": [
+        "X1PROMAX"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-x1-pro-max.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1017"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1017"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atk-zero",
+      "brand": "ATK",
+      "name": "ZERO",
+      "full_name": "ATK ZERO",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/atk-zero.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1154",
+        "373b:124e"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1154",
+            "373b:124e"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack-shark-gearhub-mouse",
+      "brand": "Attack Shark",
+      "name": "GearHub mouse",
+      "full_name": "Attack Shark GearHub mouse",
+      "aliases": [
+        "GearHubmouse"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/attack-shark-gearhub-mouse.html",
+      "level": "read_only",
+      "ids": [],
+      "variants": [
+        {
+          "usb_ids": [],
+          "transports": [],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
       "id": "attack-shark-k86-usb-cable",
       "brand": "Attack Shark",
       "name": "K86 (USB Cable)",
@@ -3280,6 +3738,163 @@
             "readback": "not_applicable",
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack-shark-r5-ultra",
+      "brand": "Attack Shark",
+      "name": "R5 Ultra",
+      "full_name": "Attack Shark R5 Ultra",
+      "aliases": [
+        "R5Ultra"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/attack-shark-r5-ultra.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0046",
+        "373e:0047"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0046",
+            "373e:0047"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack-shark-r6",
+      "brand": "Attack Shark",
+      "name": "R6",
+      "full_name": "Attack Shark R6",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/attack-shark-r6.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0021",
+        "373e:0022"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0021",
+            "373e:0022"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack-shark-r8",
+      "brand": "Attack Shark",
+      "name": "R8",
+      "full_name": "Attack Shark R8",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/attack-shark-r8.html",
+      "level": "experimental",
+      "ids": [
+        "373e:003a",
+        "373e:003b"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:003a",
+            "373e:003b"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack-shark-x11",
+      "brand": "Attack Shark",
+      "name": "X11",
+      "full_name": "Attack Shark X11",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/attack-shark-x11.html",
+      "level": "experimental",
+      "ids": [
+        "1d57:fa55",
+        "1d57:fa60",
+        "1d57:fa61"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1d57:fa55",
+            "1d57:fa60",
+            "1d57:fa61"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -9576,6 +10191,48 @@
       ]
     },
     {
+      "id": "crdrako-ko-one",
+      "brand": "CRDRAKO",
+      "name": "KO-ONE",
+      "full_name": "CRDRAKO KO-ONE",
+      "aliases": [
+        "CRDRAKO KO ONE",
+        "KO ONE",
+        "KOONE"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/crdrako-ko-one.html",
+      "level": "experimental",
+      "ids": [
+        "373e:006a",
+        "373e:006b"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:006a",
+            "373e:006b"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
       "id": "dark-project-kd3b-v2",
       "brand": "Dark Project",
       "name": "KD3B V2",
@@ -9773,6 +10430,85 @@
       ]
     },
     {
+      "id": "delux-m600-pro",
+      "brand": "Delux",
+      "name": "M600 Pro",
+      "full_name": "Delux M600 Pro",
+      "aliases": [
+        "M600Pro"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/delux-m600-pro.html",
+      "level": "experimental",
+      "ids": [
+        "1d57:fa71"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1d57:fa71"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delux-m800-pro",
+      "brand": "Delux",
+      "name": "M800 Pro",
+      "full_name": "Delux M800 Pro",
+      "aliases": [
+        "M800Pro"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/delux-m800-pro.html",
+      "level": "read_only",
+      "ids": [
+        "248a:5b2e",
+        "248a:5b2f"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "248a:5b2e",
+            "248a:5b2f"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
       "id": "ducky-one-2-rgb-tkl",
       "brand": "Ducky",
       "name": "One 2 RGB TKL",
@@ -9837,6 +10573,172 @@
           "linux": {
             "kind": "interface",
             "interface": 1,
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "endgame-gear-op1-8k",
+      "brand": "Endgame Gear",
+      "name": "OP1 8K",
+      "full_name": "Endgame Gear OP1 8K",
+      "aliases": [
+        "OP18K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/endgame-gear-op1-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3367:1964",
+        "3367:1966",
+        "3367:1976",
+        "3367:1978",
+        "3367:1980"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3367:1964",
+            "3367:1966",
+            "3367:1976",
+            "3367:1978",
+            "3367:1980"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "endgame-gear-op1we",
+      "brand": "Endgame Gear",
+      "name": "OP1we",
+      "full_name": "Endgame Gear OP1we",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/endgame-gear-op1we.html",
+      "level": "read_only",
+      "ids": [
+        "3367:1962",
+        "3367:1972"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3367:1962",
+            "3367:1972"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "endgame-gear-op1we-receiver",
+      "brand": "Endgame Gear",
+      "name": "OP1we receiver",
+      "full_name": "Endgame Gear OP1we receiver",
+      "aliases": [
+        "OP1wereceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/endgame-gear-op1we-receiver.html",
+      "level": "read_only",
+      "ids": [
+        "3367:1961",
+        "3367:1970"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3367:1961",
+            "3367:1970"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "endgame-gear-xm2we-receiver",
+      "brand": "Endgame Gear",
+      "name": "XM2we receiver",
+      "full_name": "Endgame Gear XM2we receiver",
+      "aliases": [
+        "XM2wereceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/endgame-gear-xm2we-receiver.html",
+      "level": "read_only",
+      "ids": [
+        "3367:1960",
+        "3367:1968",
+        "3367:1982"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3367:1960",
+            "3367:1968",
+            "3367:1982"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
             "open_by_default": true
           },
           "level": "read_only",
@@ -10855,6 +11757,208 @@
             "readback": "not_applicable",
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantech-wg14p-yari-pro-wireless-8k",
+      "brand": "Fantech",
+      "name": "WG14P Yari Pro Wireless 8K",
+      "full_name": "Fantech WG14P Yari Pro Wireless 8K",
+      "aliases": [
+        "WG14PYariProWireless8K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/fantech-wg14p-yari-pro-wireless-8k.html",
+      "level": "experimental",
+      "ids": [
+        "3151:503d"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3151:503d"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finalmouse-starlight-x-wired",
+      "brand": "Finalmouse",
+      "name": "Starlight X (wired)",
+      "full_name": "Finalmouse Starlight X (wired)",
+      "aliases": [
+        "Finalmouse Starlight X",
+        "Starlight X",
+        "StarlightXwired"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/finalmouse-starlight-x-wired.html",
+      "level": "experimental",
+      "ids": [
+        "361d:0310",
+        "361d:0311"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "361d:0310",
+            "361d:0311"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finalmouse-starlight-x-wireless",
+      "brand": "Finalmouse",
+      "name": "Starlight X (wireless)",
+      "full_name": "Finalmouse Starlight X (wireless)",
+      "aliases": [
+        "Finalmouse Starlight X",
+        "Starlight X",
+        "StarlightXwireless"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/finalmouse-starlight-x-wireless.html",
+      "level": "experimental",
+      "ids": [
+        "361d:0300",
+        "361d:0301"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "361d:0300",
+            "361d:0301"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finalmouse-ultralight-x-wired",
+      "brand": "Finalmouse",
+      "name": "Ultralight X (wired)",
+      "full_name": "Finalmouse Ultralight X (wired)",
+      "aliases": [
+        "Finalmouse Ultralight X",
+        "Ultralight X",
+        "UltralightXwired"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/finalmouse-ultralight-x-wired.html",
+      "level": "experimental",
+      "ids": [
+        "361d:0102"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "361d:0102"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finalmouse-ultralight-x-wireless",
+      "brand": "Finalmouse",
+      "name": "Ultralight X (wireless)",
+      "full_name": "Finalmouse Ultralight X (wireless)",
+      "aliases": [
+        "Finalmouse Ultralight X",
+        "Ultralight X",
+        "UltralightXwireless"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/finalmouse-ultralight-x-wireless.html",
+      "level": "experimental",
+      "ids": [
+        "361d:0100"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "361d:0100"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -12115,6 +13219,98 @@
           "linux": {
             "kind": "interface",
             "interface": 1,
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-4k-mouse",
+      "brand": "Keychron",
+      "name": "4K mouse",
+      "full_name": "Keychron 4K mouse",
+      "aliases": [
+        "4Kmouse"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-4k-mouse.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d037",
+        "3434:d03c",
+        "3434:d040",
+        "3434:d041",
+        "3434:d045",
+        "3434:d046"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d037",
+            "3434:d03c",
+            "3434:d040",
+            "3434:d041",
+            "3434:d045",
+            "3434:d046"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-8k-nordic-mouse",
+      "brand": "Keychron",
+      "name": "8K Nordic mouse",
+      "full_name": "Keychron 8K Nordic mouse",
+      "aliases": [
+        "8KNordicmouse"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-8k-nordic-mouse.html",
+      "level": "read_only",
+      "ids": [
+        "3434:2801",
+        "3434:d05b",
+        "3434:d077",
+        "3434:d078"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:2801",
+            "3434:d05b",
+            "3434:d077",
+            "3434:d078"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
             "open_by_default": true
           },
           "level": "read_only",
@@ -13598,6 +14794,660 @@
             "readback": "unknown",
             "persistence_after_replug": "unknown",
             "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m1",
+      "brand": "Keychron",
+      "name": "M1",
+      "full_name": "Keychron M1",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m1.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d035",
+        "3434:d059"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d035",
+            "3434:d059"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m1-8k",
+      "brand": "Keychron",
+      "name": "M1 8K",
+      "full_name": "Keychron M1 8K",
+      "aliases": [
+        "M18K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m1-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d054"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d054"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m2",
+      "brand": "Keychron",
+      "name": "M2",
+      "full_name": "Keychron M2",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m2.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d03b"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d03b"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m2-8k",
+      "brand": "Keychron",
+      "name": "M2 8K",
+      "full_name": "Keychron M2 8K",
+      "aliases": [
+        "M28K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m2-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d052"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d052"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m2-mini",
+      "brand": "Keychron",
+      "name": "M2 Mini",
+      "full_name": "Keychron M2 Mini",
+      "aliases": [
+        "M2Mini"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m2-mini.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d03d",
+        "3434:d04d"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d03d",
+            "3434:d04d"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m2-mini-8k",
+      "brand": "Keychron",
+      "name": "M2 Mini 8K",
+      "full_name": "Keychron M2 Mini 8K",
+      "aliases": [
+        "M2Mini8K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m2-mini-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d055"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d055"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m3",
+      "brand": "Keychron",
+      "name": "M3",
+      "full_name": "Keychron M3",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m3.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d033"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d033"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m3-8k",
+      "brand": "Keychron",
+      "name": "M3 8K",
+      "full_name": "Keychron M3 8K",
+      "aliases": [
+        "M38K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m3-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d050",
+        "3434:d076"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d050",
+            "3434:d076"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m3-mini",
+      "brand": "Keychron",
+      "name": "M3 Mini",
+      "full_name": "Keychron M3 Mini",
+      "aliases": [
+        "M3Mini"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m3-mini.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d036",
+        "3434:d04f"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d036",
+            "3434:d04f"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m3-mini-8k",
+      "brand": "Keychron",
+      "name": "M3 Mini 8K",
+      "full_name": "Keychron M3 Mini 8K",
+      "aliases": [
+        "M3Mini8K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m3-mini-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d051"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d051"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m4",
+      "brand": "Keychron",
+      "name": "M4",
+      "full_name": "Keychron M4",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m4.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d043"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d043"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m4-8k",
+      "brand": "Keychron",
+      "name": "M4 8K",
+      "full_name": "Keychron M4 8K",
+      "aliases": [
+        "M48K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m4-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d053"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d053"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m5-8k",
+      "brand": "Keychron",
+      "name": "M5 8K",
+      "full_name": "Keychron M5 8K",
+      "aliases": [
+        "M58K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m5-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d048"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d048"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m6",
+      "brand": "Keychron",
+      "name": "M6",
+      "full_name": "Keychron M6",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m6.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d03f",
+        "3434:d060",
+        "3434:d064",
+        "3434:d067"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d03f",
+            "3434:d060",
+            "3434:d064",
+            "3434:d067"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m6-8k",
+      "brand": "Keychron",
+      "name": "M6 8K",
+      "full_name": "Keychron M6 8K",
+      "aliases": [
+        "M68K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m6-8k.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d049"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d049"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-m7",
+      "brand": "Keychron",
+      "name": "M7",
+      "full_name": "Keychron M7",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-m7.html",
+      "level": "read_only",
+      "ids": [
+        "3434:d044",
+        "3434:d056"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d044",
+            "3434:d056"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-nape-pro",
+      "brand": "Keychron",
+      "name": "Nape Pro",
+      "full_name": "Keychron Nape Pro",
+      "aliases": [
+        "NapePro"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-nape-pro.html",
+      "level": "read_only",
+      "ids": [
+        "3434:0440",
+        "3434:d026",
+        "3434:d029"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:0440",
+            "3434:d026",
+            "3434:d029"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
           }
         }
       ]
@@ -15917,6 +17767,372 @@
             "readback": "not_applicable",
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-atlantis-mini",
+      "brand": "Lamzu",
+      "name": "Atlantis Mini",
+      "full_name": "Lamzu Atlantis Mini",
+      "aliases": [
+        "AtlantisMini"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-atlantis-mini.html",
+      "level": "experimental",
+      "ids": [
+        "37b0:0028",
+        "37b0:002a",
+        "37b0:002b"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "37b0:0028",
+            "37b0:002a",
+            "37b0:002b"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-atlantis-og-champion",
+      "brand": "Lamzu",
+      "name": "Atlantis OG Champion",
+      "full_name": "Lamzu Atlantis OG Champion",
+      "aliases": [
+        "AtlantisOGChampion"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-atlantis-og-champion.html",
+      "level": "experimental",
+      "ids": [
+        "37b0:0025",
+        "37b0:0027"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "37b0:0025",
+            "37b0:0027"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-inca-8k",
+      "brand": "Lamzu",
+      "name": "Inca 8K",
+      "full_name": "Lamzu Inca 8K",
+      "aliases": [
+        "Inca8K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-inca-8k.html",
+      "level": "experimental",
+      "ids": [
+        "37b0:0009",
+        "37b0:000f",
+        "37b0:0010"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "37b0:0009",
+            "37b0:000f",
+            "37b0:0010"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-maya",
+      "brand": "Lamzu",
+      "name": "Maya",
+      "full_name": "Lamzu Maya",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-maya.html",
+      "level": "experimental",
+      "ids": [
+        "37b0:0011",
+        "37b0:0013",
+        "37b0:0015"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "37b0:0011",
+            "37b0:0013",
+            "37b0:0015"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-maya-x",
+      "brand": "Lamzu",
+      "name": "Maya X",
+      "full_name": "Lamzu Maya X",
+      "aliases": [
+        "MayaX"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-maya-x.html",
+      "level": "experimental",
+      "ids": [
+        "373e:001c",
+        "373e:001d",
+        "373e:001e"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:001c",
+            "373e:001d",
+            "373e:001e"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-maya-x-v2",
+      "brand": "Lamzu",
+      "name": "Maya X V2",
+      "full_name": "Lamzu Maya X V2",
+      "aliases": [
+        "MayaXV2"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-maya-x-v2.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0016"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0016"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-paro-aurora",
+      "brand": "Lamzu",
+      "name": "Paro Aurora",
+      "full_name": "Lamzu Paro Aurora",
+      "aliases": [
+        "ParoAurora"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-paro-aurora.html",
+      "level": "experimental",
+      "ids": [
+        "37b0:0007",
+        "37b0:000d",
+        "37b0:000e"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "37b0:0007",
+            "37b0:000d",
+            "37b0:000e"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-tachi",
+      "brand": "Lamzu",
+      "name": "Tachi",
+      "full_name": "Lamzu Tachi",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-tachi.html",
+      "level": "experimental",
+      "ids": [
+        "37b0:0005",
+        "37b0:000b",
+        "37b0:000c"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "37b0:0005",
+            "37b0:000b",
+            "37b0:000c"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamzu-thorn",
+      "brand": "Lamzu",
+      "name": "Thorn",
+      "full_name": "Lamzu Thorn",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lamzu-thorn.html",
+      "level": "experimental",
+      "ids": [
+        "37b0:0017",
+        "37b0:0019",
+        "37b0:001b"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "37b0:0017",
+            "37b0:0019",
+            "37b0:001b"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -19666,6 +21882,158 @@
       ]
     },
     {
+      "id": "lunafury-luna33",
+      "brand": "LunaFury",
+      "name": "LUNA33",
+      "full_name": "LunaFury LUNA33",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lunafury-luna33.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0032",
+        "373e:0033"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0032",
+            "373e:0033"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lunafury-type33",
+      "brand": "LunaFury",
+      "name": "TYPE33",
+      "full_name": "LunaFury TYPE33",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/lunafury-type33.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0054",
+        "373e:0084"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0054",
+            "373e:0084"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "microsoft-classic-mouse",
+      "brand": "Microsoft",
+      "name": "Classic mouse",
+      "full_name": "Microsoft Classic mouse",
+      "aliases": [
+        "Classicmouse"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/microsoft-classic-mouse.html",
+      "level": "read_only",
+      "ids": [
+        "045e:0823"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "045e:0823"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "microsoft-pro-mouse",
+      "brand": "Microsoft",
+      "name": "Pro mouse",
+      "full_name": "Microsoft Pro mouse",
+      "aliases": [
+        "Promouse"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/microsoft-pro-mouse.html",
+      "level": "read_only",
+      "ids": [
+        "045e:082a"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "045e:082a"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
       "id": "mnt-pocket-reform-keyboard",
       "brand": "MNT",
       "name": "Pocket Reform Keyboard",
@@ -19737,6 +22105,36 @@
             "readback": "not_applicable",
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moddomouse-moddomouse",
+      "brand": "moddoMOUSE",
+      "name": "moddoMOUSE",
+      "full_name": "moddoMOUSE moddoMOUSE",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/moddomouse-moddomouse.html",
+      "level": "experimental",
+      "ids": [],
+      "variants": [
+        {
+          "usb_ids": [],
+          "transports": [],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -20091,6 +22489,250 @@
       ]
     },
     {
+      "id": "ninjutso-sora-v2",
+      "brand": "Ninjutso",
+      "name": "Sora V2",
+      "full_name": "Ninjutso Sora V2",
+      "aliases": [
+        "SoraV2"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/ninjutso-sora-v2.html",
+      "level": "read_only",
+      "ids": [
+        "1915:ae11",
+        "1915:ae12",
+        "1915:ae13",
+        "1915:ae14",
+        "1915:ae15",
+        "1915:ae16"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1915:ae11",
+            "1915:ae12",
+            "1915:ae13",
+            "1915:ae14",
+            "1915:ae15",
+            "1915:ae16"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ninjutso-sora-v2-receiver",
+      "brand": "Ninjutso",
+      "name": "Sora V2 receiver",
+      "full_name": "Ninjutso Sora V2 receiver",
+      "aliases": [
+        "SoraV2receiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/ninjutso-sora-v2-receiver.html",
+      "level": "read_only",
+      "ids": [
+        "1915:ae1c",
+        "1915:ae8a",
+        "1915:ae8c"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1915:ae1c",
+            "1915:ae8a",
+            "1915:ae8c"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ninjutso-sora-v3",
+      "brand": "Ninjutso",
+      "name": "Sora V3",
+      "full_name": "Ninjutso Sora V3",
+      "aliases": [
+        "SoraV3"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/ninjutso-sora-v3.html",
+      "level": "read_only",
+      "ids": [
+        "093a:e010"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "093a:e010"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ninjutso-sora-v3-receiver",
+      "brand": "Ninjutso",
+      "name": "Sora V3 receiver",
+      "full_name": "Ninjutso Sora V3 receiver",
+      "aliases": [
+        "SoraV3receiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/ninjutso-sora-v3-receiver.html",
+      "level": "read_only",
+      "ids": [
+        "093a:eb02"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "093a:eb02"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ninjutso-ten-ten-air",
+      "brand": "Ninjutso",
+      "name": "TEN / TEN AIR",
+      "full_name": "Ninjutso TEN / TEN AIR",
+      "aliases": [
+        "TENTENAIR"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/ninjutso-ten-ten-air.html",
+      "level": "read_only",
+      "ids": [
+        "093a:e020",
+        "093a:ea01"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "093a:e020",
+            "093a:ea01"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ninjutso-ten-ten-air-receiver",
+      "brand": "Ninjutso",
+      "name": "TEN / TEN AIR receiver",
+      "full_name": "Ninjutso TEN / TEN AIR receiver",
+      "aliases": [
+        "TENTENAIRreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/ninjutso-ten-ten-air-receiver.html",
+      "level": "read_only",
+      "ids": [
+        "093a:eb01"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "093a:eb01"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
       "id": "nzxt-lift",
       "brand": "NZXT",
       "name": "Lift",
@@ -20114,6 +22756,158 @@
           "linux": {
             "kind": "interface",
             "interface": 0,
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbital-ghost-pathfinder-v2",
+      "brand": "Orbital",
+      "name": "Ghost / Pathfinder V2",
+      "full_name": "Orbital Ghost / Pathfinder V2",
+      "aliases": [
+        "GhostPathfinderV2"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/orbital-ghost-pathfinder-v2.html",
+      "level": "read_only",
+      "ids": [
+        "1915:080c"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1915:080c"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbital-ghost-pathfinder-v2-receiver",
+      "brand": "Orbital",
+      "name": "Ghost / Pathfinder V2 receiver",
+      "full_name": "Orbital Ghost / Pathfinder V2 receiver",
+      "aliases": [
+        "GhostPathfinderV2receiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/orbital-ghost-pathfinder-v2-receiver.html",
+      "level": "read_only",
+      "ids": [
+        "1915:080b"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1915:080b"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbital-pathfinder-v1",
+      "brand": "Orbital",
+      "name": "Pathfinder V1",
+      "full_name": "Orbital Pathfinder V1",
+      "aliases": [
+        "PathfinderV1"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/orbital-pathfinder-v1.html",
+      "level": "read_only",
+      "ids": [
+        "1915:0747"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1915:0747"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbital-pathfinder-v1-receiver",
+      "brand": "Orbital",
+      "name": "Pathfinder V1 receiver",
+      "full_name": "Orbital Pathfinder V1 receiver",
+      "aliases": [
+        "PathfinderV1receiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/orbital-pathfinder-v1-receiver.html",
+      "level": "read_only",
+      "ids": [
+        "1915:0746"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1915:0746"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
             "open_by_default": true
           },
           "level": "read_only",
@@ -20359,6 +23153,44 @@
             "readback": "not_applicable",
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pulsar-4k-wireless-receiver",
+      "brand": "Pulsar",
+      "name": "4K Wireless Receiver",
+      "full_name": "Pulsar 4K Wireless Receiver",
+      "aliases": [
+        "4KWirelessReceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/pulsar-4k-wireless-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f509"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f509"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -20699,6 +23531,46 @@
           "linux": {
             "kind": "interface",
             "interface": 3,
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rawm-leviathan-v4-gt",
+      "brand": "RAWM",
+      "name": "Leviathan V4 GT",
+      "full_name": "RAWM Leviathan V4 GT",
+      "aliases": [
+        "LeviathanV4GT"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/rawm-leviathan-v4-gt.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0098",
+        "373e:0099"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0098",
+            "373e:0099"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
             "open_by_default": true
           },
           "level": "experimental",
@@ -29382,6 +32254,158 @@
       ]
     },
     {
+      "id": "scyrox-v8",
+      "brand": "Scyrox",
+      "name": "V8",
+      "full_name": "Scyrox V8",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/scyrox-v8.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f5f6"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f5f6"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scyrox-v8-8k-receiver",
+      "brand": "Scyrox",
+      "name": "V8 (8K receiver)",
+      "full_name": "Scyrox V8 (8K receiver)",
+      "aliases": [
+        "Scyrox V8",
+        "V8",
+        "V88Kreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/scyrox-v8-8k-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f5f7"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f5f7"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scyrox-v8s",
+      "brand": "Scyrox",
+      "name": "V8S",
+      "full_name": "Scyrox V8S",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/scyrox-v8s.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f515"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f515"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scyrox-v8s-turbo-8k-receiver",
+      "brand": "Scyrox",
+      "name": "V8S (Turbo 8K receiver)",
+      "full_name": "Scyrox V8S (Turbo 8K receiver)",
+      "aliases": [
+        "Scyrox V8S",
+        "V8S",
+        "V8STurbo8Kreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/scyrox-v8s-turbo-8k-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f517"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f517"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
       "id": "steelseries-aerox-3",
       "brand": "SteelSeries",
       "name": "Aerox 3",
@@ -31482,6 +34506,122 @@
       ]
     },
     {
+      "id": "teevolution-terra-pro",
+      "brand": "Teevolution",
+      "name": "Terra Pro",
+      "full_name": "Teevolution Terra Pro",
+      "aliases": [
+        "TerraPro"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/teevolution-terra-pro.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f520",
+        "3554:f522"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f520",
+            "3554:f522"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teevolution-terra-pro-8k",
+      "brand": "Teevolution",
+      "name": "Terra Pro 8K",
+      "full_name": "Teevolution Terra Pro 8K",
+      "aliases": [
+        "TerraPro8K"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/teevolution-terra-pro-8k.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f5bb"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f5bb"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teevolution-terra-pro-receiver",
+      "brand": "Teevolution",
+      "name": "Terra Pro receiver",
+      "full_name": "Teevolution Terra Pro receiver",
+      "aliases": [
+        "TerraProreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/teevolution-terra-pro-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "3554:f523"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:f523"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
       "id": "thermaltake-poseidon-z-rgb",
       "brand": "Thermaltake",
       "name": "Poseidon Z RGB",
@@ -31716,6 +34856,162 @@
       ]
     },
     {
+      "id": "vancer-akitsu-3395",
+      "brand": "Vancer",
+      "name": "Akitsu 3395",
+      "full_name": "Vancer Akitsu 3395",
+      "aliases": [
+        "Akitsu3395"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/vancer-akitsu-3395.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0009",
+        "373e:000a"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0009",
+            "373e:000a"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vancer-akitsu-medium-3950",
+      "brand": "Vancer",
+      "name": "Akitsu Medium 3950",
+      "full_name": "Vancer Akitsu Medium 3950",
+      "aliases": [
+        "AkitsuMedium3950"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/vancer-akitsu-medium-3950.html",
+      "level": "experimental",
+      "ids": [
+        "373e:0066",
+        "373e:0067"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373e:0066",
+            "373e:0067"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vgn-dragonfly-f2-master-plus",
+      "brand": "VGN",
+      "name": "Dragonfly F2 Master+",
+      "full_name": "VGN Dragonfly F2 Master+",
+      "aliases": [
+        "DragonflyF2Master"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/vgn-dragonfly-f2-master-plus.html",
+      "level": "experimental",
+      "ids": [
+        "3554:fb57"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:fb57"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vgn-dragonfly-f2-master-plus-receiver",
+      "brand": "VGN",
+      "name": "Dragonfly F2 Master+ receiver",
+      "full_name": "VGN Dragonfly F2 Master+ receiver",
+      "aliases": [
+        "DragonflyF2Masterreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/vgn-dragonfly-f2-master-plus-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "3554:fb56"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3554:fb56"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
       "id": "vsg-mintaka",
       "brand": "VSG",
       "name": "Mintaka",
@@ -31739,6 +35035,795 @@
           "linux": {
             "kind": "closed",
             "open_by_default": false
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vxe-r1",
+      "brand": "VXE",
+      "name": "R1",
+      "full_name": "VXE R1",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/vxe-r1.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1271"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1271"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vxe-r1-pro",
+      "brand": "VXE",
+      "name": "R1 PRO",
+      "full_name": "VXE R1 PRO",
+      "aliases": [
+        "R1PRO"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/vxe-r1-pro.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1272"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1272"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vxe-r1-pro-max",
+      "brand": "VXE",
+      "name": "R1 PRO MAX",
+      "full_name": "VXE R1 PRO MAX",
+      "aliases": [
+        "R1PROMAX"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/vxe-r1-pro-max.html",
+      "level": "experimental",
+      "ids": [
+        "373b:1273"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "373b:1273"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wallhack-k-001",
+      "brand": "WALLHACK",
+      "name": "K-001",
+      "full_name": "WALLHACK K-001",
+      "aliases": [
+        "K 001",
+        "K001",
+        "WALLHACK K 001"
+      ],
+      "kind": "keyboard",
+      "family": "openmouse",
+      "page": "devices/wallhack-k-001.html",
+      "level": "read_only",
+      "ids": [
+        "1caa:0806",
+        "3879:0806"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "1caa:0806"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        },
+        {
+          "usb_ids": [
+            "3879:0806"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wallhack-m-001",
+      "brand": "WALLHACK",
+      "name": "M-001",
+      "full_name": "WALLHACK M-001",
+      "aliases": [
+        "M 001",
+        "M001",
+        "WALLHACK M 001"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wallhack-m-001.html",
+      "level": "experimental",
+      "ids": [
+        "3879:1110"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3879:1110"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-1k-receiver",
+      "brand": "WLMouse",
+      "name": "1K receiver",
+      "full_name": "WLMouse 1K receiver",
+      "aliases": [
+        "1Kreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-1k-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a882"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a882"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-g",
+      "brand": "WLMouse",
+      "name": "Beast G",
+      "full_name": "WLMouse Beast G",
+      "aliases": [
+        "BeastG"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-g.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a860",
+        "36a7:a861"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a860",
+            "36a7:a861"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-max",
+      "brand": "WLMouse",
+      "name": "Beast Max",
+      "full_name": "WLMouse Beast Max",
+      "aliases": [
+        "BeastMax"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-max.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a880",
+        "36a7:a881"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a880",
+            "36a7:a881"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-miao",
+      "brand": "WLMouse",
+      "name": "Beast Miao",
+      "full_name": "WLMouse Beast Miao",
+      "aliases": [
+        "BeastMiao"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-miao.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a866",
+        "36a7:a867"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a866",
+            "36a7:a867"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-mini",
+      "brand": "WLMouse",
+      "name": "Beast Mini",
+      "full_name": "WLMouse Beast Mini",
+      "aliases": [
+        "BeastMini"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-mini.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a885",
+        "36a7:a886"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a885",
+            "36a7:a886"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-mini-pro",
+      "brand": "WLMouse",
+      "name": "Beast Mini Pro",
+      "full_name": "WLMouse Beast Mini Pro",
+      "aliases": [
+        "BeastMiniPro"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-mini-pro.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a868",
+        "36a7:a869"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a868",
+            "36a7:a869"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-x",
+      "brand": "WLMouse",
+      "name": "Beast X",
+      "full_name": "WLMouse Beast X",
+      "aliases": [
+        "BeastX"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-x.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a883",
+        "36a7:a884"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a883",
+            "36a7:a884"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-x-pro",
+      "brand": "WLMouse",
+      "name": "Beast X Pro",
+      "full_name": "WLMouse Beast X Pro",
+      "aliases": [
+        "BeastXPro"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-x-pro.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a870",
+        "36a7:a871"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a870",
+            "36a7:a871"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-beast-x-v2",
+      "brand": "WLMouse",
+      "name": "Beast X V2",
+      "full_name": "WLMouse Beast X V2",
+      "aliases": [
+        "BeastXV2"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-beast-x-v2.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a856",
+        "36a7:a857"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a856",
+            "36a7:a857"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-huan",
+      "brand": "WLMouse",
+      "name": "Huan",
+      "full_name": "WLMouse Huan",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-huan.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a863",
+        "36a7:a864"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a863",
+            "36a7:a864"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-strider",
+      "brand": "WLMouse",
+      "name": "Strider",
+      "full_name": "WLMouse Strider",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-strider.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a872",
+        "36a7:a873"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a872",
+            "36a7:a873"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-sword-x",
+      "brand": "WLMouse",
+      "name": "Sword X",
+      "full_name": "WLMouse Sword X",
+      "aliases": [
+        "SwordX"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-sword-x.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a878",
+        "36a7:a879"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a878",
+            "36a7:a879"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-ying",
+      "brand": "WLMouse",
+      "name": "Ying",
+      "full_name": "WLMouse Ying",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/wlmouse-ying.html",
+      "level": "experimental",
+      "ids": [
+        "36a7:a874",
+        "36a7:a875"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "36a7:a874",
+            "36a7:a875"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wooting-analog-keyboard",
+      "brand": "Wooting",
+      "name": "Analog keyboard",
+      "full_name": "Wooting Analog keyboard",
+      "aliases": [
+        "Analogkeyboard"
+      ],
+      "kind": "keyboard",
+      "family": "openmouse",
+      "page": "devices/wooting-analog-keyboard.html",
+      "level": "read_only",
+      "ids": [
+        "31e3:1100",
+        "31e3:1200",
+        "31e3:1210",
+        "31e3:1220",
+        "31e3:1230",
+        "31e3:1300",
+        "31e3:1310",
+        "31e3:1320",
+        "31e3:1322",
+        "31e3:1340",
+        "31e3:1400",
+        "31e3:1410",
+        "31e3:1500",
+        "31e3:1510"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "31e3:1100",
+            "31e3:1200",
+            "31e3:1210",
+            "31e3:1220",
+            "31e3:1230",
+            "31e3:1300",
+            "31e3:1310",
+            "31e3:1320",
+            "31e3:1322",
+            "31e3:1340",
+            "31e3:1400",
+            "31e3:1410",
+            "31e3:1500",
+            "31e3:1510"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -31904,6 +35989,78 @@
             "readback": "not_applicable",
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zaunkoenig-m2k",
+      "brand": "Zaunkoenig",
+      "name": "M2K",
+      "full_name": "Zaunkoenig M2K",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/zaunkoenig-m2k.html",
+      "level": "experimental",
+      "ids": [
+        "0483:a3cf"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "0483:a3cf"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zaunkoenig-m3k",
+      "brand": "Zaunkoenig",
+      "name": "M3K",
+      "full_name": "Zaunkoenig M3K",
+      "aliases": [],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/zaunkoenig-m3k.html",
+      "level": "experimental",
+      "ids": [
+        "0483:a462"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "0483:a462"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]

@@ -822,6 +822,313 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="3710", ATTRS{idProduct}=="3527", ENV{ID_USB
 # Lamzu Atlantis (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f50f", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 
+# Mice and keyboards of the brands OpenMouse Bridge covers (experimental or read-only, untested; clean-room
+# protocol facts, no AGPL code copied): the whole device where no configuration interface is documented, or interface 2
+# for the X11 family whose settings channel lives on interface 2. Keyboards are opened whole only where their command
+# collection is documented; otherwise they stay closed from typing on Linux.
+# Zaunkoenig M3K
+KERNEL=="hidraw*", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="a462", TAG+="uaccess"
+# Zaunkoenig M2K
+KERNEL=="hidraw*", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="a3cf", TAG+="uaccess"
+# Finalmouse Ultralight X (wireless)
+KERNEL=="hidraw*", ATTRS{idVendor}=="361d", ATTRS{idProduct}=="0100", TAG+="uaccess"
+# Finalmouse Ultralight X (wired)
+KERNEL=="hidraw*", ATTRS{idVendor}=="361d", ATTRS{idProduct}=="0102", TAG+="uaccess"
+# Finalmouse Starlight X (wireless)
+KERNEL=="hidraw*", ATTRS{idVendor}=="361d", ATTRS{idProduct}=="0300", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="361d", ATTRS{idProduct}=="0301", TAG+="uaccess"
+# Finalmouse Starlight X (wired)
+KERNEL=="hidraw*", ATTRS{idVendor}=="361d", ATTRS{idProduct}=="0310", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="361d", ATTRS{idProduct}=="0311", TAG+="uaccess"
+# Endgame Gear OP1we (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1962", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1972", TAG+="uaccess"
+# Endgame Gear OP1we receiver (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1961", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1970", TAG+="uaccess"
+# Endgame Gear XM2we receiver (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1960", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1968", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1982", TAG+="uaccess"
+# Endgame Gear OP1 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1964", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1966", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1976", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1978", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1980", TAG+="uaccess"
+# Teevolution Terra Pro
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f520", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f522", TAG+="uaccess"
+# Teevolution Terra Pro receiver
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f523", TAG+="uaccess"
+# Teevolution Terra Pro 8K
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f5bb", TAG+="uaccess"
+# VGN Dragonfly F2 Master+ receiver
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="fb56", TAG+="uaccess"
+# VGN Dragonfly F2 Master+
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="fb57", TAG+="uaccess"
+# Scyrox V8S
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f515", TAG+="uaccess"
+# Scyrox V8S (Turbo 8K receiver)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f517", TAG+="uaccess"
+# Scyrox V8
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f5f6", TAG+="uaccess"
+# Scyrox V8 (8K receiver)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f5f7", TAG+="uaccess"
+# Pulsar 4K Wireless Receiver
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f509", TAG+="uaccess"
+# WLMouse Beast X V2
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a856", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a857", TAG+="uaccess"
+# WLMouse Beast G
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a860", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a861", TAG+="uaccess"
+# WLMouse Huan
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a863", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a864", TAG+="uaccess"
+# WLMouse Beast Miao
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a866", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a867", TAG+="uaccess"
+# WLMouse Beast Mini Pro
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a868", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a869", TAG+="uaccess"
+# WLMouse Beast X Pro
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a870", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a871", TAG+="uaccess"
+# WLMouse Strider
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a872", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a873", TAG+="uaccess"
+# WLMouse Ying
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a874", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a875", TAG+="uaccess"
+# WLMouse Sword X
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a878", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a879", TAG+="uaccess"
+# WLMouse Beast Max
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a880", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a881", TAG+="uaccess"
+# WLMouse 1K receiver
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a882", TAG+="uaccess"
+# WLMouse Beast X
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a883", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a884", TAG+="uaccess"
+# WLMouse Beast Mini
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a885", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="36a7", ATTRS{idProduct}=="a886", TAG+="uaccess"
+# Lamzu Maya X V2
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0016", TAG+="uaccess"
+# Lamzu Maya X
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="001c", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="001d", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="001e", TAG+="uaccess"
+# CRDRAKO KO-ONE
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="006a", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="006b", TAG+="uaccess"
+# LunaFury LUNA33
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0032", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0033", TAG+="uaccess"
+# LunaFury TYPE33
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0054", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0084", TAG+="uaccess"
+# Attack Shark R5 Ultra
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0046", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0047", TAG+="uaccess"
+# Attack Shark R6
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0021", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0022", TAG+="uaccess"
+# Attack Shark R8
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="003a", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="003b", TAG+="uaccess"
+# Vancer Akitsu Medium 3950
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0066", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0067", TAG+="uaccess"
+# Vancer Akitsu 3395
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0009", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="000a", TAG+="uaccess"
+# RAWM Leviathan V4 GT
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0098", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373e", ATTRS{idProduct}=="0099", TAG+="uaccess"
+# Lamzu Inca 8K
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0009", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="000f", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0010", TAG+="uaccess"
+# Lamzu Paro Aurora
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0007", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="000d", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="000e", TAG+="uaccess"
+# Lamzu Tachi
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0005", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="000b", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="000c", TAG+="uaccess"
+# Lamzu Maya
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0011", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0013", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0015", TAG+="uaccess"
+# Lamzu Thorn
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0017", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0019", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="001b", TAG+="uaccess"
+# Lamzu Atlantis OG Champion
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0025", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0027", TAG+="uaccess"
+# Lamzu Atlantis Mini
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="0028", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="002a", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="37b0", ATTRS{idProduct}=="002b", TAG+="uaccess"
+# Attack Shark X11
+KERNEL=="hidraw*", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa55", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa60", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa61", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# Delux M600 Pro
+KERNEL=="hidraw*", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa71", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# Delux M800 Pro (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="248a", ATTRS{idProduct}=="5b2e", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="248a", ATTRS{idProduct}=="5b2f", TAG+="uaccess"
+# Ninjutso Sora V2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae11", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae12", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae13", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae14", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae15", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae16", TAG+="uaccess"
+# Ninjutso Sora V2 receiver (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae1c", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae8c", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae8a", TAG+="uaccess"
+# Ninjutso Sora V3 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="e010", TAG+="uaccess"
+# Ninjutso Sora V3 receiver (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="eb02", TAG+="uaccess"
+# Ninjutso TEN / TEN AIR (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="e020", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="ea01", TAG+="uaccess"
+# Ninjutso TEN / TEN AIR receiver (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="eb01", TAG+="uaccess"
+# Orbital Ghost / Pathfinder V2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="080c", TAG+="uaccess"
+# Orbital Ghost / Pathfinder V2 receiver (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="080b", TAG+="uaccess"
+# Orbital Pathfinder V1 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="0747", TAG+="uaccess"
+# Orbital Pathfinder V1 receiver (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="0746", TAG+="uaccess"
+# ATK F1 PRO
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1014", TAG+="uaccess"
+# ATK F1 PRO MAX
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1015", TAG+="uaccess"
+# ATK X1 PRO
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1016", TAG+="uaccess"
+# ATK X1 PRO MAX
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1017", TAG+="uaccess"
+# ATK F1 Ultra
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="102e", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="103c", TAG+="uaccess"
+# ATK F1 Ultimate 2.0
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="11e4", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="129c", TAG+="uaccess"
+# ATK ZERO
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1154", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="124e", TAG+="uaccess"
+# ATK PHANTOM ULTIMATE
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1296", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="12ce", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="12f5", TAG+="uaccess"
+# ATK A9 Pro Max
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1117", TAG+="uaccess"
+# ATK A9 Ultra
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1119", TAG+="uaccess"
+# VXE R1
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1271", TAG+="uaccess"
+# VXE R1 PRO
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1272", TAG+="uaccess"
+# VXE R1 PRO MAX
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1273", TAG+="uaccess"
+# ATK Duckbill Ultra
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="11a6", TAG+="uaccess"
+# Keychron M3 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d033", TAG+="uaccess"
+# Keychron M1 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d035", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d059", TAG+="uaccess"
+# Keychron M3 Mini (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d036", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d04f", TAG+="uaccess"
+# Keychron M2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03b", TAG+="uaccess"
+# Keychron M2 Mini (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03d", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d04d", TAG+="uaccess"
+# Keychron M6 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03f", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d060", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d064", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d067", TAG+="uaccess"
+# Keychron M4 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d043", TAG+="uaccess"
+# Keychron M7 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d044", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d056", TAG+="uaccess"
+# Keychron M5 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d048", TAG+="uaccess"
+# Keychron M6 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d049", TAG+="uaccess"
+# Keychron M3 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d050", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d076", TAG+="uaccess"
+# Keychron M3 Mini 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d051", TAG+="uaccess"
+# Keychron M2 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d052", TAG+="uaccess"
+# Keychron M4 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d053", TAG+="uaccess"
+# Keychron M1 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d054", TAG+="uaccess"
+# Keychron M2 Mini 8K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d055", TAG+="uaccess"
+# Keychron 4K mouse (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d040", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d046", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03c", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d037", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d041", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d045", TAG+="uaccess"
+# Keychron 8K Nordic mouse (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d077", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="2801", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d05b", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d078", TAG+="uaccess"
+# Keychron Nape Pro (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="0440", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d026", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d029", TAG+="uaccess"
+# Fantech WG14P Yari Pro Wireless 8K
+KERNEL=="hidraw*", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="503d", TAG+="uaccess"
+# Wooting Analog keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1100", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1200", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1210", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1220", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1230", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1300", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1310", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1320", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1322", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1340", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1400", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1410", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1500", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1510", TAG+="uaccess"
+# Microsoft Classic mouse (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="0823", TAG+="uaccess"
+# Microsoft Pro mouse (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="082a", TAG+="uaccess"
+# WALLHACK M-001
+KERNEL=="hidraw*", ATTRS{idVendor}=="3879", ATTRS{idProduct}=="1110", TAG+="uaccess"
+# WALLHACK K-001 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3879", ATTRS{idProduct}=="0806", TAG+="uaccess"
+# WALLHACK K-001 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1caa", ATTRS{idProduct}=="0806", TAG+="uaccess"
+
 # EVGA mice on their cable (lighting; facts from OpenRGB, untested): the X12's interface 1 (its LED collection) and
 # the X20's interface 2 (a vendor collection), which may also carry the keys their own buttons send, never a
 # keyboard's typing. The Z15 and Z20 keyboards are left out.

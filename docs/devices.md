@@ -1240,6 +1240,113 @@ devices; read-only entries are marked in the list. OpenMouse Bridge's MIT compan
 game profiles, alerts and the loopback API) live in PeriHub's settings and desktop integration.
 
 <!-- generated: table openmouse -->
+| Device | USB ID | Opened on Linux | Level |
+|---|---|---|---|
+| Zaunkoenig M3K | `0483:a462` | whole mouse | 🧪 Experimental |
+| Zaunkoenig M2K | `0483:a3cf` | whole mouse | 🧪 Experimental |
+| Finalmouse Ultralight X (wireless) | `361d:0100` | whole mouse | 🧪 Experimental |
+| Finalmouse Ultralight X (wired) | `361d:0102` | whole mouse | 🧪 Experimental |
+| Finalmouse Starlight X (wireless) | `361d:0300`, `361d:0301` | whole mouse | 🧪 Experimental |
+| Finalmouse Starlight X (wired) | `361d:0310`, `361d:0311` | whole mouse | 🧪 Experimental |
+| Endgame Gear OP1we | `3367:1962`, `3367:1972` | whole mouse | 👁 Read-only |
+| Endgame Gear OP1we receiver | `3367:1961`, `3367:1970` | whole mouse | 👁 Read-only |
+| Endgame Gear XM2we receiver | `3367:1960`, `3367:1968`, `3367:1982` | whole mouse | 👁 Read-only |
+| Endgame Gear OP1 8K | `3367:1964`, `3367:1966`, `3367:1976`, `3367:1978`, `3367:1980` | whole mouse | 👁 Read-only |
+| Teevolution Terra Pro | `3554:f520`, `3554:f522` | whole mouse | 🧪 Experimental |
+| Teevolution Terra Pro receiver | `3554:f523` | whole mouse | 🧪 Experimental |
+| Teevolution Terra Pro 8K | `3554:f5bb` | whole mouse | 🧪 Experimental |
+| VGN Dragonfly F2 Master+ receiver | `3554:fb56` | whole mouse | 🧪 Experimental |
+| VGN Dragonfly F2 Master+ | `3554:fb57` | whole mouse | 🧪 Experimental |
+| Scyrox V8S | `3554:f515` | whole mouse | 🧪 Experimental |
+| Scyrox V8S (Turbo 8K receiver) | `3554:f517` | whole mouse | 🧪 Experimental |
+| Scyrox V8 | `3554:f5f6` | whole mouse | 🧪 Experimental |
+| Scyrox V8 (8K receiver) | `3554:f5f7` | whole mouse | 🧪 Experimental |
+| Pulsar 4K Wireless Receiver | `3554:f509` | whole mouse | 🧪 Experimental |
+| WLMouse Beast X V2 | `36a7:a856`, `36a7:a857` | whole mouse | 🧪 Experimental |
+| WLMouse Beast G | `36a7:a860`, `36a7:a861` | whole mouse | 🧪 Experimental |
+| WLMouse Huan | `36a7:a863`, `36a7:a864` | whole mouse | 🧪 Experimental |
+| WLMouse Beast Miao | `36a7:a866`, `36a7:a867` | whole mouse | 🧪 Experimental |
+| WLMouse Beast Mini Pro | `36a7:a868`, `36a7:a869` | whole mouse | 🧪 Experimental |
+| WLMouse Beast X Pro | `36a7:a870`, `36a7:a871` | whole mouse | 🧪 Experimental |
+| WLMouse Strider | `36a7:a872`, `36a7:a873` | whole mouse | 🧪 Experimental |
+| WLMouse Ying | `36a7:a874`, `36a7:a875` | whole mouse | 🧪 Experimental |
+| WLMouse Sword X | `36a7:a878`, `36a7:a879` | whole mouse | 🧪 Experimental |
+| WLMouse Beast Max | `36a7:a880`, `36a7:a881` | whole mouse | 🧪 Experimental |
+| WLMouse 1K receiver | `36a7:a882` | whole mouse | 🧪 Experimental |
+| WLMouse Beast X | `36a7:a883`, `36a7:a884` | whole mouse | 🧪 Experimental |
+| WLMouse Beast Mini | `36a7:a885`, `36a7:a886` | whole mouse | 🧪 Experimental |
+| Lamzu Maya X V2 | `373e:0016` | whole mouse | 🧪 Experimental |
+| Lamzu Maya X | `373e:001c`, `373e:001d`, `373e:001e` | whole mouse | 🧪 Experimental |
+| CRDRAKO KO-ONE | `373e:006a`, `373e:006b` | whole mouse | 🧪 Experimental |
+| LunaFury LUNA33 | `373e:0032`, `373e:0033` | whole mouse | 🧪 Experimental |
+| LunaFury TYPE33 | `373e:0054`, `373e:0084` | whole mouse | 🧪 Experimental |
+| Attack Shark R5 Ultra | `373e:0046`, `373e:0047` | whole mouse | 🧪 Experimental |
+| Attack Shark R6 | `373e:0021`, `373e:0022` | whole mouse | 🧪 Experimental |
+| Attack Shark R8 | `373e:003a`, `373e:003b` | whole mouse | 🧪 Experimental |
+| Vancer Akitsu Medium 3950 | `373e:0066`, `373e:0067` | whole mouse | 🧪 Experimental |
+| Vancer Akitsu 3395 | `373e:0009`, `373e:000a` | whole mouse | 🧪 Experimental |
+| RAWM Leviathan V4 GT | `373e:0098`, `373e:0099` | whole mouse | 🧪 Experimental |
+| Lamzu Inca 8K | `37b0:0009`, `37b0:000f`, `37b0:0010` | whole mouse | 🧪 Experimental |
+| Lamzu Paro Aurora | `37b0:0007`, `37b0:000d`, `37b0:000e` | whole mouse | 🧪 Experimental |
+| Lamzu Tachi | `37b0:0005`, `37b0:000b`, `37b0:000c` | whole mouse | 🧪 Experimental |
+| Lamzu Maya | `37b0:0011`, `37b0:0013`, `37b0:0015` | whole mouse | 🧪 Experimental |
+| Lamzu Thorn | `37b0:0017`, `37b0:0019`, `37b0:001b` | whole mouse | 🧪 Experimental |
+| Lamzu Atlantis OG Champion | `37b0:0025`, `37b0:0027` | whole mouse | 🧪 Experimental |
+| Lamzu Atlantis Mini | `37b0:0028`, `37b0:002a`, `37b0:002b` | whole mouse | 🧪 Experimental |
+| moddoMOUSE moddoMOUSE | wireless only | whole mouse | 🧪 Experimental |
+| Attack Shark X11 | `1d57:fa55`, `1d57:fa60`, `1d57:fa61` | interface 2 | 🧪 Experimental |
+| Delux M600 Pro | `1d57:fa71` | interface 2 | 🧪 Experimental |
+| Delux M800 Pro | `248a:5b2e`, `248a:5b2f` | whole mouse | 👁 Read-only |
+| Ninjutso Sora V2 | `1915:ae11`, `1915:ae12`, `1915:ae13`, `1915:ae14`, `1915:ae15`, `1915:ae16` | whole mouse | 👁 Read-only |
+| Ninjutso Sora V2 receiver | `1915:ae1c`, `1915:ae8c`, `1915:ae8a` | whole mouse | 👁 Read-only |
+| Ninjutso Sora V3 | `093a:e010` | whole mouse | 👁 Read-only |
+| Ninjutso Sora V3 receiver | `093a:eb02` | whole mouse | 👁 Read-only |
+| Ninjutso TEN / TEN AIR | `093a:e020`, `093a:ea01` | whole mouse | 👁 Read-only |
+| Ninjutso TEN / TEN AIR receiver | `093a:eb01` | whole mouse | 👁 Read-only |
+| Orbital Ghost / Pathfinder V2 | `1915:080c` | whole mouse | 👁 Read-only |
+| Orbital Ghost / Pathfinder V2 receiver | `1915:080b` | whole mouse | 👁 Read-only |
+| Orbital Pathfinder V1 | `1915:0747` | whole mouse | 👁 Read-only |
+| Orbital Pathfinder V1 receiver | `1915:0746` | whole mouse | 👁 Read-only |
+| ATK F1 PRO | `373b:1014` | whole mouse | 🧪 Experimental |
+| ATK F1 PRO MAX | `373b:1015` | whole mouse | 🧪 Experimental |
+| ATK X1 PRO | `373b:1016` | whole mouse | 🧪 Experimental |
+| ATK X1 PRO MAX | `373b:1017` | whole mouse | 🧪 Experimental |
+| ATK F1 Ultra | `373b:102e`, `373b:103c` | whole mouse | 🧪 Experimental |
+| ATK F1 Ultimate 2.0 | `373b:11e4`, `373b:129c` | whole mouse | 🧪 Experimental |
+| ATK ZERO | `373b:1154`, `373b:124e` | whole mouse | 🧪 Experimental |
+| ATK PHANTOM ULTIMATE | `373b:1296`, `373b:12ce`, `373b:12f5` | whole mouse | 🧪 Experimental |
+| ATK A9 Pro Max | `373b:1117` | whole mouse | 🧪 Experimental |
+| ATK A9 Ultra | `373b:1119` | whole mouse | 🧪 Experimental |
+| VXE R1 | `373b:1271` | whole mouse | 🧪 Experimental |
+| VXE R1 PRO | `373b:1272` | whole mouse | 🧪 Experimental |
+| VXE R1 PRO MAX | `373b:1273` | whole mouse | 🧪 Experimental |
+| ATK Duckbill Ultra | `373b:11a6` | whole mouse | 🧪 Experimental |
+| Attack Shark GearHub mouse | wireless only | whole mouse | 👁 Read-only |
+| Keychron M3 | `3434:d033` | whole mouse | 👁 Read-only |
+| Keychron M1 | `3434:d035`, `3434:d059` | whole mouse | 👁 Read-only |
+| Keychron M3 Mini | `3434:d036`, `3434:d04f` | whole mouse | 👁 Read-only |
+| Keychron M2 | `3434:d03b` | whole mouse | 👁 Read-only |
+| Keychron M2 Mini | `3434:d03d`, `3434:d04d` | whole mouse | 👁 Read-only |
+| Keychron M6 | `3434:d03f`, `3434:d060`, `3434:d064`, `3434:d067` | whole mouse | 👁 Read-only |
+| Keychron M4 | `3434:d043` | whole mouse | 👁 Read-only |
+| Keychron M7 | `3434:d044`, `3434:d056` | whole mouse | 👁 Read-only |
+| Keychron M5 8K | `3434:d048` | whole mouse | 👁 Read-only |
+| Keychron M6 8K | `3434:d049` | whole mouse | 👁 Read-only |
+| Keychron M3 8K | `3434:d050`, `3434:d076` | whole mouse | 👁 Read-only |
+| Keychron M3 Mini 8K | `3434:d051` | whole mouse | 👁 Read-only |
+| Keychron M2 8K | `3434:d052` | whole mouse | 👁 Read-only |
+| Keychron M4 8K | `3434:d053` | whole mouse | 👁 Read-only |
+| Keychron M1 8K | `3434:d054` | whole mouse | 👁 Read-only |
+| Keychron M2 Mini 8K | `3434:d055` | whole mouse | 👁 Read-only |
+| Keychron 4K mouse | `3434:d040`, `3434:d046`, `3434:d03c`, `3434:d037`, `3434:d041`, `3434:d045` | whole mouse | 👁 Read-only |
+| Keychron 8K Nordic mouse | `3434:d077`, `3434:2801`, `3434:d05b`, `3434:d078` | whole mouse | 👁 Read-only |
+| Keychron Nape Pro | `3434:0440`, `3434:d026`, `3434:d029` | whole mouse | 👁 Read-only |
+| Fantech WG14P Yari Pro Wireless 8K | `3151:503d` | whole mouse | 🧪 Experimental |
+| Wooting Analog keyboard | `31e3:1100`, `31e3:1200`, `31e3:1210`, `31e3:1220`, `31e3:1230`, `31e3:1300`, `31e3:1310`, `31e3:1320`, `31e3:1322`, `31e3:1340`, `31e3:1400`, `31e3:1410`, `31e3:1500`, `31e3:1510` | whole keyboard | 👁 Read-only |
+| Microsoft Classic mouse | `045e:0823` | whole mouse | 👁 Read-only |
+| Microsoft Pro mouse | `045e:082a` | whole mouse | 👁 Read-only |
+| WALLHACK M-001 | `3879:1110` | whole mouse | 🧪 Experimental |
+| WALLHACK K-001 | `3879:0806`, `3879:0806` | whole keyboard | 👁 Read-only |
 <!-- end generated -->
 
 ## Something else?

@@ -2448,6 +2448,11 @@
           "name": "X3 LHD CrazyLight",
           "kind": "mouse",
           "level": "experimental"
+        },
+        {
+          "name": "4K Wireless Receiver",
+          "kind": "mouse",
+          "level": "experimental"
         }
       ]
     },
@@ -2593,287 +2598,302 @@
           "name": "Atlantis",
           "kind": "mouse",
           "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "EVGA",
-      "models": [
+        },
         {
-          "name": "X12",
+          "name": "Maya X V2",
           "kind": "mouse",
           "level": "experimental"
         },
         {
-          "name": "X20",
-          "kind": "mouse",
-          "level": "read_only"
-        },
-        {
-          "name": "Z15 Keyboard",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Z20 Keyboard",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "EVision",
-      "models": [
-        {
-          "name": "RGB keyboard 320f 505b",
-          "kind": "keyboard",
-          "level": "experimental"
-        },
-        {
-          "name": "RGB keyboard 320f 5000",
-          "kind": "keyboard",
-          "level": "experimental"
-        },
-        {
-          "name": "RGB keyboard 320f 502a",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 320f 5064",
-          "kind": "keyboard",
-          "level": "supported"
-        },
-        {
-          "name": "RGB keyboard 320f 5078",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 320f 5084",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 320f 5041",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 320f 5055",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 320f 50f6",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 3299 0012",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 320f 511b (Redragon K708 Pro, cable)",
-          "kind": "keyboard",
-          "level": "experimental"
-        },
-        {
-          "name": "RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle)",
-          "kind": "keyboard",
-          "level": "experimental"
-        },
-        {
-          "name": "RGB keyboard 0c45 5004",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 0c45 5104",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 0c45 5204",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 0c45 652f",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 0c45 7672",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 0c45 7698",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 0c45 8513",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "RGB keyboard 0c45 8520",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "YJX",
-      "models": [
-        {
-          "name": "mouse (YJX receiver)",
-          "kind": "mouse",
-          "level": "read_only"
-        },
-        {
-          "name": "mouse (YJX, on its cable)",
-          "kind": "mouse",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Wraith",
-      "models": [
-        {
-          "name": "W60",
-          "kind": "keyboard",
-          "level": "experimental"
-        }
-      ]
-    },
-    {
-      "brand": "Artery",
-      "models": [
-        {
-          "name": "W669 keyboard 2e3c c365",
-          "kind": "keyboard",
-          "level": "supported"
-        }
-      ]
-    },
-    {
-      "brand": "Bloody",
-      "models": [
-        {
-          "name": "B820R",
-          "kind": "keyboard",
-          "level": "experimental"
-        },
-        {
-          "name": "W60 Pro",
+          "name": "Maya X",
           "kind": "mouse",
           "level": "experimental"
         },
         {
-          "name": "W70 Max",
+          "name": "Inca 8K",
           "kind": "mouse",
           "level": "experimental"
         },
         {
-          "name": "W90 Max",
+          "name": "Paro Aurora",
           "kind": "mouse",
           "level": "experimental"
         },
         {
-          "name": "W90 Pro",
+          "name": "Tachi",
           "kind": "mouse",
           "level": "experimental"
         },
         {
-          "name": "MP 50RS",
+          "name": "Maya",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Thorn",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Atlantis OG Champion",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Atlantis Mini",
           "kind": "mouse",
           "level": "experimental"
         }
       ]
     },
     {
-      "brand": "Advanced",
+      "brand": "Zaunkoenig",
       "models": [
         {
-          "name": "GTA 250 USB Gaming Mouse",
+          "name": "M3K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
+        },
+        {
+          "name": "M2K",
+          "kind": "mouse",
+          "level": "experimental"
         }
       ]
     },
     {
-      "brand": "Alienware",
+      "brand": "Finalmouse",
       "models": [
         {
-          "name": "AW410K",
-          "kind": "keyboard",
+          "name": "Ultralight X (wireless)",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Ultralight X (wired)",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Starlight X (wireless)",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Starlight X (wired)",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "Endgame Gear",
+      "models": [
+        {
+          "name": "OP1we",
+          "kind": "mouse",
           "level": "read_only"
         },
         {
-          "name": "AW510K",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Anko",
-      "models": [
-        {
-          "name": "KM43243952 USB Gaming Mouse",
+          "name": "OP1we receiver",
           "kind": "mouse",
           "level": "read_only"
         },
         {
-          "name": "KM43277483 USB Gaming Mouse",
+          "name": "XM2we receiver",
           "kind": "mouse",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Anne Pro",
-      "models": [
-        {
-          "name": "2",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "AntEsports",
-      "models": [
-        {
-          "name": "GM600 USB Gaming Mouse",
-          "kind": "mouse",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "AOC",
-      "models": [
-        {
-          "name": "GK500",
-          "kind": "keyboard",
           "level": "read_only"
         },
         {
-          "name": "GM500",
+          "name": "OP1 8K",
           "kind": "mouse",
           "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Teevolution",
+      "models": [
+        {
+          "name": "Terra Pro",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Terra Pro receiver",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Terra Pro 8K",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "VGN",
+      "models": [
+        {
+          "name": "Dragonfly F2 Master+ receiver",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Dragonfly F2 Master+",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "Scyrox",
+      "models": [
+        {
+          "name": "V8S",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "V8S (Turbo 8K receiver)",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "V8",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "V8 (8K receiver)",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "WLMouse",
+      "models": [
+        {
+          "name": "Beast X V2",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Beast G",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Huan",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Beast Miao",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Beast Mini Pro",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Beast X Pro",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Strider",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Ying",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Sword X",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Beast Max",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "1K receiver",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Beast X",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Beast Mini",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "CRDRAKO",
+      "models": [
+        {
+          "name": "KO-ONE",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "LunaFury",
+      "models": [
+        {
+          "name": "LUNA33",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "TYPE33",
+          "kind": "mouse",
+          "level": "experimental"
         }
       ]
     },
     {
       "brand": "Attack Shark",
       "models": [
+        {
+          "name": "R5 Ultra",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "R6",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "R8",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "X11",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "GearHub mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        },
         {
           "name": "K86 (USB Cable)",
           "kind": "keyboard",
@@ -2882,403 +2902,293 @@
       ]
     },
     {
-      "brand": "Cherry",
+      "brand": "Vancer",
       "models": [
         {
-          "name": "Keyboard CCF MX 1.0 TKL BL",
-          "kind": "keyboard",
-          "level": "read_only"
+          "name": "Akitsu Medium 3950",
+          "kind": "mouse",
+          "level": "experimental"
         },
         {
-          "name": "Keyboard CCF MX 1.0 TKL NBL",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard CCF MX 8.0 TKL BL",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard G80-3000 TKL NBL",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard G80-3000 TKL NBL KOREAN",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard G80-3000 TKL RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard G80-3000N FL RGB (EU)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard G80-3000N FL RGB (US)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard G80-3000N TKL RGB (EU)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard G80-3000N TKL RGB (US)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MV BOARD 3.0 FL RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX 1.0 FL BL",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX 1.0 FL NBL",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX 1.0 FL RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 1.0 TKL RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 10.0 FL RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 10.0N FL RGB (EU)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 10.0N FL RGB (US)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 2.0S FL NBL",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 2.0S FL RGB (EU)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 2.0S FL RGB (US)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 3.0S FL NBL",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 3.0S FL RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 3.0S FL RGB KOREAN",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Keyboard MX BOARD 8.0 TKL RGB",
-          "kind": "keyboard",
-          "level": "read_only"
+          "name": "Akitsu 3395",
+          "kind": "mouse",
+          "level": "experimental"
         }
       ]
     },
     {
-      "brand": "Clevo",
+      "brand": "RAWM",
       "models": [
         {
-          "name": "Clevo Keyboard",
-          "kind": "keyboard",
-          "level": "read_only"
+          "name": "Leviathan V4 GT",
+          "kind": "mouse",
+          "level": "experimental"
         }
       ]
     },
     {
-      "brand": "Cougar",
+      "brand": "moddoMOUSE",
       "models": [
         {
-          "name": "700K EVO Gaming Keyboard",
-          "kind": "keyboard",
-          "level": "read_only"
+          "name": "moddoMOUSE",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "Delux",
+      "models": [
+        {
+          "name": "M600 Pro",
+          "kind": "mouse",
+          "level": "experimental"
         },
         {
-          "name": "Revenger ST",
+          "name": "M800 Pro",
           "kind": "mouse",
           "level": "read_only"
         }
       ]
     },
     {
-      "brand": "Dark Project",
+      "brand": "Ninjutso",
       "models": [
         {
-          "name": "KD3B V2",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Das Keyboard",
-      "models": [
-        {
-          "name": "Q4 RGB",
-          "kind": "keyboard",
+          "name": "Sora V2",
+          "kind": "mouse",
           "level": "read_only"
         },
         {
-          "name": "Q5 RGB",
-          "kind": "keyboard",
+          "name": "Sora V2 receiver",
+          "kind": "mouse",
           "level": "read_only"
         },
         {
-          "name": "Q5S RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Dell",
-      "models": [
-        {
-          "name": "G Series LED Controller",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Ducky",
-      "models": [
-        {
-          "name": "One 2 RGB TKL",
-          "kind": "keyboard",
+          "name": "Sora V3",
+          "kind": "mouse",
           "level": "read_only"
         },
         {
-          "name": "Shine 7/Ducky One 2 RGB",
-          "kind": "keyboard",
+          "name": "Sora V3 receiver",
+          "kind": "mouse",
           "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Epomaker",
-      "models": [
+        },
         {
-          "name": "TH80 Pro (USB Cable)",
-          "kind": "keyboard",
+          "name": "TEN / TEN AIR",
+          "kind": "mouse",
           "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Everest",
-      "models": [
+        },
         {
-          "name": "GT-100 RGB",
+          "name": "TEN / TEN AIR receiver",
           "kind": "mouse",
           "level": "read_only"
         }
       ]
     },
     {
-      "brand": "Fnatic",
+      "brand": "Orbital",
       "models": [
         {
-          "name": "miniStreak",
-          "kind": "keyboard",
+          "name": "Ghost / Pathfinder V2",
+          "kind": "mouse",
           "level": "read_only"
         },
         {
-          "name": "Streak",
-          "kind": "keyboard",
+          "name": "Ghost / Pathfinder V2 receiver",
+          "kind": "mouse",
           "level": "read_only"
         },
         {
-          "name": "Streak65",
-          "kind": "keyboard",
+          "name": "Pathfinder V1",
+          "kind": "mouse",
           "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Genesis",
-      "models": [
+        },
         {
-          "name": "Thor 300",
-          "kind": "keyboard",
-          "level": "read_only"
-        }
-      ]
-    },
-    {
-      "brand": "Gigabyte",
-      "models": [
-        {
-          "name": "Aorus M2",
+          "name": "Pathfinder V1 receiver",
           "kind": "mouse",
           "level": "read_only"
         }
       ]
     },
     {
-      "brand": "HyperX",
+      "brand": "ATK",
       "models": [
         {
-          "name": "Alloy Elite 2",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Elite 2 (HP)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Elite RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy FPS RGB",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Origins",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Origins (HP)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Origins 60",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Origins 60 (HP)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Origins 65 (HP)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Origins Core",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Alloy Origins Core (HP)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Eve 1800 (HP)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Origins 2 65 (HP)",
-          "kind": "keyboard",
-          "level": "read_only"
-        },
-        {
-          "name": "Pulsefire Core",
+          "name": "F1 PRO",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire Core (HP)",
+          "name": "F1 PRO MAX",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire Dart (Wired)",
+          "name": "X1 PRO",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire Dart (Wireless)",
+          "name": "X1 PRO MAX",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire FPS Pro",
+          "name": "F1 Ultra",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire Haste",
+          "name": "F1 Ultimate 2.0",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire Raid",
+          "name": "ZERO",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire Surge",
+          "name": "PHANTOM ULTIMATE",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
-          "name": "Pulsefire Surge (HP)",
+          "name": "A9 Pro Max",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
+        },
+        {
+          "name": "A9 Ultra",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "Duckbill Ultra",
+          "kind": "mouse",
+          "level": "experimental"
         }
       ]
     },
     {
-      "brand": "Ionico",
+      "brand": "VXE",
       "models": [
         {
-          "name": "Ionico Keyboard",
-          "kind": "keyboard",
-          "level": "read_only"
+          "name": "R1",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "R1 PRO",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "R1 PRO MAX",
+          "kind": "mouse",
+          "level": "experimental"
         }
       ]
     },
     {
       "brand": "Keychron",
       "models": [
+        {
+          "name": "M3",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M1",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M3 Mini",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M2",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M2 Mini",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M6",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M4",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M7",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M5 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M6 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M3 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M3 Mini 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M2 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M4 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M1 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "M2 Mini 8K",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "4K mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "8K Nordic mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Nape Pro",
+          "kind": "mouse",
+          "level": "read_only"
+        },
         {
           "name": "C1 Pro",
           "kind": "keyboard",
@@ -3738,6 +3648,726 @@
           "name": "V8 Max",
           "kind": "keyboard",
           "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "Fantech",
+      "models": [
+        {
+          "name": "WG14P Yari Pro Wireless 8K",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "Wooting",
+      "models": [
+        {
+          "name": "Analog keyboard",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "models": [
+        {
+          "name": "Classic mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pro mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "WALLHACK",
+      "models": [
+        {
+          "name": "M-001",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "K-001",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "EVGA",
+      "models": [
+        {
+          "name": "X12",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "X20",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Z15 Keyboard",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Z20 Keyboard",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "EVision",
+      "models": [
+        {
+          "name": "RGB keyboard 320f 505b",
+          "kind": "keyboard",
+          "level": "experimental"
+        },
+        {
+          "name": "RGB keyboard 320f 5000",
+          "kind": "keyboard",
+          "level": "experimental"
+        },
+        {
+          "name": "RGB keyboard 320f 502a",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 320f 5064",
+          "kind": "keyboard",
+          "level": "supported"
+        },
+        {
+          "name": "RGB keyboard 320f 5078",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 320f 5084",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 320f 5041",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 320f 5055",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 320f 50f6",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 3299 0012",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 320f 511b (Redragon K708 Pro, cable)",
+          "kind": "keyboard",
+          "level": "experimental"
+        },
+        {
+          "name": "RGB keyboard 320f 511c (Redragon K708 Pro, 2.4 GHz dongle)",
+          "kind": "keyboard",
+          "level": "experimental"
+        },
+        {
+          "name": "RGB keyboard 0c45 5004",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 0c45 5104",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 0c45 5204",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 0c45 652f",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 0c45 7672",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 0c45 7698",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 0c45 8513",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "RGB keyboard 0c45 8520",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "YJX",
+      "models": [
+        {
+          "name": "mouse (YJX receiver)",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "mouse (YJX, on its cable)",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Wraith",
+      "models": [
+        {
+          "name": "W60",
+          "kind": "keyboard",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "Artery",
+      "models": [
+        {
+          "name": "W669 keyboard 2e3c c365",
+          "kind": "keyboard",
+          "level": "supported"
+        }
+      ]
+    },
+    {
+      "brand": "Bloody",
+      "models": [
+        {
+          "name": "B820R",
+          "kind": "keyboard",
+          "level": "experimental"
+        },
+        {
+          "name": "W60 Pro",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "W70 Max",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "W90 Max",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "W90 Pro",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "MP 50RS",
+          "kind": "mouse",
+          "level": "experimental"
+        }
+      ]
+    },
+    {
+      "brand": "Advanced",
+      "models": [
+        {
+          "name": "GTA 250 USB Gaming Mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Alienware",
+      "models": [
+        {
+          "name": "AW410K",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "AW510K",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Anko",
+      "models": [
+        {
+          "name": "KM43243952 USB Gaming Mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "KM43277483 USB Gaming Mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Anne Pro",
+      "models": [
+        {
+          "name": "2",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "AntEsports",
+      "models": [
+        {
+          "name": "GM600 USB Gaming Mouse",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "AOC",
+      "models": [
+        {
+          "name": "GK500",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "GM500",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Cherry",
+      "models": [
+        {
+          "name": "Keyboard CCF MX 1.0 TKL BL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard CCF MX 1.0 TKL NBL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard CCF MX 8.0 TKL BL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard G80-3000 TKL NBL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard G80-3000 TKL NBL KOREAN",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard G80-3000 TKL RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard G80-3000N FL RGB (EU)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard G80-3000N FL RGB (US)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard G80-3000N TKL RGB (EU)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard G80-3000N TKL RGB (US)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MV BOARD 3.0 FL RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX 1.0 FL BL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX 1.0 FL NBL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX 1.0 FL RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 1.0 TKL RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 10.0 FL RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 10.0N FL RGB (EU)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 10.0N FL RGB (US)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 2.0S FL NBL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 2.0S FL RGB (EU)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 2.0S FL RGB (US)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 3.0S FL NBL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 3.0S FL RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 3.0S FL RGB KOREAN",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Keyboard MX BOARD 8.0 TKL RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Clevo",
+      "models": [
+        {
+          "name": "Clevo Keyboard",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Cougar",
+      "models": [
+        {
+          "name": "700K EVO Gaming Keyboard",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Revenger ST",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Dark Project",
+      "models": [
+        {
+          "name": "KD3B V2",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Das Keyboard",
+      "models": [
+        {
+          "name": "Q4 RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Q5 RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Q5S RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Dell",
+      "models": [
+        {
+          "name": "G Series LED Controller",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Ducky",
+      "models": [
+        {
+          "name": "One 2 RGB TKL",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Shine 7/Ducky One 2 RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Epomaker",
+      "models": [
+        {
+          "name": "TH80 Pro (USB Cable)",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Everest",
+      "models": [
+        {
+          "name": "GT-100 RGB",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Fnatic",
+      "models": [
+        {
+          "name": "miniStreak",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Streak",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Streak65",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Genesis",
+      "models": [
+        {
+          "name": "Thor 300",
+          "kind": "keyboard",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Gigabyte",
+      "models": [
+        {
+          "name": "Aorus M2",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "HyperX",
+      "models": [
+        {
+          "name": "Alloy Elite 2",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Elite 2 (HP)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Elite RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy FPS RGB",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Origins",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Origins (HP)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Origins 60",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Origins 60 (HP)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Origins 65 (HP)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Origins Core",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Alloy Origins Core (HP)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Eve 1800 (HP)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Origins 2 65 (HP)",
+          "kind": "keyboard",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Core",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Core (HP)",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Dart (Wired)",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Dart (Wireless)",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire FPS Pro",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Haste",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Raid",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Surge",
+          "kind": "mouse",
+          "level": "read_only"
+        },
+        {
+          "name": "Pulsefire Surge (HP)",
+          "kind": "mouse",
+          "level": "read_only"
+        }
+      ]
+    },
+    {
+      "brand": "Ionico",
+      "models": [
+        {
+          "name": "Ionico Keyboard",
+          "kind": "keyboard",
+          "level": "read_only"
         }
       ]
     },
