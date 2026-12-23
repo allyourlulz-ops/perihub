@@ -1856,7 +1856,7 @@ impl Manager {
                 answers.extend(state.iter().flat_map(|s| s.answers.iter().cloned()));
                 let device = state.and_then(|s| s.device.clone()).unwrap_or_else(|| {
                     let why = paths.closed.clone().unwrap_or_else(|| "no HID++ answer yet".into());
-                    direct::not_read(paths.product_id, &paths.name, paths.kind, why)
+                    direct::not_read(&paths.name, paths.kind, why)
                 });
                 ReceiverReport {
                     product_id: paths.product_id,
