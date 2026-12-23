@@ -24,6 +24,7 @@
     const product = productId;
     let cancelled = false;
     picture = null;
+    if (typeof api.devicePicture !== "function") return;
     api
       .devicePicture(name, null, vendor, product)
       .then((value) => {

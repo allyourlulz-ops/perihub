@@ -1068,6 +1068,7 @@ pub fn matches_target(path: &str, executable: &str, running_path: &str, running_
     }
 }
 
+#[cfg(target_os = "linux")]
 fn is_wine_loader(file: &str) -> bool {
     matches!(file, "wine" | "wine64" | "wine-preloader" | "wine64-preloader")
 }
@@ -1092,42 +1093,49 @@ pub fn wine_program(cmdline: &[u8]) -> Option<(String, String)> {
 /// Every running program on this computer, read-only. Failures (permissions, a process that ended)
 /// skip that process.
 pub fn running_processes() -> Vec<RunningProcess> {
-    let mut found = Vec::new();
     #[cfg(target_os = "linux")]
-    {
-        let Ok(entries) = fs::read_dir("/proc") else { return found };
-        for entry in entries.flatten() {
-            let name = entry.file_name();
-            let Some(pid) = name.to_str().and_then(|s| s.parse::<u32>().ok()) else { continue };
-            let Ok(exe) = fs::read_link(format!("/proc/{pid}/exe")) else { continue };
-            let exe = exe.to_string_lossy();
-            let Some(file) = exe.rsplit('/').next().map(str::to_owned) else { continue };
-            let (path, executable) = if is_wine_loader(&file) {
-                let Ok(cmdline) = fs::read(format!("/proc/{pid}/cmdline")) else { continue };
-                let Some(program) = wine_program(&cmdline) else { continue };
-                program
-            } else {
-                (exe.into_owned(), file)
-            };
-            found.push(RunningProcess { executable, path });
-        }
-    }
+    let mut found = linux_processes();
     #[cfg(windows)]
-    {
-        found = windows_processes();
-    }
+    let mut found = windows_processes();
     #[cfg(not(any(target_os = "linux", windows)))]
-    {
-        if let Ok(output) = std::process::Command::new("ps").args(["-axo", "comm="]).output() {
-            for line in String::from_utf8_lossy(&output.stdout).lines() {
-                let path = line.trim();
-                let Some(file) = path.rsplit('/').next().filter(|f| !f.is_empty()) else { continue };
-                found.push(RunningProcess { executable: file.to_owned(), path: path.to_owned() });
-            }
-        }
-    }
+    let mut found = ps_processes();
     found.sort_by(|a, b| a.executable.to_lowercase().cmp(&b.executable.to_lowercase()).then(a.path.cmp(&b.path)));
     found.dedup();
+    found
+}
+
+#[cfg(target_os = "linux")]
+fn linux_processes() -> Vec<RunningProcess> {
+    let mut found = Vec::new();
+    let Ok(entries) = fs::read_dir("/proc") else { return found };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(pid) = name.to_str().and_then(|s| s.parse::<u32>().ok()) else { continue };
+        let Ok(exe) = fs::read_link(format!("/proc/{pid}/exe")) else { continue };
+        let exe = exe.to_string_lossy();
+        let Some(file) = exe.rsplit('/').next().map(str::to_owned) else { continue };
+        let (path, executable) = if is_wine_loader(&file) {
+            let Ok(cmdline) = fs::read(format!("/proc/{pid}/cmdline")) else { continue };
+            let Some(program) = wine_program(&cmdline) else { continue };
+            program
+        } else {
+            (exe.into_owned(), file)
+        };
+        found.push(RunningProcess { executable, path });
+    }
+    found
+}
+
+#[cfg(not(any(target_os = "linux", windows)))]
+fn ps_processes() -> Vec<RunningProcess> {
+    let mut found = Vec::new();
+    if let Ok(output) = std::process::Command::new("ps").args(["-axo", "comm="]).output() {
+        for line in String::from_utf8_lossy(&output.stdout).lines() {
+            let path = line.trim();
+            let Some(file) = path.rsplit('/').next().filter(|f| !f.is_empty()) else { continue };
+            found.push(RunningProcess { executable: file.to_owned(), path: path.to_owned() });
+        }
+    }
     found
 }
 

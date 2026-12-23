@@ -485,7 +485,7 @@ mod tests {
         assert!(again.requests.borrow().is_empty());
         // A wrong checksum is refused.
         let bad = Cache::new(dir.join("bad"), "https://example.test".into(), true);
-        fs::create_dir_all(&dir.join("bad")).unwrap();
+        fs::create_dir_all(dir.join("bad")).unwrap();
         fs::write(bad.index_path(), &fetch.bytes).unwrap();
         let wrong = Fake { bytes: b"\x89PNG\r\n\x1a\nwrong".to_vec(), requests: Default::default() };
         assert!(bad.resolve(&model, &wrong).is_err());

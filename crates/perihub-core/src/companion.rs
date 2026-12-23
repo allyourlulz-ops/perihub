@@ -31,17 +31,12 @@ pub struct GameConfig {
     pub executables: Vec<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum LocalApplicationKind {
     Game,
+    #[default]
     App,
-}
-
-impl Default for LocalApplicationKind {
-    fn default() -> Self {
-        Self::App
-    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -244,12 +239,11 @@ impl CompanionConfig {
         focused: Option<&str>,
         running: &[RunningProcess],
     ) -> Option<&'a ApplicationProfile> {
-        if let Some(focused) = focused {
-            if let Some(profile) =
+        if let Some(focused) = focused
+            && let Some(profile) =
                 self.profiles.iter().find(|p| p.enabled && profile_matches_focused(p, self, focused, running))
-            {
-                return Some(profile);
-            }
+        {
+            return Some(profile);
         }
         if let Some(profile) = self.profiles.iter().find(|p| p.enabled && profile_matches_running(p, self, running)) {
             return Some(profile);

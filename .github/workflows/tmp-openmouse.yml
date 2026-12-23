@@ -37,6 +37,8 @@ jobs:
         run: cargo test -p perihub-core
       - name: Test app
         run: cargo test -p perihub-app
+      - name: Generate catalogue and docs
+        run: cargo xtask gen
       - name: Commit formatting
         if: always()
         run: |

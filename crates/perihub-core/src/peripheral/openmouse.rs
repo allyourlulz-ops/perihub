@@ -56,6 +56,7 @@ const fn params(family: Family) -> Params {
     Params { family }
 }
 
+#[allow(clippy::too_many_arguments)]
 const fn openmouse(
     vendor_id: u16,
     product_ids: &'static [u16],
@@ -349,15 +350,14 @@ struct ZaunConfig {
 const ZAUN_POLLING: [u16; 4] = [8000, 4000, 2000, 1000];
 
 fn zaun_decode(word: u16, p: ZaunParams) -> Result<ZaunConfig> {
-    let value = word;
-    let polling_code = ((value >> 11) & 0b11) as u8;
-    let raw_lod = ((value >> 9) & 0b11) as u8;
+    let polling_code = ((word >> 11) & 0b11) as u8;
+    let raw_lod = ((word >> 9) & 0b11) as u8;
     let lift_off_mm = raw_lod + p.lod_offset;
     if !(1..=3).contains(&lift_off_mm) || (p.name == "M2K" && lift_off_mm == 1) {
         return Err(Error::Protocol(format!("Zaunkoenig lift-off code {raw_lod}")));
     }
-    let usb_high = value & 0x2000 != 0;
-    let dpi = (value & 0x01ff)
+    let usb_high = word & 0x2000 != 0;
+    let dpi = (word & 0x01ff)
         .checked_add(1)
         .and_then(|n| n.checked_mul(p.dpi_step))
         .ok_or_else(|| Error::Protocol("Zaunkoenig DPI".into()))?;
@@ -368,8 +368,8 @@ fn zaun_decode(word: u16, p: ZaunParams) -> Result<ZaunConfig> {
         usb_high,
         polling_code,
         lift_off_mm,
-        angle_snapping: value & 0x4000 != 0,
-        primary_right: value & 0x8000 != 0,
+        angle_snapping: word & 0x4000 != 0,
+        primary_right: word & 0x8000 != 0,
         dpi,
     })
 }
@@ -596,7 +596,7 @@ fn compx_encode_dpi(dpi: u16) -> Option<[u8; 4]> {
     let raw = scaled / 50 - 1;
     let high = (raw >> 8) as u8;
     let low = (raw & 0xff) as u8;
-    let flags = ((high << 2) | (high << 6) | dpi_ex | (dpi_ex << 4)) & 0xff;
+    let flags = (high << 2) | (high << 6) | dpi_ex | (dpi_ex << 4);
     let checksum = 0x55u8.wrapping_sub(low.wrapping_add(low).wrapping_add(flags));
     Some([low, low, flags, checksum])
 }
@@ -609,14 +609,6 @@ fn wallhack_frame(body: [u8; 63]) -> [u8; 64] {
     let mut frame = [0u8; 64];
     frame[0] = 4;
     frame[1..].copy_from_slice(&body);
-    frame
-}
-
-fn wallhack_wire(body: &[u8]) -> [u8; 64] {
-    let mut frame = [0u8; 64];
-    frame[0] = 4;
-    let n = body.len().min(63);
-    frame[1..1 + n].copy_from_slice(&body[..n]);
     frame
 }
 
@@ -749,7 +741,7 @@ impl OpenMouse {
         let mut buf = [0u8; 64];
         let mut reading = Reading::default();
         if io.read_numbered(2, &mut buf)? >= 2 {
-            let start = usize::from(buf[0] == 2);
+            let start = usize::from(u8::from(buf[0] == 2));
             let end = buf[start..].iter().position(|b| *b == 0).map_or(buf.len(), |n| start + n);
             let version = String::from_utf8_lossy(&buf[start..end]).trim().to_owned();
             if !version.is_empty() {
@@ -758,7 +750,7 @@ impl OpenMouse {
         }
         let mut report = [0u8; 64];
         io.read_numbered(3, &mut report)?;
-        let start = usize::from(report[0] == 3);
+        let start = usize::from(u8::from(report[0] == 3));
         if report.len() < start + 2 {
             reading.problem = Some("Zaunkoenig configuration report is too short".into());
             return Ok(reading);
@@ -794,10 +786,10 @@ impl OpenMouse {
             label: "Primary button",
             values: vec![(0, "Left".into()), (1, "Right".into())],
         });
-        if p.name == "M2K" {
-            if let Some(choice) = reading.limits.options.iter_mut().find(|c| c.id == "lift_off") {
-                choice.values.retain(|(v, _)| *v != 1);
-            }
+        if p.name == "M2K"
+            && let Some(choice) = reading.limits.options.iter_mut().find(|c| c.id == "lift_off")
+        {
+            choice.values.retain(|(v, _)| *v != 1);
         }
         Ok(reading)
     }
@@ -929,10 +921,10 @@ impl OpenMouse {
     fn read_compx(&mut self, io: &mut Io, p: CompxParams) -> Result<Reading> {
         self.compx_profile.clear();
         let mut reading = Reading::default();
-        if let Ok(battery) = compx_exchange(io, compx_simple(0x04)) {
-            if battery[5] <= 100 {
-                reading.battery = Some((battery[5], battery[6] == 1));
-            }
+        if let Ok(battery) = compx_exchange(io, compx_simple(0x04))
+            && battery[5] <= 100
+        {
+            reading.battery = Some((battery[5], battery[6] == 1));
         }
         if let Ok(firmware) = compx_exchange(io, compx_simple(0x12)) {
             reading.firmware = Some(format!("{}.{:02x}", firmware[5], firmware[6]));
@@ -980,7 +972,7 @@ impl OpenMouse {
         reading.limits.polling_hz = vec![125, 250, 500, 1000, 2000, 4000, 8000];
         let lod = compx_scalar(&self.compx_profile, 10);
         if let Some(code) = lod {
-            if matches!(code, 1 | 2 | 3) {
+            if matches!(code, 1..=3) {
                 settings.options.insert("lift_off".into(), code as u16);
                 reading.limits.options.push(Choice {
                     id: "lift_off",
@@ -1038,7 +1030,7 @@ impl OpenMouse {
         }
         if to.options.get("lift_off") != from.options.get("lift_off") {
             let code = option(to, "lift_off")?;
-            if !matches!(code, 1 | 2 | 3) {
+            if !matches!(code, 1..=3) {
                 return Err(Error::Invalid("lift-off distance".into()));
             }
             compx_write_scalar(io, 10, code)?;
@@ -1266,10 +1258,10 @@ impl OpenMouse {
         let battery = [0, 0, 0xba, 0, 0, 0, 0];
         let mut body = [0u8; 63];
         body[..battery.len()].copy_from_slice(&battery);
-        if let Ok(reply) = wallhack_exchange(io, body, 0xba) {
-            if reply[7] <= 100 {
-                reading.battery = Some((reply[7], reply[8] == 1));
-            }
+        if let Ok(reply) = wallhack_exchange(io, body, 0xba)
+            && reply[7] <= 100
+        {
+            reading.battery = Some((reply[7], reply[8] == 1));
         }
         let polling_reply = wallhack_read(io, 104, 1)?;
         let rank = polling_reply[7];
@@ -1422,8 +1414,5 @@ mod tests {
         assert!(finalmouse_battery_percent(3880) >= 50);
         assert_eq!(WALLHACK_POLLING[3], 1000);
         assert_eq!(WALLHACK_POLLING[17], 8000);
-        let frame = wallhack_wire(&[0, 0, 0xa4, 1, 104, 0, 0]);
-        assert_eq!(frame[0], 4);
-        assert_eq!(frame[3], 0xa4);
     }
 }
