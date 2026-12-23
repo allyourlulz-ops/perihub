@@ -94,6 +94,7 @@ pub fn family(protocol: &Protocol) -> Option<&'static str> {
         Protocol::Yjx(_) => "yjx",
         Protocol::Wraith(_) => "wraith",
         Protocol::OpenRgb(_) => "openrgb",
+        Protocol::OpenRgbFamily(_) => "openrgb",
         Protocol::Sinowealth(_) => "glorious",
         Protocol::CorsairLegacy => "k55-rgb",
         Protocol::CorsairLegacyMouse(_) => "scimitar-rgb",

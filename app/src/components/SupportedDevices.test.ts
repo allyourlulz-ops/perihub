@@ -122,11 +122,11 @@ describe("generated devices", () => {
     expect(find("Logitech", "G502 HERO")?.level).toBe("supported");
   });
 
-  it("lists OpenRGB mice and keyboards as recognized without changing a confirmed model", () => {
+  it("lists OpenRGB mice and keyboards with the level their driver gives them without changing a confirmed model", () => {
     const find = (brand: string, name: string) => generated.find((b) => b.brand === brand)?.models.find((m) => m.name === name);
-    expect(find("Keychron", "Q1 Max")?.level).toBe("recognized");
+    expect(find("Keychron", "Q1 Max")?.level).toBe("experimental");
     expect(find("Keychron", "Q1 Max")?.kind).toBe("keyboard");
-    expect(find("Bloody", "W60 Pro")?.level).toBe("recognized");
+    expect(find("Bloody", "W60 Pro")?.level).toBe("experimental");
     expect(find("Bloody", "W60 Pro")?.kind).toBe("mouse");
     expect(find("Logitech", "G502 HERO")?.level).toBe("supported");
   });

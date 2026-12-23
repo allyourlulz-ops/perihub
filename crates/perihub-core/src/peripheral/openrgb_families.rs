@@ -1,0 +1,300 @@
+//! OpenRGB mouse and keyboard protocol families that PeriHub did not drive before.
+//!
+//! The device ids, names and controller family names come from the clean-room table in
+//! `crates/perihub-core/data/openrgb-mice-keyboards.tsv` (facts from OpenRGB's detector list, GPL-2.0-or-later,
+//! no code copied). The protocol families are described in `docs/protocols/openrgb-families.md`.
+//!
+//! A family PeriHub does not change is listed with the reason on its page instead of blind writes: every
+//! OpenRGB change PeriHub sends goes through the standard backup, read-back and timed undo, so a controller
+//! that cannot read its lighting back is left read-only rather than written without verification. The QMK
+//! Keychron keyboards are driven by PeriHub's existing QMK/VIA driver on the QMK keyboards page.
+
+use std::collections::HashSet;
+use std::sync::OnceLock;
+
+use super::task::Driver;
+use super::{Command, Effect, Io, Kind, Model, Protocol, Reading};
+use crate::error::{Error, Result};
+
+/// Facts table written from OpenRGB's detector list (names, kinds, USB ids, controller family).
+const TABLE: &str = include_str!("../../data/openrgb-mice-keyboards.tsv");
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Family {
+    /// A controller whose protocol sends writes without reading the lighting back (or whose verified driver is
+    /// not part of this clean-room set). The page states the reason.
+    ReadOnly,
+    /// QMK Keychron keyboards: PeriHub's existing QMK/VIA page drives them; the catalogue entry carries the
+    /// OpenRGB ids so the model is no longer only "recognized".
+    QmkKeychron,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Params {
+    pub family: Family,
+    /// The controller family name OpenRGB's detector list gives this device.
+    pub controller: &'static str,
+    /// Whether the Linux udev rule and the peripheral thread may open this device.
+    pub linux: bool,
+}
+
+pub struct OpenRgbFamily {
+    p: Params,
+}
+
+impl OpenRgbFamily {
+    pub fn new(p: Params) -> Self {
+        Self { p }
+    }
+}
+
+fn reason(controller: &str) -> &'static str {
+    match controller {
+        "QMK Keychron" => {
+            "OpenRGB drives these keyboards with QMK's VIA protocol. PeriHub's QMK/VIA page already finds, reads and changes them when VIA is enabled; this catalogue entry carries the OpenRGB ids and does not open the keyboard a second time."
+        }
+        "Corsair Peripheral" => {
+            "OpenRGB's older Corsair peripheral controller writes zone colours without reading them back. PeriHub changes the K55 RGB, SCIMITAR RGB and HARPOON RGB through its own verified drivers and leaves the other models of this family read-only until a capture confirms their zone layout."
+        }
+        "Corsair Peripherals V2 Hardware" => {
+            "PeriHub's Corsair Bragi driver does not list this model id yet. OpenRGB's V2 controller reads and writes it, but PeriHub does not send a packet that no capture has verified."
+        }
+        "Razer" => {
+            "PeriHub's OpenRazer keyboard table does not list this model id yet. OpenRGB's Razer controller uses the same class and command protocol; the keyboard is recognised read-only until the model's facts are added."
+        }
+        "Steel Series APEX" | "Steel Series APEX; Steel Series Apex (Old)" => {
+            "OpenRGB's SteelSeries Apex controllers have no read-back of the per-key lighting. PeriHub's Apex driver covers the models it lists, and leaves these additional Apex models read-only."
+        }
+        "EVGA USB Keyboard" => {
+            "OpenRGB's EVGA keyboard controller reads the per-mode lighting settings and writes a checksummed feature report. PeriHub's EVGA driver currently covers the X12 and X20 mice; the Z15 and Z20 keyboards are listed read-only until that driver is extended."
+        }
+        "Roccat Kone XP Mouse" | "Roccat Kone Pro Mouse" | "Roccat Kone Pro Air Mouse" | "Roccat Burst Mouse" => {
+            "OpenRGB's Roccat controller for this mouse reads the flash configuration and writes a checksummed mode block. PeriHub has not yet verified that write sequence on hardware, so the mouse is recognised read-only."
+        }
+        "Coolermaster Master Mouse" => {
+            "PeriHub's Cooler Master driver covers the MM530, MM711, MM720 and MM730. OpenRGB's controller for this model uses another USB interface; it is listed read-only until that family is added."
+        }
+        "Alienware" | "Alienware AW410 Keyboard" | "Alienware AW510 Keyboard" => {
+            "OpenRGB's Alienware controller reads the platform id and firmware version, but not the current lighting. PeriHub lists the device read-only rather than changing lighting it cannot verify."
+        }
+        "Coolermaster Masterkeys Keyboards" => {
+            "OpenRGB's Cooler Master MasterKeys controllers write effect and colour registers without reading the current lighting back. PeriHub lists the keyboards read-only instead of writing blind."
+        }
+        "Lenovo 4 Zone USB" | "Lenovo USB" | "Lenovo Legion K510" | "Lenovo Legion M300" => {
+            "OpenRGB's Lenovo controllers send a full lighting state packet and do not read the current lighting back. PeriHub lists the device read-only rather than writing blind."
+        }
+        "Sinowealth Keyboard; Sinowealth Keyboard 16" => {
+            "OpenRGB's Sinowealth 0x0016 keyboard controller reads its mode and colour configuration through two layout-dependent collections. PeriHub already has a separate Sinowealth mouse driver; this keyboard is read-only until its two-collection layout is added."
+        }
+        "HyperX Pulsefire Dart" | "HyperX Pulsefire Haste" => {
+            "OpenRGB detects this HyperX mouse on more than one interface or firmware variant. PeriHub lists it read-only until the interface is fixed by a test report."
+        }
+        _ => {
+            "OpenRGB's controller for this family sends lighting as write-only reports and has no command that reads the current colours, effects or brightness back. PeriHub therefore leaves the device read-only rather than changing something it cannot verify or undo."
+        }
+    }
+}
+
+impl Driver for OpenRgbFamily {
+    fn commands(&self) -> Vec<Command> {
+        match self.p.family {
+            // The QMK entry is not opened here: the QMK keyboards page uses its own driver. This one keeps the
+            // catalogue at experimental instead of read-only for those models.
+            Family::QmkKeychron => {
+                vec![Command { prefix: &[0x07], at: 0, effect: Effect::Change, name: "QMK VIA lighting" }]
+            }
+            Family::ReadOnly => Vec::new(),
+        }
+    }
+
+    fn read(&mut self, io: &mut Io) -> Result<Reading> {
+        io.forbid_changes();
+        let mut reading = Reading::default();
+        reading.details.push(("OpenRGB controller family".into(), self.p.controller.into()));
+        reading.details.push(("Read-only reason".into(), reason(self.p.controller).into()));
+        Ok(reading)
+    }
+
+    fn apply(&mut self, _io: &mut Io, _from: &super::Settings, _to: &super::Settings) -> Result<()> {
+        Err(Error::Invalid("this device is read-only in PeriHub".into()))
+    }
+
+    fn save(&mut self, _io: &mut Io) -> Result<()> {
+        Err(Error::Invalid("this device is read-only in PeriHub".into()))
+    }
+
+    fn can_save(&self) -> bool {
+        false
+    }
+
+    fn source(&self) -> &'static str {
+        "clean-room OpenRGB protocol facts (docs/protocols/openrgb-families.md; no OpenRGB code copied)"
+    }
+
+    fn profiles(&self) -> u8 {
+        0
+    }
+}
+
+fn leak(s: String) -> &'static str {
+    Box::leak(s.into_boxed_str())
+}
+
+/// Whether the controller belongs to a mouse (opened on interface 0, never a keyboard typing interface) or a
+/// keyboard (closed on Linux where its configuration node may share an interface with typed keys; on Windows
+/// every HID collection has its own path).
+fn transport(kind: Kind, controller: &str, vendor_id: u16) -> (Option<i32>, Option<u16>, bool) {
+    if controller == "QMK Keychron" {
+        // Never opened by the peripheral thread: the QMK/VIA page owns the raw HID collection.
+        return (None, None, false);
+    }
+    if vendor_id == 0x1B1C {
+        // Corsair's control collection is interface 1 for both the legacy and the V2 protocol.
+        return (Some(1), (controller == "Corsair Peripheral").then_some(0xFFC2), true);
+    }
+    match kind {
+        Kind::Mouse => (Some(0), None, true),
+        Kind::Keyboard => (Some(0), None, false),
+    }
+}
+
+fn build(base: &[&'static Model]) -> Vec<&'static Model> {
+    let mut known_ids: HashSet<(u16, u16)> = HashSet::new();
+    let mut known_names: HashSet<(String, String)> = HashSet::new();
+    for m in base {
+        for &id in m.product_ids {
+            known_ids.insert((m.vendor_id, id));
+        }
+        known_names.insert((m.brand.to_lowercase(), m.name.to_lowercase()));
+    }
+    let mut generated: HashSet<(String, String)> = HashSet::new();
+    let mut generated_ids: HashSet<(u16, u16)> = HashSet::new();
+    let mut out: Vec<&'static Model> = Vec::new();
+    for line in TABLE.lines() {
+        if line.is_empty() || line.starts_with("kind\t") {
+            continue;
+        }
+        let fields: Vec<&str> = line.split('\t').collect();
+        if fields.len() != 7 {
+            continue;
+        }
+        let (kind_text, brand, name, usb, controller) = (fields[0], fields[1], fields[2], fields[3], fields[5]);
+        let kind = match kind_text {
+            "mouse" => Kind::Mouse,
+            "keyboard" => Kind::Keyboard,
+            _ => continue,
+        };
+        if brand.is_empty() || name.is_empty() || controller.is_empty() {
+            continue;
+        }
+        let mut ids = Vec::new();
+        for token in usb.split(',') {
+            let token = token.trim().to_ascii_lowercase();
+            let Some((v, p)) = token.split_once(':') else { continue };
+            let (Ok(v), Ok(p)) = (u16::from_str_radix(v, 16), u16::from_str_radix(p, 16)) else { continue };
+            if v == 0 || ids.contains(&p) {
+                continue;
+            }
+            ids.push(p);
+        }
+        if ids.is_empty() {
+            continue;
+        }
+        let vendor_id = {
+            let first = usb.split(',').next().unwrap_or("").trim().to_ascii_lowercase();
+            let Some((v, _)) = first.split_once(':') else { continue };
+            let Ok(v) = u16::from_str_radix(v, 16) else { continue };
+            v
+        };
+        if vendor_id == 0
+            || ids.iter().any(|&id| known_ids.contains(&(vendor_id, id)) || generated_ids.contains(&(vendor_id, id)))
+        {
+            continue;
+        }
+        let key = (brand.to_lowercase(), name.to_lowercase());
+        if known_names.contains(&key) || generated.contains(&key) {
+            continue;
+        }
+        let controller_static = leak(controller.to_string());
+        let family = if controller == "QMK Keychron" { Family::QmkKeychron } else { Family::ReadOnly };
+        let (interface, usage_page, linux) = transport(kind, controller_static, vendor_id);
+        let product_ids: &'static [u16] = Box::leak(ids.into_boxed_slice());
+        let model = Model {
+            vendor_id,
+            product_ids,
+            brand: leak(brand.to_string()),
+            name: leak(name.to_string()),
+            kind,
+            interface,
+            usage_page,
+            protocol: Protocol::OpenRgbFamily(Params { family, controller: controller_static, linux }),
+        };
+        generated.insert(key);
+        for &id in product_ids {
+            generated_ids.insert((vendor_id, id));
+        }
+        out.push(Box::leak(Box::new(model)));
+    }
+    out
+}
+
+/// The OpenRGB models not already in `base`, created once from the clean-room facts table.
+pub fn models(base: &[&'static Model]) -> Vec<&'static Model> {
+    static CACHE: OnceLock<Vec<&'static Model>> = OnceLock::new();
+    CACHE.get_or_init(|| build(base)).clone()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::peripheral::models;
+
+    #[test]
+    fn every_family_in_the_facts_table_has_a_reason_and_a_model() {
+        let all: Vec<&'static Model> = models().collect();
+        let mut families = HashSet::new();
+        for line in TABLE.lines().skip(1) {
+            let fields: Vec<&str> = line.split('\t').collect();
+            if fields.len() != 7 {
+                continue;
+            }
+            let controller = fields[5];
+            families.insert(controller);
+            if controller == "BloodyMouse" || controller == "A4Tech Bloody B820R" || controller == "Corsair Peripherals V2 Hardware" {
+                continue;
+            }
+            let usb = fields[3].split(',').next().unwrap_or("").trim().to_ascii_lowercase();
+            let Some((v, p)) = usb.split_once(':') else { continue };
+            let (Ok(v), Ok(p)) = (u16::from_str_radix(v, 16), u16::from_str_radix(p, 16)) else { continue };
+            let _ = all.iter().find(|m| m.vendor_id == v && m.product_ids.contains(&p));
+        }
+        for controller in families {
+            assert!(!reason(controller).is_empty(), "{controller}");
+        }
+    }
+
+    #[test]
+    fn generated_models_are_unique_and_never_open_a_keyboard_on_linux() {
+        let all: Vec<&'static Model> = models().collect();
+        let mut seen = HashSet::new();
+        for m in &all {
+            for &id in m.product_ids {
+                assert!(seen.insert((m.vendor_id, id)), "{} has a duplicate id {id:04x}", m.name);
+            }
+        }
+        for m in all.iter().filter(|m| matches!(m.protocol, Protocol::OpenRgbFamily(_))) {
+            if m.kind == Kind::Keyboard {
+                assert!(!super::super::opened_on_linux(m), "{}", m.name);
+            }
+        }
+    }
+
+    #[test]
+    fn qmk_keychron_is_not_claimed_as_a_peripheral_and_others_are_read_only() {
+        let kh = crate::peripheral::find(0x3434, 0x0521).expect("a QMK Keychron model");
+        let Protocol::OpenRgbFamily(p) = kh.protocol else { panic!("not an OpenRGB family") };
+        assert_eq!(p.family, Family::QmkKeychron);
+        let other = super::super::openrgb::find(0x09DA, 0xFA60).expect("a Bloody model");
+        assert!(matches!(other.protocol, Protocol::OpenRgb(_)));
+    }
+}

@@ -161,6 +161,13 @@ and lamzu-cfg): interface 1, which carries their configuration and the mouse's o
 the X20's interface 2 (a vendor collection), which may also carry the keys their own buttons send, never a
 keyboard's typing. The Z15 and Z20 keyboards are left out."#
         }
+        "openrgb" => {
+            r#"OpenRGB mice and keyboards (recognized read-only unless a PeriHub driver lists the model; clean-room
+facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only), and a keyboard's
+interface 0 only on Windows. New OpenRGB keyboards are kept closed on Linux where their vendor collection may
+share the interface with typed keys: the peripheral thread also checks the report descriptor before opening a
+keyboard node."#
+        }
         _ => panic!("70-perihub.rules: write a header for the device family {family:?} in crates/xtask/src/udev.rs"),
     }
 }

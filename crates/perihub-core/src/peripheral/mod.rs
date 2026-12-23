@@ -22,6 +22,7 @@ pub mod logitech_pro_kda;
 pub mod memory;
 pub mod nordic;
 pub mod openrgb;
+pub mod openrgb_families;
 pub mod pulsar;
 pub mod qmk;
 pub mod razer;
@@ -93,6 +94,7 @@ pub enum Protocol {
     LogitechProKda,
     Nordic(nordic::Params),
     OpenRgb(openrgb::Params),
+    OpenRgbFamily(openrgb_families::Params),
     Pulsar(pulsar::Params),
     Qmk(qmk::Params),
     Razer(razer::Params),
@@ -123,7 +125,7 @@ pub struct Model {
 
 /// Every model of every driver.
 pub fn models() -> impl Iterator<Item = &'static Model> {
-    asus::MODELS
+    let base: Vec<&'static Model> = asus::MODELS
         .iter()
         .chain(steelseries_models::MODELS)
         .chain(steelseries_apex::MODELS)
@@ -145,6 +147,10 @@ pub fn models() -> impl Iterator<Item = &'static Model> {
         .chain(evision::MODELS)
         .chain(yjx::MODELS)
         .chain(wraith::MODELS)
+        .chain(openrgb::MODELS)
+        .collect();
+    let generated = openrgb_families::models(&base);
+    base.into_iter().chain(generated)
 }
 
 pub fn find(vendor_id: u16, product_id: u16) -> Option<&'static Model> {
@@ -160,6 +166,7 @@ pub fn opened_on_linux(model: &Model) -> bool {
     match model.protocol {
         Protocol::Wraith(_) | Protocol::Evision(_) | Protocol::LogitechG213 | Protocol::LogitechProKda => false,
         Protocol::RazerKeyboard(p) => p.linux,
+        Protocol::OpenRgbFamily(p) => p.linux,
         _ => true,
     }
 }

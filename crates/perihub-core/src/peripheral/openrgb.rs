@@ -69,6 +69,16 @@ pub static MODELS: &[Model] = &[
         usage_page: Some(0xFF33),
         protocol: Protocol::OpenRgb(Params::Mouse),
     },
+    Model {
+        vendor_id: BLOODY,
+        product_ids: &[0xFA60],
+        brand: "Bloody",
+        name: "MP 50RS",
+        kind: Kind::Mouse,
+        interface: Some(2),
+        usage_page: Some(0xFFF2),
+        protocol: Protocol::OpenRgb(Params::MouseMat),
+    },
 ];
 
 pub fn find(vendor_id: u16, product_id: u16) -> Option<&'static Model> {
@@ -82,10 +92,12 @@ pub fn vendors() -> impl Iterator<Item = u16> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Params {
     Mouse,
+    MouseMat,
     Keyboard,
 }
 
 const MOUSE_LEDS: usize = 15;
+const MOUSEMAT_LEDS: usize = 10;
 const KEYBOARD_KEYS: usize = 104;
 /// Keys in one B820R colour report: 58.
 const KEYS_PER_REPORT: usize = 58;
@@ -169,7 +181,7 @@ impl OpenRgb {
             return Ok(());
         }
         match self.p {
-            Params::Mouse => Self::mouse_control(io, 1)?,
+            Params::Mouse | Params::MouseMat => Self::mouse_control(io, 1)?,
             Params::Keyboard => Self::keyboard_control(io, 1)?,
         }
         self.initialised = true;
@@ -191,6 +203,7 @@ impl Driver for OpenRgb {
     fn blind_settings(&self) -> Vec<BlindSetting> {
         let count = match self.p {
             Params::Mouse => MOUSE_LEDS,
+            Params::MouseMat => MOUSEMAT_LEDS,
             Params::Keyboard => KEYBOARD_KEYS,
         };
         (0..count)
@@ -212,18 +225,19 @@ impl Driver for OpenRgb {
         };
         let colors = match self.p {
             Params::Mouse => MOUSE_LEDS,
+            Params::MouseMat => MOUSEMAT_LEDS,
             Params::Keyboard => KEYBOARD_KEYS,
         };
         if index >= colors {
             return Err(Error::Invalid(format!("{id}: unknown lighting")));
         }
         match self.p {
-            Params::Mouse => self.mouse[index] = *color,
+            Params::Mouse | Params::MouseMat => self.mouse[index] = *color,
             Params::Keyboard => self.keyboard[index] = *color,
         }
         self.initialise(io)?;
         match self.p {
-            Params::Mouse => {
+            Params::Mouse | Params::MouseMat => {
                 let report = self.mouse_report(0x02);
                 io.send_numbered(&report)
             }
@@ -338,6 +352,7 @@ mod tests {
             assert!(!model.product_ids.is_empty());
         }
         assert!(find(BLOODY, 0xFA10).is_some());
+        assert!(find(BLOODY, 0xFA60).is_some());
         assert!(find(0x1234, 0x5678).is_none());
     }
 }

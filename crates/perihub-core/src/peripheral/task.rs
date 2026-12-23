@@ -13,8 +13,8 @@ use std::time::{Duration, Instant};
 use super::{
     BlindSetting, BlindValue, Command, Hid, Io, Model, PeripheralInfo, Protocol, Reading, Settings, asus,
     check_settings, coolermaster, corsair_legacy, corsair_legacy_mouse, evga, evision, logitech_g213, logitech_g600,
-    logitech_hidpp10, logitech_pro_kda, memory, nordic, openrgb, pulsar, qmk, razer, razer_keyboard, roccat,
-    sinowealth, steelseries, steelseries_apex, wraith, yjx,
+    logitech_hidpp10, logitech_pro_kda, memory, nordic, openrgb, openrgb_families, pulsar, qmk, razer, razer_keyboard,
+    roccat, sinowealth, steelseries, steelseries_apex, wraith, yjx,
 };
 use crate::config;
 use crate::error::{Error, Result};
@@ -122,6 +122,7 @@ pub fn driver(model: &'static Model) -> Box<dyn Driver> {
         Protocol::Yjx(params) => Box::new(yjx::Yjx::new(params)),
         Protocol::Wraith(params) => Box::new(wraith::Wraith::new(params)),
         Protocol::OpenRgb(params) => Box::new(openrgb::OpenRgb::new(params)),
+        Protocol::OpenRgbFamily(params) => Box::new(openrgb_families::OpenRgbFamily::new(params)),
     }
 }
 
