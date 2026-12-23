@@ -767,4 +767,6 @@ export default {
   "devices.litra.kelvin": "{value} K",
   "devices.litra.saving": "Speichere Licht…",
   "devices.litra.saved": "Licht gesetzt.",
+  "devices.litra.ask": "{name} ändern?",
+  "devices.litra.askBody": "Experimentell, an einer echten Leuchte noch nicht ausprobiert: PeriHub sendet Ein/Aus, Helligkeit oder Farbtemperatur und merkt sich die letzten Werte, wenn das Licht sie nicht zurückliest.",
 } as Record<string, string>;

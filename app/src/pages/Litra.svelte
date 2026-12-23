@@ -3,8 +3,10 @@
   // it answers, otherwise the last value sent is shown.
   import { onDestroy } from "svelte";
   import { api, errorText, type LitraChange, type LitraInfo } from "../lib/api";
+  import { acceptNoWarranty, noWarrantyAccepted } from "../lib/noWarranty";
   import { readOnly } from "../lib/readOnly.svelte";
   import { t } from "../lib/i18n/index.svelte";
+  import NoWarranty from "../components/NoWarranty.svelte";
 
   interface Props {
     info: LitraInfo | null;
@@ -24,6 +26,9 @@
   let busy = $state<string | null>(null);
   let error = $state<string | null>(null);
   let message = $state<string | null>(null);
+  const warrantyKey = $derived(`litra:${initial?.key ?? "litra"}`);
+  let pending = $state<(() => void) | null>(null);
+  let understood = $state(false);
 
   function sync(i: LitraInfo) {
     lastSynced = `${i.key}:${i.state.on}:${i.state.brightness_lumens}:${i.state.temperature_kelvin}`;
@@ -84,18 +89,32 @@
     }
   }
 
+  function guarded(task: () => void) {
+    if (busy || readOnly.on || !info) return;
+    if (noWarrantyAccepted(warrantyKey)) task();
+    else pending = task;
+  }
+
+  function confirm() {
+    const p = pending;
+    pending = null;
+    understood = false;
+    acceptNoWarranty(warrantyKey);
+    if (!readOnly.on && info) p?.();
+  }
+
   function setPower() {
-    void run(t("devices.litra.saving"), { kind: "power", on });
+    guarded(() => void run(t("devices.litra.saving"), { kind: "power", on }));
   }
 
   function setBrightness() {
     if (!info) return;
-    void run(t("devices.litra.saving"), { kind: "brightness", lumens: lumensFor(info, percent) });
+    guarded(() => void run(t("devices.litra.saving"), { kind: "brightness", lumens: lumensFor(info, percent) }));
   }
 
   function setTemperature() {
     if (!info) return;
-    void run(t("devices.litra.saving"), { kind: "temperature", kelvin: kelvinFor(info, kelvin) });
+    guarded(() => void run(t("devices.litra.saving"), { kind: "temperature", kelvin: kelvinFor(info, kelvin) }));
   }
 </script>
 
@@ -150,14 +169,27 @@
     {#if busy}<p class="muted small" role="status">{busy}</p>{/if}
     {#if message}<p class="saved small" role="status">{message}</p>{/if}
     {#if error}<div class="notice error" role="alert">{error}</div>{/if}
+    {#if pending}
+      <div class="ask col">
+        <p>
+          <b>{t("devices.litra.ask", { name })}</b> {t("devices.litra.askBody")}
+        </p>
+        <NoWarranty device={name} bind:accepted={understood} />
+        <div class="row end">
+          <button onclick={() => ((pending = null), (understood = false))}>{t("devices.qmk.cancel")}</button>
+          <button class="primary" disabled={!understood || readOnly.on} onclick={confirm}>{t("devices.mx.changeIt")}</button>
+        </div>
+      </div>
+    {/if}
   </div>
 {/if}
 
 <style>
   .field { gap: 6px; }
   .inline { gap: 8px; align-items: center; }
-  .end { justify-content: flex-end; }
   .card { gap: 10px; }
   .card input[type="range"] { width: 100%; }
   .saved { color: var(--ok); }
+  .ask { gap: 10px; margin-top: 12px; }
+  .end { justify-content: flex-end; gap: 8px; margin-top: 10px; }
 </style>

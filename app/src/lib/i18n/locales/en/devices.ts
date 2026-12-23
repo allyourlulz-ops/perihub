@@ -767,4 +767,6 @@ export default {
   "devices.litra.kelvin": "{value} K",
   "devices.litra.saving": "Saving light…",
   "devices.litra.saved": "Light set.",
+  "devices.litra.ask": "Change the {name}?",
+  "devices.litra.askBody": "Experimental, and nobody has tried this on a real light yet: PeriHub sends its power, brightness or colour temperature, and keeps the last values in its settings when the light does not read them back.",
 } as const;

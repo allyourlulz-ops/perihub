@@ -767,4 +767,6 @@ export default {
   "devices.litra.kelvin": "{value} K",
   "devices.litra.saving": "Işık kaydediliyor…",
   "devices.litra.saved": "Işık ayarlandı.",
+  "devices.litra.ask": "{name} değiştirilsin mi?",
+  "devices.litra.askBody": "Deneysel ve gerçek bir ışıkta henüz denenmedi: PeriHub açma, parlaklık veya renk sıcaklığı gönderir ve ışık değerleri geri okumazsa son değerleri ayarlarında saklar.",
 } as Record<string, string>;

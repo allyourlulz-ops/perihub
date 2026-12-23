@@ -772,4 +772,6 @@ export default {
   "devices.litra.kelvin": "{value} K",
   "devices.litra.saving": "Enregistrement…",
   "devices.litra.saved": "Lampe réglée.",
+  "devices.litra.ask": "Modifier {name} ?",
+  "devices.litra.askBody": "Expérimental, encore jamais essayé sur une vraie lampe : PeriHub envoie allumage, luminosité ou température de couleur et garde les dernières valeurs si la lampe ne les relit pas.",
 } as const;

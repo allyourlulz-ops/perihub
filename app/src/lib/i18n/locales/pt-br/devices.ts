@@ -772,4 +772,6 @@ export default {
   "devices.litra.kelvin": "{value} K",
   "devices.litra.saving": "Salvando luz…",
   "devices.litra.saved": "Luz definida.",
+  "devices.litra.ask": "Alterar {name}?",
+  "devices.litra.askBody": "Experimental, ainda não testado em uma luz real: o PeriHub envia ligar, brilho ou temperatura de cor e guarda os últimos valores quando a luz não os lê de volta.",
 } as const;

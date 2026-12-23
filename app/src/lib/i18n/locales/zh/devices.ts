@@ -762,4 +762,6 @@ export default {
   "devices.litra.kelvin": "{value} K",
   "devices.litra.saving": "正在保存灯光…",
   "devices.litra.saved": "灯光已设置。",
+  "devices.litra.ask": "更改 {name}？",
+  "devices.litra.askBody": "实验性，尚未在真实灯具上测试：PeriHub 会发送开关、亮度或色温，并在灯具无法回读时在设置中保留上次发送的值。",
 } as const;
