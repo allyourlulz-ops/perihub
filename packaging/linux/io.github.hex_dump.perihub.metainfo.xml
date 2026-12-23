@@ -138,7 +138,6 @@
     <modalias>usb:v046Ap00E1d*</modalias>
     <modalias>usb:v046Ap00E2d*</modalias>
     <modalias>usb:v046Ap01A6d*</modalias>
-    <modalias>usb:v046Dp40B4d*</modalias>
     <modalias>usb:v046DpC048d*</modalias>
     <modalias>usb:v046DpC066d*</modalias>
     <modalias>usb:v046DpC068d*</modalias>
@@ -176,7 +175,6 @@
     <modalias>usb:v046DpC09Dd*</modalias>
     <modalias>usb:v046DpC0A0d*</modalias>
     <modalias>usb:v046DpC0A7d*</modalias>
-    <modalias>usb:v046DpC232d*</modalias>
     <modalias>usb:v046DpC246d*</modalias>
     <modalias>usb:v046DpC249d*</modalias>
     <modalias>usb:v046DpC24Ad*</modalias>

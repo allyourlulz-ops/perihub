@@ -18462,9 +18462,8 @@
             "usb"
           ],
           "linux": {
-            "kind": "interface",
-            "interface": 1,
-            "open_by_default": true
+            "kind": "closed",
+            "open_by_default": false
           },
           "level": "read_only",
           "feature_evidence": {
@@ -18971,9 +18970,8 @@
             "usb"
           ],
           "linux": {
-            "kind": "interface",
-            "interface": 1,
-            "open_by_default": true
+            "kind": "closed",
+            "open_by_default": false
           },
           "level": "read_only",
           "feature_evidence": {

@@ -11311,8 +11311,7 @@
         "046d:c232"
       ],
       "linux": {
-        "kind": "interface",
-        "interface": 1
+        "kind": "closed"
       }
     },
     {
@@ -11326,8 +11325,7 @@
         "046d:40b4"
       ],
       "linux": {
-        "kind": "interface",
-        "interface": 1
+        "kind": "closed"
       }
     },
     {

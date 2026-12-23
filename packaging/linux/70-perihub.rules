@@ -1259,10 +1259,6 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="619a", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="60e4", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Lenovo Legion Y740 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c935", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
-# Logitech G813 RGB Mechanical Gaming Keyboard (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c232", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
-# Logitech HID++ 2.0 G515 LS TKL (wireless) (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="40b4", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Mountain Everest (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="3282", ATTRS{idProduct}=="0001", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # MSI 3-Zone Laptop (read only)
