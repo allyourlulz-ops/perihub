@@ -107,7 +107,7 @@ const settings: AppSettings = {
   start_hidden: false,
   autostart: true,
   check_updates: true,
-  battery: { enabled: true, low_percent: 15, full: false },
+  battery: { enabled: true, low_percent: 15, full: false, cooldown_minutes: 360 },
   updates_supported: false,
   package_manager: null,
   log_dir: "~/.local/state/perihub",

@@ -1101,13 +1101,13 @@ pub fn running_processes() -> Vec<RunningProcess> {
             let Some(pid) = name.to_str().and_then(|s| s.parse::<u32>().ok()) else { continue };
             let Ok(exe) = fs::read_link(format!("/proc/{pid}/exe")) else { continue };
             let exe = exe.to_string_lossy();
-            let Some(file) = exe.rsplit('/').next() else { continue };
-            let (path, executable) = if is_wine_loader(file) {
+            let Some(file) = exe.rsplit('/').next().map(str::to_owned) else { continue };
+            let (path, executable) = if is_wine_loader(&file) {
                 let Ok(cmdline) = fs::read(format!("/proc/{pid}/cmdline")) else { continue };
                 let Some(program) = wine_program(&cmdline) else { continue };
                 program
             } else {
-                (exe.into_owned(), file.to_owned())
+                (exe.into_owned(), file)
             };
             found.push(RunningProcess { executable, path });
         }

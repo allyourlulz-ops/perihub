@@ -552,7 +552,7 @@ describe("Navigation", () => {
     start_hidden: false,
     autostart: false,
     check_updates: false,
-    battery: { enabled: true, low_percent: 15, full: false },
+    battery: { enabled: true, low_percent: 15, full: false, cooldown_minutes: 360 },
     updates_supported: false,
     package_manager: null,
     log_dir: "C:/logs",

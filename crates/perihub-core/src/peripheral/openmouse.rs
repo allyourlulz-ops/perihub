@@ -656,7 +656,7 @@ impl Driver for OpenMouse {
     fn commands(&self) -> Vec<Command> {
         match self.params.family {
             Family::Zaunkoenig(_) => vec![command_at(&[0x03], 0, Effect::Change, "write configuration")],
-            Family::Finalmouse(p) => vec![
+            Family::Finalmouse(_) => vec![
                 command_at(&[0x80 | 3, 0], 2, Effect::Read, "read DPI"),
                 command_at(&[0x80 | 4, 0], 2, Effect::Read, "read polling rate"),
                 command_at(&[0x80 | 5, 0], 2, Effect::Read, "read battery voltage"),
