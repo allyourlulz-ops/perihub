@@ -532,13 +532,7 @@ pub struct LitraTask {
 }
 
 impl LitraTask {
-    pub fn open(
-        hid: Box<dyn Hid>,
-        key: String,
-        model: Model,
-        name: Option<String>,
-        saved: Option<LightState>,
-    ) -> Self {
+    pub fn open(hid: Box<dyn Hid>, key: String, model: Model, name: Option<String>, saved: Option<LightState>) -> Self {
         let name = name.filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("Logitech {}", model.name()));
         let mut info = LitraInfo::default_for(key, model, name, saved);
         let state = info.state;
@@ -596,11 +590,7 @@ mod tests {
 
     impl Fake {
         fn new(respond: impl FnMut(&[u8]) -> Vec<Vec<u8>> + Send + 'static) -> Self {
-            Self {
-                written: Arc::default(),
-                replies: Arc::new(Mutex::new(Box::new(respond))),
-                pending: Arc::default(),
-            }
+            Self { written: Arc::default(), replies: Arc::new(Mutex::new(Box::new(respond))), pending: Arc::default() }
         }
     }
 

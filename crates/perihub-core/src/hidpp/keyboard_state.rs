@@ -416,11 +416,11 @@ mod tests {
                     let mut out = vec![p[0], offset];
                     let name = b"Studio";
                     let start = usize::from(offset);
-                    let chunk: Vec<u8> = if start < name.len() {
-                        name[start..].iter().copied().chain(std::iter::repeat(0)).take(14).collect()
-                    } else {
-                        vec![0; 14]
-                    };
+                    let mut chunk = vec![0u8; 14];
+                    if let Some(rest) = name.get(start..) {
+                        let take = rest.len().min(14);
+                        chunk[..take].copy_from_slice(&rest[..take]);
+                    }
                     out.extend(chunk);
                     out
                 }

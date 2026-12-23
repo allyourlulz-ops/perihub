@@ -1144,7 +1144,7 @@ pub(crate) mod tests {
         dev.grant(super::super::Access::Full);
         dev.switch_host(1).unwrap();
         assert!(
-            written.lock().unwrap().iter().any(|r| r[2] == 1 && r[3] >> 4 == 1 && r[4] == 1),
+            written.lock().unwrap().iter().any(|r| r[2] == 10 && r[3] >> 4 == 1 && r[4] == 1),
             "the host switch was sent: {:?}",
             written.lock().unwrap()
         );
@@ -1183,11 +1183,8 @@ pub(crate) mod tests {
         assert!(shift.enhanced && shift.has_torque && shift.torque == Some(50));
         assert_eq!(now.report_rate_hz, Some(1000));
         assert_eq!(now.report_rates_hz, [125, 250, 500, 1000, 2000, 4000, 8000]);
-        let wanted = ControlsWanted {
-            smartshift_torque: Some(75),
-            report_rate: Some(2000),
-            ..Default::default()
-        };
+        let wanted =
+            ControlsWanted { smartshift_torque: Some(75), report_rate: Some(2000), ..Default::default() };
         assert!(apply(&mut dev, &now, &wanted).unwrap().is_empty());
         assert_eq!(state.lock().unwrap().torque, 75);
         assert_eq!(state.lock().unwrap().rate_index, 4);

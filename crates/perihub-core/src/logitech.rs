@@ -358,11 +358,7 @@ pub fn backlight_changeable(device: &UnsupportedDevice) -> bool {
 
 /// PeriHub can switch the host and rename a host of a device with Easy-Switch, unless it only reads it.
 pub fn hosts_changeable(device: &UnsupportedDevice) -> bool {
-    !device.read_only
-        && device
-            .features
-            .iter()
-            .any(|f| f.id == feature::CHANGE_HOST || f.id == feature::HOSTS_INFO)
+    !device.read_only && device.features.iter().any(|f| f.id == feature::CHANGE_HOST || f.id == feature::HOSTS_INFO)
 }
 
 fn actions_changeable(device: &UnsupportedDevice) -> bool {
