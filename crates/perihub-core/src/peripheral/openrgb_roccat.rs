@@ -58,7 +58,7 @@ fn shared_lighting(wanted: &Settings, last: Option<&Settings>) -> (u8, Option<u8
             mode = changed;
         }
         if let Some(changed) = wanted.leds.iter().enumerate().find_map(|(i, led)| {
-            last.leds.get(i).filter(|old| old.brightness != led.brightness).and_then(|_| led.brightness)
+            last.leds.get(i).filter(|old| old.brightness != led.brightness).and(led.brightness)
         }) {
             brightness = Some(changed);
         }

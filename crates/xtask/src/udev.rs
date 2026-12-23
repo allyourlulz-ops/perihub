@@ -162,8 +162,9 @@ the X20's interface 2 (a vendor collection), which may also carry the keys their
 keyboard's typing. The Z15 and Z20 keyboards are left out."#
         }
         "openrgb" => {
-            r#"OpenRGB mice and keyboards (recognized read-only unless a PeriHub driver lists the model; clean-room
-facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only), or the vendor
+            r#"OpenRGB mice and keyboards (experimental when a PeriHub driver lists controls for the model, otherwise
+read only; clean-room facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only)
+unless OpenRGB names a vendor collection for it (the Roccat mice on interface 1, 2 or 3 as listed), or the vendor
 interface OpenRGB names for a keyboard family. Keyboards whose vendor collection may share its interface with typed
 keys are left closed on Linux; the peripheral thread also reads the report descriptor and refuses a node that carries
 typed keys."#
