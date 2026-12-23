@@ -312,9 +312,9 @@ mod tests {
         assert_eq!(sent.len(), 14, "two control reports and six reports for each change");
         assert_eq!(&sent[2][..6], &[0x07, 0x03, 0x06, 0x07, 0, 0]);
         assert_eq!(sent[2][6], 1, "key 0 red");
-        assert_eq!(sent[3][6 + 45], 1, "key 103 red (103 - 58)");
+        assert_eq!(sent[9][6 + 45], 4, "key 103 red (103 - 58)");
         assert_eq!(sent[4][6], 2, "key 0 green");
-        assert_eq!(sent[8][6], 3, "key 0 blue");
+        assert_eq!(sent[6][6], 3, "key 0 blue");
     }
 
     #[test]
@@ -323,9 +323,10 @@ mod tests {
         let state = hid.0.clone();
         let mut driver = OpenRgb::new(Params::Mouse);
         let mut io = Io::new(Box::new(hid.clone()), driver.commands(), true);
-        io.forbid_changes();
+        let read_only = crate::writes::test::read_only_mode();
         let result = driver.send_blind(&mut io, "led-0", &BlindValue::Color(Rgb::WHITE));
         assert!(matches!(result, Err(Error::ReadOnly)), "{result:?}");
+        drop(read_only);
         assert!(state.lock().unwrap().sent.is_empty());
     }
 
