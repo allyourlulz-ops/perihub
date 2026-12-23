@@ -28495,7 +28495,7 @@
       "kind": "mouse",
       "family": "openrgb",
       "page": "devices/roccat-burst-core.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1e7d:2de6"
       ],
@@ -28509,16 +28509,16 @@
           ],
           "linux": {
             "kind": "interface",
-            "interface": 0,
+            "interface": 3,
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -28534,7 +28534,7 @@
       "kind": "mouse",
       "family": "openrgb",
       "page": "devices/roccat-burst-pro.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1e7d:2de1"
       ],
@@ -28548,16 +28548,16 @@
           ],
           "linux": {
             "kind": "interface",
-            "interface": 0,
+            "interface": 3,
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -28729,7 +28729,7 @@
       "kind": "mouse",
       "family": "openrgb",
       "page": "devices/roccat-kone-pro.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1e7d:2c88"
       ],
@@ -28743,16 +28743,16 @@
           ],
           "linux": {
             "kind": "interface",
-            "interface": 0,
+            "interface": 3,
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -28782,7 +28782,7 @@
           ],
           "linux": {
             "kind": "interface",
-            "interface": 0,
+            "interface": 2,
             "open_by_default": true
           },
           "level": "read_only",
@@ -28823,7 +28823,7 @@
           ],
           "linux": {
             "kind": "interface",
-            "interface": 0,
+            "interface": 1,
             "open_by_default": true
           },
           "level": "read_only",
@@ -28889,7 +28889,7 @@
       "kind": "mouse",
       "family": "openrgb",
       "page": "devices/roccat-kone-xp.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1e7d:2c8b"
       ],
@@ -28903,16 +28903,16 @@
           ],
           "linux": {
             "kind": "interface",
-            "interface": 0,
+            "interface": 3,
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]

@@ -2307,12 +2307,12 @@
         {
           "name": "Burst Core",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Burst Pro",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Horde Aimo",
@@ -2332,7 +2332,7 @@
         {
           "name": "Kone Pro",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Kone Pro Air",
@@ -2347,7 +2347,7 @@
         {
           "name": "Kone XP",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Magma",

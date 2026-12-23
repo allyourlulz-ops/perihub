@@ -844,8 +844,9 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="a8a4", ATTRS{idProduct}=="2255", ENV{ID_USB
 
 # Wraith W60 and Artery W669 keyboards (2e3c:c368, 2e3c:c365; their lighting is changed as an experimental feature): not opened on Linux. Their configuration collection can carry how far each key is pressed, so it will need a rule the user turns on. Windows only for now.
 
-# OpenRGB mice and keyboards (recognized read-only unless a PeriHub driver lists the model; clean-room
-# facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only), or the vendor
+# OpenRGB mice and keyboards (experimental when a PeriHub driver lists controls for the model, otherwise
+# read only; clean-room facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only)
+# unless OpenRGB names a vendor collection for it (the Roccat mice on interface 1, 2 or 3 as listed), or the vendor
 # interface OpenRGB names for a keyboard family. Keyboards whose vendor collection may share its interface with typed
 # keys are left closed on Linux; the peripheral thread also reads the report descriptor and refuses a node that carries
 # typed keys.
@@ -1317,24 +1318,24 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa7c", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc40", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Redragon M987 Reaping (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc69", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
-# Roccat Burst Core (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2de6", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
-# Roccat Burst Pro (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2de1", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Roccat Burst Core
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2de6", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# Roccat Burst Pro
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2de1", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # Roccat Horde Aimo (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="303e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Roccat Kone Aimo (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2e27", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Roccat Kone Aimo 16K (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2e2c", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
-# Roccat Kone Pro (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c88", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Roccat Kone Pro
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c88", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # Roccat Kone Pro Air (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c8e", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c8e", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
 # Roccat Kone Pro Air (Wired) (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c92", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
-# Roccat Kone XP (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c8b", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c92", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Kone XP
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c8b", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # Roccat Magma (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="3124", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Roccat Magma Mini (read only)

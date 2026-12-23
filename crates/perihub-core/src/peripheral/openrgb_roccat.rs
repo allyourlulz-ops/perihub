@@ -57,9 +57,11 @@ fn shared_lighting(wanted: &Settings, last: Option<&Settings>) -> (u8, Option<u8
         {
             mode = changed;
         }
-        if let Some(changed) = wanted.leds.iter().enumerate().find_map(|(i, led)| {
-            last.leds.get(i).filter(|old| old.brightness != led.brightness).and(led.brightness)
-        }) {
+        if let Some(changed) =
+            wanted.leds.iter().enumerate().find_map(|(i, led)| {
+                last.leds.get(i).filter(|old| old.brightness != led.brightness).and(led.brightness)
+            })
+        {
             brightness = Some(changed);
         }
     }
@@ -349,7 +351,8 @@ impl RoccatLighting {
         if to.leds.iter().any(|led| led.mode != mode) {
             return Err(Error::Invalid("the lighting mode is shared by all LEDs".into()));
         }
-        let brightness = to.leds[0].brightness.filter(|b| *b <= 100).ok_or_else(|| Error::Invalid("brightness".into()))?;
+        let brightness =
+            to.leds[0].brightness.filter(|b| *b <= 100).ok_or_else(|| Error::Invalid("brightness".into()))?;
         if to.leds.iter().any(|led| led.brightness != Some(brightness)) {
             return Err(Error::Invalid("the brightness is shared by all LEDs".into()));
         }
@@ -412,7 +415,8 @@ impl RoccatLighting {
         if to.leds.iter().any(|led| led.mode != mode) {
             return Err(Error::Invalid("the lighting mode is shared by all LEDs".into()));
         }
-        let brightness = to.leds[0].brightness.filter(|b| *b <= 100).ok_or_else(|| Error::Invalid("brightness".into()))?;
+        let brightness =
+            to.leds[0].brightness.filter(|b| *b <= 100).ok_or_else(|| Error::Invalid("brightness".into()))?;
         if to.leds.iter().any(|led| led.brightness != Some(brightness)) {
             return Err(Error::Invalid("the brightness is shared by all LEDs".into()));
         }
@@ -595,7 +599,13 @@ mod tests {
             let at = 36 + index * 6;
             block[at] = 0x14;
             block[at + 1] = 0xFF;
-            let color = if index == 0 { RED } else if index == 18 { GREEN } else { BLUE };
+            let color = if index == 0 {
+                RED
+            } else if index == 18 {
+                GREEN
+            } else {
+                BLUE
+            };
             block[at + 2..at + 5].copy_from_slice(&color.to_bytes());
             block[at + 5] = 0x64;
         }
@@ -738,7 +748,8 @@ mod tests {
             sent: Vec::new(),
         }));
         let model = find(0x1E7D, 0x2C8B).unwrap();
-        let mut task = start_for_test(Box::new(fake(state.clone(), true)), model, 0x2C8B, true, temp("kx-change")).unwrap();
+        let mut task =
+            start_for_test(Box::new(fake(state.clone(), true)), model, 0x2C8B, true, temp("kx-change")).unwrap();
         let mut wanted = task.info.settings.clone();
         wanted.leds[0].color = GREEN;
         wanted.leds[0].mode = kone_xp::BREATHING;
@@ -777,7 +788,8 @@ mod tests {
             sent: Vec::new(),
         }));
         let model = find(0x1E7D, 0x2C8B).unwrap();
-        let mut task = start_for_test(Box::new(fake(state.clone(), true)), model, 0x2C8B, true, temp("kx-direct")).unwrap();
+        let mut task =
+            start_for_test(Box::new(fake(state.clone(), true)), model, 0x2C8B, true, temp("kx-direct")).unwrap();
         let mut wanted = task.info.settings.clone();
         wanted.leds[0].mode = kone_xp::DIRECT;
         wanted.leds[0].color = BLUE;
@@ -812,10 +824,13 @@ mod tests {
             let mut task =
                 start_for_test(Box::new(fake(state.clone(), false)), model, id, true, temp("flash")).unwrap();
             assert!(task.info.problem.is_none() && task.info.editable, "{id:04x}: {:?}", task.info.problem);
-            assert_eq!(task.info.settings.leds.len(), match p {
-                Params::Burst { leds } | Params::KonePro { leds } => usize::from(leds),
-                Params::KoneXp => 0,
-            });
+            assert_eq!(
+                task.info.settings.leds.len(),
+                match p {
+                    Params::Burst { leds } | Params::KonePro { leds } => usize::from(leds),
+                    Params::KoneXp => 0,
+                }
+            );
             assert_eq!(task.info.settings.leds[0].color, RED);
             let mut wanted = task.info.settings.clone();
             wanted.leds[0].mode = flash::BREATHING;
@@ -854,7 +869,8 @@ mod tests {
                 sent: Vec::new(),
             }));
             let model = find(0x1E7D, 0x2DE1).unwrap();
-            let task = start_for_test(Box::new(fake(state.clone(), false)), model, 0x2DE1, true, temp("flash-ro")).unwrap();
+            let task =
+                start_for_test(Box::new(fake(state.clone(), false)), model, 0x2DE1, true, temp("flash-ro")).unwrap();
             assert!(task.info.problem.is_some() && !task.info.editable, "{mode:02x}");
             assert!(writes(&state).is_empty());
             let _ = std::fs::remove_dir_all(task.backups());
@@ -873,7 +889,8 @@ mod tests {
             sent: Vec::new(),
         }));
         let model = find(0x1E7D, 0x2C8B).unwrap();
-        let mut task = start_for_test(Box::new(fake(state.clone(), true)), model, 0x2C8B, true, temp("kx-deaf")).unwrap();
+        let mut task =
+            start_for_test(Box::new(fake(state.clone(), true)), model, 0x2C8B, true, temp("kx-deaf")).unwrap();
         let mut wanted = task.info.settings.clone();
         wanted.leds[0].color = GREEN;
         let error = task.change(&wanted, false, None).unwrap_err().to_string();

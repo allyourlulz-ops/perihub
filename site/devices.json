@@ -11880,14 +11880,14 @@
       "brand": "Roccat",
       "name": "Burst Core",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/roccat-burst-core.html",
       "usb_ids": [
         "1e7d:2de6"
       ],
       "linux": {
         "kind": "interface",
-        "interface": 0
+        "interface": 3
       }
     },
     {
@@ -11895,14 +11895,14 @@
       "brand": "Roccat",
       "name": "Burst Pro",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/roccat-burst-pro.html",
       "usb_ids": [
         "1e7d:2de1"
       ],
       "linux": {
         "kind": "interface",
-        "interface": 0
+        "interface": 3
       }
     },
     {
@@ -11955,14 +11955,14 @@
       "brand": "Roccat",
       "name": "Kone Pro",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/roccat-kone-pro.html",
       "usb_ids": [
         "1e7d:2c88"
       ],
       "linux": {
         "kind": "interface",
-        "interface": 0
+        "interface": 3
       }
     },
     {
@@ -11977,7 +11977,7 @@
       ],
       "linux": {
         "kind": "interface",
-        "interface": 0
+        "interface": 2
       }
     },
     {
@@ -11992,7 +11992,7 @@
       ],
       "linux": {
         "kind": "interface",
-        "interface": 0
+        "interface": 1
       }
     },
     {
@@ -12000,14 +12000,14 @@
       "brand": "Roccat",
       "name": "Kone XP",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/roccat-kone-xp.html",
       "usb_ids": [
         "1e7d:2c8b"
       ],
       "linux": {
         "kind": "interface",
-        "interface": 0
+        "interface": 3
       }
     },
     {

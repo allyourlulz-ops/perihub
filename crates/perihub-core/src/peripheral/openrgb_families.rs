@@ -30,8 +30,12 @@ pub enum Family {
     QmkKeychron,
     /// Roccat mice whose lighting can be read back and changed by `peripheral/openrgb_roccat.rs`.
     RoccatKoneXp,
-    RoccatBurst { leds: u8 },
-    RoccatKonePro { leds: u8 },
+    RoccatBurst {
+        leds: u8,
+    },
+    RoccatKonePro {
+        leds: u8,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -110,9 +114,7 @@ fn reason(controller: &str) -> &'static str {
 /// back, the QMK placeholder or the read-only page for the rest.
 pub fn driver(params: Params) -> Box<dyn Driver> {
     match params.family {
-        Family::RoccatKoneXp => {
-            Box::new(openrgb_roccat::RoccatLighting::new(openrgb_roccat::Params::KoneXp))
-        }
+        Family::RoccatKoneXp => Box::new(openrgb_roccat::RoccatLighting::new(openrgb_roccat::Params::KoneXp)),
         Family::RoccatBurst { leds } => {
             Box::new(openrgb_roccat::RoccatLighting::new(openrgb_roccat::Params::Burst { leds }))
         }
@@ -350,9 +352,7 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
         let family = match (controller, kind) {
             ("QMK Keychron", _) => Family::QmkKeychron,
             ("Roccat Kone XP Mouse", _) => Family::RoccatKoneXp,
-            ("Roccat Burst Mouse", _) => {
-                Family::RoccatBurst { leds: if ids.contains(&0x2DE1) { 2 } else { 1 } }
-            }
+            ("Roccat Burst Mouse", _) => Family::RoccatBurst { leds: if ids.contains(&0x2DE1) { 2 } else { 1 } },
             ("Roccat Kone Pro Mouse", _) => Family::RoccatKonePro { leds: 2 },
             _ => Family::ReadOnly,
         };
