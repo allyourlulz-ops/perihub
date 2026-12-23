@@ -384,7 +384,14 @@ fn receiver_collection(d: &DeviceInfo, usage: u16) -> bool {
 
 /// A Logitech device PeriHub reads on its own USB connection (see [`direct`]).
 struct DirectPaths {
-    model: &'static DirectModel,
+    product_id: u16,
+    name: String,
+    connection: &'static str,
+    bluetooth: bool,
+    drive: bool,
+    /// What kind of device it is (HID++ 0x0005 function 2) before it answered, when the table or
+    /// its HID collections tell.
+    kind: Option<u8>,
     /// What it is kept under: the path of its first HID++ collection, or of its first collection.
     key: CString,
     /// Its HID++ collections, in the order they are tried.
@@ -421,6 +428,65 @@ fn interface_descriptors(_same: &[&DeviceInfo]) -> Vec<String> {
     Vec::new()
 }
 
+/// Whether `product_id` is a Logitech device PeriHub does not know through another driver or table,
+/// so that it is tried as a direct HID++ device by its features.
+fn generic_direct_candidate(product_id: u16) -> bool {
+    !receiver::is_receiver(product_id)
+        && direct::find(product_id).is_none()
+        && litra::find(product_id).is_none()
+        && g300::PRODUCT_ID != product_id
+        && peripheral::find(LOGITECH, product_id).is_none()
+        && models::find(product_id).is_none()
+        && models::find_bluetooth(product_id).is_none()
+}
+
+/// Whether a resolved sysfs path is a per-device child that Linux's `hid-logitech-dj` creates under
+/// a receiver. Those nodes carry the receiver's HID++ collection, but HID++ communication goes through
+/// the receiver itself. The kernel names HID devices `BUS:VID:PID.NNNN` with upper-case hex.
+#[cfg(any(target_os = "linux", test))]
+fn receiver_child_sysfs_path(path: &str) -> bool {
+    receiver::RECEIVERS.iter().any(|pid| {
+        let marker = format!(":{LOGITECH:04X}:{pid:04X}.");
+        path.find(&marker).is_some_and(|idx| path[idx + marker.len()..].contains('/'))
+    })
+}
+
+/// Whether this node is a `hid-logitech-dj` child node of a receiver (Linux only).
+#[cfg(target_os = "linux")]
+fn receiver_child_node(d: &DeviceInfo) -> bool {
+    let Some(path) = d.path().to_str() else { return false };
+    let name = std::path::Path::new(path).file_name().and_then(|n| n.to_str()).filter(|n| n.starts_with("hidraw"));
+    let Some(name) = name else { return false };
+    let Ok(real) = std::fs::canonicalize(format!("/sys/class/hidraw/{name}/device")) else { return false };
+    receiver_child_sysfs_path(&real.to_string_lossy())
+}
+
+#[cfg(not(target_os = "linux"))]
+fn receiver_child_node(_: &DeviceInfo) -> bool {
+    false
+}
+
+/// The kind of a Logitech device from its HID collections, before HID++ 0x0005 answers.
+fn logitech_kind(usages: &[(u16, u16)]) -> Option<u8> {
+    if usages.contains(&(0x0001, 0x0006)) {
+        Some(0)
+    } else if usages.contains(&(0x0001, 0x0002)) {
+        Some(3)
+    } else {
+        None
+    }
+}
+
+/// The name a direct HID++ device that no table names is shown with before it answers.
+fn generic_name(product: Option<&str>) -> String {
+    product
+        .map(str::trim)
+        .map(|s| s.strip_prefix("Logitech ").unwrap_or(s))
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned)
+        .unwrap_or_else(|| "HID++ device".into())
+}
+
 /// While a device on its own USB connection has not answered, it is asked again this often: each
 /// try waits up to a second for each collection and index.
 const DIRECT_RETRY: Duration = Duration::from_secs(30);
@@ -429,49 +495,93 @@ const DIRECT_REOPEN: Duration = Duration::from_secs(10);
 
 /// Whether this collection or node can be tried as the HID++ channel of `model`.
 /// Over Bluetooth on Linux (`one_node`), a mouse without typing has one hidraw node for the whole device.
+#[cfg(test)]
 fn direct_hidpp_node(model: &DirectModel, interface: i32, usage_page: u16, one_node: bool) -> bool {
-    interface == model.interface
-        && (direct::hidpp_collection(usage_page) || (model.bluetooth && !model.typing && one_node))
+    direct_node(model.interface, model.bluetooth, model.typing, interface, usage_page, one_node)
+}
+
+fn direct_node(
+    interface: i32,
+    bluetooth: bool,
+    typing: bool,
+    node_interface: i32,
+    usage_page: u16,
+    one_node: bool,
+) -> bool {
+    node_interface == interface && (direct::hidpp_collection(usage_page) || (bluetooth && !typing && one_node))
 }
 
 fn collection_text(d: &DeviceInfo) -> String {
     format!("interface {}, usage page {:04x}, usage {:04x}", d.interface_number(), d.usage_page(), d.usage())
 }
 
-/// The Logitech devices of [`direct::DIRECT`] connected, one per device. A collection whose path
-/// also carries a keyboard's typing is never opened: on Linux one node holds every collection of an
-/// interface, and hidapi lists the keyboard collection with the same path (or, when it reads no
-/// usage, cannot tell).
+/// The Logitech devices of [`direct::DIRECT`] and generic HID++ devices connected, one per device. A
+/// collection whose path also carries a keyboard's typing is never opened: on Linux one node holds every
+/// collection of an interface, and hidapi lists the keyboard collection with the same path (or, when it
+/// reads no usage, cannot tell).
 fn direct_devices(devices: &[DeviceInfo]) -> Vec<DirectPaths> {
     let mut found: Vec<DirectPaths> = Vec::new();
     let mut seen: Vec<(u16, Option<String>)> = Vec::new();
     // Whether each device found has no HID++ collection of its model's interface (see below).
     let mut no_hidpp: Vec<bool> = Vec::new();
     for d in devices {
-        let Some(model) = (d.vendor_id() == LOGITECH).then(|| direct::find(d.product_id())).flatten() else { continue };
+        if d.vendor_id() != LOGITECH {
+            continue;
+        }
         let id = (d.product_id(), d.serial_number().map(str::to_owned));
         if seen.contains(&id) {
             continue;
         }
-        seen.push(id.clone());
+        let model: Option<&'static DirectModel> = direct::find(d.product_id());
+        let generic = model.is_none();
+        if generic && (!generic_direct_candidate(d.product_id()) || receiver_child_node(d)) {
+            continue;
+        }
         let same: Vec<&DeviceInfo> = devices
             .iter()
             .filter(|o| o.vendor_id() == LOGITECH && (o.product_id(), o.serial_number().map(str::to_owned)) == id)
             .collect();
+        if model.is_none() && !same.iter().any(|o| direct::hidpp_collection(o.usage_page())) {
+            seen.push(id);
+            continue;
+        }
+        seen.push(id.clone());
         let mut listed: Vec<String> = same.iter().map(|o| collection_text(o)).collect();
         listed.sort();
         listed.dedup();
-        let typing = |o: &DeviceInfo| {
-            model.carries_typing(
-                cfg!(target_os = "linux"),
-                devices.iter().any(|k| k.path() == o.path() && k.usage_page() == 1 && k.usage() == 6),
+        let usages: Vec<(u16, u16)> = same.iter().map(|o| (o.usage_page(), o.usage())).collect();
+        let (interface, bluetooth, drive, kind, name, connection, typing_model) = if let Some(model) = model {
+            (
+                model.interface,
+                model.bluetooth,
+                model.drive,
+                model.hidpp_kind(),
+                model.name.to_string(),
+                model.connection,
+                model.typing,
             )
+        } else {
+            let mut candidates: Vec<&DeviceInfo> =
+                same.iter().copied().filter(|o| direct::hidpp_collection(o.usage_page())).collect();
+            candidates.sort_by_key(|o| {
+                let page = o.usage_page();
+                let real = matches!(page, direct::USAGE_PAGE_HIDPP | direct::USAGE_PAGE_HIDPP_OLD);
+                (!real, direct::try_order(page, o.usage()))
+            });
+            let interface = candidates.first().map_or_else(|| d.interface_number(), |o| o.interface_number());
+            let bluetooth = matches!(d.bus_type(), BusType::Bluetooth) || interface < 0;
+            let connection = if bluetooth { "Bluetooth connection" } else { "USB cable" };
+            (interface, bluetooth, true, logitech_kind(&usages), generic_name(d.product_string()), connection, false)
+        };
+        let typing = |o: &DeviceInfo| {
+            devices.iter().any(|k| k.path() == o.path() && k.usage_page() == 1 && k.usage() == 6)
+                || (cfg!(target_os = "linux") && typing_model)
         };
         let one_node = cfg!(target_os = "linux");
         let hidpp: Vec<&DeviceInfo> = same
             .iter()
             .copied()
-            .filter(|o| direct_hidpp_node(model, o.interface_number(), o.usage_page(), one_node))
+            .filter(|o| direct_node(interface, bluetooth, typing_model, o.interface_number(), o.usage_page(), one_node))
             .collect();
         let mut collections: Vec<DeviceInfo> = Vec::new();
         for o in hidpp.iter().filter(|o| !typing(o)) {
@@ -482,16 +592,28 @@ fn direct_devices(devices: &[DeviceInfo]) -> Vec<DirectPaths> {
         collections.sort_by_key(|c| direct::try_order(c.usage_page(), c.usage()));
         let closed = if !collections.is_empty() {
             None
-        } else if model.carries_typing(cfg!(target_os = "linux"), false) || !hidpp.is_empty() {
+        } else if (cfg!(target_os = "linux") && typing_model) || !hidpp.is_empty() {
             Some("its HID++ collection shares a device node with the keyboard's typing (Linux): PeriHub does not open it".into())
-        } else if model.bluetooth {
+        } else if bluetooth {
             Some("no HID++ collection (usage page ff43 or ff00)".into())
         } else {
-            Some(format!("no HID++ collection (usage page ff43 or ff00) on interface {}", model.interface))
+            Some(format!("no HID++ collection (usage page ff43 or ff00) on interface {interface}"))
         };
         let key = collections.first().map_or_else(|| d.path().to_owned(), |c| c.path().to_owned());
         let descriptors = interface_descriptors(&same);
-        found.push(DirectPaths { model, key, collections, listed, closed, descriptors });
+        found.push(DirectPaths {
+            product_id: d.product_id(),
+            name,
+            connection,
+            bluetooth,
+            drive,
+            kind,
+            key,
+            collections,
+            listed,
+            closed,
+            descriptors,
+        });
         no_hidpp.push(hidpp.is_empty());
     }
     // One device can list a collection under another serial number (Windows lists the PRO K/DA's typing and
@@ -499,9 +621,9 @@ fn direct_devices(devices: &[DeviceInfo]) -> Vec<DirectPaths> {
     // collection beside the keyboard that answered, and the app drew two pages with one key (issue #40). A
     // listing with no HID++ collection at all is left out when another of the same model has one.
     let reached: Vec<u16> =
-        found.iter().zip(&no_hidpp).filter(|(_, none)| !**none).map(|(p, _)| p.model.product_id).collect();
+        found.iter().zip(&no_hidpp).filter(|(_, none)| !**none).map(|(p, _)| p.product_id).collect();
     let mut no_hidpp = no_hidpp.into_iter();
-    found.retain(|p| !no_hidpp.next().unwrap_or(false) || !reached.contains(&p.model.product_id));
+    found.retain(|p| !no_hidpp.next().unwrap_or(false) || !reached.contains(&p.product_id));
     found
 }
 
@@ -1583,9 +1705,9 @@ impl Manager {
         {
             log::info!(
                 "Logitech {} ({:04x}) on its {}: {}{}",
-                paths.model.name,
-                paths.model.product_id,
-                paths.model.connection,
+                paths.name,
+                paths.product_id,
+                paths.connection,
                 paths.listed.join("; "),
                 paths.closed.as_deref().map(|why| format!(" ({why})")).unwrap_or_default()
             );
@@ -1607,7 +1729,7 @@ impl Manager {
                 state.last_try = Some(Instant::now());
                 (state.device.clone(), state.reached.clone())
             };
-            let name = paths.model.name;
+            let name = paths.name.as_str();
             let mut answers = Vec::new();
             let mut denied = false;
             let mut found: Option<(CString, HidppDevice, u8)> = None;
@@ -1617,7 +1739,7 @@ impl Manager {
                     let info = paths.collections.iter().find(|c| c.path() == path.as_c_str());
                     let opened =
                         info.ok_or(Error::NotConnected).and_then(|info| open_channel(api, info)).and_then(|dev| {
-                            if paths.model.bluetooth {
+                            if paths.bluetooth {
                                 HidppDevice::over_bluetooth(dev, true)
                             } else {
                                 HidppDevice::new(dev, *index, true)
@@ -1638,7 +1760,7 @@ impl Manager {
                         }
                         let mut open = || open_channel(api, info).map(|d| Box::new(d) as Box<dyn Transport>);
                         if let Some((dev, index)) =
-                            direct::connect(&mut open, &label, paths.model.bluetooth, &mut answers)
+                            direct::connect(&mut open, &label, paths.bluetooth, &mut answers)
                         {
                             found = Some((info.path().to_owned(), dev, index));
                             break;
@@ -1653,11 +1775,11 @@ impl Manager {
                     match UnsupportedDevice::read(&mut dev, index) {
                         Ok(mut read) => {
                             // Only a model marked `drive` gets what a keyboard behind a receiver gets.
-                            read.read_only = !paths.model.drive;
+                            read.read_only = !paths.drive;
                             log::info!(
                                 "Logitech {name} ({:04x}) on its {}: {}, read by its features{}",
-                                paths.model.product_id,
-                                paths.model.connection,
+                                paths.product_id,
+                                paths.connection,
                                 read.label(),
                                 if read.read_only { ", read-only" } else { ", experimental" }
                             );
@@ -1668,14 +1790,20 @@ impl Manager {
                 }
                 if let Some(read) = &device {
                     // What it keeps about its lights and G keys, as for a keyboard behind a receiver.
-                    let (lights, keys) = if paths.model.drive {
-                        let lights =
-                            self.logitech_lights.lock_recover().entry(read.settings_key()).or_default().clone();
-                        (lights, self.logitech_keys.clone())
+                    let key = read.settings_key();
+                    let (lights, keys, saved_dpi, saved_controls) = if paths.drive {
+                        let lights = self.logitech_lights.lock_recover().entry(key.clone()).or_default().clone();
+                        let dpi = self.logitech_dpi.lock_recover().get(&key).copied();
+                        let controls =
+                            self.logitech_controls.lock_recover().get(&key).cloned().unwrap_or_default();
+                        (lights, self.logitech_keys.clone(), dpi, controls)
                     } else {
-                        (LightsMemory::default(), KeysLink::default())
+                        (LightsMemory::default(), KeysLink::default(), None, ControlsWanted::default())
                     };
-                    match LogitechTask::open(dev, read.clone(), None, lights, keys) {
+                    let open = |dev| {
+                        LogitechTask::open_with_controls(dev, read.clone(), saved_dpi, saved_controls, lights, keys)
+                    };
+                    match open(dev) {
                         Ok(task) => opened = Some((path.clone(), index, task)),
                         // Another device of the same model: read again before anything else.
                         Err(Error::OtherDevice) => device = None,
@@ -1690,7 +1818,7 @@ impl Manager {
             let mut slots = self.slots.lock_recover();
             if let Some((path, index, task)) = opened {
                 let worker = Worker::spawn("perihub-logitech", task);
-                slots.logitech.insert((path, index), (worker, paths.model.product_id));
+                slots.logitech.insert((path, index), (worker, paths.product_id));
                 changed = true;
             }
             let Some(state) = slots.direct.get_mut(&paths.key) else { continue };
@@ -1728,11 +1856,11 @@ impl Manager {
                 answers.extend(state.iter().flat_map(|s| s.answers.iter().cloned()));
                 let device = state.and_then(|s| s.device.clone()).unwrap_or_else(|| {
                     let why = paths.closed.clone().unwrap_or_else(|| "no HID++ answer yet".into());
-                    direct::not_read(paths.model, why)
+                    direct::not_read(paths.product_id, &paths.name, paths.kind, why)
                 });
                 ReceiverReport {
-                    product_id: paths.model.product_id,
-                    name: paths.model.connection,
+                    product_id: paths.product_id,
+                    name: paths.connection,
                     collections: paths.listed.clone(),
                     bolt: false,
                     unifying: false,
@@ -2798,5 +2926,35 @@ mod tests {
         }));
         assert!(slots.lock().is_err(), "the panic poisoned the lock");
         assert!(slots.lock_recover().scanned);
+    }
+
+    #[test]
+    fn generic_direct_devices_skip_everything_another_driver_or_table_owns() {
+        for id in [0xC52B, receiver::BOLT, 0xC539, 0xC35B, 0xC900, 0xC246, 0xC24A, 0xC336, 0xC08B, 0xB024] {
+            assert!(!generic_direct_candidate(id), "{id:04x}");
+        }
+        assert!(generic_direct_candidate(0xB342), "an unknown Logitech HID++ device is tried");
+    }
+
+    #[test]
+    fn a_direct_device_kind_and_name_come_from_its_collections_and_product_string() {
+        assert_eq!(logitech_kind(&[(0x0001, 0x0006), (0xFF43, 0x0202)]), Some(0));
+        assert_eq!(logitech_kind(&[(0x0001, 0x0002), (0xFF43, 0x0202)]), Some(3));
+        assert_eq!(logitech_kind(&[(0xFF43, 0x0202)]), None);
+        assert_eq!(generic_name(Some("Logitech K380 Multi-Device Keyboard")), "K380 Multi-Device Keyboard");
+        assert_eq!(generic_name(Some(" MX Keys ")), "MX Keys");
+        assert_eq!(generic_name(Some(" ")), "HID++ device");
+        assert_eq!(generic_name(None), "HID++ device");
+    }
+
+    #[test]
+    fn receiver_child_nodes_are_told_apart_by_their_sysfs_path() {
+        let receiver = "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-3/1-3:1.2/0003:046D:C52B.0009";
+        let child = "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-3/1-3:1.2/0003:046D:C52B.0009/0003:046D:4076.000A";
+        let bolt_child = "/sys/devices/pci0000:00/usb1/1-4/1-4:1.2/0003:046D:C548.0001/0003:046D:4082.0002";
+        assert!(!receiver_child_sysfs_path(receiver));
+        assert!(receiver_child_sysfs_path(child));
+        assert!(receiver_child_sysfs_path(bolt_child));
+        assert!(!receiver_child_sysfs_path("/sys/devices/pci0000:00/usb1/1-5/0003:1234:5678.0001"));
     }
 }

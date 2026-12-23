@@ -7,6 +7,15 @@ USB cable, or one connected over Bluetooth Low Energy (issues #181 and #360). Pe
 behind a receiver that PeriHub knows only by its features (`UnsupportedDevice` in
 `crates/perihub-core/src/hidpp/receiver.rs`; lighting: [logitech-keyboard-lighting.md](logitech-keyboard-lighting.md)).
 
+A Logitech mouse or keyboard on its own connection that neither the table below nor another driver
+(`models`, `peripheral`, `litra`, G300) owns is tried too: if its collections include a vendor HID++ page
+(`ff43`, `ff00`, or `0` when hidapi omits the page), detach the device from a Linux `hid-logitech-dj` child
+node (its sysfs path lies under a receiver's HID device), and pick its HID++ interface from the collections;
+its name comes from its product string until `0x0005` answers. Such a generic device is opened with the
+experimental writes enabled (`drive`), so its feature page offers the same controls as a device behind a
+receiver. `packaging/linux/76-perihub-logitech.rules` gives the active session access to those hidraw nodes
+on Linux; a node that also carries typing stays closed there as described below.
+
 **Sources.** Facts only, no code copied. The HID collections each device reports, from its owner's device
 request on PeriHub's GitHub ([issue #40](https://github.com/hex-dump/perihub/issues/40)). The Linux kernel's
 `drivers/hid/hid-logitech-hidpp.c` (GPL-2.0, master of 2026-11): which device index it sends, and how it picks the
@@ -115,11 +124,14 @@ Only reads, as on any device PeriHub has not tested (`READ_ONLY_CALLS` and `READ
 | `2201`, `8060`, `8100` | 1; 0; 0 | DPI range, polling rates, onboard memory description, if listed |
 | `1814`, `1982` | 0; 0 and 2 | the hosts and the backlight, see [logitech-keyboard-state.md](logitech-keyboard-state.md) |
 
-The device page never offers a DPI change or **Drive the lights** on such a device (`read_only` in
-`UnsupportedDevice`), and the connection would refuse them anyway.
+The device page never offers a DPI change or **Drive the lights** on a read-only direct device (`read_only` in
+`UnsupportedDevice`), and the connection would refuse them anyway. Generic direct devices and the table entries marked
+`drive` are opened with writes enabled: their page offers the feature reads and experimental controls above, after the
+No warranty box.
 
-**The G815 and the G515 LS TKL are the exceptions** (`DirectModel::drive`, issues #212 and #451; the G515 LS TKL gets
-on its cable what it already gets behind its receiver, issue #253): each is read first with these reads, and then
-gets what a G915 behind its receiver gets, as experimental: the lights in host mode and the G, M and MR keys (see
-[logitech-keyboard-lighting.md](logitech-keyboard-lighting.md), "The G815 on its cable"). The connection opens
-read-only, and only the Host access of a keyboard whose features allow it lifts that, after the No warranty box.
+**The G815 and the G515 LS TKL are the exceptions among the named models** (`DirectModel::drive`, issues #212 and
+#451; the G515 LS TKL gets on its cable what it already gets behind its receiver, issue #253): each is read first
+with these reads, and then gets what a G915 behind its receiver gets, as experimental: the lights in host mode and
+the G, M and MR keys (see [logitech-keyboard-lighting.md](logitech-keyboard-lighting.md), "The G815 on its cable").
+The connection opens read-only, and only the Host access of a keyboard whose features allow it lifts that, after the
+No warranty box.

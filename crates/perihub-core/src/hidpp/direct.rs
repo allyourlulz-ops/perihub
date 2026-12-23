@@ -359,13 +359,13 @@ pub fn descriptor_lines(nodes: &[(i32, Vec<u8>)]) -> Vec<String> {
         .collect()
 }
 
-/// What its page and test report show of a device that has not answered yet: its name from the
-/// table, and `why` among what could not be read.
-pub fn not_read(model: &DirectModel, why: String) -> UnsupportedDevice {
+/// What its page and test report show of a device that has not answered yet: its name and kind from the
+/// table (or its HID collections), and `why` among what could not be read.
+pub fn not_read(product_id: u16, name: &str, kind: Option<u8>, why: String) -> UnsupportedDevice {
     UnsupportedDevice {
         slot: INDEXES[0],
-        name: Some(model.name.into()),
-        kind: model.hidpp_kind(),
+        name: Some(name.to_string()),
+        kind,
         protocol: "not read".into(),
         wireless_id: None,
         unit_id: None,
@@ -846,12 +846,14 @@ mod tests {
 
     #[test]
     fn a_device_that_has_not_answered_shows_its_name_and_why() {
-        let device = not_read(find(0xC35B).unwrap(), "no HID++ answer yet".into());
+        let model = find(0xC35B).unwrap();
+        let device = not_read(model.product_id, model.name, model.hidpp_kind(), "no HID++ answer yet".into());
         assert_eq!((device.name.as_deref(), device.kind, device.slot), (Some("PRO X RAPID"), Some(0), 0xFF));
         assert!(device.read_only);
         assert_eq!(device.read_errors, ["no HID++ answer yet"]);
 
-        let m650l = not_read(find(0xB02A).unwrap(), "no HID++ answer yet".into());
+        let model = find(0xB02A).unwrap();
+        let m650l = not_read(model.product_id, model.name, model.hidpp_kind(), "no HID++ answer yet".into());
         assert_eq!((m650l.name.as_deref(), m650l.kind, m650l.slot), (Some("Signature M650 L"), Some(3), 0xFF));
         assert!(m650l.read_only);
     }
