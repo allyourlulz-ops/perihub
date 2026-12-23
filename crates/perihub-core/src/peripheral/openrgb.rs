@@ -281,8 +281,8 @@ mod tests {
         let hid = FakeHid::new(|_| Vec::<Vec<u8>>::new());
         let mut state = hid.0.lock().unwrap();
         state.numbered = Some((
-            Box::new(|_| true) as Box<dyn FnMut(&[u8]) -> bool + Send>,
-            Box::new(|_| None) as Box<dyn FnMut(u8) -> Option<Vec<u8>> + Send>,
+            Box::new(|_: &[u8]| true) as Box<dyn FnMut(&[u8]) -> bool + Send>,
+            Box::new(|_: u8| None) as Box<dyn FnMut(u8) -> Option<Vec<u8>> + Send>,
         ));
         drop(state);
         hid
