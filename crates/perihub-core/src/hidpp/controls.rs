@@ -18,7 +18,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::buttons::ButtonRule;
-use super::{HidppDevice, feature};
+use super::{EXTENDED_RATES_HZ, HidppDevice, feature};
 use crate::error::{Error, Result};
 
 /// Polling rate in Hz of a 0x8060 interval in milliseconds.
