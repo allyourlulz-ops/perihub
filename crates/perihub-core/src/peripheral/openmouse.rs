@@ -293,7 +293,7 @@ pub const MODELS: &[Model] = &[
     // WALLHACK.
     openmouse(0x3879, &[0x1110], "WALLHACK", "M-001", Kind::Mouse, None, Some(0xff1c), Family::WallhackMouse),
     placeholder(0x3879, &[0x0806], "WALLHACK", "K-001", Kind::Keyboard, Some(0xffa0), None),
-    placeholder(0x1caa, &[0x0806], "WALLHACK", "K-001", Kind::Keyboard, Some(0xffa0), None),
+    placeholder(0x1caa, &[0x0806], "WALLHACK", "K-001 (1caa)", Kind::Keyboard, Some(0xffa0), None),
 ];
 
 fn finish(family: &Family) -> &'static str {
