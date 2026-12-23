@@ -78,7 +78,11 @@ struct Response {
 
 impl Response {
     fn json(status: u16, value: impl Into<Value>) -> Self {
-        Self { status, body: serde_json::to_vec(&value.into()).unwrap_or_else(|_| b"{}".to_vec()), content_type: "application/json" }
+        Self {
+            status,
+            body: serde_json::to_vec(&value.into()).unwrap_or_else(|_| b"{}".to_vec()),
+            content_type: "application/json",
+        }
     }
     fn ok(value: impl Into<Value>) -> Self {
         Self::json(200, value)
@@ -111,10 +115,7 @@ fn read_request(stream: &mut TcpStream) -> std::io::Result<Request> {
             break;
         }
     }
-    let length = headers
-        .get("content-length")
-        .and_then(|v| v.parse::<usize>().ok())
-        .unwrap_or(0);
+    let length = headers.get("content-length").and_then(|v| v.parse::<usize>().ok()).unwrap_or(0);
     if length > MAX_BODY {
         return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "body too large"));
     }
@@ -198,11 +199,7 @@ fn write_response(stream: &mut TcpStream, response: Response, origin: Option<&st
 fn handle(app: &AppHandle, mut stream: TcpStream) -> std::io::Result<()> {
     let request = read_request(&mut stream)?;
     let origin = request.headers.get("origin").cloned();
-    if request
-        .headers
-        .get("host")
-        .is_none_or(|host| !loopback_authority(host))
-    {
+    if request.headers.get("host").is_none_or(|host| !loopback_authority(host)) {
         let response = Response::error(403, "loopback Host required");
         return write_response(&mut stream, response, None);
     }
@@ -214,7 +211,11 @@ fn handle(app: &AppHandle, mut stream: TcpStream) -> std::io::Result<()> {
     }
     let cors_origin = origin.as_deref();
     if request.method == "OPTIONS" {
-        return write_response(&mut stream, Response { status: 204, body: Vec::new(), content_type: "text/plain" }, cors_origin);
+        return write_response(
+            &mut stream,
+            Response { status: 204, body: Vec::new(), content_type: "text/plain" },
+            cors_origin,
+        );
     }
     let response = route(app, &request);
     write_response(&mut stream, response, cors_origin)
@@ -282,11 +283,7 @@ fn route(app: &AppHandle, request: &Request) -> Response {
             let active_games: Vec<String> = companion
                 .tracked_games()
                 .into_iter()
-                .filter(|game| {
-                    game.executables
-                        .iter()
-                        .any(|exe| executables.contains(&exe.to_ascii_lowercase()))
-                })
+                .filter(|game| game.executables.iter().any(|exe| executables.contains(&exe.to_ascii_lowercase())))
                 .map(|game| game.name)
                 .collect();
             let battery_entries: Vec<Value> = battery::entries()
@@ -302,11 +299,8 @@ fn route(app: &AppHandle, request: &Request) -> Response {
                     })
                 })
                 .collect();
-            let connected = handshake_slot()
-                .lock()
-                .ok()
-                .and_then(|slot| *slot)
-                .is_some_and(|at| at.elapsed() < HANDSHAKE_LEASE);
+            let connected =
+                handshake_slot().lock().ok().and_then(|slot| *slot).is_some_and(|at| at.elapsed() < HANDSHAKE_LEASE);
             let devices: Vec<Value> = state
                 .manager
                 .status()
@@ -511,8 +505,16 @@ fn route(app: &AppHandle, request: &Request) -> Response {
             if reading.device_id.is_empty() || reading.device_id.len() > 256 {
                 return Response::error(400, "invalid deviceId");
             }
-            let name = if reading.name.is_empty() { reading.device_id.clone() } else { reading.name.chars().take(256).collect() };
-            battery::report(&reading.device_id, &name, Some((reading.percent.min(100), reading.charging, reading.full)));
+            let name = if reading.name.is_empty() {
+                reading.device_id.clone()
+            } else {
+                reading.name.chars().take(256).collect()
+            };
+            battery::report(
+                &reading.device_id,
+                &name,
+                Some((reading.percent.min(100), reading.charging, reading.full)),
+            );
             Response::ok(json!({"ok": true}))
         }
         ("DELETE", path) if path.starts_with("/v1/battery/") => {
@@ -580,11 +582,8 @@ fn route(app: &AppHandle, request: &Request) -> Response {
         }
         ("GET", "/v1/logitech/devices") => {
             let status = state.manager.status();
-            let devices: Vec<Value> = status
-                .mouse
-                .iter()
-                .map(|mouse| json!({"name": mouse.model, "productId": mouse.product_id}))
-                .collect();
+            let devices: Vec<Value> =
+                status.mouse.iter().map(|mouse| json!({"name": mouse.model, "productId": mouse.product_id})).collect();
             Response::ok(Value::Array(devices))
         }
         (_, path) => Response::error(404, format!("no endpoint {path}")),

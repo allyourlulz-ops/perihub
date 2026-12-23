@@ -103,10 +103,7 @@ impl Tracker {
         } else if entry.percent < limit && !state.low_sent {
             state.low_sent = true;
             let cooldown = Duration::from_secs(alerts.cooldown_minutes.min(MAX_COOLDOWN_MINUTES) * 60);
-            let cooling = self
-                .low_at
-                .get(&entry.id)
-                .is_some_and(|at| now.saturating_duration_since(*at) < cooldown);
+            let cooling = self.low_at.get(&entry.id).is_some_and(|at| now.saturating_duration_since(*at) < cooldown);
             if !cooling {
                 self.low_at.insert(entry.id.clone(), now);
                 alert = Some(Alert::Low);

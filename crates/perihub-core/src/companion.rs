@@ -245,10 +245,8 @@ impl CompanionConfig {
         running: &[RunningProcess],
     ) -> Option<&'a ApplicationProfile> {
         if let Some(focused) = focused {
-            if let Some(profile) = self
-                .profiles
-                .iter()
-                .find(|p| p.enabled && profile_matches_focused(p, self, focused, running))
+            if let Some(profile) =
+                self.profiles.iter().find(|p| p.enabled && profile_matches_focused(p, self, focused, running))
             {
                 return Some(profile);
             }
@@ -311,14 +309,15 @@ fn profile_matches_focused(
     }
     let games = config.tracked_games();
     games.iter().any(|game| {
-        profile_matches_game(profile, game)
-            && game.executables.iter().any(|exe| exe.eq_ignore_ascii_case(focused))
+        profile_matches_game(profile, game) && game.executables.iter().any(|exe| exe.eq_ignore_ascii_case(focused))
     })
 }
 
 fn profile_matches_game(profile: &ApplicationProfile, game: &GameConfig) -> bool {
     let application = &profile.application;
-    (application.path.is_empty() && application.executable.is_empty() && !application.name.is_empty()
+    (application.path.is_empty()
+        && application.executable.is_empty()
+        && !application.name.is_empty()
         && application.name.eq_ignore_ascii_case(&game.name))
         || (!application.name.is_empty() && application.name.eq_ignore_ascii_case(&game.name))
         || (!application.executable.is_empty()
@@ -327,17 +326,13 @@ fn profile_matches_game(profile: &ApplicationProfile, game: &GameConfig) -> bool
 
 fn profile_matches_running(profile: &ApplicationProfile, config: &CompanionConfig, running: &[RunningProcess]) -> bool {
     if let Some(local_id) = &profile.application.local_id {
-        return config
-            .local_applications
-            .iter()
-            .find(|target| &target.id == local_id)
-            .is_some_and(|target| {
-                target.effective_activation() == LocalApplicationActivation::Running
-                    && !target.path.is_empty()
-                    && running.iter().any(|process| {
-                        matches_target(&target.path, &target.executable, &process.path, &process.executable)
-                    })
-            });
+        return config.local_applications.iter().find(|target| &target.id == local_id).is_some_and(|target| {
+            target.effective_activation() == LocalApplicationActivation::Running
+                && !target.path.is_empty()
+                && running
+                    .iter()
+                    .any(|process| matches_target(&target.path, &target.executable, &process.path, &process.executable))
+        });
     }
     if profile.application.activation == Some(LocalApplicationActivation::Focused) {
         return false;
@@ -360,9 +355,9 @@ fn profile_matches_running(profile: &ApplicationProfile, config: &CompanionConfi
     let games = config.tracked_games();
     games.iter().any(|game| {
         profile_matches_game(profile, game)
-            && running.iter().any(|process| {
-                game.executables.iter().any(|exe| exe.eq_ignore_ascii_case(&process.executable))
-            })
+            && running
+                .iter()
+                .any(|process| game.executables.iter().any(|exe| exe.eq_ignore_ascii_case(&process.executable)))
     })
 }
 
@@ -427,12 +422,10 @@ impl ManualIntent {
 
     /// A manual change on a Zaunkoenig mouse ends automatic ownership of that field.
     pub fn invalidate(&mut self, brand: &str, dpi: bool, polling: bool) -> Result<()> {
-        if brand
-            .trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}')
-            .eq_ignore_ascii_case("Zaunkoenig")
-        {
+        if brand.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}').eq_ignore_ascii_case("Zaunkoenig") {
             if dpi {
-                self.dpi = self.dpi.checked_add(1).ok_or_else(|| Error::Protocol("manual DPI ownership exhausted".into()))?;
+                self.dpi =
+                    self.dpi.checked_add(1).ok_or_else(|| Error::Protocol("manual DPI ownership exhausted".into()))?;
             }
             if polling {
                 self.polling = self
@@ -483,7 +476,8 @@ impl NativeAutomation {
                 entry.dpi || entry.polling
             });
             if superseded {
-                self.apply_error = Some("native automatic settings superseded by manual intent; untouched fields remain owned".into());
+                self.apply_error =
+                    Some("native automatic settings superseded by manual intent; untouched fields remain owned".into());
             }
         }
         self.observed_manual = *intent;
@@ -585,8 +579,11 @@ impl NativeAutomation {
             let acquire_polling = profile.settings.polling_rate_hz.is_some() && !entry.polling;
             if acquire_dpi || acquire_polling {
                 let fresh = io.read(id)?;
-                if fresh.identity != entry.baseline.identity || fresh.dpi == Some(0) || fresh.polling_rate_hz == Some(0) {
-                    return Err(Error::Protocol("fresh native baseline identity/readback is missing or changed".into()));
+                if fresh.identity != entry.baseline.identity || fresh.dpi == Some(0) || fresh.polling_rate_hz == Some(0)
+                {
+                    return Err(Error::Protocol(
+                        "fresh native baseline identity/readback is missing or changed".into(),
+                    ));
                 }
                 if acquire_dpi {
                     entry.baseline.dpi = fresh.dpi;
@@ -598,7 +595,9 @@ impl NativeAutomation {
         }
         if !self.entries.contains_key(id) {
             if self.entries.len() >= 64 {
-                return Err(Error::Protocol("native restoration journal is full; refusing another hardware change".into()));
+                return Err(Error::Protocol(
+                    "native restoration journal is full; refusing another hardware change".into(),
+                ));
             }
             let baseline = io.read(id)?;
             if baseline.dpi == Some(0)
@@ -608,7 +607,9 @@ impl NativeAutomation {
                 || baseline.identity.serial_number.is_empty()
                 || baseline.identity.serial_number.len() > 256
             {
-                return Err(Error::Protocol("unsupported or invalid acknowledged native baseline identity/readback".into()));
+                return Err(Error::Protocol(
+                    "unsupported or invalid acknowledged native baseline identity/readback".into(),
+                ));
             }
             if self.entries.values().any(|entry| entry.baseline.identity == baseline.identity) {
                 return Err(Error::Protocol(
@@ -781,7 +782,11 @@ mod tests {
         config.default_profile = Some(profile(Some(800), Some(1000)));
         let running = vec![RunningProcess { executable: "editor".into(), path: "/usr/bin/editor".into() }];
         assert_eq!(config.active_profile(Some("editor"), &running).unwrap().settings.dpi, Some(1600));
-        assert_eq!(config.active_profile(Some("other"), &running).unwrap().settings.dpi, Some(1600), "editor still running");
+        assert_eq!(
+            config.active_profile(Some("other"), &running).unwrap().settings.dpi,
+            Some(1600),
+            "editor still running"
+        );
         assert_eq!(config.active_profile(None, &[]).unwrap().settings.dpi, Some(800));
     }
 }

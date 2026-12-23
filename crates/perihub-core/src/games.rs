@@ -1038,7 +1038,6 @@ mod tests {
     }
 }
 
-
 // ---- Running processes and tracked games (companion game detection) ----
 
 /// A program running now, as its path and file name.
@@ -1208,10 +1207,7 @@ mod process_tests {
     #[test]
     fn wine_processes_report_the_windows_program() {
         let overwatch = b"Z:\\games\\Overwatch\\Overwatch.exe\0-dx12\0";
-        assert_eq!(
-            wine_program(overwatch),
-            Some((r"Z:\games\Overwatch\Overwatch.exe".into(), "Overwatch.exe".into()))
-        );
+        assert_eq!(wine_program(overwatch), Some((r"Z:\games\Overwatch\Overwatch.exe".into(), "Overwatch.exe".into())));
         assert_eq!(wine_program(b"C:\\windows\\system32\\winedevice.exe\0"), None);
         assert_eq!(wine_program(b"wine64-preloader\0--help\0"), None);
     }

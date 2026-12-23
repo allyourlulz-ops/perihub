@@ -66,7 +66,16 @@ const fn openmouse(
     usage_page: Option<u16>,
     family: Family,
 ) -> Model {
-    Model { vendor_id, product_ids, brand, name, kind, interface, usage_page, protocol: Protocol::OpenMouse(params(family)) }
+    Model {
+        vendor_id,
+        product_ids,
+        brand,
+        name,
+        kind,
+        interface,
+        usage_page,
+        protocol: Protocol::OpenMouse(params(family)),
+    }
 }
 
 const ZAUN_M3K: ZaunParams = ZaunParams { dpi_step: 50, dpi_max: 20_000, lod_offset: 1, name: "M3K" };
@@ -91,10 +100,27 @@ const fn endgame(pid: &'static [u16], name: &'static str) -> Model {
 const COMPX_DPI_MAX: u16 = 42_000;
 
 const fn compx(vendor_id: u16, pid: &'static [u16], brand: &'static str, name: &'static str) -> Model {
-    openmouse(vendor_id, pid, brand, name, Kind::Mouse, None, Some(0xff02), Family::Compx(CompxParams { dpi_max: COMPX_DPI_MAX }))
+    openmouse(
+        vendor_id,
+        pid,
+        brand,
+        name,
+        Kind::Mouse,
+        None,
+        Some(0xff02),
+        Family::Compx(CompxParams { dpi_max: COMPX_DPI_MAX }),
+    )
 }
 
-const fn placeholder(vendor_id: u16, pid: &'static [u16], brand: &'static str, name: &'static str, kind: Kind, usage_page: Option<u16>, interface: Option<i32>) -> Model {
+const fn placeholder(
+    vendor_id: u16,
+    pid: &'static [u16],
+    brand: &'static str,
+    name: &'static str,
+    kind: Kind,
+    usage_page: Option<u16>,
+    interface: Option<i32>,
+) -> Model {
     openmouse(vendor_id, pid, brand, name, kind, interface, usage_page, Family::Placeholder)
 }
 
@@ -164,7 +190,15 @@ pub const MODELS: &[Model] = &[
     openmouse(0x1d57, &[0xfa71], "Delux", "M600 Pro", Kind::Mouse, Some(2), None, Family::X11),
     placeholder(0x248a, &[0x5b2e, 0x5b2f], "Delux", "M800 Pro", Kind::Mouse, Some(0xff00), None),
     // Ninjutso.
-    placeholder(0x1915, &[0xae11, 0xae12, 0xae13, 0xae14, 0xae15, 0xae16], "Ninjutso", "Sora V2", Kind::Mouse, Some(0xff00), None),
+    placeholder(
+        0x1915,
+        &[0xae11, 0xae12, 0xae13, 0xae14, 0xae15, 0xae16],
+        "Ninjutso",
+        "Sora V2",
+        Kind::Mouse,
+        Some(0xff00),
+        None,
+    ),
     placeholder(0x1915, &[0xae1c, 0xae8c, 0xae8a], "Ninjutso", "Sora V2 receiver", Kind::Mouse, Some(0xff00), None),
     placeholder(0x093a, &[0xe010], "Ninjutso", "Sora V3", Kind::Mouse, Some(0xff00), None),
     placeholder(0x093a, &[0xeb02], "Ninjutso", "Sora V3 receiver", Kind::Mouse, Some(0xff00), None),
@@ -209,13 +243,49 @@ pub const MODELS: &[Model] = &[
     placeholder(0x3434, &[0xd053], "Keychron", "M4 8K", Kind::Mouse, Some(0xffc1), None),
     placeholder(0x3434, &[0xd054], "Keychron", "M1 8K", Kind::Mouse, Some(0xffc1), None),
     placeholder(0x3434, &[0xd055], "Keychron", "M2 Mini 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd040, 0xd046, 0xd03c, 0xd037, 0xd041, 0xd045], "Keychron", "4K mouse", Kind::Mouse, Some(0xff0a), None),
-    placeholder(0x3434, &[0xd077, 0x2801, 0xd05b, 0xd078], "Keychron", "8K Nordic mouse", Kind::Mouse, Some(0xff0a), None),
+    placeholder(
+        0x3434,
+        &[0xd040, 0xd046, 0xd03c, 0xd037, 0xd041, 0xd045],
+        "Keychron",
+        "4K mouse",
+        Kind::Mouse,
+        Some(0xff0a),
+        None,
+    ),
+    placeholder(
+        0x3434,
+        &[0xd077, 0x2801, 0xd05b, 0xd078],
+        "Keychron",
+        "8K Nordic mouse",
+        Kind::Mouse,
+        Some(0xff0a),
+        None,
+    ),
     placeholder(0x3434, &[0x0440, 0xd026, 0xd029], "Keychron", "Nape Pro", Kind::Mouse, Some(0xff60), None),
     // Fantech.
-    openmouse(0x3151, &[0x503d], "Fantech", "WG14P Yari Pro Wireless 8K", Kind::Mouse, None, Some(0xffff), Family::Fantech),
+    openmouse(
+        0x3151,
+        &[0x503d],
+        "Fantech",
+        "WG14P Yari Pro Wireless 8K",
+        Kind::Mouse,
+        None,
+        Some(0xffff),
+        Family::Fantech,
+    ),
     // Wooting keyboards.
-    placeholder(0x31e3, &[0x1100, 0x1200, 0x1210, 0x1220, 0x1230, 0x1300, 0x1310, 0x1320, 0x1322, 0x1340, 0x1400, 0x1410, 0x1500, 0x1510], "Wooting", "Analog keyboard", Kind::Keyboard, Some(0xff55), None),
+    placeholder(
+        0x31e3,
+        &[
+            0x1100, 0x1200, 0x1210, 0x1220, 0x1230, 0x1300, 0x1310, 0x1320, 0x1322, 0x1340, 0x1400, 0x1410, 0x1500,
+            0x1510,
+        ],
+        "Wooting",
+        "Analog keyboard",
+        Kind::Keyboard,
+        Some(0xff55),
+        None,
+    ),
     // Microsoft.
     placeholder(0x045e, &[0x0823], "Microsoft", "Classic mouse", Kind::Mouse, Some(0x000c), None),
     placeholder(0x045e, &[0x082a], "Microsoft", "Pro mouse", Kind::Mouse, Some(0xff07), None),
@@ -287,7 +357,10 @@ fn zaun_decode(word: u16, p: ZaunParams) -> Result<ZaunConfig> {
         return Err(Error::Protocol(format!("Zaunkoenig lift-off code {raw_lod}")));
     }
     let usb_high = value & 0x2000 != 0;
-    let dpi = (value & 0x01ff).checked_add(1).and_then(|n| n.checked_mul(p.dpi_step)).ok_or_else(|| Error::Protocol("Zaunkoenig DPI".into()))?;
+    let dpi = (value & 0x01ff)
+        .checked_add(1)
+        .and_then(|n| n.checked_mul(p.dpi_step))
+        .ok_or_else(|| Error::Protocol("Zaunkoenig DPI".into()))?;
     if dpi > p.dpi_max || dpi < p.dpi_step {
         return Err(Error::Protocol(format!("Zaunkoenig DPI {dpi}")));
     }
@@ -305,7 +378,8 @@ fn zaun_encode(config: ZaunConfig, p: ZaunParams) -> Result<u16> {
     if config.dpi < p.dpi_step || config.dpi > p.dpi_max || !(config.dpi - p.dpi_step).is_multiple_of(p.dpi_step) {
         return Err(Error::Invalid(format!("{} DPI", config.dpi)));
     }
-    let raw_lod = config.lift_off_mm.checked_sub(p.lod_offset).ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
+    let raw_lod =
+        config.lift_off_mm.checked_sub(p.lod_offset).ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
     if raw_lod > 3 || (p.name == "M2K" && config.lift_off_mm == 1) {
         return Err(Error::Invalid("lift-off distance".into()));
     }
@@ -328,7 +402,11 @@ fn zaun_encode(config: ZaunConfig, p: ZaunParams) -> Result<u16> {
 }
 
 fn zaun_settings(c: ZaunConfig, _p: ZaunParams) -> Settings {
-    let mut settings = Settings { dpi_levels: vec![c.dpi], polling_hz: Some(if c.usb_high { ZAUN_POLLING[c.polling_code as usize % 4] } else { 1000 }), ..Default::default() };
+    let mut settings = Settings {
+        dpi_levels: vec![c.dpi],
+        polling_hz: Some(if c.usb_high { ZAUN_POLLING[c.polling_code as usize % 4] } else { 1000 }),
+        ..Default::default()
+    };
     settings.options.insert("angle_snapping".into(), u16::from(c.angle_snapping));
     settings.options.insert("lift_off".into(), u16::from(c.lift_off_mm));
     settings.options.insert("usb_speed".into(), u16::from(c.usb_high));
@@ -414,7 +492,10 @@ fn compx_exchange(io: &mut Io, payload: [u8; 16]) -> Result<[u8; 16]> {
     let mut response = [0u8; 16];
     response.copy_from_slice(&reply[1..17]);
     if response[1] != 0 {
-        return Err(Error::Protocol(format!("the device rejected command {:02x} (status {})", payload[0], response[1])));
+        return Err(Error::Protocol(format!(
+            "the device rejected command {:02x} (status {})",
+            payload[0], response[1]
+        )));
     }
     Ok(response)
 }
@@ -521,9 +602,8 @@ fn compx_encode_dpi(dpi: u16) -> Option<[u8; 4]> {
 }
 
 // WALLHACK codec.
-const WALLHACK_POLLING: [u16; 18] = [
-    125, 250, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000,
-];
+const WALLHACK_POLLING: [u16; 18] =
+    [125, 250, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000];
 
 fn wallhack_frame(body: [u8; 63]) -> [u8; 64] {
     let mut frame = [0u8; 64];
@@ -543,9 +623,7 @@ fn wallhack_wire(body: &[u8]) -> [u8; 64] {
 fn wallhack_exchange(io: &mut Io, body: [u8; 63], command: u8) -> Result<[u8; 63]> {
     let frame = wallhack_frame(body);
     let mut reply = [0u8; 64];
-    io.numbered_output_exchange(&frame, &mut reply, TIMEOUT, |a| {
-        a.len() == 64 && a[0] == 4 && a[3] == command
-    })?;
+    io.numbered_output_exchange(&frame, &mut reply, TIMEOUT, |a| a.len() == 64 && a[0] == 4 && a[3] == command)?;
     let mut out = [0u8; 63];
     out.copy_from_slice(&reply[1..64]);
     Ok(out)
@@ -768,7 +846,10 @@ impl OpenMouse {
         frame[1..].copy_from_slice(&body);
         let mut reply = [0u8; 64];
         io.numbered_output_exchange(&frame, &mut reply, TIMEOUT, |a| {
-            a.len() == 64 && (a[0] == p.in_id || matches!(a[0], 1 | 2 | 3 | 5)) && a[2] == command && usize::from(a[3]) + 4 <= a.len()
+            a.len() == 64
+                && (a[0] == p.in_id || matches!(a[0], 1 | 2 | 3 | 5))
+                && a[2] == command
+                && usize::from(a[3]) + 4 <= a.len()
         })?;
         let length = usize::from(reply[3]).min(reply.len() - 4);
         Ok(reply[4..4 + length].to_vec())
@@ -781,7 +862,8 @@ impl OpenMouse {
         let dpi_payload = self.finalmouse_exchange(io, dpi_cmd, &[], p)?;
         let polling_payload = self.finalmouse_exchange(io, polling_cmd, &[], p)?;
         let dpi = if dpi_payload.len() >= 2 { u16::from_le_bytes([dpi_payload[0], dpi_payload[1]]) } else { 0 };
-        let hz = if polling_payload.len() >= 2 { u16::from_le_bytes([polling_payload[0], polling_payload[1]]) } else { 0 };
+        let hz =
+            if polling_payload.len() >= 2 { u16::from_le_bytes([polling_payload[0], polling_payload[1]]) } else { 0 };
         if dpi == 0 || hz == 0 {
             reading.problem = Some(format!("Finalmouse reported DPI {dpi} and polling {hz} Hz"));
         }
@@ -1000,14 +1082,20 @@ impl OpenMouse {
         let n = io.read_numbered(0x02, &mut buf)?;
         let payload = if n > 0 && buf[0] == 0x02 { &buf[1..n.min(64)] } else { &buf[..n.min(64)] };
         if payload.len() < 7 {
-            return Ok(Reading { problem: Some("moddoMOUSE configuration was not ready".into()), ..Default::default() });
+            return Ok(Reading {
+                problem: Some("moddoMOUSE configuration was not ready".into()),
+                ..Default::default()
+            });
         }
         let polling = u16::from_le_bytes([payload[0], payload[1]]);
         let lift = payload[2];
         let dpi_x = u16::from_le_bytes([payload[3], payload[4]]);
         let dpi_y = u16::from_le_bytes([payload[5], payload[6]]);
         if polling == 0 || !(50..=26_000).contains(&dpi_x) || !dpi_x.is_multiple_of(50) {
-            return Ok(Reading { problem: Some("moddoMOUSE configuration was not ready".into()), ..Default::default() });
+            return Ok(Reading {
+                problem: Some("moddoMOUSE configuration was not ready".into()),
+                ..Default::default()
+            });
         }
         let mut reading = Reading::default();
         reading.settings.dpi_levels = vec![dpi_x];
@@ -1026,7 +1114,8 @@ impl OpenMouse {
                 values: vec![(1, "1 mm".into()), (2, "2 mm".into())],
             });
         }
-        let mut bat = [0u8; 64];        if let Ok(n) = io.read_numbered(0x04, &mut bat) {
+        let mut bat = [0u8; 64];
+        if let Ok(n) = io.read_numbered(0x04, &mut bat) {
             let payload = if n > 0 && bat[0] == 0x04 { &bat[1..n.min(64)] } else { &bat[..n.min(64)] };
             if payload.len() >= 4 && payload[3] & 1 != 0 && payload[0] <= 100 {
                 let status = payload[2];
@@ -1209,7 +1298,8 @@ impl OpenMouse {
     fn apply_wallhack(&self, io: &mut Io, from: &Settings, to: &Settings) -> Result<()> {
         if to.polling_hz != from.polling_hz {
             let hz = to.polling_hz.ok_or_else(|| Error::Invalid("polling rate".into()))?;
-            let rank = WALLHACK_POLLING.iter().position(|v| *v == hz).ok_or_else(|| Error::Invalid(format!("{hz} Hz")))?;
+            let rank =
+                WALLHACK_POLLING.iter().position(|v| *v == hz).ok_or_else(|| Error::Invalid(format!("{hz} Hz")))?;
             let _ = wallhack_write(io, 104, &[rank as u8])?;
         }
         if to.dpi_levels != from.dpi_levels {
@@ -1273,9 +1363,8 @@ impl OpenMouse {
         let request = [0xd1, 0xda, 0x01, 0, 0, 0, 0, 0];
         let mut reading = Reading::default();
         if let Ok(reply) = io.feature_query(&request, Duration::from_millis(100), |a| a[2] == 0x01 && a[3] == 0x88) {
-            let version = String::from_utf8_lossy(&reply[4..])
-                .trim_matches(|c: char| c == '\0' || c.is_whitespace())
-                .to_owned();
+            let version =
+                String::from_utf8_lossy(&reply[4..]).trim_matches(|c: char| c == '\0' || c.is_whitespace()).to_owned();
             if !version.is_empty() {
                 reading.firmware = Some(version);
             }
@@ -1313,7 +1402,14 @@ mod tests {
     #[test]
     fn zaunkoenig_config_word_round_trips() {
         let p = ZAUN_M3K;
-        let config = ZaunConfig { usb_high: true, polling_code: 1, lift_off_mm: 3, angle_snapping: true, primary_right: false, dpi: 1600 };
+        let config = ZaunConfig {
+            usb_high: true,
+            polling_code: 1,
+            lift_off_mm: 3,
+            angle_snapping: true,
+            primary_right: false,
+            dpi: 1600,
+        };
         let word = zaun_encode(config, p).unwrap();
         assert_eq!(zaun_decode(word, p).unwrap(), config);
         assert!(zaun_encode(ZaunConfig { usb_high: false, polling_code: 1, ..config }, p).is_err());

@@ -5,12 +5,12 @@
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
+use perihub_core::Error;
 use perihub_core::companion::{
     ApplicationProfile, AutomationIo, Baseline, DeviceIdentity, NativeAutomation, ProfileSettings, Readback,
 };
 use perihub_core::games;
 use perihub_core::peripheral::Settings;
-use perihub_core::Error;
 use tauri::{AppHandle, Manager as _};
 
 use crate::AppState;
@@ -36,7 +36,10 @@ struct ManagerIo {
 }
 
 impl ManagerIo {
-    fn peripheral(&self, device_id: &str) -> Option<perihub_core::worker::Worker<perihub_core::peripheral::task::PeripheralTask>> {
+    fn peripheral(
+        &self,
+        device_id: &str,
+    ) -> Option<perihub_core::worker::Worker<perihub_core::peripheral::task::PeripheralTask>> {
         let state = self.app.state::<AppState>();
         state.manager.peripheral(device_id).ok()
     }
@@ -60,7 +63,8 @@ impl ManagerIo {
                     }
                 }
                 if let Some(hz) = polling {
-                    settings.polling_hz = Some(u16::try_from(hz).map_err(|_| Error::Invalid("polling rate out of range".into()))?);
+                    settings.polling_hz =
+                        Some(u16::try_from(hz).map_err(|_| Error::Invalid("polling rate out of range".into()))?);
                 }
                 if settings == info.settings {
                     return Ok(());
@@ -186,10 +190,8 @@ pub fn apply_manual(app: &AppHandle, brand: &str, dpi: Option<u32>, polling: Opt
     let state = app.state::<AppState>();
     let brand = brand.trim();
     let peripherals = state.manager.status().peripherals;
-    if let Some(info) = peripherals
-        .iter()
-        .find(|info| !brand.is_empty() && info.brand.eq_ignore_ascii_case(brand))
-        .cloned()
+    if let Some(info) =
+        peripherals.iter().find(|info| !brand.is_empty() && info.brand.eq_ignore_ascii_case(brand)).cloned()
         && let Ok(worker) = state.manager.peripheral(&info.key)
     {
         let io = ManagerIo { app: app.clone() };

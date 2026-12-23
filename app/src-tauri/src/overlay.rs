@@ -19,11 +19,7 @@ fn js_string(value: &str) -> String {
 /// Shows a banner over every other window. Failures are logged and never interrupt the caller.
 pub fn show(app: &AppHandle, title: &str, detail: &str) {
     let generation = GENERATION.fetch_add(1, Ordering::SeqCst) + 1;
-    let script = format!(
-        "window.__perihubAlert = {{ title: {}, detail: {} }};",
-        js_string(title),
-        js_string(detail)
-    );
+    let script = format!("window.__perihubAlert = {{ title: {}, detail: {} }};", js_string(title), js_string(detail));
     let window = match app.get_webview_window(OVERLAY) {
         Some(window) => {
             let _ = window.eval(format!(

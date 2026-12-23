@@ -39,15 +39,16 @@ impl Fetch for ReqwestFetch {
                 .await
                 .map_err(|e| perihub_core::Error::Protocol(format!("device image request: {e}")))?;
             if !response.status().is_success() {
-                return Err(perihub_core::Error::Protocol(format!("device image request failed: {}", response.status())));
+                return Err(perihub_core::Error::Protocol(format!(
+                    "device image request failed: {}",
+                    response.status()
+                )));
             }
             if response.content_length().is_some_and(|length| length as usize > max_bytes) {
                 return Err(perihub_core::Error::Protocol("device image is too large".into()));
             }
-            let bytes = response
-                .bytes()
-                .await
-                .map_err(|e| perihub_core::Error::Protocol(format!("device image body: {e}")))?;
+            let bytes =
+                response.bytes().await.map_err(|e| perihub_core::Error::Protocol(format!("device image body: {e}")))?;
             if bytes.len() > max_bytes {
                 return Err(perihub_core::Error::Protocol("device image is too large".into()));
             }
@@ -84,9 +85,9 @@ fn resolve_picture(key: String, model: DeviceModel) -> Option<String> {
     let result = if model.logitech {
         let cache = Cache::new(cache_dir(), base_url(), downloads_enabled());
         match cache.resolve(&model, &ReqwestFetch) {
-            Ok(Resolved::Render(path)) => std::fs::read(&path)
-                .ok()
-                .map(|bytes| format!("data:image/png;base64,{}", base64(&bytes))),
+            Ok(Resolved::Render(path)) => {
+                std::fs::read(&path).ok().map(|bytes| format!("data:image/png;base64,{}", base64(&bytes)))
+            }
             Ok(Resolved::NoRender(_)) => cache
                 .remembered(&key)
                 .and_then(|path| std::fs::read(path).ok())
@@ -126,9 +127,7 @@ pub async fn device_picture(
     if let Some(cached) = store().entries.get(&key).cloned() {
         return Ok(cached);
     }
-    tauri::async_runtime::spawn_blocking(move || resolve_picture(key, model))
-        .await
-        .map_err(|e| e.to_string())
+    tauri::async_runtime::spawn_blocking(move || resolve_picture(key, model)).await.map_err(|e| e.to_string())
 }
 
 #[cfg(test)]

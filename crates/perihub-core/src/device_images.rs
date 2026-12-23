@@ -121,12 +121,8 @@ pub struct FileEntry {
 
 impl DeviceEntry {
     fn model_id_candidates(&self) -> impl Iterator<Item = &str> + '_ {
-        std::iter::once(self.model_id.as_str()).chain(
-            self.model_ids
-                .iter()
-                .map(String::as_str)
-                .filter(|id| !id.eq_ignore_ascii_case(&self.model_id)),
-        )
+        std::iter::once(self.model_id.as_str())
+            .chain(self.model_ids.iter().map(String::as_str).filter(|id| !id.eq_ignore_ascii_case(&self.model_id)))
     }
 
     pub fn front_render(&self) -> Option<&FileEntry> {
