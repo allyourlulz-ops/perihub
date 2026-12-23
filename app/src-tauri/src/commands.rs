@@ -16,6 +16,7 @@ use perihub_core::hidpp::keyboard_state::{Backlight, BacklightChange};
 use perihub_core::hidpp::light_memory::LightMemory;
 use perihub_core::hidpp::profile::{LedEffect, ProfileSettings};
 use perihub_core::keyboard::{Keymap, KeymapRestore};
+use perihub_core::litra::{Change as LitraChange, LitraInfo};
 use perihub_core::logitech::{LightMemoryLive, LogitechLive};
 use perihub_core::mouse::{MouseLive, MouseRestore, MouseState};
 use perihub_core::peripheral::{BlindValue, PeripheralInfo, Settings};
@@ -481,6 +482,26 @@ pub async fn logitech_undo_light_memory(
     writes_allowed()?;
     let manager = state.manager.clone();
     blocking(move || manager.logitech(receiver_id, slot)?.call(|d| d.undo_light_memory())).await
+}
+
+/// Reads a Litra light's state and what it can do.
+#[tauri::command]
+pub async fn litra_live(state: State<'_, AppState>, key: String) -> CmdResult<LitraInfo> {
+    let manager = state.manager.clone();
+    blocking(move || manager.litra(&key)?.call(|l| l.live())).await
+}
+
+/// Changes a Litra light (power, brightness or colour temperature), read back where the light answers HID++.
+#[tauri::command]
+pub async fn litra_set(state: State<'_, AppState>, key: String, change: LitraChange) -> CmdResult<LitraInfo> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    let info = blocking(move || manager.litra(&key)?.call(move |l| l.set(change))).await?;
+    let mut config = state.config.lock().unwrap();
+    config.litra.insert(info.key.clone(), info.state);
+    state.manager.set_litra_saved(config.litra.clone());
+    config.save().map_err(|e| e.to_string())?;
+    Ok(info)
 }
 
 /// Turns a keyboard with a raw HID collection on or off as a VIA keyboard ("vvvv:pppp"). PeriHub
@@ -1168,6 +1189,7 @@ mod tests {
         "logitech_rename_host",
         "logitech_set_backlight",
         "logitech_drive_lights",
+        "litra_set",
         "logitech_set_brightness",
         "logitech_save_light_memory",
         "logitech_undo_light_memory",
@@ -1207,6 +1229,7 @@ mod tests {
         "mouse_get_state",
         "mouse_live",
         "logitech_live",
+        "litra_live",
         // Without host mode it only stops PeriHub taking the lights; giving them back is refused by
         // the core in read-only mode, and the app gives them back before read-only mode goes on.
         "logitech_give_back_lights",

@@ -25,6 +25,7 @@ use crate::hidpp::pairing;
 use crate::hidpp::receiver::{self, Presence, UnsupportedDevice};
 use crate::hidpp::{HidppDevice, Transport};
 use crate::keyboard::{KeyInterfaces, KeyboardInfo, KeyboardTask};
+use crate::litra::{self, LitraInfo, LitraTask};
 use crate::logitech::LogitechTask;
 use crate::logitech::{GKeyHandler, KeysLink, LightsMemory};
 use crate::mouse::{MouseInfo, MouseTask, ReceiverLink};
@@ -750,6 +751,9 @@ pub struct DeviceStatus {
     pub qmk: Vec<QmkKeyboard>,
     /// Connected Logitech receivers (LIGHTSPEED and Logi Bolt).
     pub receivers: Vec<ReceiverReport>,
+    /// Connected Logitech Litra lights.
+    pub litra: Vec<LitraInfo>,
+    pub litra_error: Option<String>,
     /// Running programs that set their own DPI and other settings on Logitech devices (Solaar,
     /// logiops): they may undo what PeriHub sets on the devices it knows by their features.
     pub logitech_programs: Vec<String>,
@@ -846,6 +850,11 @@ struct Slots {
     logitech: HashMap<(CString, u8), (Worker<LogitechTask>, u16)>,
     /// Logitech devices on their own USB connection, by [`DirectPaths::key`].
     direct: HashMap<CString, DirectState>,
+    /// Open Litra lights, by the path of their HID node.
+    litra: Vec<(CString, Worker<LitraTask>, LitraInfo)>,
+    /// Litra nodes that failed to open: not retried until they are plugged in again.
+    litra_failed: Vec<CString>,
+    litra_error: Option<String>,
     logitech_programs: Vec<&'static str>,
     /// Interfaces of the connected keyboard that report key presses.
     key_interfaces: KeyInterfaces,
@@ -906,6 +915,8 @@ pub struct Manager {
     logitech_keys: KeysLink,
     /// Keyboards with a raw HID collection the user turned on as VIA keyboards, by "vvvv:pppp".
     qmk_enabled: Arc<Mutex<HashSet<String>>>,
+    /// The state last sent to each Litra light, by its settings key.
+    litra_saved: Arc<Mutex<HashMap<String, litra::LightState>>>,
 }
 
 impl Manager {
@@ -949,6 +960,7 @@ impl Manager {
             )),
             qmk_enabled: Arc::new(Mutex::new(qmk_keyboards.into_iter().collect())),
             logitech_keys: KeysLink::default(),
+            litra_saved: Arc::new(Mutex::new(HashMap::new())),
         };
         let background = manager.clone();
         thread::Builder::new()
@@ -994,6 +1006,7 @@ impl Manager {
             changed |= guarded("Corsair", || self.poll_corsair(&api));
             changed |= guarded("G300", || self.poll_g300(&api));
             changed |= guarded("other brands", || self.poll_peripherals(&api));
+            changed |= guarded("Litra lights", || self.poll_litra(&api));
             if pass.is_multiple_of(CONFLICT_CHECK_EVERY) {
                 changed |= guarded("conflicts", || self.check_conflicts());
             }
@@ -1882,6 +1895,8 @@ impl Manager {
             peripheral_error: slots.peripheral_error.clone(),
             qmk: slots.qmk.clone(),
             receivers: slots.receivers.clone(),
+            litra: slots.litra.iter().map(|(_, _, info)| info.clone()).collect(),
+            litra_error: slots.litra_error.clone(),
             logitech_programs: slots.logitech_programs.iter().map(|name| name.to_string()).collect(),
             sandboxed: conflicts::sandboxed(),
             scanned: slots.scanned,
@@ -2352,6 +2367,100 @@ impl Manager {
         }
     }
 
+    /// The open Litra light with this settings key.
+    pub fn litra(&self, key: &str) -> Result<Worker<LitraTask>> {
+        let slots = self.slots.lock_recover();
+        slots
+            .litra
+            .iter()
+            .find(|(_, _, info)| info.key == key)
+            .map(|(_, worker, _)| worker.clone())
+            .ok_or(Error::NotConnected)
+    }
+
+    /// The state last sent to each Litra light, by its settings key: what a light without readback shows.
+    pub fn set_litra_saved(&self, states: HashMap<String, litra::LightState>) {
+        *self.litra_saved.lock_recover() = states;
+    }
+
+    /// Opens connected Logitech Litra lights and forgets the ones that went away. Returns `true` if the status changed.
+    fn poll_litra(&self, api: &HidApi) -> bool {
+        let devices: Vec<DeviceInfo> = api
+            .device_list()
+            .filter(|d| {
+                d.vendor_id() == litra::VENDOR_ID
+                    && litra::find(d.product_id()).is_some()
+                    && d.usage_page() == litra::USAGE_PAGE
+                    && d.usage() == litra::USAGE_ID
+            })
+            .cloned()
+            .collect();
+        let present = |path: &CStr| devices.iter().any(|d| d.path() == path);
+        let mut changed = false;
+        {
+            let mut slots = self.slots.lock_recover();
+            for info in forget_closed(&mut slots.litra, present) {
+                log::info!("Logitech {} disconnected", info.model);
+                changed = true;
+            }
+            slots.litra_failed.retain(|path| present(path));
+            if devices.is_empty() && slots.litra_error.take().is_some() {
+                changed = true;
+            }
+        }
+        for device in devices {
+            {
+                let slots = self.slots.lock_recover();
+                if slots.litra.iter().any(|(p, _, _)| p.as_c_str() == device.path())
+                    || slots.litra_failed.iter().any(|p| p.as_c_str() == device.path())
+                {
+                    continue;
+                }
+            }
+            let Some(model) = litra::find(device.product_id()) else { continue };
+            let serial = unit_serial(litra::VENDOR_ID, device.product_id(), device.serial_number());
+            let key = litra::device_key(device.product_id(), serial.as_deref());
+            let saved = self.litra_saved.lock_recover().get(&key).copied();
+            let name = device
+                .product_string()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned);
+            let result = device.open_device(api).map_err(Error::from).map(|hid| {
+                LitraTask::open(Box::new(hid), key.clone(), model, name, saved)
+            });
+            let path = device.path().to_owned();
+            let mut slots = self.slots.lock_recover();
+            match result {
+                Ok(task) => {
+                    let info = task.info().clone();
+                    log::info!(
+                        "Logitech {} connected{}{}",
+                        info.model,
+                        if info.readable { " (HID++ 0x1990)" } else { " (fixed report, no readback)" },
+                        info.problem.as_deref().map(|p| format!(": {p}")).unwrap_or_default()
+                    );
+                    slots.litra.push((path, Worker::spawn("perihub-litra", task), info));
+                    slots.litra_error = None;
+                    changed = true;
+                }
+                Err(error) => {
+                    let message = format!("Logitech {}: {}", model.name(), open_error_message(error));
+                    let new = slots.litra_error.as_ref() != Some(&message);
+                    if new {
+                        log::warn!("{message}");
+                    }
+                    if !message.contains("permission denied") {
+                        slots.litra_failed.push(path);
+                    }
+                    slots.litra_error = Some(message);
+                    changed |= new;
+                }
+            }
+        }
+        changed
+    }
+
     pub fn keyboard(&self) -> Result<Worker<KeyboardTask>> {
         self.slots.lock_recover().keyboard.as_ref().map(|(w, _)| w.clone()).ok_or(Error::NotConnected)
     }
@@ -2414,6 +2523,7 @@ impl Manager {
             logitech_lights: Arc::new(Mutex::new(HashMap::new())),
             qmk_enabled: Arc::new(Mutex::new(HashSet::new())),
             logitech_keys: KeysLink::default(),
+            litra_saved: Arc::new(Mutex::new(HashMap::new())),
         }
     }
 }

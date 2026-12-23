@@ -124,6 +124,8 @@ pub struct AppConfig {
     /// What the G keys, M keys and MR key of the Logitech keyboards PeriHub knows by their features run,
     /// and whether PeriHub gets them, by settings key (see `crate::hidpp::gkeys`).
     pub logitech_gkeys: std::collections::HashMap<String, crate::hidpp::gkeys::GKeySettings>,
+    /// The state last sent to each Litra light, by its settings key (`crate::litra::device_key`).
+    pub litra: std::collections::HashMap<String, crate::litra::LightState>,
     /// Keyboards with a raw HID collection the user turned on as VIA keyboards, by "vvvv:pppp".
     pub qmk_keyboards: Vec<String>,
     /// The LED map the user picked for a keyboard, by its key ("vvvv:pppp"): the id of a shipped map or of one in
@@ -161,6 +163,7 @@ impl Default for AppConfig {
             logitech_looks: std::collections::HashMap::new(),
             logitech_drive: Vec::new(),
             logitech_gkeys: std::collections::HashMap::new(),
+            litra: std::collections::HashMap::new(),
             qmk_keyboards: Vec::new(),
             led_map_choices: std::collections::HashMap::new(),
             user_led_maps: Vec::new(),

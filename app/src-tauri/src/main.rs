@@ -220,6 +220,7 @@ fn main() {
             let _ = soft_slot.set((soft.clone(), manager.clone()));
             // The G keys of Logitech keyboards run software macros (see perihub_core::hidpp::gkeys).
             manager.set_logitech_gkeys(config.logitech_gkeys.clone());
+            manager.set_litra_saved(config.litra.clone());
             let macros = soft.clone();
             manager.set_gkey_handler(Arc::new(move |key| macros.press(key)));
             soft.watch_mouse(manager.mouse_id());
@@ -354,6 +355,8 @@ fn main() {
             commands::logitech_keep_light_memory,
             commands::logitech_undo_light_memory,
             commands::logitech_set_gkeys,
+            commands::litra_live,
+            commands::litra_set,
             commands::mouse_save_profile,
             commands::mouse_restore_factory,
             commands::mouse_backups,

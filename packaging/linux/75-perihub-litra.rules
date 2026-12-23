@@ -1,0 +1,11 @@
+# PeriHub: Logitech Litra Glow (046d:c900) and Litra Beam (046d:c901) lights.
+# Their vendor collection (usage page ff43, usage 0202) carries the light's commands and reads;
+# no keyboard or mouse input shares it.
+#
+# Manual install:
+#   sudo cp 75-perihub-litra.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+# Remove:
+#   sudo rm /etc/udev/rules.d/75-perihub-litra.rules && sudo udevadm control --reload && sudo udevadm trigger
+
+KERNEL=="hidraw*", SUBSYSTEMS=="usb", ENV{ID_USB_INTERFACE_NUM}=="", IMPORT{builtin}="usb_id"
+KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c900|c901", TAG+="uaccess"

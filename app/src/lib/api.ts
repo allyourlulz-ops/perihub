@@ -573,6 +573,9 @@ export interface DeviceStatus {
   qmk: QmkKeyboard[];
   /** Connected Logitech receivers (LIGHTSPEED, Logi Bolt and Unifying). */
   receivers: ReceiverReport[];
+  /** Connected Logitech Litra lights. */
+  litra?: LitraInfo[];
+  litra_error?: string | null;
   /** Running programs that set Logitech devices' settings themselves, such as "Solaar". */
   logitech_programs: string[];
   /** PeriHub runs as a Flatpak and cannot see the other programs running. */
@@ -626,6 +629,37 @@ export type BacklightChange =
   | { kind: "automatic"; automatic: boolean }
   | { kind: "level"; level: number }
   | { kind: "duration"; seconds: number };
+
+export interface LitraState {
+  on: boolean;
+  brightness_lumens: number;
+  temperature_kelvin: number;
+}
+
+export interface LitraInfo {
+  key: string;
+  vendor_id: number;
+  product_id: number;
+  model: string;
+  name: string;
+  state: LitraState;
+  brightness_min: number;
+  brightness_max: number;
+  temperature_min: number;
+  temperature_max: number;
+  temperature_step: number;
+  /** The light answers HID++ 0x1990 and its state is read back. */
+  readable: boolean;
+  /** Only the fixed raw report: nothing is read back. */
+  raw_only: boolean;
+  editable: boolean;
+  problem: string | null;
+}
+
+export type LitraChange =
+  | { kind: "power"; on: boolean }
+  | { kind: "brightness"; lumens: number }
+  | { kind: "temperature"; kelvin: number };
 
 /** A device paired with a receiver that PeriHub does not support yet, as far as it could be read. */
 export interface UnsupportedReceiverDevice {
@@ -1576,6 +1610,8 @@ export const api = {
     invoke<void>("logitech_rename_host", { receiverId, slot, host, name }),
   logitechSetBacklight: (receiverId: number, slot: number, change: BacklightChange) =>
     invoke<LogitechBacklight>("logitech_set_backlight", { receiverId, slot, change }),
+  litraLive: (key: string) => invoke<LitraInfo>("litra_live", { key }),
+  litraSet: (key: string, change: LitraChange) => invoke<LitraInfo>("litra_set", { key, change }),
   logitechSetActions: (receiverId: number, slot: number, rules: ButtonRule[]) =>
     invoke<void>("logitech_set_actions", { receiverId, slot, rules }),
   logitechResetControls: (receiverId: number, slot: number) =>

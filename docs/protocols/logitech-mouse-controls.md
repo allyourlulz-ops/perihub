@@ -31,7 +31,10 @@ This page says what PeriHub sends to each, in its own words. The code is `crates
   (`settings.py`, `diversion.py`): the two notifications of a diverted control, described below.
 - **libratbag** (MIT, <https://github.com/libratbag/libratbag>): `hidpp20.h` lists `0x1b04` with the same reads
   (the controls, their information and reporting) and a function that sets a control's reporting.
-- OpenLogi and Mouser were not used: nothing here comes from them.
+- OpenLogi was not used for the first version; the Easy-Switch host switching, SmartShift Enhanced torque and
+  report-rate changes below use protocol facts re-created clean-room from OpenLogi's 0BSD `openlogi-hidpp` and
+  Apache-2.0 `openlogi-device-registry` subcrates (`change_host.rs`, `smartshift_enhanced.rs`, `report_rate.rs`,
+  `extended_report_rate.rs`), with the MIT code in `THIRD-PARTY-NOTICES.md` credited.
 - The test report of issue #179: the feature table and the indexes above.
 - The test report of [issue #236](https://github.com/hex-dump/perihub/issues/236) (`crates/perihub-core/tests/fixtures/transcripts/logitech-mx-master-4-receiver.json`): an MX Master 4 on a Logi Bolt receiver (`046d:c548`, wireless id `b042`), which uses `0x2111` (SmartShift enhanced) and exposes control `0x01a0` (flags `0x0531`, reprogrammable, divertable, raw XY) for its thumb Action Ring button.
 

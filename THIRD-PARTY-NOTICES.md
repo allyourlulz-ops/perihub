@@ -551,12 +551,18 @@ SOFTWARE.
 
 ### OpenLogi
 
-<https://github.com/AprilNEA/OpenLogi> (commit 51f444d), MIT license (the project is dual-licensed MIT or Apache-2.0;
-this fork takes it under MIT): the pairing state machine and the parser of the receivers' pairing notifications
+<https://github.com/AprilNEA/OpenLogi>, MIT license (the project is dual-licensed MIT or Apache-2.0;
+this fork takes its MIT code under MIT; its `openlogi-hidpp` subcrate is 0BSD and its `openlogi-device-registry` and
+`openlogi-hidpp-derive` subcrates are MIT OR Apache-2.0): the pairing state machine and the parser of the receivers' pairing notifications
 (`crates/openlogi-device/src/pairing.rs`, `pairing/notification.rs`, `pairing/registers.rs`), ported to
 `crates/perihub-core/src/hidpp/pairing.rs` with their copyright header kept, and the receiver registers it documents
-(see `docs/protocols/logitech-receiver-pairing.md`). Added by the `logitech-unifying` fork. OpenLogi's name, logo and
-brand assets are reserved by its author and are not used.
+(see `docs/protocols/logitech-receiver-pairing.md`); the Easy-Switch host details, host switching, backlight writes,
+Fn lock host addressing, SmartShift Enhanced force and polling-rate handling, and the Litra light report and state
+handling (`crates/perihub-core/src/hidpp/keyboard_state.rs`, `controls.rs`, `litra.rs`; see
+`docs/protocols/logitech-keyboard-state.md`, `logitech-mouse-controls.md` and `litra.md`). The HID++ layouts of those
+newer additions were re-created clean-room from protocol facts in OpenLogi's 0BSD `openlogi-hidpp` and Apache-2.0
+`openlogi-device-registry` subcrates, and no code from those subcrates was copied. Added by the `logitech-unifying`
+fork. OpenLogi's name, logo and brand assets are reserved by its author and are not used.
 
 ```
 MIT License
@@ -580,6 +586,25 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+OpenLogi's `openlogi-hidpp` subcrate is under the BSD Zero Clause License, reproduced for its protocol facts:
+
+```
+BSD Zero Clause License
+
+Copyright (c) 2025 Lukas Schulte Pelkum
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
 ```
 
 ### Redragon-K708-signalrgb-plugin
