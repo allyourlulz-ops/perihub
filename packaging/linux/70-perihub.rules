@@ -845,10 +845,10 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="a8a4", ATTRS{idProduct}=="2255", ENV{ID_USB
 # Wraith W60 and Artery W669 keyboards (2e3c:c368, 2e3c:c365; their lighting is changed as an experimental feature): not opened on Linux. Their configuration collection can carry how far each key is pressed, so it will need a rule the user turns on. Windows only for now.
 
 # OpenRGB mice and keyboards (recognized read-only unless a PeriHub driver lists the model; clean-room
-# facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only), and a keyboard's
-# interface 0 only on Windows. New OpenRGB keyboards are kept closed on Linux where their vendor collection may
-# share the interface with typed keys: the peripheral thread also checks the report descriptor before opening a
-# keyboard node.
+# facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only), or the vendor
+# interface OpenRGB names for a keyboard family. Keyboards whose vendor collection may share its interface with typed
+# keys are left closed on Linux; the peripheral thread also reads the report descriptor and refuses a node that carries
+# typed keys.
 # Bloody B820R
 KERNEL=="hidraw*", ATTRS{idVendor}=="09da", ATTRS{idProduct}=="fa10", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
 # Bloody W60 Pro
@@ -863,14 +863,43 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="09da", ATTRS{idProduct}=="39b6", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="09da", ATTRS{idProduct}=="fa60", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
 # Advanced GTA 250 USB Gaming Mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1030", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Alienware AW410K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="04f2", ATTRS{idProduct}=="1968", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# Alienware AW510K (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="04f2", ATTRS{idProduct}=="1830", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
 # Anko KM43243952 USB Gaming Mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1440", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Anko KM43277483 USB Gaming Mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1540", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Anne Pro 2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="8008", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="8009", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a292", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a293", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a297", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # AntEsports GM600 USB Gaming Mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1040", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# AOC GK500 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3938", ATTRS{idProduct}=="1178", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3938", ATTRS{idProduct}=="1229", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # AOC GM500 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="3938", ATTRS{idProduct}=="1179", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# ASUS Aura Core (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1854", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1866", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1869", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS Cerberus Mech (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="195d", ATTRS{idProduct}=="2047", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Azoth 2.4GHz (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a85", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Azoth USB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a83", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Claymore (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="184d", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Falchion (Wired) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="193c", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Falchion (Wireless) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="193e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # ASUS ROG Gladius III Core (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1c8d", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # ASUS ROG Gladius III Wireless Bluetooth (read only)
@@ -885,8 +914,130 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1824", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="195d", ATTRS{idProduct}=="1016", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # ASUS ROG Strix Evolve (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="185b", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# ASUS ROG Strix Flare (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1875", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Flare CoD Black Ops 4 Edition (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="18af", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Flare II (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="19fe", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Flare II Animate (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="19fc", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Flare PNK LTD (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="18cf", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # ASUS ROG Strix Impact II Gundam (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="189e", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# ASUS ROG Strix Scope (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="18f8", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope II (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1ab3", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope II 96 RX Wireless USB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b78", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope II 96 Wireless USB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1aae", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope II RX (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1ab5", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope NX Wireless Deluxe 2.4GHz (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="19f8", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope NX Wireless Deluxe USB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="19f6", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope RX (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1951", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope RX EVA-02 Edition (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b12", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope RX TKL Wireless Deluxe (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a05", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope TKL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="190c", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS ROG Strix Scope TKL PNK LTD (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1954", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS Sagaris GK1100 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1835", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS TUF Gaming K1 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1945", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# ASUS TUF Gaming K3 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="194b", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS TUF Gaming K3 GEN II (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1b30", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS TUF Gaming K3 GEN II MIKU EDITION (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1c5e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# ASUS TUF Gaming K5 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1899", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# ASUS TUF Gaming K7 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="18aa", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Attack Shark K86 (USB Cable) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="4015", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# Cherry Keyboard CCF MX 1.0 TKL BL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00ca", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard CCF MX 1.0 TKL NBL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00cb", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard CCF MX 8.0 TKL BL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00c9", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard G80-3000 TKL NBL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00c3", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard G80-3000 TKL NBL KOREAN (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00cd", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard G80-3000 TKL RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00c5", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard G80-3000N FL RGB (EU) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00de", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard G80-3000N FL RGB (US) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00e1", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard G80-3000N TKL RGB (EU) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00dd", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard G80-3000N TKL RGB (US) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00e0", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MV BOARD 3.0 FL RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00c7", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX 1.0 FL BL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00ab", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX 1.0 FL NBL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00d2", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX 1.0 FL RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00d3", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 1.0 TKL RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00ac", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 10.0 FL RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00bb", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 10.0N FL RGB (EU) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00df", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 10.0N FL RGB (US) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00e2", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 2.0S FL NBL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00ce", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 2.0S FL RGB (EU) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="01a6", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 2.0S FL RGB (US) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00c4", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 3.0S FL NBL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="0077", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 3.0S FL RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="0079", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 3.0S FL RGB KOREAN (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="0083", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cherry Keyboard MX BOARD 8.0 TKL RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046a", ATTRS{idProduct}=="00b7", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Clevo Clevo Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="600b", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master CK530 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="009f", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master CK530 V2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0147", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master CK550 V1 / CK552 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="007f", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master CK550 V2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0145", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master MasterKeys Pro L (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="003b", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master MasterKeys Pro L White (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0047", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master MasterKeys Pro S (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="003c", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master MK730 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="008f", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master MK750 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0067", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master MK850 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0069", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Cooler Master MM712 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0169", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Cooler Master MP750 Large (read only)
@@ -895,6 +1046,22 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0107", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0105", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Cooler Master MP750 XL (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0109", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Cooler Master SK620 Black (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0157", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master SK620 White (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0159", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master SK622 Black (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0149", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master SK622 White (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="014b", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master SK630 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0089", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master SK650 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="008d", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master SK652 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="015d", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cooler Master SK653 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="01ab", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Corsair Dark Core RGB SE (Wired) (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1b4b", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Corsair Glaive RGB (read only)
@@ -959,14 +1126,73 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1b20", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1b48", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Corsair Strafe Red (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="1b44", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Cougar 700K EVO Gaming Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="060b", ATTRS{idProduct}=="7010", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # Cougar Revenger ST (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="12cf", ATTRS{idProduct}=="0412", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Dark Project KD3B V2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="195d", ATTRS{idProduct}=="2061", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# Das Keyboard Q4 RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="24f0", ATTRS{idProduct}=="2037", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Das Keyboard Q5 RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="24f0", ATTRS{idProduct}=="2020", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Das Keyboard Q5S RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="24f0", ATTRS{idProduct}=="209a", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Dell G Series LED Controller (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="187c", ATTRS{idProduct}=="0550", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="187c", ATTRS{idProduct}=="0551", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Ducky One 2 RGB TKL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="0356", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Ducky Shine 7/Ducky One 2 RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="0348", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Epomaker TH80 Pro (USB Cable) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="4010", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
 # Everest GT-100 RGB (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0029", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# EVGA Z15 Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="260e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="2608", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# EVGA Z20 Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="260a", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="2610", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Fnatic miniStreak (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2f0e", ATTRS{idProduct}=="0102", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Fnatic Streak (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2f0e", ATTRS{idProduct}=="0101", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Fnatic Streak65 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="2f0e", ATTRS{idProduct}=="0105", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Genesis Thor 300 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0090", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Gigabyte Aorus M2 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1044", ATTRS{idProduct}=="7a40", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Glorious Model I (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="22d4", ATTRS{idProduct}=="1503", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# HyperX Alloy Elite 2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="1711", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# HyperX Alloy Elite 2 (HP) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="058f", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# HyperX Alloy Elite RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16be", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# HyperX Alloy FPS RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16dc", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# HyperX Alloy Origins (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16e5", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# HyperX Alloy Origins (HP) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0591", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# HyperX Alloy Origins 60 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="1734", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# HyperX Alloy Origins 60 (HP) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0c8e", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# HyperX Alloy Origins 65 (HP) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="038f", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# HyperX Alloy Origins Core (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16e6", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# HyperX Alloy Origins Core (HP) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="098f", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# HyperX Eve 1800 (HP) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="08c2", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# HyperX Origins 2 65 (HP) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0cc2", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # HyperX Pulsefire Core (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16de", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire Core (HP) (read only)
@@ -988,8 +1214,69 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16e4", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16d3", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire Surge (HP) (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0490", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Ionico Ionico Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="ce00", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo 5 2020 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c955", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo 5 2021 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c965", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo 5 2021 Ideapad (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c963", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo 5 2022 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c975", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo 5 2022 Ideapad (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c973", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo 5 2023 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c985", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo 5 2023 Ideapad (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c984", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 5 Gen 10 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c195", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7 Gen 10 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c197", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7 Gen 5 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c956", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7 Gen 6 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c968", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7 Gen 7 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c978", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7 Gen 8 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c988", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7 Gen 9 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c997", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c998", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7S Gen 5 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c957", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7S Gen 6 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c967", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7S Gen 7 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c977", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion 7S Gen 8 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c987", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Lenovo Legion K510 Mini Pro (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="619a", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Lenovo Legion M300 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="60e4", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Lenovo Legion Y740 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c935", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Logitech G813 RGB Mechanical Gaming Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c232", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Logitech HID++ 2.0 G515 LS TKL (wireless) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="40b4", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Mountain Everest (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3282", ATTRS{idProduct}=="0001", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# MSI 3-Zone Laptop (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1770", ATTRS{idProduct}=="ff00", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# MSI Keyboard MS_1565 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="1601", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# MSI Mystic Light MS_1562 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="1562", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# MSI Mystic Light MS_1563 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="1563", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# MSI Mystic Light MS_1564 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="1564", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# MSI Vigor GK30 controller (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0db0", ATTRS{idProduct}=="0b30", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # NZXT Lift (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e71", ATTRS{idProduct}=="2100", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Other Holtek USB Gaming Mouse (read only)
@@ -998,12 +1285,18 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a070", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="4e53", ATTRS{idProduct}=="5406", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Other Np93 ALPHA - Gaming Mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="fd0a", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Other Sinowealth Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="010c", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Other Winbond Gaming Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="b23c", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Patriot Viper V550 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="7e18", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Razer Mamba Hyperflux (Wired) (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0069", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Razer Naga Classic (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0093", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Red Square Keyrox TKL Classic (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="c345", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # Redragon M602 Griffin (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc38", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Redragon M711 Cobra (read only)
@@ -1032,6 +1325,8 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc69", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2de6", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Roccat Burst Pro (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2de1", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Roccat Horde Aimo (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="303e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Roccat Kone Aimo (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2e27", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Roccat Kone Aimo 16K (read only)
@@ -1044,12 +1339,62 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c8e", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c92", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Roccat Kone XP (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2c8b", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Roccat Magma (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="3124", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Magma Mini (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="69a0", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Pyro (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="314c", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Vulcan 100 Aimo (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="307a", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Vulcan 120-Series Aimo (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="3098", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Vulcan II (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2f4e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Vulcan II Max (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2ee2", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Vulcan Pro (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="30f7", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Vulcan TKL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2fee", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Roccat Vulcan TKL Pro (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="311a", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# SayoDevice E1 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="8089", ATTRS{idProduct}=="0007", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# SteelSeries Apex 9 Mini (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1620", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# SteelSeries Apex M750 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="0616", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# SteelSeries Apex Pro 3 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1640", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# SteelSeries Apex Pro TKL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1614", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# SteelSeries Apex Pro TKL 2023 Wired (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1628", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# SteelSeries Apex Pro TKL 2023 Wireless (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1630", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1632", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+# SteelSeries Apex Pro TKL Gen 3 Wired (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1642", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# SteelSeries Apex Pro TKL Gen 3 Wireless (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1644", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1646", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
 # Tecknet M008 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="fc05", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Thermaltake Poseidon Z RGB (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="264a", ATTRS{idProduct}=="3006", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # Trust GXT 114 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="145f", ATTRS{idProduct}=="026d", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # Trust GXT 180 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="145f", ATTRS{idProduct}=="0248", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# Turtle Beach Vulcan II (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="10f5", ATTRS{idProduct}=="501b", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Turtle Beach Vulcan II TKL (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="10f5", ATTRS{idProduct}=="5023", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Turtle Beach Vulcan II TKL Pro (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="10f5", ATTRS{idProduct}=="5001", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# XPG Summoner Gaming Keyboard (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="125f", ATTRS{idProduct}=="9418", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
 # ZET GAMING Edge Air Elit (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa49", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # ZET GAMING Edge Air Elit (Wireless) (read only)

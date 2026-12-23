@@ -6992,7 +6992,8 @@
         "04f2:1968"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -7006,7 +7007,8 @@
         "04f2:1830"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -7054,7 +7056,8 @@
         "04d9:a297"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7084,7 +7087,8 @@
         "3938:1229"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7115,7 +7119,8 @@
         "0b05:1869"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7129,7 +7134,8 @@
         "195d:2047"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7143,7 +7149,8 @@
         "0b05:1a85"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7157,7 +7164,8 @@
         "0b05:1a83"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7171,7 +7179,8 @@
         "0b05:184d"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7185,7 +7194,8 @@
         "0b05:193c"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7199,7 +7209,8 @@
         "0b05:193e"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7318,7 +7329,8 @@
         "0b05:1875"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7332,7 +7344,8 @@
         "0b05:18af"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7346,7 +7359,8 @@
         "0b05:19fe"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7360,7 +7374,8 @@
         "0b05:19fc"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7374,7 +7389,8 @@
         "0b05:18cf"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7403,7 +7419,8 @@
         "0b05:18f8"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7417,7 +7434,8 @@
         "0b05:1ab3"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7431,7 +7449,8 @@
         "0b05:1b78"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7445,7 +7464,8 @@
         "0b05:1aae"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7459,7 +7479,8 @@
         "0b05:1ab5"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7473,7 +7494,8 @@
         "0b05:19f8"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7487,7 +7509,8 @@
         "0b05:19f6"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7501,7 +7524,8 @@
         "0b05:1951"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7515,7 +7539,8 @@
         "0b05:1b12"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7529,7 +7554,8 @@
         "0b05:1a05"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7543,7 +7569,8 @@
         "0b05:190c"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7557,7 +7584,8 @@
         "0b05:1954"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7571,7 +7599,8 @@
         "0b05:1835"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7585,7 +7614,8 @@
         "0b05:1945"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -7599,7 +7629,8 @@
         "0b05:194b"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7613,7 +7644,8 @@
         "0b05:1b30"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7627,7 +7659,8 @@
         "0b05:1c5e"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7641,7 +7674,8 @@
         "0b05:1899"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -7655,7 +7689,8 @@
         "0b05:18aa"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7669,7 +7704,8 @@
         "3151:4015"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -7683,7 +7719,8 @@
         "046a:00ca"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7697,7 +7734,8 @@
         "046a:00cb"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7711,7 +7749,8 @@
         "046a:00c9"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7725,7 +7764,8 @@
         "046a:00c3"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7739,7 +7779,8 @@
         "046a:00cd"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7753,7 +7794,8 @@
         "046a:00c5"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7767,7 +7809,8 @@
         "046a:00de"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7781,7 +7824,8 @@
         "046a:00e1"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7795,7 +7839,8 @@
         "046a:00dd"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7809,7 +7854,8 @@
         "046a:00e0"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7823,7 +7869,8 @@
         "046a:00c7"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7837,7 +7884,8 @@
         "046a:00ab"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7851,7 +7899,8 @@
         "046a:00d2"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7865,7 +7914,8 @@
         "046a:00d3"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7879,7 +7929,8 @@
         "046a:00ac"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7893,7 +7944,8 @@
         "046a:00bb"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7907,7 +7959,8 @@
         "046a:00df"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7921,7 +7974,8 @@
         "046a:00e2"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7935,7 +7989,8 @@
         "046a:00ce"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7949,7 +8004,8 @@
         "046a:01a6"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7963,7 +8019,8 @@
         "046a:00c4"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7977,7 +8034,8 @@
         "046a:0077"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -7991,7 +8049,8 @@
         "046a:0079"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8005,7 +8064,8 @@
         "046a:0083"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8019,7 +8079,8 @@
         "046a:00b7"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8033,7 +8094,8 @@
         "048d:600b"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8047,7 +8109,8 @@
         "2516:009f"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8061,7 +8124,8 @@
         "2516:0147"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8075,7 +8139,8 @@
         "2516:007f"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8089,7 +8154,8 @@
         "2516:0145"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8103,7 +8169,8 @@
         "2516:003b"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8117,7 +8184,8 @@
         "2516:0047"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8131,7 +8199,8 @@
         "2516:003c"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8145,7 +8214,8 @@
         "2516:008f"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8159,7 +8229,8 @@
         "2516:0067"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8173,7 +8244,8 @@
         "2516:0069"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8247,7 +8319,8 @@
         "2516:0157"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8261,7 +8334,8 @@
         "2516:0159"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8275,7 +8349,8 @@
         "2516:0149"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8289,7 +8364,8 @@
         "2516:014b"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8303,7 +8379,8 @@
         "2516:0089"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8317,7 +8394,8 @@
         "2516:008d"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8331,7 +8409,8 @@
         "2516:015d"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8345,7 +8424,8 @@
         "2516:01ab"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8839,7 +8919,8 @@
         "060b:7010"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -8868,7 +8949,8 @@
         "195d:2061"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -8882,7 +8964,8 @@
         "24f0:2037"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8896,7 +8979,8 @@
         "24f0:2020"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8910,7 +8994,8 @@
         "24f0:209a"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8925,7 +9010,8 @@
         "187c:0551"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8939,7 +9025,8 @@
         "04d9:0356"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8953,7 +9040,8 @@
         "04d9:0348"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -8967,7 +9055,8 @@
         "3151:4010"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -8997,7 +9086,8 @@
         "3842:2608"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -9012,7 +9102,8 @@
         "3842:2610"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -9026,7 +9117,8 @@
         "2f0e:0102"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -9040,7 +9132,8 @@
         "2f0e:0101"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -9054,7 +9147,8 @@
         "2f0e:0105"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -9068,7 +9162,8 @@
         "258a:0090"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -9112,7 +9207,8 @@
         "0951:1711"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9126,7 +9222,8 @@
         "03f0:058f"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9140,7 +9237,8 @@
         "0951:16be"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -9154,7 +9252,8 @@
         "0951:16dc"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -9168,7 +9267,8 @@
         "0951:16e5"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9182,7 +9282,8 @@
         "03f0:0591"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9196,7 +9297,8 @@
         "0951:1734"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9210,7 +9312,8 @@
         "03f0:0c8e"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9224,7 +9327,8 @@
         "03f0:038f"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9238,7 +9342,8 @@
         "0951:16e6"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -9252,7 +9357,8 @@
         "03f0:098f"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -9266,7 +9372,8 @@
         "03f0:08c2"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -9280,7 +9387,8 @@
         "03f0:0cc2"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -9432,7 +9540,8 @@
         "048d:ce00"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10886,7 +10995,8 @@
         "048d:c955"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10900,7 +11010,8 @@
         "048d:c965"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10914,7 +11025,8 @@
         "048d:c963"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10928,7 +11040,8 @@
         "048d:c975"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10942,7 +11055,8 @@
         "048d:c973"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10956,7 +11070,8 @@
         "048d:c985"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10970,7 +11085,8 @@
         "048d:c984"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10984,7 +11100,8 @@
         "048d:c195"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -10998,7 +11115,8 @@
         "048d:c197"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11012,7 +11130,8 @@
         "048d:c956"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11026,7 +11145,8 @@
         "048d:c968"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11040,7 +11160,8 @@
         "048d:c978"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11054,7 +11175,8 @@
         "048d:c988"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11069,7 +11191,8 @@
         "048d:c998"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11083,7 +11206,8 @@
         "048d:c957"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11097,7 +11221,8 @@
         "048d:c967"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11111,7 +11236,8 @@
         "048d:c977"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11125,7 +11251,8 @@
         "048d:c987"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11139,7 +11266,8 @@
         "17ef:619a"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11168,7 +11296,8 @@
         "048d:c935"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11182,7 +11311,8 @@
         "046d:c232"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11196,7 +11326,8 @@
         "046d:40b4"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11238,7 +11369,8 @@
         "3282:0001"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -11252,7 +11384,8 @@
         "1770:ff00"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11266,7 +11399,8 @@
         "1462:1601"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11308,7 +11442,8 @@
         "1462:1562"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11322,7 +11457,8 @@
         "1462:1563"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11336,7 +11472,8 @@
         "1462:1564"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11350,7 +11487,8 @@
         "0db0:0b30"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11424,7 +11562,8 @@
         "258a:010c"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11438,7 +11577,8 @@
         "0416:b23c"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11553,7 +11693,8 @@
         "0416:c345"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -11777,7 +11918,8 @@
         "1e7d:303e"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11881,7 +12023,8 @@
         "1e7d:3124"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11895,7 +12038,8 @@
         "1e7d:69a0"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11909,7 +12053,8 @@
         "1e7d:314c"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11923,7 +12068,8 @@
         "1e7d:307a"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11937,7 +12083,8 @@
         "1e7d:3098"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11951,7 +12098,8 @@
         "1e7d:2f4e"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11965,7 +12113,8 @@
         "1e7d:2ee2"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11979,7 +12128,8 @@
         "1e7d:30f7"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -11993,7 +12143,8 @@
         "1e7d:2fee"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12007,7 +12158,8 @@
         "1e7d:311a"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12021,7 +12173,8 @@
         "8089:0007"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12063,7 +12216,8 @@
         "1038:1620"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12077,7 +12231,8 @@
         "1038:0616"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {
@@ -12091,7 +12246,8 @@
         "1038:1640"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12105,7 +12261,8 @@
         "1038:1614"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12119,7 +12276,8 @@
         "1038:1628"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12134,7 +12292,8 @@
         "1038:1632"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -12148,7 +12307,8 @@
         "1038:1642"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12163,7 +12323,8 @@
         "1038:1646"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 3
       }
     },
     {
@@ -12192,7 +12353,8 @@
         "264a:3006"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12236,7 +12398,8 @@
         "10f5:501b"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12250,7 +12413,8 @@
         "10f5:5023"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12264,7 +12428,8 @@
         "10f5:5001"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 1
       }
     },
     {
@@ -12292,7 +12457,8 @@
         "125f:9418"
       ],
       "linux": {
-        "kind": "closed"
+        "kind": "interface",
+        "interface": 2
       }
     },
     {

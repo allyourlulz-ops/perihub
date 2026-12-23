@@ -174,9 +174,13 @@ fn transport(kind: Kind, controller: &str, vendor_id: u16, product_id: u16) -> (
         "EVGA USB Keyboard" => (Some(1), Some(0x0008), true),
         "Epomaker TH80 Pro" => (Some(2), None, true),
         "Fnatic Streak" | "Genesis Thor 300" | "SayoDevice E1" => (Some(1), None, true),
-        "HyperX Alloy Elite 2; HyperX Alloy Elite" | "HyperX Alloy Origins"
-        | "HyperX Alloy Origins 60 and 65; HyperX Alloy Origins" | "HyperX Origins 2 65" => (Some(3), None, true),
-        "HyperX Alloy Elite" | "HyperX Alloy FPS" | "HyperX Alloy Origins; HyperX Alloy Origins Core"
+        "HyperX Alloy Elite 2; HyperX Alloy Elite"
+        | "HyperX Alloy Origins"
+        | "HyperX Alloy Origins 60 and 65; HyperX Alloy Origins"
+        | "HyperX Origins 2 65" => (Some(3), None, true),
+        "HyperX Alloy Elite"
+        | "HyperX Alloy FPS"
+        | "HyperX Alloy Origins; HyperX Alloy Origins Core"
         | "HyperX Eve 1800" => (Some(2), None, true),
         "Ionico-II 17" => (Some(1), Some(0xFF12), true),
         "Keychron Keyboard" => (Some(0), Some(0x0001), false),

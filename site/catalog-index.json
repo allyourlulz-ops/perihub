@@ -69,8 +69,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -105,8 +106,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -227,8 +229,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -304,8 +307,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -428,8 +432,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -466,8 +471,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -504,8 +510,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -542,8 +549,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -702,8 +710,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -742,8 +751,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -782,8 +792,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -1846,8 +1857,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -1884,8 +1896,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -1922,8 +1935,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -1960,8 +1974,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -1998,8 +2013,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2311,8 +2327,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2349,8 +2366,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2387,8 +2405,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2425,8 +2444,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2463,8 +2483,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2501,8 +2522,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2539,8 +2561,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2577,8 +2600,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2617,8 +2641,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2655,8 +2680,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2693,8 +2719,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2731,8 +2758,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2769,8 +2797,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2807,8 +2836,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2845,8 +2875,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2883,8 +2914,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2921,8 +2953,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2959,8 +2992,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -2997,8 +3031,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3234,8 +3269,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3504,8 +3540,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3542,8 +3579,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3580,8 +3618,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3620,8 +3659,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3660,8 +3700,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3700,8 +3741,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3742,8 +3784,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3784,8 +3827,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3826,8 +3870,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3868,8 +3913,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3906,8 +3952,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3944,8 +3991,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -3982,8 +4030,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4020,8 +4069,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4058,8 +4108,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4096,8 +4147,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4136,8 +4188,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4176,8 +4229,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4214,8 +4268,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4254,8 +4309,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4294,8 +4350,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4332,8 +4389,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4370,8 +4428,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4408,8 +4467,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4446,8 +4506,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4484,8 +4545,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4520,8 +4582,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4558,8 +4621,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4596,8 +4660,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4634,8 +4699,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4672,8 +4738,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4710,8 +4777,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4748,8 +4816,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4784,8 +4853,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4820,8 +4890,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -4856,8 +4927,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5196,8 +5268,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5234,8 +5307,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5272,8 +5346,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5310,8 +5385,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5346,8 +5422,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5382,8 +5459,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5418,8 +5496,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -5454,8 +5533,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9441,8 +9521,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9518,8 +9599,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9556,8 +9638,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9594,8 +9677,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9632,8 +9716,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9672,8 +9757,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9710,8 +9796,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9748,8 +9835,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9788,8 +9876,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9943,8 +10032,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -9983,8 +10073,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -10790,8 +10881,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -10826,8 +10918,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -10862,8 +10955,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -10900,8 +10994,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11132,8 +11227,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11172,8 +11268,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11210,8 +11307,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11248,8 +11346,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11286,8 +11385,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11326,8 +11426,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11364,8 +11465,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11404,8 +11506,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11444,8 +11547,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11482,8 +11586,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11522,8 +11627,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11562,8 +11668,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -11602,8 +11709,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -12005,8 +12113,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -15836,8 +15945,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -15874,8 +15984,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -15912,8 +16023,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -15950,8 +16062,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -15988,8 +16101,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16026,8 +16140,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16064,8 +16179,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16102,8 +16218,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16140,8 +16257,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16178,8 +16296,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16216,8 +16335,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16254,8 +16374,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16292,8 +16413,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16332,8 +16454,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16370,8 +16493,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16408,8 +16532,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16446,8 +16571,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16484,8 +16610,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16522,8 +16649,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -16599,8 +16727,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -18333,8 +18462,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -18841,8 +18971,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -19634,8 +19765,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -19674,8 +19806,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -19712,8 +19845,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -19826,8 +19960,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -19864,8 +19999,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -19902,8 +20038,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -19940,8 +20077,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -20134,8 +20272,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -20172,8 +20311,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -27861,8 +28001,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -28447,8 +28588,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -28838,8 +28980,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -28876,8 +29019,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -28912,8 +29056,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -28950,8 +29095,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -28990,8 +29136,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29028,8 +29175,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29066,8 +29214,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29104,8 +29253,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29142,8 +29292,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29180,8 +29331,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29216,8 +29368,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29866,8 +30019,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -29943,8 +30097,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -30027,8 +30182,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -30065,8 +30221,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -30103,8 +30260,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -30143,8 +30301,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -30181,8 +30340,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -30221,8 +30381,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 3,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -31346,8 +31507,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -31462,8 +31624,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -31500,8 +31663,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -31538,8 +31702,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
@@ -31648,8 +31813,9 @@
             "usb"
           ],
           "linux": {
-            "kind": "closed",
-            "open_by_default": false
+            "kind": "interface",
+            "interface": 2,
+            "open_by_default": true
           },
           "level": "read_only",
           "feature_evidence": {
