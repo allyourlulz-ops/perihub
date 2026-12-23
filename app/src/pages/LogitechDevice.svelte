@@ -56,7 +56,15 @@
   /** Fork addition: an office device (such as the M325) that PeriHub supports through its receiver. */
   const office = $derived(!!device?.office && !receiver?.direct);
   /** Any experimental control is offered on this device. */
-  const experimental = $derived(changeable || drivable || hasGkeys || office);
+  const experimental = $derived(
+    changeable ||
+      drivable ||
+      hasGkeys ||
+      office ||
+      !!live?.controls_changeable ||
+      !!live?.hosts_changeable ||
+      !!live?.backlight_changeable,
+  );
   /** The "No warranty" box is asked once per model. */
   const warrantyKey = $derived(`dpi:${name}`);
 
@@ -219,6 +227,8 @@
       <b>{t("devices.peripheral.experimental")}</b> {t("devices.logitech.noticeLights", { name, kind })}
     {:else if hasGkeys}
       <b>{t("devices.peripheral.experimental")}</b> {t("devices.logitech.noticeGkeys", { name, kind })}
+    {:else if live?.controls_changeable || live?.hosts_changeable || live?.backlight_changeable}
+      <b>{t("devices.peripheral.experimental")}</b> {t("devices.peripheral.leadExperimental")}
     {:else if closed && device.read_errors.some((error) => error.includes("shares a device node with the keyboard's typing"))}
       {t("devices.logitech.sharedKeyboard")}
     {:else if receiver.direct}
