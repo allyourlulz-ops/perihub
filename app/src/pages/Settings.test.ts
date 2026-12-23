@@ -141,17 +141,17 @@ describe("Settings", () => {
     expect(limit.value).toBe("15");
     await fireEvent.change(limit, { target: { value: "30" } });
     await waitFor(() => expect(api.setAppSettings).toHaveBeenCalled());
-    expect(api.setAppSettings.mock.calls[0][0].battery).toEqual({ enabled: true, low_percent: 30, full: false });
+    expect(api.setAppSettings.mock.calls[0][0].battery).toEqual({ enabled: true, low_percent: 30, full: false, cooldown_minutes: 360 });
     expect(api.setAppSettings.mock.calls[0][0].autostart).toBe(true);
 
     const full = screen.getByRole("checkbox", { name: /fully charged/ });
     await fireEvent.click(full);
     await waitFor(() => expect(api.setAppSettings).toHaveBeenCalledTimes(2));
-    expect(api.setAppSettings.mock.calls[1][0].battery).toEqual({ enabled: true, low_percent: 30, full: true });
+    expect(api.setAppSettings.mock.calls[1][0].battery).toEqual({ enabled: true, low_percent: 30, full: true, cooldown_minutes: 360 });
   });
 
   it("turns the limit off with the battery switch, and shows a limit set in the file", async () => {
-    api.appSettings.mockResolvedValue({ ...settings(true), battery: { enabled: false, low_percent: 12, full: false } });
+    api.appSettings.mockResolvedValue({ ...settings(true), battery: { enabled: false, low_percent: 12, full: false, cooldown_minutes: 360 } });
     render(Settings, { props: { status } });
     const limit = (await screen.findByRole("combobox", { name: "Low below" })) as HTMLSelectElement;
     expect(limit.disabled).toBe(true);

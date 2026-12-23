@@ -203,11 +203,11 @@ fn handle(app: &AppHandle, mut stream: TcpStream) -> std::io::Result<()> {
         let response = Response::error(403, "loopback Host required");
         return write_response(&mut stream, response, None);
     }
-    if let Some(origin) = &origin {
-        if !allowed_origin(app, origin) {
-            let response = Response::error(403, "origin not allowed");
-            return write_response(&mut stream, response, None);
-        }
+    if let Some(origin) = &origin
+        && !allowed_origin(app, origin)
+    {
+        let response = Response::error(403, "origin not allowed");
+        return write_response(&mut stream, response, None);
     }
     let cors_origin = origin.as_deref();
     if request.method == "OPTIONS" {
