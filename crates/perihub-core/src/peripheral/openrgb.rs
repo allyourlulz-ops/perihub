@@ -15,7 +15,7 @@ use crate::error::{Error, Result};
 const BLOODY: u16 = 0x09DA;
 const REPORT: usize = 64;
 const REPORT_ID: u8 = 0x07;
-const HEADER: [u8; 3] = [0x03, 0x06];
+const HEADER: [u8; 2] = [0x03, 0x06];
 
 /// The mouse and keyboard models OpenRGB recognizes for these two families.
 pub static MODELS: &[Model] = &[
@@ -278,9 +278,12 @@ mod tests {
     use super::*;
 
     fn accepts_every_numbered_feature() -> FakeHid {
-        let hid = FakeHid::new(|_| vec![]);
+        let hid = FakeHid::new(|_| Vec::<Vec<u8>>::new());
         let mut state = hid.0.lock().unwrap();
-        state.numbered = Some((Box::new(|_| true), Box::new(|_| None)));
+        state.numbered = Some((
+            Box::new(|_| true) as Box<dyn FnMut(&[u8]) -> bool + Send>,
+            Box::new(|_| None) as Box<dyn FnMut(u8) -> Option<Vec<u8>> + Send>,
+        ));
         drop(state);
         hid
     }
