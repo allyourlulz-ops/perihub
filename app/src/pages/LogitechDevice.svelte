@@ -55,6 +55,10 @@
   const hasGkeys = $derived(!!device && gkeysUsable(device));
   /** Fork addition: an office device (such as the M325) that PeriHub supports through its receiver. */
   const office = $derived(!!device?.office && !receiver?.direct);
+  /** The "No warranty" box is asked once per model. */
+  const warrantyKey = $derived(`dpi:${name}`);
+
+  let live = $state<LogitechLive | null>(null);
   /** Any experimental control is offered on this device. */
   const experimental = $derived(
     changeable ||
@@ -65,10 +69,6 @@
       !!live?.hosts_changeable ||
       !!live?.backlight_changeable,
   );
-  /** The "No warranty" box is asked once per model. */
-  const warrantyKey = $derived(`dpi:${name}`);
-
-  let live = $state<LogitechLive | null>(null);
   let dpi = $state<number | null>(null);
   let busy = $state<string | null>(null);
   let error = $state<string | null>(null);
