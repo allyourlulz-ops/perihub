@@ -574,9 +574,10 @@ mod tests {
             .flat_map(|m| m.product_ids.iter().map(move |id| (m.vendor_id, *id)))
             .collect();
         assert_eq!(ids, [(0x258A, 0x0036), (0x258A, 0x0033), (0x3794, 0xA000)]);
-        // Generic SinoWealth ids shared with other brands, and the wireless Glorious mice.
+        // Generic SinoWealth ids shared with other brands, and the wireless Glorious mice (some may be listed from
+        // OpenRGB read-only, but none is driven by the SinoWealth driver).
         for id in [0x0027, 0x0029, 0x0051, 0x1007, 0x2011, 0x2012, 0x2022, 0x2023] {
-            assert!(find(0x258A, id).is_none(), "{id:04x}");
+            assert!(find(0x258A, id).is_none_or(|m| !matches!(m.protocol, Protocol::Sinowealth(_))), "{id:04x}");
         }
     }
 

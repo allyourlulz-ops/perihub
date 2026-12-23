@@ -595,7 +595,13 @@ mod tests {
             assert!(CoolerMaster::exchange(&mut io, &bytes).is_err(), "{bytes:02x?}");
         }
         assert!(state.lock().unwrap().sent.is_empty());
-        assert!(find(0x2516, 0x0097).is_none() && find(0x2516, 0x0169).is_none(), "MM531 and MM712");
+        // MM531 and MM712 are not in this driver's table (the MM712 is listed from OpenRGB read-only).
+        assert!(
+            crate::peripheral::models()
+                .filter(|m| matches!(m.protocol, Protocol::CoolerMaster(_)))
+                .all(|m| !m.product_ids.contains(&0x0097) && !m.product_ids.contains(&0x0169)),
+            "MM531 and MM712"
+        );
     }
 
     #[test]
