@@ -13,8 +13,8 @@ use std::time::{Duration, Instant};
 use super::{
     BlindSetting, BlindValue, Command, Hid, Io, Model, PeripheralInfo, Protocol, Reading, Settings, asus,
     check_settings, coolermaster, corsair_legacy, corsair_legacy_mouse, evga, evision, logitech_g213, logitech_g600,
-    logitech_hidpp10, logitech_pro_kda, memory, nordic, openrgb, openrgb_families, pulsar, qmk, razer, razer_keyboard,
-    roccat, sinowealth, steelseries, steelseries_apex, wraith, yjx,
+    logitech_hidpp10, logitech_pro_kda, memory, nordic, openmouse, openrgb, openrgb_families, pulsar, qmk, razer,
+    razer_keyboard, roccat, sinowealth, steelseries, steelseries_apex, wraith, yjx,
 };
 use crate::config;
 use crate::error::{Error, Result};
@@ -116,6 +116,7 @@ pub fn driver(model: &'static Model) -> Box<dyn Driver> {
         Protocol::CorsairLegacy => Box::new(corsair_legacy::CorsairLegacy::new()),
         Protocol::CorsairLegacyMouse(params) => Box::new(corsair_legacy_mouse::CorsairLegacyMouse::new(params)),
         Protocol::Nordic(params) => Box::new(nordic::Nordic::new(params)),
+        Protocol::OpenMouse(params) => Box::new(openmouse::OpenMouse::new(params)),
         Protocol::Evga(params) => Box::new(evga::Evga::new(params)),
         Protocol::Evision(params) if params.direct => Box::new(evision::k708::K708::new(params)),
         Protocol::Evision(params) => Box::new(evision::Evision::new(params)),

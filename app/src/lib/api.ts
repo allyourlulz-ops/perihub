@@ -1399,6 +1399,8 @@ export interface BatteryAlerts {
   low_percent: number;
   /** Also tell when a battery is fully charged. */
   full: boolean;
+  /** Minutes before the same device may be warned about a low battery again. */
+  cooldown_minutes: number;
 }
 
 export interface AppSettings {
@@ -1700,6 +1702,9 @@ export const api = {
   undoLastWrite: () => invoke<MouseRestore>("mouse_undo_last_write"),
 
   profiles: () => invoke<ProfilesInfo>("profiles_get"),
+  /** Product picture of a device (a data URL), or null for the generic icon. */
+  devicePicture: (name: string, brand?: string | null, vendorId?: number | null, productId?: number | null) =>
+    invoke<string | null>("device_picture", { name, brand, vendorId, productId }),
   setProfiles: (profiles: AppProfiles) =>
     invoke<void>("profiles_set", { profiles }),
   /** Games installed through Steam, the Epic Games Launcher, Lutris and Heroic (reads their files only). */

@@ -1229,6 +1229,19 @@ on the **QMK keyboards** page.
   from the **QMK keyboards** page: it opens only the interface whose descriptor holds the raw HID
   collection and nothing else, checked in `/sys` first.
 
+## OpenMouse Bridge brands
+
+🧪 Experimental or 👁 read-only: the mice and keyboards of the brands OpenMouse Bridge covers, driven by
+PeriHub's own clean-room drivers from published protocol facts (see [protocols/openmouse-drivers.md](protocols/openmouse-drivers.md)).
+No AGPL code was copied. PeriHub reads and, where the protocol documents writes, changes DPI stages, polling rate,
+lift-off distance, debounce time, angle snapping, ripple control and motion sync, and reads the battery where the
+mouse reports it. Every change goes through the same backup, read-back and 15-second undo as the other experimental
+devices; read-only entries are marked in the list. OpenMouse Bridge's MIT companion pieces (device pictures, app and
+game profiles, alerts and the loopback API) live in PeriHub's settings and desktop integration.
+
+<!-- generated: table openmouse -->
+<!-- end generated -->
+
 ## Something else?
 
 Open a [device request](https://github.com/hex-dump/perihub/issues/new?template=device_request.yml)

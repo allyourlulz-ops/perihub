@@ -156,6 +156,12 @@ interface 1, a vendor collection only. Interface 2, with the keys a button bound
             r#"Pulsar CrazyLight and Lamzu Atlantis on their cable (experimental, untested; protocol from pulsar-mouse-linux
 and lamzu-cfg): interface 1, which carries their configuration and the mouse's own input, never a keyboard's typing."#
         }
+        "openmouse" => {
+            r#"Mice and keyboards of the brands OpenMouse Bridge covers (experimental or read-only, untested; clean-room
+protocol facts, no AGPL code copied): the whole device where no configuration interface is documented, or interface 2
+for the X11 family whose settings channel lives on interface 2. Keyboards are opened whole only where their command
+collection is documented; otherwise they stay closed from typing on Linux."#
+        }
         "evga" => {
             r#"EVGA mice on their cable (lighting; facts from OpenRGB, untested): the X12's interface 1 (its LED collection) and
 the X20's interface 2 (a vendor collection), which may also carry the keys their own buttons send, never a

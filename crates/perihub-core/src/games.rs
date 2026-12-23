@@ -1037,3 +1037,182 @@ mod tests {
         let _ = fs::remove_dir_all(&home);
     }
 }
+
+
+// ---- Running processes and tracked games (companion game detection) ----
+
+/// A program running now, as its path and file name.
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RunningProcess {
+    pub executable: String,
+    pub path: String,
+}
+
+/// How a path is compared: Windows paths ignore case and slash direction, POSIX paths are exact.
+pub fn path_key(path: &str) -> String {
+    if is_windows_path(path) { path.replace('\\', "/").to_lowercase() } else { path.to_owned() }
+}
+
+pub fn is_windows_path(path: &str) -> bool {
+    let bytes = path.as_bytes();
+    (bytes.len() >= 3 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' && matches!(bytes[2], b'/' | b'\\'))
+        || path.starts_with("\\\\")
+        || path.starts_with("//")
+}
+
+/// Whether a running process is the target: by full path when the target has one, else by file name.
+pub fn matches_target(path: &str, executable: &str, running_path: &str, running_executable: &str) -> bool {
+    if !path.is_empty() {
+        !running_path.is_empty() && path_key(path) == path_key(running_path)
+    } else {
+        !executable.is_empty() && executable.eq_ignore_ascii_case(running_executable)
+    }
+}
+
+fn is_wine_loader(file: &str) -> bool {
+    matches!(file, "wine" | "wine64" | "wine-preloader" | "wine64-preloader")
+}
+
+/// The Windows program in a Wine process's `/proc/<pid>/cmdline`. Wine's own services under
+/// `C:\windows` are skipped.
+pub fn wine_program(cmdline: &[u8]) -> Option<(String, String)> {
+    let path = cmdline
+        .split(|byte| *byte == 0)
+        .filter(|argument| !argument.is_empty())
+        .take(2)
+        .map(String::from_utf8_lossy)
+        .find(|argument| is_windows_path(argument) || argument.to_ascii_lowercase().ends_with(".exe"))?
+        .into_owned();
+    if path_key(&path).starts_with("c:/windows/") {
+        return None;
+    }
+    let file = path.rsplit(['\\', '/']).next()?.to_owned();
+    (!file.is_empty()).then_some((path, file))
+}
+
+/// Every running program on this computer, read-only. Failures (permissions, a process that ended)
+/// skip that process.
+pub fn running_processes() -> Vec<RunningProcess> {
+    let mut found = Vec::new();
+    #[cfg(target_os = "linux")]
+    {
+        let Ok(entries) = fs::read_dir("/proc") else { return found };
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let Some(pid) = name.to_str().and_then(|s| s.parse::<u32>().ok()) else { continue };
+            let Ok(exe) = fs::read_link(format!("/proc/{pid}/exe")) else { continue };
+            let exe = exe.to_string_lossy();
+            let Some(file) = exe.rsplit('/').next() else { continue };
+            let (path, executable) = if is_wine_loader(file) {
+                let Ok(cmdline) = fs::read(format!("/proc/{pid}/cmdline")) else { continue };
+                let Some(program) = wine_program(&cmdline) else { continue };
+                program
+            } else {
+                (exe.into_owned(), file.to_owned())
+            };
+            found.push(RunningProcess { executable, path });
+        }
+    }
+    #[cfg(windows)]
+    {
+        found = windows_processes();
+    }
+    #[cfg(not(any(target_os = "linux", windows)))]
+    {
+        if let Ok(output) = std::process::Command::new("ps").args(["-axo", "comm="]).output() {
+            for line in String::from_utf8_lossy(&output.stdout).lines() {
+                let path = line.trim();
+                let Some(file) = path.rsplit('/').next().filter(|f| !f.is_empty()) else { continue };
+                found.push(RunningProcess { executable: file.to_owned(), path: path.to_owned() });
+            }
+        }
+    }
+    found.sort_by(|a, b| a.executable.to_lowercase().cmp(&b.executable.to_lowercase()).then(a.path.cmp(&b.path)));
+    found.dedup();
+    found
+}
+
+#[cfg(windows)]
+fn windows_processes() -> Vec<RunningProcess> {
+    use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
+    };
+    use windows_sys::Win32::System::Threading::{
+        OpenProcess, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW,
+    };
+
+    let mut found = Vec::new();
+    // SAFETY: the snapshot handle is closed before returning; the entry is zeroed with its size set.
+    unsafe {
+        let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if snapshot.is_null() {
+            return found;
+        }
+        let mut entry: PROCESSENTRY32W = std::mem::zeroed();
+        entry.dwSize = std::mem::size_of::<PROCESSENTRY32W>() as u32;
+        if Process32FirstW(snapshot, &mut entry) != 0 {
+            loop {
+                let len = entry.szExeFile.iter().position(|&c| c == 0).unwrap_or(entry.szExeFile.len());
+                let executable = String::from_utf16_lossy(&entry.szExeFile[..len]);
+                let mut path = String::new();
+                let process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, entry.th32ProcessID);
+                if !process.is_null() {
+                    let mut buffer = vec![0u16; 32768];
+                    let mut length = buffer.len() as u32;
+                    if QueryFullProcessImageNameW(process, PROCESS_NAME_WIN32, buffer.as_mut_ptr(), &mut length) != 0 {
+                        path = String::from_utf16_lossy(&buffer[..length as usize]);
+                    }
+                    CloseHandle(process);
+                }
+                if !executable.is_empty() {
+                    found.push(RunningProcess { executable, path });
+                }
+                if Process32NextW(snapshot, &mut entry) == 0 {
+                    break;
+                }
+            }
+        }
+        CloseHandle(snapshot);
+    }
+    found
+}
+
+/// The names of the tracked games that have one of their executables running now.
+pub fn matches_running<'a, I>(games: &[(&str, Vec<String>)], executables: I) -> Vec<String>
+where
+    I: IntoIterator<Item = &'a str>,
+{
+    let running: HashSet<String> = executables.into_iter().map(str::to_ascii_lowercase).collect();
+    games
+        .iter()
+        .filter(|(_, exes)| exes.iter().any(|exe| running.contains(&exe.to_ascii_lowercase())))
+        .map(|(name, _)| (*name).to_owned())
+        .collect()
+}
+
+#[cfg(test)]
+mod process_tests {
+    use super::*;
+
+    #[test]
+    fn targets_match_by_path_when_given_and_by_name_otherwise() {
+        assert!(matches_target("/opt/Game/game.exe", "game.exe", "/opt/Game/game.exe", "game.exe"));
+        assert!(!matches_target("/opt/Game/game.exe", "game.exe", "/opt/Other/game.exe", "game.exe"));
+        assert!(matches_target("", "Game.EXE", "/opt/anything/game.exe", "game.exe"));
+        assert!(!matches_target("", "", "/opt/anything/game.exe", "game.exe"));
+        assert_eq!(path_key(r"C:\Games\CS2.exe"), "c:/games/cs2.exe");
+        assert_eq!(path_key("/Games/CS2.exe"), "/Games/CS2.exe");
+    }
+
+    #[test]
+    fn wine_processes_report_the_windows_program() {
+        let overwatch = b"Z:\\games\\Overwatch\\Overwatch.exe\0-dx12\0";
+        assert_eq!(
+            wine_program(overwatch),
+            Some((r"Z:\games\Overwatch\Overwatch.exe".into(), "Overwatch.exe".into()))
+        );
+        assert_eq!(wine_program(b"C:\\windows\\system32\\winedevice.exe\0"), None);
+        assert_eq!(wine_program(b"wine64-preloader\0--help\0"), None);
+    }
+}

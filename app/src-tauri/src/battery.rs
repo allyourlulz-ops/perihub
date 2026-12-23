@@ -34,6 +34,7 @@ pub fn start(app: AppHandle) {
             for entry in &entries {
                 if let Some(alert) = tracker.update(entry, &alerts) {
                     let (title, body) = message(entry, alert, crate::tray_text::words());
+                    crate::overlay::show(&app, &title, &body);
                     if let Err(error) = app.notification().builder().title(title).body(body).show() {
                         log::warn!("cannot show a notification: {error}");
                     }

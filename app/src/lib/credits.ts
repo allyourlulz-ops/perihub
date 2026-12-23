@@ -88,6 +88,16 @@ export const creditGroups: CreditGroup[] = [
           "(commit 51f444d, fork addition) The pairing state machine and the parser of the receivers' pairing notifications, ported to Rust, and the receiver registers it documents (docs/protocols/logitech-receiver-pairing.md).",
           "The Easy-Switch hosts (0x1815), host switching, backlight writes, Fn lock host addressing, SmartShift force and polling-rate facts (docs/protocols/logitech-keyboard-state.md, docs/protocols/logitech-mouse-controls.md); protocol facts re-created clean-room from its 0BSD openlogi-hidpp and Apache-2.0 openlogi-device-registry subcrates, no code copied from those crates.",
           "The fixed Litra report, brightness ranges and light state handling (docs/protocols/litra.md). Its name, logo and brand assets are not used.",
+          "The device picture lookup shape and the asset mirror at assets.openlogi.org (index with SHA-256 checked renders), adapted for PeriHub's device pages.",
+        ],
+      },
+      {
+        name: "OpenMouse Bridge",
+        link: "https://github.com/allyourlulz-ops/openmouse-bridge-logitech",
+        license: "MIT license",
+        copyright: ["Copyright (c) 2026 OpenMouse Project"],
+        notes: [
+          "(commit d7d97f5) The companion profile shapes and safe offline-control journal, the device picture lookup and cache, process-based game detection, and the overlay/loopback ideas folded into PeriHub's desktop companion; its AGPL-bundled drivers were not used (docs/protocols/openmouse-drivers.md).",
         ],
       },
       {
@@ -335,6 +345,15 @@ export const creditGroups: CreditGroup[] = [
         notes: [
           "The battery request of the YJX mice and where their settings hold the lift-off distance (docs/protocols/yjx-mice.md). " + NO_CODE,
           "(commit 7f0c253, fork addition) USB ids and figures only: the Logitech G102 LIGHTSYNC (046d:c089) and PRO X SUPERLIGHT 2 cable (046d:c09b) ids, the ASUS ROG Gladius III Wireless AimPoint and ROG Harpe Ace Mini, and its list of Razer wireless mice. " + NO_CODE,
+          "Clean-room protocol facts for Zaunkoenig, Finalmouse, Endgame Gear, Teevolution, VGN, Scyrox, WLMouse, Lamzu, moddoMOUSE, Ninjutso, Orbital, ATK, Attack Shark, Keychron mice, Fantech, Microsoft, WALLHACK, Delux and Pulsar (docs/protocols/openmouse-drivers.md). " + NO_CODE,
+        ],
+      },
+      {
+        name: "OpenMouse keyboard-protocol",
+        link: "https://github.com/OpenMouse-Project/keyboard-protocol",
+        license: "AGPL-3.0",
+        notes: [
+          "The Wooting feature command framing, product ids and version command used by PeriHub's clean-room Wooting driver (docs/protocols/openmouse-drivers.md). " + NO_CODE,
         ],
       },
       {

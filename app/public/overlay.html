@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PeriHub alert</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #alert {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 100%;
+        margin: 4px;
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: rgba(20, 22, 28, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        color: #f4f6fb;
+      }
+      #mark {
+        flex: 0 0 auto;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #7b5cff, #28c8ff);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 18px;
+        color: #fff;
+      }
+      #text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      #title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #detail { font-size: 13px; color: #c5ccdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #alert { animation: fade 180ms ease-out; }
+      @keyframes fade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="alert" role="status" aria-live="polite">
+      <div id="mark">P</div>
+      <div id="text">
+        <div id="title">PeriHub</div>
+        <div id="detail"></div>
+      </div>
+    </div>
+    <script src="/overlay.js"></script>
+  </body>
+</html>

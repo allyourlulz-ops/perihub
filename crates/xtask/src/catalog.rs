@@ -106,6 +106,7 @@ pub fn family(protocol: &Protocol) -> Option<&'static str> {
         Protocol::Pulsar(_) => "pulsar",
         Protocol::CoolerMaster(_) => "coolermaster",
         Protocol::Nordic(_) => "nordic",
+        Protocol::OpenMouse(_) => "openmouse",
         Protocol::Evga(_) => "evga",
         Protocol::Evision(_) => "evision",
         // Known by their collection and serial number, not by a USB id.

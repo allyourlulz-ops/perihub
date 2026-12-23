@@ -642,6 +642,36 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### OpenMouse Bridge
+
+<https://github.com/allyourlulz-ops/openmouse-bridge-logitech> (commit d7d97f5), MIT license: PeriHub
+folds in OpenMouse Bridge's companion features and rewrites its safe offline-control journal
+(`crates/perihub-core/src/companion.rs`), device picture lookup and SHA-256 cache
+(`crates/perihub-core/src/device_images.rs`), process-based game detection and the companion
+configuration shapes, adapted to PeriHub's types. The clean-room drivers for the brands Bridge covers
+are in `crates/perihub-core/src/peripheral/openmouse.rs` (facts only, described in
+`docs/protocols/openmouse-drivers.md`); Bridge's AGPL-licensed bundled drivers were not copied.
+Bridge declares the MIT license in its `Cargo.toml`.
+
+```
+Copyright (c) 2026 OpenMouse Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ## Facts only, no code
 
 These projects are under the GPL. PeriHub took only facts from them (commands, byte layouts, USB ids,
@@ -652,8 +682,13 @@ was copied.
   the `logitech-unifying` fork, USB ids and figures only: the Logitech G102 LIGHTSYNC id `046d:c089` and the PRO X
   SUPERLIGHT 2 cable id `046d:c09b`, the ASUS ROG Gladius III Wireless AimPoint (`0b05:1a70`, `1a72`) and ROG Harpe Ace
   Mini (`0b05:1b63`) with their DPI ranges and number of profiles, and the list of Razer wireless mice it drives, which
-  were then added through OpenRazer's facts and `tools/auto-add.json`. OpenMouse Bridge's own drivers say they are ported
-  from this AGPL code, so nothing of Bridge was used either. No code was copied.
+  were then added through OpenRazer's facts and `tools/auto-add.json`. Its published protocol facts were used clean-room
+  for PeriHub's own drivers covering Zaunkoenig, Finalmouse, Endgame Gear, Teevolution, VGN, Scyrox, WLMouse, Lamzu,
+  moddoMOUSE, Ninjutso, Orbital, ATK, Attack Shark, Keychron mice, Fantech, Microsoft, WALLHACK, Delux and Pulsar (see
+  `docs/protocols/openmouse-drivers.md`). No code was copied.
+- [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol) (AGPL-3.0): the Wooting
+  feature command framing, product ids and version command used by PeriHub's clean-room Wooting driver (see
+  `docs/protocols/openmouse-drivers.md`). No code was copied.
 - [Solaar](https://github.com/pwr-Solaar/Solaar) (GPL-2.0), for the `logitech-unifying` fork: the HID++ Nano receivers,
   their interface and that they never unpair, the Unifying pairing-information and name sub-registers, and how the Fn
   key swap (0x40a0, 0x40a2, 0x40a3) and high-resolution scrolling (0x2120) features are read and set (see

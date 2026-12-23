@@ -257,6 +257,7 @@ export default {
   "settings.page.lowBelow": "低于此值时视为电量低",
   "settings.page.batteryFull": "充满电时也通知我",
   "settings.page.batteryNote": "每个低电量周期通知一次；托盘图标会显示无线设备的电量。",
+  "settings.page.batteryCooldown": "重复低电量提醒前的等待时间",
   "settings.page.updates": "更新",
   "settings.page.scoop": "PeriHub 是通过 Scoop 安装的，Scoop 也会更新它：",
   "settings.page.microsoftStore": "PeriHub 是从 Microsoft Store 安装的，Microsoft Store 也会更新它。",

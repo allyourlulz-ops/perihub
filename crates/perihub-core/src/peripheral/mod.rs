@@ -21,6 +21,7 @@ pub mod logitech_hidpp10;
 pub mod logitech_pro_kda;
 pub mod memory;
 pub mod nordic;
+pub mod openmouse;
 pub mod openrgb;
 pub mod openrgb_families;
 pub mod openrgb_roccat;
@@ -94,6 +95,7 @@ pub enum Protocol {
     LogitechHidpp10(logitech_hidpp10::Params),
     LogitechProKda,
     Nordic(nordic::Params),
+    OpenMouse(openmouse::Params),
     OpenRgb(openrgb::Params),
     OpenRgbFamily(openrgb_families::Params),
     Pulsar(pulsar::Params),
@@ -144,6 +146,7 @@ pub fn models() -> impl Iterator<Item = &'static Model> {
         .chain(corsair_legacy::MODELS)
         .chain(corsair_legacy_mouse::MODELS)
         .chain(nordic::MODELS)
+        .chain(openmouse::MODELS)
         .chain(evga::MODELS)
         .chain(evision::MODELS)
         .chain(yjx::MODELS)
@@ -155,7 +158,9 @@ pub fn models() -> impl Iterator<Item = &'static Model> {
 }
 
 pub fn find(vendor_id: u16, product_id: u16) -> Option<&'static Model> {
-    models().find(|m| m.vendor_id == vendor_id && m.product_ids.contains(&product_id))
+    models()
+        .find(|m| m.vendor_id == vendor_id && m.product_ids.contains(&product_id))
+        .or_else(|| models().find(|m| m.vendor_id == vendor_id && m.product_ids.is_empty()))
 }
 
 /// Whether 70-perihub.rules opens the model's configuration interface on Linux. Where it does not,

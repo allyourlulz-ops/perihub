@@ -261,6 +261,7 @@ export default {
   "settings.page.lowBelow": "Baja por debajo de",
   "settings.page.batteryFull": "Avisarme también cuando esté completamente cargada",
   "settings.page.batteryNote": "Una notificación por ciclo de batería baja; el icono de la bandeja muestra el nivel de batería de los dispositivos inalámbricos.",
+  "settings.page.batteryCooldown": "Espera antes de repetir un aviso de batería baja",
   "settings.page.updates": "Actualizaciones",
   "settings.page.scoop": "PeriHub se instaló con Scoop, que también lo actualiza: ",
   "settings.page.microsoftStore": "PeriHub se instaló desde Microsoft Store, que también lo actualiza.",
