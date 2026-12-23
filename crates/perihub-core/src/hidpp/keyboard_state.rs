@@ -426,7 +426,11 @@ mod tests {
                 }
                 (Some(feature::HOSTS_INFO), 4) => vec![],
                 (Some(feature::HOSTS_INFO), 7) => {
-                    if p[0] == 1 { vec![1, 6, 15, 0x01, 0x02, 0x03, 0x04] } else { vec![p[0], 0] }
+                    if p[0] == 1 {
+                        vec![1, 6, 15, 0x01, 0x02, 0x03, 0x04]
+                    } else {
+                        vec![p[0], 0]
+                    }
                 }
                 (Some(feature::BACKLIGHT2), 0) => backlight.lock().unwrap().to_vec(),
                 (Some(feature::BACKLIGHT2), 1) => {
@@ -510,13 +514,8 @@ mod tests {
         let mut dev = HidppDevice::over_bluetooth(fake, false).unwrap();
         let after = dev.rename_host(1, "Studio", 32).unwrap();
         assert_eq!(after.slots[1].name.as_deref(), Some("Studio"));
-        let writes: Vec<Vec<u8>> = written
-            .lock()
-            .unwrap()
-            .iter()
-            .filter(|r| r[2] == 2 && r[3] >> 4 == 4)
-            .map(|r| r[4..20].to_vec())
-            .collect();
+        let writes: Vec<Vec<u8>> =
+            written.lock().unwrap().iter().filter(|r| r[2] == 2 && r[3] >> 4 == 4).map(|r| r[4..20].to_vec()).collect();
         assert_eq!(writes.len(), 3, "32 bytes in 14-byte chunks");
         assert!(writes.iter().all(|p| p[0] == 1 && p[2..].iter().all(|&b| b == 0 || b >= b' ')));
 

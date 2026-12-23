@@ -444,12 +444,10 @@ impl Litra {
     }
 
     fn apply(&mut self, change: Change) -> Result<()> {
-        let brightness = self
-            .brightness
-            .ok_or_else(|| Error::Invalid("this light has no brightness control".into()))?;
-        let temperature = self
-            .temperature
-            .ok_or_else(|| Error::Invalid("this light has no colour temperature control".into()))?;
+        let brightness =
+            self.brightness.ok_or_else(|| Error::Invalid("this light has no brightness control".into()))?;
+        let temperature =
+            self.temperature.ok_or_else(|| Error::Invalid("this light has no colour temperature control".into()))?;
         if self.feature.is_some() {
             self.read_state()?;
         }
