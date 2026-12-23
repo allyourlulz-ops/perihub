@@ -12,8 +12,10 @@
   import { acceptNoWarranty, noWarrantyAccepted } from "../lib/noWarranty";
   import { receiverTest } from "../lib/testReport";
   import DeviceTestReport from "../components/DeviceTestReport.svelte";
+  import LogitechBacklight from "../components/LogitechBacklight.svelte";
   import LogitechControls from "../components/LogitechControls.svelte";
   import LogitechGKeys from "../components/LogitechGKeys.svelte";
+  import LogitechHosts from "../components/LogitechHosts.svelte";
   import LogitechLights from "../components/LogitechLights.svelte";
   import NoWarranty from "../components/NoWarranty.svelte";
   import UnifyingPermission from "../components/UnifyingPermission.svelte";
@@ -310,6 +312,31 @@
 
       {#if live?.controls}
         <LogitechControls receiverId={receiver.product_id} slot={device.slot} {name} {kind} {live} {open} changed={refresh} />
+      {/if}
+
+      {#if live && (device.easy_switch || live.hosts)}
+        <LogitechHosts
+          receiverId={receiver.product_id}
+          slot={device.slot}
+          {name}
+          {live}
+          {open}
+          easySwitch={device.easy_switch ?? null}
+          changed={refresh}
+        />
+      {/if}
+
+      {#if live && (live.backlight || device.backlight)}
+        {@const b = (live.backlight ?? device.backlight)!}
+        <LogitechBacklight
+          receiverId={receiver.product_id}
+          slot={device.slot}
+          {name}
+          backlight={b}
+          changeable={!!live.backlight_changeable}
+          {open}
+          changed={refresh}
+        />
       {/if}
 
       {#if device.lighting}

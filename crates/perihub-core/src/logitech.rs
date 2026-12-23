@@ -31,6 +31,7 @@ use crate::hidpp::buttons::{self, ButtonAction, ButtonRule, Buttons, Effect};
 use crate::hidpp::controls::{self, ControlChange, ControlsWanted, MouseControls};
 use crate::hidpp::gkeys::{GKeySettings, GKeys, GKeysInfo, GKeysStatus, KeyboardMemory};
 use crate::hidpp::host::{self, Host, HostStatus, Look, ModeFeature};
+use crate::hidpp::keyboard_state::{Backlight, BacklightChange, HostsInfo};
 use crate::hidpp::light_memory::{self, LightMemory};
 use crate::hidpp::lighting::{Lighting, LightingNow};
 use crate::hidpp::receiver::UnsupportedDevice;
@@ -189,6 +190,14 @@ pub struct LogitechLive {
     pub taken_buttons: Vec<u16>,
     /// Why PeriHub does not take them now although it should, such as Logi Options+ running.
     pub buttons_waiting: Option<String>,
+    /// The computers of Easy-Switch with their names and OS (0x1815), when the device reports them.
+    pub hosts: Option<HostsInfo>,
+    /// The backlight as last read (0x1982).
+    pub backlight: Option<Backlight>,
+    /// PeriHub may switch hosts and rename them (experimental).
+    pub hosts_changeable: bool,
+    /// PeriHub may change the backlight (experimental).
+    pub backlight_changeable: bool,
 }
 
 /// What a keyboard keeps of its lighting in its own memory now, and whether a save waits to be kept or undone.
@@ -244,6 +253,8 @@ pub struct LogitechTask {
     memory_read: bool,
     /// Its wheels, buttons and Easy-Switch as last read, if it has those features.
     controls: Option<MouseControls>,
+    /// The Easy-Switch computers with their names and OS (0x1815), if it has that feature.
+    hosts: Option<HostsInfo>,
     /// What its wheels and buttons were when it connected, before PeriHub set anything: what "back to
     /// the device's own" sends.
     own_controls: Option<ControlsWanted>,
@@ -340,8 +351,22 @@ pub fn controls_changeable(device: &UnsupportedDevice) -> bool {
         && controls::any(&features)
 }
 
+/// PeriHub can change the backlight of a keyboard that lists 0x1982, unless it only reads the device.
+pub fn backlight_changeable(device: &UnsupportedDevice) -> bool {
+    !device.read_only && device.features.iter().any(|f| f.id == feature::BACKLIGHT2)
+}
+
+/// PeriHub can switch the host and rename a host of a device with Easy-Switch, unless it only reads it.
+pub fn hosts_changeable(device: &UnsupportedDevice) -> bool {
+    !device.read_only
+        && device
+            .features
+            .iter()
+            .any(|f| f.id == feature::CHANGE_HOST || f.id == feature::HOSTS_INFO)
+}
+
 fn actions_changeable(device: &UnsupportedDevice) -> bool {
-    controls_changeable(device) && device.name.as_deref() == Some("MX Master 3S For Business")
+    controls_changeable(device) && device.features.iter().any(|f| f.id == feature::REPROG_CONTROLS_V4)
 }
 
 /// Whether `dpi` is one the device accepts, from what it reports.
@@ -398,7 +423,10 @@ impl LogitechTask {
             dev.grant(Access::Ram);
         } else if lights_drivable(&device) || gkeys_usable(&device) {
             dev.grant(Access::Host);
-        } else if controls_changeable(&device) {
+        } else if controls_changeable(&device)
+            || backlight_changeable(&device)
+            || hosts_changeable(&device)
+        {
             dev.grant(Access::Ram);
         }
         let gkeys_info = if gkeys_usable(&device) {
@@ -429,6 +457,18 @@ impl LogitechTask {
             None
         };
         let own_controls = read_controls.as_ref().map(controls::own);
+        let hosts = if device.features.iter().any(|f| f.id == feature::HOSTS_INFO) {
+            match dev.hosts_info() {
+                Ok(hosts) => hosts,
+                Err(e @ (Error::Hid(_) | Error::Unreachable)) => return Err(e),
+                Err(e) => {
+                    log::warn!("{}: reading its Easy-Switch computers failed: {e}", device.label());
+                    None
+                }
+            }
+        } else {
+            None
+        };
         let mut task = Self {
             dev,
             device,
@@ -455,6 +495,7 @@ impl LogitechTask {
             memory: None,
             memory_read: false,
             controls: read_controls,
+            hosts,
             own_controls,
             buttons: Buttons::default(),
             restore: ControlsWanted::default(),
@@ -1047,6 +1088,23 @@ impl LogitechTask {
                 Ok(()) => {}
             }
         }
+        let backlight = if let Some(version) =
+            self.device.features.iter().find(|f| f.id == feature::BACKLIGHT2).map(|f| f.version)
+        {
+            match self.dev.backlight(version) {
+                Ok(backlight) => {
+                    self.device.backlight = Some(backlight);
+                    Some(backlight)
+                }
+                Err(e @ (Error::Hid(_) | Error::Unreachable)) => return Err(e),
+                Err(e) => {
+                    log::debug!("{} backlight: {e}", self.device.label());
+                    self.device.backlight
+                }
+            }
+        } else {
+            None
+        };
         let host = self.host.as_ref().map(|h| HostLive { look: h.look.clone(), status: h.status() });
         let log = self.host_log();
         Ok(LogitechLive {
@@ -1080,6 +1138,10 @@ impl LogitechTask {
             controls_error: self.controls_error.clone(),
             taken_buttons: self.taken.iter().map(|&(control, _)| control).collect(),
             buttons_waiting: self.buttons_waiting.clone(),
+            hosts: self.hosts.clone(),
+            backlight,
+            hosts_changeable: hosts_changeable(&self.device),
+            backlight_changeable: backlight_changeable(&self.device),
         })
     }
 
@@ -1116,6 +1178,8 @@ impl LogitechTask {
         let wanted = &self.wanted_controls;
         self.restore = ControlsWanted {
             smartshift: wanted.smartshift.and(own.smartshift),
+            smartshift_torque: wanted.smartshift_torque.and(own.smartshift_torque),
+            report_rate: wanted.report_rate.and(own.report_rate),
             high_resolution: wanted.high_resolution.and(own.high_resolution),
             wheel_inverted: wanted.wheel_inverted.and(own.wheel_inverted),
             thumb_inverted: wanted.thumb_inverted.and(own.thumb_inverted),
@@ -1169,6 +1233,14 @@ impl LogitechTask {
             ControlChange::SmartShift { .. } => {
                 self.restore.smartshift = Some(own.smartshift.ok_or(Error::FeatureMissing(feature::SMART_SHIFT))?)
             }
+            ControlChange::SmartShiftTorque { .. } => {
+                self.restore.smartshift_torque =
+                    Some(own.smartshift_torque.ok_or(Error::FeatureMissing(feature::SMART_SHIFT_ENHANCED))?)
+            }
+            ControlChange::ReportRate { .. } => {
+                self.restore.report_rate =
+                    Some(own.report_rate.ok_or(Error::FeatureMissing(feature::EXTENDED_REPORT_RATE))?)
+            }
             ControlChange::HiresWheel { .. } => {
                 self.restore.high_resolution =
                     Some(own.high_resolution.ok_or(Error::FeatureMissing(feature::HIRES_WHEEL))?);
@@ -1200,6 +1272,14 @@ impl LogitechTask {
                 let read = now.smartshift.ok_or(Error::FeatureMissing(crate::hidpp::feature::SMART_SHIFT))?;
                 controls::set_smartshift(&mut self.dev, controls::SmartShift { free_spin, threshold }, read.enhanced)
             }
+            ControlChange::SmartShiftTorque { torque } => {
+                let read = now.smartshift.ok_or(Error::FeatureMissing(feature::SMART_SHIFT_ENHANCED))?;
+                if !read.enhanced || !read.has_torque {
+                    return Err(Error::Invalid("this wheel does not offer a tunable SmartShift force".into()));
+                }
+                controls::set_smartshift_torque(&mut self.dev, torque)
+            }
+            ControlChange::ReportRate { hz } => controls::set_report_rate(&mut self.dev, &now, hz),
             ControlChange::HiresWheel { high_resolution, inverted } => {
                 let wheel = now.hires_wheel.ok_or(Error::FeatureMissing(crate::hidpp::feature::HIRES_WHEEL))?;
                 controls::set_hires_wheel(&mut self.dev, &wheel, high_resolution, inverted)
@@ -1225,7 +1305,10 @@ impl LogitechTask {
         self.controls_error = None;
         log::info!("{}: {change:?}", self.device.label());
         self.wanted_controls = change.into_wanted(std::mem::take(&mut self.wanted_controls));
-        self.reread_controls(matches!(change, ControlChange::Remap { .. }))?;
+        self.reread_controls(matches!(
+            change,
+            ControlChange::Remap { .. } | ControlChange::SmartShiftTorque { .. } | ControlChange::ReportRate { .. }
+        ))?;
         Ok((self.device.settings_key(), self.wanted_controls.clone()))
     }
 
@@ -1254,6 +1337,64 @@ impl LogitechTask {
             self.controls_error = Some(failed.join("; "));
         }
         Ok((self.device.settings_key(), failed))
+    }
+
+    /// Switches the device to another Easy-Switch computer (0x1814 function 1). The device leaves this computer:
+    /// PeriHub sends the switch and the device usually resets, so the thread ends and opens it again when it is back.
+    pub fn switch_host(&mut self, host: u8) -> Result<()> {
+        if !hosts_changeable(&self.device) {
+            return Err(Error::Invalid("PeriHub does not switch the computers of this device".into()));
+        }
+        crate::writes::refuse_if_read_only()?;
+        self.dev.switch_host(host)?;
+        log::info!("{}: switching to Easy-Switch computer {}", self.device.label(), host + 1);
+        Ok(())
+    }
+
+    /// Renames the computer on Easy-Switch slot `slot` (0x1815 function 4), writing its whole name buffer and
+    /// reading the slot back. The device keeps the name itself.
+    pub fn rename_host(&mut self, slot: u8, name: String) -> Result<()> {
+        if !hosts_changeable(&self.device) {
+            return Err(Error::Invalid("PeriHub does not rename the computers of this device".into()));
+        }
+        crate::writes::refuse_if_read_only()?;
+        let hosts = self.hosts.as_ref().ok_or_else(|| Error::Invalid("its Easy-Switch computers were not read".into()))?;
+        if !hosts.can_rename {
+            return Err(Error::Invalid("this device does not let software rename its computers".into()));
+        }
+        let target = hosts
+            .slots
+            .iter()
+            .find(|slot_info| slot_info.index == slot)
+            .ok_or_else(|| Error::Invalid(format!("Easy-Switch has no slot {slot}")))?;
+        if !target.paired {
+            return Err(Error::Invalid("that Easy-Switch slot is empty".into()));
+        }
+        let max_len = target.name_max_len;
+        let after = self.dev.rename_host(slot, &name, max_len)?;
+        self.hosts = Some(after);
+        log::info!("{}: Easy-Switch computer {slot} renamed to {name:?}", self.device.label());
+        Ok(())
+    }
+
+    /// Sets the keyboard's backlight (0x1982 function 1), keeping the bytes the change does not touch; the keyboard
+    /// keeps the setting, and PeriHub reads it back.
+    pub fn set_backlight(&mut self, change: BacklightChange) -> Result<Backlight> {
+        if !backlight_changeable(&self.device) {
+            return Err(Error::Invalid("PeriHub does not change the backlight of this device".into()));
+        }
+        crate::writes::refuse_if_read_only()?;
+        let version = self
+            .device
+            .features
+            .iter()
+            .find(|f| f.id == feature::BACKLIGHT2)
+            .map(|f| f.version)
+            .ok_or(Error::FeatureMissing(feature::BACKLIGHT2))?;
+        let backlight = self.dev.set_backlight(version, change)?;
+        self.device.backlight = Some(backlight);
+        log::info!("{}: backlight changed ({change:?})", self.device.label());
+        Ok(backlight)
     }
 
     /// Gives the buttons the user chose actions for (experimental), replacing those it had: PeriHub diverts them

@@ -581,6 +581,52 @@ export interface DeviceStatus {
   scanned: boolean;
 }
 
+/** A Logitech keyboard's backlight (0x1982). */
+export interface LogitechBacklight {
+  enabled: boolean;
+  automatic: boolean;
+  temporary: boolean;
+  permanent: boolean;
+  /** Bits 3 and 4 of its options byte. */
+  mode: number;
+  level: number;
+  /** How many levels, from version 3 of the feature on. */
+  levels: number | null;
+  hands_out_s: number;
+  hands_in_s: number;
+  powered_s: number;
+}
+
+/** The operating system recorded on an Easy-Switch host slot (0x1815). */
+export interface LogitechHostOs {
+  kind: string;
+  major: number;
+  minor: number;
+  patch: number;
+}
+
+export interface LogitechHostSlot {
+  index: number;
+  paired: boolean;
+  connection: "unifying" | "usb" | "bluetooth" | "bolt" | "unknown";
+  name: string | null;
+  name_max_len: number;
+  os: LogitechHostOs | null;
+}
+
+export interface LogitechHostsInfo {
+  current: number | null;
+  slots: LogitechHostSlot[];
+  can_rename: boolean;
+}
+
+/** A change of a keyboard's backlight, as the core takes it. */
+export type BacklightChange =
+  | { kind: "enabled"; enabled: boolean }
+  | { kind: "automatic"; automatic: boolean }
+  | { kind: "level"; level: number }
+  | { kind: "duration"; seconds: number };
+
 /** A device paired with a receiver that PeriHub does not support yet, as far as it could be read. */
 export interface UnsupportedReceiverDevice {
   slot: number;
@@ -625,21 +671,8 @@ export interface UnsupportedReceiverDevice {
   layout?: DeviceLayout | null;
   /** The computers it can switch between (Easy-Switch, 0x1814), if it has that feature. */
   easy_switch?: { hosts: number; current: number } | null;
-  /** Its backlight (0x1982), if it has that feature: what it reports, nothing PeriHub changes. */
-  backlight?: {
-    enabled: boolean;
-    automatic: boolean;
-    temporary: boolean;
-    permanent: boolean;
-    /** Bits 3 and 4 of its options byte. */
-    mode: number;
-    level: number;
-    /** How many levels, from version 3 of the feature on. */
-    levels: number | null;
-    hands_out_s: number;
-    hands_in_s: number;
-    powered_s: number;
-  } | null;
+  /** Its backlight (0x1982), if it has that feature. */
+  backlight?: LogitechBacklight | null;
   /** Every request and answer of the reading when PeriHub connected, as a transcript in JSON
    * (docs/replay.md), for test reports. Nothing in it tells the unit apart. */
   transcript?: string;
@@ -724,6 +757,14 @@ export interface LogitechLive {
   buttons_waiting?: string | null;
   controls_error?: string | null;
   restore_available?: boolean;
+  /** The Easy-Switch computers with their names and OS (0x1815), when the device reports them. */
+  hosts?: LogitechHostsInfo | null;
+  /** The keyboard's backlight as last read (0x1982). */
+  backlight?: LogitechBacklight | null;
+  /** PeriHub may switch hosts and rename them (experimental). */
+  hosts_changeable?: boolean;
+  /** PeriHub may change the backlight (experimental). */
+  backlight_changeable?: boolean;
 }
 
 /** What the G keys, M keys and MR key run, by software macro trigger key (0: nothing). */
@@ -780,7 +821,15 @@ export interface MouseControl {
 /** The wheels, buttons and Easy-Switch of a Logitech device PeriHub knows by its features. */
 export interface MouseControls {
   /** 0x2110: free spin or ratchet, and the speed past which a ratcheted wheel spins freely (255: never). */
-  smartshift: { free_spin: boolean; threshold: number; default_threshold: number; enhanced?: boolean } | null;
+  smartshift: {
+    free_spin: boolean;
+    threshold: number;
+    default_threshold: number;
+    enhanced?: boolean;
+    /** The ratchet's force in percent (1 to 100), on a 0x2111 wheel that reports it. */
+    torque?: number | null;
+    has_torque?: boolean;
+  } | null;
   hires_wheel: {
     multiplier: number;
     has_invert: boolean;
@@ -799,6 +848,9 @@ export interface MouseControls {
   pointer?: { dpi: number; acceleration: number; override_os_ballistics: boolean } | null;
   /** Fork: the Fn key swap (0x40a0, 0x40a2 or 0x40a3): media_first when F1–F12 do their media actions without Fn. */
   fn_swap?: { media_first: boolean; feature: number } | null;
+  /** The polling rate in use, in Hz, and the rates offered on this connection. */
+  report_rate_hz?: number | null;
+  report_rates_hz?: number[];
   /** Every reply as it came, for test reports. */
   replies: string[];
   read_errors: string[];
@@ -807,6 +859,8 @@ export interface MouseControls {
 /** What PeriHub sets on a device's wheels and buttons every time it connects; null: the device's own. */
 export interface ControlsWanted {
   smartshift: { free_spin: boolean; threshold: number } | null;
+  smartshift_torque?: number | null;
+  report_rate?: number | null;
   high_resolution: boolean | null;
   wheel_inverted: boolean | null;
   thumb_inverted: boolean | null;
@@ -839,6 +893,8 @@ export interface ButtonRule {
 /** One change of a wheel or a button, as the core takes it. */
 export type ControlChange =
   | { kind: "smart_shift"; free_spin: boolean; threshold: number }
+  | { kind: "smart_shift_torque"; torque: number }
+  | { kind: "report_rate"; hz: number }
   | { kind: "hires_wheel"; high_resolution: boolean; inverted: boolean }
   | { kind: "thumbwheel"; inverted: boolean }
   | { kind: "remap"; control: number; to: number }
@@ -1514,6 +1570,12 @@ export const api = {
   /** Experimental: changes a wheel or a button in the device's RAM, and again every time it connects. */
   logitechSetControl: (receiverId: number, slot: number, change: ControlChange) =>
     invoke<void>("logitech_set_control", { receiverId, slot, change }),
+  logitechSwitchHost: (receiverId: number, slot: number, host: number) =>
+    invoke<void>("logitech_switch_host", { receiverId, slot, host }),
+  logitechRenameHost: (receiverId: number, slot: number, host: number, name: string) =>
+    invoke<void>("logitech_rename_host", { receiverId, slot, host, name }),
+  logitechSetBacklight: (receiverId: number, slot: number, change: BacklightChange) =>
+    invoke<LogitechBacklight>("logitech_set_backlight", { receiverId, slot, change }),
   logitechSetActions: (receiverId: number, slot: number, rules: ButtonRule[]) =>
     invoke<void>("logitech_set_actions", { receiverId, slot, rules }),
   logitechResetControls: (receiverId: number, slot: number) =>

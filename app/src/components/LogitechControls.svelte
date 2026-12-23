@@ -51,10 +51,12 @@
   let highRes = $state<boolean | null>(null);
   let wheelInverted = $state<boolean | null>(null);
   let thumbInverted = $state<boolean | null>(null);
-  // Fork additions: the older high-resolution scrolling switch and the Fn key swap.
+  // Fork additions: the older high-resolution scrolling switch, the Fn key swap, SmartShift force and polling rate.
   let legacyHires = $state<boolean | null>(null);
   /** F1–F12 give the standard F keys without Fn: the opposite of the device's "media first" bit. */
   let standardF = $state<boolean | null>(null);
+  let torque = $state<number | null>(null);
+  let reportRate = $state<number | null>(null);
 
   $effect(() => {
     const s = controls.smartshift;
@@ -62,6 +64,7 @@
       freeSpin = s.free_spin;
       alwaysRatchet = s.threshold === 255;
       threshold = s.threshold === 255 ? s.default_threshold || 10 : s.threshold;
+      if (torque === null && s.torque != null) torque = s.torque;
     }
     const w = controls.hires_wheel;
     if (w && highRes === null) {
@@ -71,6 +74,7 @@
     if (controls.thumbwheel && thumbInverted === null) thumbInverted = controls.thumbwheel.inverted;
     if (controls.hires_scrolling != null && legacyHires === null) legacyHires = controls.hires_scrolling;
     if (controls.fn_swap && standardF === null) standardF = !controls.fn_swap.media_first;
+    if (controls.report_rate_hz != null && reportRate === null) reportRate = controls.report_rate_hz;
   });
 
   let busy = $state<string | null>(null);
@@ -94,6 +98,7 @@
     await changed();
     // Shown again from what the device reports now.
     freeSpin = highRes = thumbInverted = legacyHires = standardF = null;
+    torque = reportRate = null;
   }
 
   function guarded(task: () => void) {
@@ -142,6 +147,16 @@
   function setFnSwap() {
     if (standardF === null) return;
     send({ kind: "fn_swap", media_first: !standardF }, t("receivers.controls.fnSet"));
+  }
+
+  function setTorque() {
+    if (torque === null) return;
+    send({ kind: "smart_shift_torque", torque: Math.round(torque) }, t("devices.mx.torqueSet"));
+  }
+
+  function setRate() {
+    if (reportRate === null) return;
+    send({ kind: "report_rate", hz: reportRate }, t("devices.mx.rateSet"));
   }
 
   function remap(control: MouseControl, to: number) {
@@ -214,7 +229,37 @@
           {t("devices.mx.setRatchet")}
         </button>
       </div>
+      {#if s.enhanced && s.has_torque}
+        <div class="row field">
+          <label class="row inline">
+            {t("devices.mx.torqueLabel")}
+            <input type="number" min="1" max="100" step="1" bind:value={torque} disabled={!!busy} aria-label={t("devices.mx.torqueLabel")} />
+          </label>
+          <button class="primary" disabled={!!busy || readOnly.on || torque === null || torque < 1 || torque > 100} onclick={setTorque}>
+            {t("devices.mx.setTorque")}
+          </button>
+        </div>
+      {/if}
       <p class="small muted">{t("devices.mx.thresholdHint")}</p>
+    {/if}
+  {/if}
+
+  {#if controls.report_rates_hz?.length}
+    <h3>{t("devices.mx.pollingTitle")}</h3>
+    <p class="small muted">
+      {t("devices.mx.pollingNow", {
+        rate: controls.report_rate_hz ? `${controls.report_rate_hz} Hz` : t("devices.common.notRead"),
+      })}
+    </p>
+    {#if changeable}
+      <div class="row field">
+        <select bind:value={reportRate} disabled={!!busy} aria-label={t("devices.mx.pollingTitle")}>
+          {#each controls.report_rates_hz as hz (hz)}
+            <option value={hz}>{hz} Hz</option>
+          {/each}
+        </select>
+        <button class="primary" disabled={!!busy || readOnly.on || reportRate === null} onclick={setRate}>{t("devices.mx.setRate")}</button>
+      </div>
     {/if}
   {/if}
 

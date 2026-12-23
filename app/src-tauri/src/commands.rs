@@ -12,6 +12,7 @@ use perihub_core::hidpp::buttons::ButtonRule;
 use perihub_core::hidpp::controls::{ControlChange, ControlsWanted};
 use perihub_core::hidpp::gkeys::GKeySettings;
 use perihub_core::hidpp::host::Look;
+use perihub_core::hidpp::keyboard_state::{Backlight, BacklightChange};
 use perihub_core::hidpp::light_memory::LightMemory;
 use perihub_core::hidpp::profile::{LedEffect, ProfileSettings};
 use perihub_core::keyboard::{Keymap, KeymapRestore};
@@ -325,6 +326,46 @@ pub async fn logitech_reset_controls(state: State<'_, AppState>, receiver_id: u1
         return Err(format!("could not put back: {}", failed.join("; ")));
     }
     save_logitech_controls(&state, key, ControlsWanted::default())
+}
+
+/// Switches a Logitech device to another Easy-Switch computer (experimental). The device leaves this computer.
+#[tauri::command]
+pub async fn logitech_switch_host(
+    state: State<'_, AppState>,
+    receiver_id: u16,
+    slot: u8,
+    host: u8,
+) -> CmdResult<()> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.switch_host(host))).await
+}
+
+/// Renames the computer on an Easy-Switch slot of a Logitech device (experimental).
+#[tauri::command]
+pub async fn logitech_rename_host(
+    state: State<'_, AppState>,
+    receiver_id: u16,
+    slot: u8,
+    host: u8,
+    name: String,
+) -> CmdResult<()> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.rename_host(host, name))).await
+}
+
+/// Changes the backlight of a Logitech keyboard (experimental), read back from the keyboard.
+#[tauri::command]
+pub async fn logitech_set_backlight(
+    state: State<'_, AppState>,
+    receiver_id: u16,
+    slot: u8,
+    change: BacklightChange,
+) -> CmdResult<Backlight> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.set_backlight(change))).await
 }
 
 /// Takes the lights of a keyboard PeriHub knows by its features over (host mode, experimental) and
@@ -1123,6 +1164,9 @@ mod tests {
         "logitech_set_control",
         "logitech_set_actions",
         "logitech_reset_controls",
+        "logitech_switch_host",
+        "logitech_rename_host",
+        "logitech_set_backlight",
         "logitech_drive_lights",
         "logitech_set_brightness",
         "logitech_save_light_memory",
