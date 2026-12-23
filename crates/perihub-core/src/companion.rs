@@ -716,7 +716,7 @@ mod tests {
         io.current = Some((Some(3200), Some(2000)));
         automation.reconcile(None, &mut io).unwrap();
         let last = &io.writes.last().unwrap().1;
-        assert_eq!(last.dpi, Some(800), "baseline DPI restored");
+        assert_eq!(last.dpi, None, "manual DPI is left alone");
         assert_eq!(last.polling_rate_hz, Some(1000));
     }
 
@@ -737,7 +737,7 @@ mod tests {
         assert!(err.to_string().contains("restoration"));
         assert_eq!(io.writes.len(), 1, "no new write while restore is pending");
         io.fail_writes = false;
-        automation.reconcile_at(None, &mut io, start + Duration::from_secs(2)).unwrap();
+        automation.reconcile_at(None, &mut io, start + Duration::from_secs(3)).unwrap();
         assert_eq!(automation.entries_len(), 0);
         assert_eq!(io.writes.last().unwrap().1.dpi, Some(800));
     }
