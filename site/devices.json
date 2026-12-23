@@ -8065,10 +8065,10 @@
     {
       "family": "openmouse",
       "brand": "WALLHACK",
-      "name": "K-001",
+      "name": "K-001 (1caa)",
       "kind": "keyboard",
       "level": "read_only",
-      "page": "devices/wallhack-k-001.html",
+      "page": "devices/wallhack-k-001-1caa.html",
       "usb_ids": [
         "1caa:0806"
       ],

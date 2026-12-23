@@ -1346,7 +1346,8 @@ game profiles, alerts and the loopback API) live in PeriHub's settings and deskt
 | Microsoft Classic mouse | `045e:0823` | whole mouse | 👁 Read-only |
 | Microsoft Pro mouse | `045e:082a` | whole mouse | 👁 Read-only |
 | WALLHACK M-001 | `3879:1110` | whole mouse | 🧪 Experimental |
-| WALLHACK K-001 | `3879:0806`, `3879:0806` | whole keyboard | 👁 Read-only |
+| WALLHACK K-001 | `3879:0806` | whole keyboard | 👁 Read-only |
+| WALLHACK K-001 (1caa) | `1caa:0806` | whole keyboard | 👁 Read-only |
 <!-- end generated -->
 
 ## Something else?

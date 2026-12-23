@@ -3698,6 +3698,11 @@
           "name": "K-001",
           "kind": "keyboard",
           "level": "read_only"
+        },
+        {
+          "name": "K-001 (1caa)",
+          "kind": "keyboard",
+          "level": "read_only"
         }
       ]
     },

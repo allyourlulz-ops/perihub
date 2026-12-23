@@ -1126,7 +1126,7 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="082a", TAG+="uacc
 KERNEL=="hidraw*", ATTRS{idVendor}=="3879", ATTRS{idProduct}=="1110", TAG+="uaccess"
 # WALLHACK K-001 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="3879", ATTRS{idProduct}=="0806", TAG+="uaccess"
-# WALLHACK K-001 (read only)
+# WALLHACK K-001 (1caa) (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1caa", ATTRS{idProduct}=="0806", TAG+="uaccess"
 
 # EVGA mice on their cable (lighting; facts from OpenRGB, untested): the X12's interface 1 (its LED collection) and

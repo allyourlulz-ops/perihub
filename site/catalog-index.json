@@ -2,7 +2,7 @@
   "schema_version": 1,
   "about": "Unified PeriHub device catalog search index, generated from the driver tables (cargo xtask index).",
   "counts": {
-    "models": 891,
+    "models": 892,
     "records": 928,
     "usb_ids": 1240,
     "brands": 76
@@ -35174,13 +35174,12 @@
       "page": "devices/wallhack-k-001.html",
       "level": "read_only",
       "ids": [
-        "1caa:0806",
         "3879:0806"
       ],
       "variants": [
         {
           "usb_ids": [
-            "1caa:0806"
+            "3879:0806"
           ],
           "transports": [
             "usb"
@@ -35197,10 +35196,32 @@
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "wallhack-k-001-1caa",
+      "brand": "WALLHACK",
+      "name": "K-001 (1caa)",
+      "full_name": "WALLHACK K-001 (1caa)",
+      "aliases": [
+        "K 001 (1caa)",
+        "K-001",
+        "K0011caa",
+        "WALLHACK K 001 (1caa)",
+        "WALLHACK K-001"
+      ],
+      "kind": "keyboard",
+      "family": "openmouse",
+      "page": "devices/wallhack-k-001-1caa.html",
+      "level": "read_only",
+      "ids": [
+        "1caa:0806"
+      ],
+      "variants": [
         {
           "usb_ids": [
-            "3879:0806"
+            "1caa:0806"
           ],
           "transports": [
             "usb"
