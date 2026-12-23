@@ -500,14 +500,7 @@ impl MouseControls {
             } else {
                 None
             };
-            Ok(SmartShiftNow {
-                free_spin,
-                threshold: r[1],
-                default_threshold: caps[1],
-                enhanced,
-                torque,
-                has_torque,
-            })
+            Ok(SmartShiftNow { free_spin, threshold: r[1], default_threshold: caps[1], enhanced, torque, has_torque })
         } else {
             Ok(SmartShiftNow {
                 free_spin,
@@ -812,9 +805,7 @@ pub fn apply(dev: &mut HidppDevice, now: &MouseControls, wanted: &ControlsWanted
     if wanted.thumb_inverted.is_some() && now.thumbwheel.is_none() {
         failed.push("thumb wheel state unavailable".into());
     }
-    if wanted.smartshift_torque.is_some()
-        && now.smartshift.is_none_or(|s| !s.enhanced || !s.has_torque)
-    {
+    if wanted.smartshift_torque.is_some() && now.smartshift.is_none_or(|s| !s.enhanced || !s.has_torque) {
         failed.push("SmartShift force unavailable".into());
     }
     if wanted.report_rate.is_some() && now.report_rate_hz.is_none() {
@@ -1183,8 +1174,7 @@ pub(crate) mod tests {
         assert!(shift.enhanced && shift.has_torque && shift.torque == Some(50));
         assert_eq!(now.report_rate_hz, Some(1000));
         assert_eq!(now.report_rates_hz, [125, 250, 500, 1000, 2000, 4000, 8000]);
-        let wanted =
-            ControlsWanted { smartshift_torque: Some(75), report_rate: Some(2000), ..Default::default() };
+        let wanted = ControlsWanted { smartshift_torque: Some(75), report_rate: Some(2000), ..Default::default() };
         assert!(apply(&mut dev, &now, &wanted).unwrap().is_empty());
         assert_eq!(state.lock().unwrap().torque, 75);
         assert_eq!(state.lock().unwrap().rate_index, 4);

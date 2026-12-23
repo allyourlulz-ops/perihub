@@ -331,12 +331,7 @@ pub async fn logitech_reset_controls(state: State<'_, AppState>, receiver_id: u1
 
 /// Switches a Logitech device to another Easy-Switch computer (experimental). The device leaves this computer.
 #[tauri::command]
-pub async fn logitech_switch_host(
-    state: State<'_, AppState>,
-    receiver_id: u16,
-    slot: u8,
-    host: u8,
-) -> CmdResult<()> {
+pub async fn logitech_switch_host(state: State<'_, AppState>, receiver_id: u16, slot: u8, host: u8) -> CmdResult<()> {
     writes_allowed()?;
     let manager = state.manager.clone();
     blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.switch_host(host))).await
