@@ -100,6 +100,10 @@
   <!-- GNOME Software and KDE Discover suggest PeriHub for these devices when they are plugged in. -->
   <provides>
     <!-- generated: modalias mouse+keyboard+lightspeed+corsair-receiver -->
+    <modalias>usb:v03F0p0490d*</modalias>
+    <modalias>usb:v03F0p0D8Fd*</modalias>
+    <modalias>usb:v03F0p0F8Fd*</modalias>
+    <modalias>usb:v03F0p1727d*</modalias>
     <modalias>usb:v046DpC048d*</modalias>
     <modalias>usb:v046DpC066d*</modalias>
     <modalias>usb:v046DpC068d*</modalias>
@@ -154,12 +158,43 @@
     <modalias>usb:v046DpC545d*</modalias>
     <modalias>usb:v046DpC547d*</modalias>
     <modalias>usb:v046DpC54Dd*</modalias>
+    <modalias>usb:v04D8pFD0Ad*</modalias>
+    <modalias>usb:v04D9pA070d*</modalias>
+    <modalias>usb:v04D9pFA7Ed*</modalias>
+    <modalias>usb:v04D9pFC05d*</modalias>
+    <modalias>usb:v04D9pFC30d*</modalias>
+    <modalias>usb:v04D9pFC38d*</modalias>
+    <modalias>usb:v04D9pFC39d*</modalias>
+    <modalias>usb:v04D9pFC3Ad*</modalias>
+    <modalias>usb:v04D9pFC40d*</modalias>
+    <modalias>usb:v04D9pFC4Dd*</modalias>
+    <modalias>usb:v04D9pFC58d*</modalias>
+    <modalias>usb:v04D9pFC5Fd*</modalias>
+    <modalias>usb:v04D9pFC69d*</modalias>
+    <modalias>usb:v0951p068Ed*</modalias>
+    <modalias>usb:v0951p088Ed*</modalias>
+    <modalias>usb:v0951p16D3d*</modalias>
+    <modalias>usb:v0951p16D7d*</modalias>
+    <modalias>usb:v0951p16DEd*</modalias>
+    <modalias>usb:v0951p16E1d*</modalias>
+    <modalias>usb:v0951p16E2d*</modalias>
+    <modalias>usb:v0951p16E4d*</modalias>
+    <modalias>usb:v09DAp3666d*</modalias>
+    <modalias>usb:v09DAp37EAd*</modalias>
+    <modalias>usb:v09DAp39B6d*</modalias>
+    <modalias>usb:v09DAp79EFd*</modalias>
+    <modalias>usb:v09DApFA10d*</modalias>
+    <modalias>usb:v09DApFA60d*</modalias>
     <modalias>usb:v0B05p1816d*</modalias>
+    <modalias>usb:v0B05p181Cd*</modalias>
+    <modalias>usb:v0B05p1824d*</modalias>
     <modalias>usb:v0B05p1845d*</modalias>
     <modalias>usb:v0B05p1846d*</modalias>
     <modalias>usb:v0B05p1847d*</modalias>
+    <modalias>usb:v0B05p185Bd*</modalias>
     <modalias>usb:v0B05p1877d*</modalias>
     <modalias>usb:v0B05p1898d*</modalias>
+    <modalias>usb:v0B05p189Ed*</modalias>
     <modalias>usb:v0B05p18A0d*</modalias>
     <modalias>usb:v0B05p18B1d*</modalias>
     <modalias>usb:v0B05p18B4d*</modalias>
@@ -178,11 +213,13 @@
     <modalias>usb:v0B05p195Cd*</modalias>
     <modalias>usb:v0B05p195Ed*</modalias>
     <modalias>usb:v0B05p1960d*</modalias>
+    <modalias>usb:v0B05p1962d*</modalias>
     <modalias>usb:v0B05p1977d*</modalias>
     <modalias>usb:v0B05p1979d*</modalias>
     <modalias>usb:v0B05p197Bd*</modalias>
     <modalias>usb:v0B05p197Dd*</modalias>
     <modalias>usb:v0B05p197Fd*</modalias>
+    <modalias>usb:v0B05p1981d*</modalias>
     <modalias>usb:v0B05p19D2d*</modalias>
     <modalias>usb:v0B05p1A03d*</modalias>
     <modalias>usb:v0B05p1A18d*</modalias>
@@ -197,6 +234,8 @@
     <modalias>usb:v0B05p1B63d*</modalias>
     <modalias>usb:v0B05p1C56d*</modalias>
     <modalias>usb:v0B05p1C57d*</modalias>
+    <modalias>usb:v0B05p1C8Dd*</modalias>
+    <modalias>usb:v0C45p7E18d*</modalias>
     <modalias>usb:v1038p1362d*</modalias>
     <modalias>usb:v1038p1366d*</modalias>
     <modalias>usb:v1038p1369d*</modalias>
@@ -279,6 +318,10 @@
     <modalias>usb:v1038p1876d*</modalias>
     <modalias>usb:v1038p1878d*</modalias>
     <modalias>usb:v1038p187Ad*</modalias>
+    <modalias>usb:v1044p7A40d*</modalias>
+    <modalias>usb:v12CFp0412d*</modalias>
+    <modalias>usb:v145Fp0248d*</modalias>
+    <modalias>usb:v145Fp026Dd*</modalias>
     <modalias>usb:v1532p0013d*</modalias>
     <modalias>usb:v1532p0015d*</modalias>
     <modalias>usb:v1532p001Fd*</modalias>
@@ -317,6 +360,7 @@
     <modalias>usb:v1532p0064d*</modalias>
     <modalias>usb:v1532p0065d*</modalias>
     <modalias>usb:v1532p0067d*</modalias>
+    <modalias>usb:v1532p0069d*</modalias>
     <modalias>usb:v1532p006Ad*</modalias>
     <modalias>usb:v1532p006Bd*</modalias>
     <modalias>usb:v1532p006Cd*</modalias>
@@ -343,6 +387,7 @@
     <modalias>usb:v1532p008Fd*</modalias>
     <modalias>usb:v1532p0090d*</modalias>
     <modalias>usb:v1532p0091d*</modalias>
+    <modalias>usb:v1532p0093d*</modalias>
     <modalias>usb:v1532p0096d*</modalias>
     <modalias>usb:v1532p0098d*</modalias>
     <modalias>usb:v1532p0099d*</modalias>
@@ -387,16 +432,46 @@
     <modalias>usb:v1532p022Bd*</modalias>
     <modalias>usb:v1532p02B9d*</modalias>
     <modalias>usb:v1532p02BAd*</modalias>
+    <modalias>usb:v17EFp60E4d*</modalias>
+    <modalias>usb:v195Dp1016d*</modalias>
+    <modalias>usb:v1B1Cp1B11d*</modalias>
+    <modalias>usb:v1B1Cp1B12d*</modalias>
+    <modalias>usb:v1B1Cp1B13d*</modalias>
+    <modalias>usb:v1B1Cp1B17d*</modalias>
     <modalias>usb:v1B1Cp1B1Ed*</modalias>
+    <modalias>usb:v1B1Cp1B20d*</modalias>
+    <modalias>usb:v1B1Cp1B2Dd*</modalias>
+    <modalias>usb:v1B1Cp1B2Ed*</modalias>
+    <modalias>usb:v1B1Cp1B2Fd*</modalias>
+    <modalias>usb:v1B1Cp1B33d*</modalias>
+    <modalias>usb:v1B1Cp1B34d*</modalias>
+    <modalias>usb:v1B1Cp1B36d*</modalias>
+    <modalias>usb:v1B1Cp1B37d*</modalias>
+    <modalias>usb:v1B1Cp1B38d*</modalias>
+    <modalias>usb:v1B1Cp1B39d*</modalias>
     <modalias>usb:v1B1Cp1B3Cd*</modalias>
     <modalias>usb:v1B1Cp1B3Dd*</modalias>
+    <modalias>usb:v1B1Cp1B3Ed*</modalias>
+    <modalias>usb:v1B1Cp1B3Fd*</modalias>
+    <modalias>usb:v1B1Cp1B44d*</modalias>
+    <modalias>usb:v1B1Cp1B48d*</modalias>
+    <modalias>usb:v1B1Cp1B49d*</modalias>
+    <modalias>usb:v1B1Cp1B4Bd*</modalias>
     <modalias>usb:v1B1Cp1B4Cd*</modalias>
+    <modalias>usb:v1B1Cp1B4Fd*</modalias>
+    <modalias>usb:v1B1Cp1B55d*</modalias>
+    <modalias>usb:v1B1Cp1B5Ad*</modalias>
+    <modalias>usb:v1B1Cp1B5Cd*</modalias>
+    <modalias>usb:v1B1Cp1B5Dd*</modalias>
     <modalias>usb:v1B1Cp1B5Ed*</modalias>
     <modalias>usb:v1B1Cp1B65d*</modalias>
     <modalias>usb:v1B1Cp1B66d*</modalias>
+    <modalias>usb:v1B1Cp1B6Bd*</modalias>
     <modalias>usb:v1B1Cp1B6Ed*</modalias>
     <modalias>usb:v1B1Cp1B70d*</modalias>
     <modalias>usb:v1B1Cp1B73d*</modalias>
+    <modalias>usb:v1B1Cp1B74d*</modalias>
+    <modalias>usb:v1B1Cp1B75d*</modalias>
     <modalias>usb:v1B1Cp1B79d*</modalias>
     <modalias>usb:v1B1Cp1B7Ad*</modalias>
     <modalias>usb:v1B1Cp1B7Cd*</modalias>
@@ -405,7 +480,9 @@
     <modalias>usb:v1B1Cp1B7Fd*</modalias>
     <modalias>usb:v1B1Cp1B80d*</modalias>
     <modalias>usb:v1B1Cp1B81d*</modalias>
+    <modalias>usb:v1B1Cp1B82d*</modalias>
     <modalias>usb:v1B1Cp1B89d*</modalias>
+    <modalias>usb:v1B1Cp1B8Bd*</modalias>
     <modalias>usb:v1B1Cp1B93d*</modalias>
     <modalias>usb:v1B1Cp1B94d*</modalias>
     <modalias>usb:v1B1Cp1B98d*</modalias>
@@ -413,6 +490,7 @@
     <modalias>usb:v1B1Cp1BA0d*</modalias>
     <modalias>usb:v1B1Cp1BA1d*</modalias>
     <modalias>usb:v1B1Cp1BA4d*</modalias>
+    <modalias>usb:v1B1Cp1BA5d*</modalias>
     <modalias>usb:v1B1Cp1BA6d*</modalias>
     <modalias>usb:v1B1Cp1BABd*</modalias>
     <modalias>usb:v1B1Cp1BACd*</modalias>
@@ -424,6 +502,7 @@
     <modalias>usb:v1B1Cp1BB6d*</modalias>
     <modalias>usb:v1B1Cp1BB8d*</modalias>
     <modalias>usb:v1B1Cp1BB9d*</modalias>
+    <modalias>usb:v1B1Cp1BBAd*</modalias>
     <modalias>usb:v1B1Cp1BC0d*</modalias>
     <modalias>usb:v1B1Cp1BC3d*</modalias>
     <modalias>usb:v1B1Cp1BC4d*</modalias>
@@ -464,16 +543,41 @@
     <modalias>usb:v1B1Cp2B29d*</modalias>
     <modalias>usb:v1B1Cp2B2Ed*</modalias>
     <modalias>usb:v1B1Cp2B32d*</modalias>
+    <modalias>usb:v1E71p2100d*</modalias>
+    <modalias>usb:v1E7Dp2C88d*</modalias>
+    <modalias>usb:v1E7Dp2C8Bd*</modalias>
+    <modalias>usb:v1E7Dp2C8Ed*</modalias>
+    <modalias>usb:v1E7Dp2C92d*</modalias>
     <modalias>usb:v1E7Dp2DBEd*</modalias>
     <modalias>usb:v1E7Dp2DC2d*</modalias>
+    <modalias>usb:v1E7Dp2DE1d*</modalias>
+    <modalias>usb:v1E7Dp2DE6d*</modalias>
     <modalias>usb:v1E7Dp2E22d*</modalias>
     <modalias>usb:v1E7Dp2E24d*</modalias>
+    <modalias>usb:v1E7Dp2E27d*</modalias>
+    <modalias>usb:v1E7Dp2E2Cd*</modalias>
+    <modalias>usb:v22D4p1503d*</modalias>
     <modalias>usb:v2516p0065d*</modalias>
     <modalias>usb:v2516p0101d*</modalias>
+    <modalias>usb:v2516p0105d*</modalias>
+    <modalias>usb:v2516p0107d*</modalias>
+    <modalias>usb:v2516p0109d*</modalias>
     <modalias>usb:v2516p0141d*</modalias>
     <modalias>usb:v2516p0165d*</modalias>
+    <modalias>usb:v2516p0169d*</modalias>
+    <modalias>usb:v258Ap0029d*</modalias>
     <modalias>usb:v258Ap0033d*</modalias>
     <modalias>usb:v258Ap0036d*</modalias>
+    <modalias>usb:v25A7pFA3Fd*</modalias>
+    <modalias>usb:v25A7pFA40d*</modalias>
+    <modalias>usb:v25A7pFA48d*</modalias>
+    <modalias>usb:v25A7pFA49d*</modalias>
+    <modalias>usb:v25A7pFA7Bd*</modalias>
+    <modalias>usb:v25A7pFA7Cd*</modalias>
+    <modalias>usb:v30FAp1030d*</modalias>
+    <modalias>usb:v30FAp1040d*</modalias>
+    <modalias>usb:v30FAp1440d*</modalias>
+    <modalias>usb:v30FAp1540d*</modalias>
     <modalias>usb:v3554pF50Fd*</modalias>
     <modalias>usb:v3710p1401d*</modalias>
     <modalias>usb:v3710p1402d*</modalias>
@@ -487,6 +591,8 @@
     <modalias>usb:v3794pA000d*</modalias>
     <modalias>usb:v3842p2420d*</modalias>
     <modalias>usb:v3842p2422d*</modalias>
+    <modalias>usb:v3938p1179d*</modalias>
+    <modalias>usb:v4E53p5406d*</modalias>
     <modalias>usb:vA8A4p2255d*</modalias>
     <modalias>usb:vA8A5p2255d*</modalias>
     <!-- end generated -->

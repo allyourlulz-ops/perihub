@@ -196,10 +196,7 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
         known_ids.insert((0x046D, id));
     }
     known_ids.insert((0x046D, crate::g300::PRODUCT_ID));
-    for (id, name) in [
-        (crate::manager::APEX_3_TKL, "Apex 3 TKL"),
-        (crate::manager::APEX_3, "Apex 3"),
-    ] {
+    for (id, name) in [(crate::manager::APEX_3_TKL, "Apex 3 TKL"), (crate::manager::APEX_3, "Apex 3")] {
         known_ids.insert((0x1038, id));
         known_names.insert(("steelseries".into(), name.to_lowercase()));
     }
@@ -296,7 +293,10 @@ mod tests {
             }
             let controller = fields[5];
             families.insert(controller);
-            if controller == "BloodyMouse" || controller == "A4Tech Bloody B820R" || controller == "Corsair Peripherals V2 Hardware" {
+            if controller == "BloodyMouse"
+                || controller == "A4Tech Bloody B820R"
+                || controller == "Corsair Peripherals V2 Hardware"
+            {
                 continue;
             }
             let usb = fields[3].split(',').next().unwrap_or("").trim().to_ascii_lowercase();
