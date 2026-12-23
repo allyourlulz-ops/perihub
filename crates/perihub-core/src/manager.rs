@@ -1761,9 +1761,7 @@ impl Manager {
                             continue;
                         }
                         let mut open = || open_channel(api, info).map(|d| Box::new(d) as Box<dyn Transport>);
-                        if let Some((dev, index)) =
-                            direct::connect(&mut open, &label, paths.bluetooth, &mut answers)
-                        {
+                        if let Some((dev, index)) = direct::connect(&mut open, &label, paths.bluetooth, &mut answers) {
                             found = Some((info.path().to_owned(), dev, index));
                             break;
                         }
@@ -1796,8 +1794,7 @@ impl Manager {
                     let (lights, keys, saved_dpi, saved_controls) = if paths.drive {
                         let lights = self.logitech_lights.lock_recover().entry(key.clone()).or_default().clone();
                         let dpi = self.logitech_dpi.lock_recover().get(&key).copied();
-                        let controls =
-                            self.logitech_controls.lock_recover().get(&key).cloned().unwrap_or_default();
+                        let controls = self.logitech_controls.lock_recover().get(&key).cloned().unwrap_or_default();
                         (lights, self.logitech_keys.clone(), dpi, controls)
                     } else {
                         (LightsMemory::default(), KeysLink::default(), None, ControlsWanted::default())

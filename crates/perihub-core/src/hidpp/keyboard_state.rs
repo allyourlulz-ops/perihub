@@ -202,11 +202,7 @@ impl HidppDevice {
         let connection = HostConnection::of(slot[2]);
         let name_len = slot[4];
         let name_max_len = slot[5];
-        let (name, os) = if paired {
-            (self.host_name(index, name_len)?, self.host_os(index)?)
-        } else {
-            (None, None)
-        };
+        let (name, os) = if paired { (self.host_name(index, name_len)?, self.host_os(index)?) } else { (None, None) };
         Ok(HostSlot { index, paired, connection, name, name_max_len, os })
     }
 
@@ -306,7 +302,9 @@ impl HidppDevice {
             BacklightChange::Enabled { enabled: on } => enabled = on,
             BacklightChange::Automatic { automatic: true } => {
                 if !(automatic_supported && manual_supported) {
-                    return Err(Error::Invalid("this keyboard does not offer automatic and fixed backlight modes".into()));
+                    return Err(Error::Invalid(
+                        "this keyboard does not offer automatic and fixed backlight modes".into(),
+                    ));
                 }
                 mode = 1;
             }
@@ -324,7 +322,9 @@ impl HidppDevice {
                     return Err(Error::Invalid("this keyboard does not offer a fixed backlight level".into()));
                 }
                 if version < 3 {
-                    return Err(Error::Invalid("this keyboard does not let software choose the backlight level".into()));
+                    return Err(Error::Invalid(
+                        "this keyboard does not let software choose the backlight level".into(),
+                    ));
                 }
                 let available = levels.ok_or(Error::Protocol("the keyboard reported no backlight levels".into()))?;
                 if wanted >= available {
