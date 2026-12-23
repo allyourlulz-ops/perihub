@@ -102,7 +102,8 @@ describe("SupportedDevices", () => {
   it("lists the generated brands by default", () => {
     render(SupportedDevices);
     expect(generated.length).toBeGreaterThan(5);
-    for (const b of generated) expect(screen.getByText(b.brand)).toBeTruthy();
+    // A brand can share its name with a model of another brand (Everest and Mountain Everest).
+    for (const b of generated) expect(screen.getAllByText(b.brand).length).toBeGreaterThan(0);
   });
 });
 
