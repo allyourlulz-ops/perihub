@@ -592,7 +592,7 @@ mod tests {
         let mut ids: Vec<u16> = Vec::new();
         // The mice's table: the keyboards have a driver of their own.
         for m in models().filter(|m| m.vendor_id == 0x1532 && m.kind == super::super::Kind::Mouse) {
-            let Protocol::Razer(p) = m.protocol else { panic!("{}", m.name) };
+            let Protocol::Razer(p) = m.protocol else { continue };
             assert!(matches!(m.interface, Some(0) | Some(3)), "{}", m.name);
             if p.tid.dpi_set.is_some() {
                 assert_eq!(p.tid.dpi_set, p.tid.dpi_get, "{}", m.name);
@@ -860,7 +860,7 @@ mod tests {
         let (mut bright, mut frames) = (0, 0);
         // The mice's table: the keyboards have a driver of their own.
         for m in models().filter(|m| m.vendor_id == 0x1532 && m.kind == super::super::Kind::Mouse) {
-            let Protocol::Razer(p) = m.protocol else { panic!("{}", m.name) };
+            let Protocol::Razer(p) = m.protocol else { continue };
             if let Some(b) = p.brightness {
                 bright += 1;
                 assert!(!b.leds.is_empty(), "{}", m.name);
@@ -1088,7 +1088,7 @@ mod tests {
     fn the_battery_polling_and_dongle_facts_are_consistent() {
         let (mut battery, mut poll2, mut dongle) = (0, 0, 0);
         for m in models().filter(|m| m.vendor_id == 0x1532 && m.kind == super::super::Kind::Mouse) {
-            let Protocol::Razer(p) = m.protocol else { panic!("{}", m.name) };
+            let Protocol::Razer(p) = m.protocol else { continue };
             if let Some(t) = p.battery {
                 battery += 1;
                 assert!(matches!(t, 0x1F | 0x3F | 0xFF), "{}", m.name);

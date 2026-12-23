@@ -184,6 +184,7 @@ fn transport(kind: Kind, controller: &str, vendor_id: u16, product_id: u16) -> (
         | "HyperX Eve 1800" => (Some(2), None, true),
         "Ionico-II 17" => (Some(1), Some(0xFF12), true),
         "Keychron Keyboard" => (Some(0), Some(0x0001), false),
+        "Logitech G815" | "Logitech HID++ 2.0" => (Some(1), None, false),
         "Keyrox" => (Some(3), Some(0xFF00), true),
         "Lenovo 4 Zone USB" | "Lenovo USB" | "Lenovo Legion K510" => (Some(1), None, true),
         "MNT Pocket Reform Keyboard; MNT Reform Keyboard" => (Some(0), Some(0x0001), false),
