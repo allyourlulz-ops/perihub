@@ -18,7 +18,7 @@ use crate::corsair::{self, BragiDevice};
 use crate::error::{Error, Result};
 use crate::g300::{self, G300Info, G300Task};
 use crate::hidpp::controls::ControlsWanted;
-use crate::hidpp::direct::{self, DirectModel};
+use crate::hidpp::direct;
 use crate::hidpp::host::Look;
 use crate::hidpp::models::{self, MouseModel};
 use crate::hidpp::pairing;
@@ -431,7 +431,9 @@ fn interface_descriptors(_same: &[&DeviceInfo]) -> Vec<String> {
 /// Whether `product_id` is a Logitech device PeriHub does not know through another driver or table,
 /// so that it is tried as a direct HID++ device by its features.
 fn generic_direct_candidate(product_id: u16) -> bool {
-    !receiver::is_receiver(product_id)
+    // The "Gaming Virtual Keyboard" Logitech's software creates is not a physical device (logitech-usb-hidpp.md).
+    product_id != 0xC232
+        && !receiver::is_receiver(product_id)
         && direct::find(product_id).is_none()
         && litra::find(product_id).is_none()
         && g300::PRODUCT_ID != product_id
@@ -454,7 +456,7 @@ fn receiver_child_sysfs_path(path: &str) -> bool {
 /// Whether this node is a `hid-logitech-dj` child node of a receiver (Linux only).
 #[cfg(target_os = "linux")]
 fn receiver_child_node(d: &DeviceInfo) -> bool {
-    let Some(path) = d.path().to_str() else { return false };
+    let Ok(path) = d.path().to_str() else { return false };
     let name = std::path::Path::new(path).file_name().and_then(|n| n.to_str()).filter(|n| n.starts_with("hidraw"));
     let Some(name) = name else { return false };
     let Ok(real) = std::fs::canonicalize(format!("/sys/class/hidraw/{name}/device")) else { return false };
@@ -496,7 +498,7 @@ const DIRECT_REOPEN: Duration = Duration::from_secs(10);
 /// Whether this collection or node can be tried as the HID++ channel of `model`.
 /// Over Bluetooth on Linux (`one_node`), a mouse without typing has one hidraw node for the whole device.
 #[cfg(test)]
-fn direct_hidpp_node(model: &DirectModel, interface: i32, usage_page: u16, one_node: bool) -> bool {
+fn direct_hidpp_node(model: &direct::DirectModel, interface: i32, usage_page: u16, one_node: bool) -> bool {
     direct_node(model.interface, model.bluetooth, model.typing, interface, usage_page, one_node)
 }
 
@@ -532,7 +534,7 @@ fn direct_devices(devices: &[DeviceInfo]) -> Vec<DirectPaths> {
         if seen.contains(&id) {
             continue;
         }
-        let model: Option<&'static DirectModel> = direct::find(d.product_id());
+        let model = direct::find(d.product_id());
         let generic = model.is_none();
         if generic && (!generic_direct_candidate(d.product_id()) || receiver_child_node(d)) {
             continue;
@@ -568,7 +570,7 @@ fn direct_devices(devices: &[DeviceInfo]) -> Vec<DirectPaths> {
                 let real = matches!(page, direct::USAGE_PAGE_HIDPP | direct::USAGE_PAGE_HIDPP_OLD);
                 (!real, direct::try_order(page, o.usage()))
             });
-            let interface = candidates.first().map_or_else(|| d.interface_number(), |o| o.interface_number());
+            let interface = candidates.first().map_or(d.interface_number(), |o| o.interface_number());
             let bluetooth = matches!(d.bus_type(), BusType::Bluetooth) || interface < 0;
             let connection = if bluetooth { "Bluetooth connection" } else { "USB cable" };
             (interface, bluetooth, true, logitech_kind(&usages), generic_name(d.product_string()), connection, false)
@@ -2930,7 +2932,7 @@ mod tests {
 
     #[test]
     fn generic_direct_devices_skip_everything_another_driver_or_table_owns() {
-        for id in [0xC52B, receiver::BOLT, 0xC539, 0xC35B, 0xC900, 0xC246, 0xC24A, 0xC336, 0xC08B, 0xB024] {
+        for id in [0xC52B, receiver::BOLT, 0xC539, 0xC35B, 0xC900, 0xC246, 0xC24A, 0xC336, 0xC08B, 0xB024, 0xC232] {
             assert!(!generic_direct_candidate(id), "{id:04x}");
         }
         assert!(generic_direct_candidate(0xB342), "an unknown Logitech HID++ device is tried");
