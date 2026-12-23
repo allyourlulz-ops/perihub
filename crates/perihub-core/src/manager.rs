@@ -225,7 +225,11 @@ fn peripheral_collections(devices: &[DeviceInfo]) -> Vec<(DeviceInfo, &'static p
     ordered.sort_by_key(|d| d.usage_page() < 0xFF00);
     for by_usage in [true, false] {
         for d in ordered.iter().copied() {
-            let Some(model) = peripheral::find(d.vendor_id(), d.product_id()) else { continue };
+            let Some(model) = peripheral::find(d.vendor_id(), d.product_id())
+                .or_else(|| peripheral::openrgb::find(d.vendor_id(), d.product_id()))
+            else {
+                continue;
+            };
             let matches = if by_usage {
                 // The Corsair mouse of the older protocol has the same usage page on interface 0, where it answers
                 // (see `corsair_answers`), and on interface 1, where it is asked: only the second is its own.
@@ -1984,7 +1988,11 @@ impl Manager {
         let qmk_found = |d: &DeviceInfo| qmk::classify(d.usage_page(), d.usage(), d.serial_number());
         let devices: Vec<DeviceInfo> = api
             .device_list()
-            .filter(|d| peripheral::vendors().any(|v| v == d.vendor_id()) || qmk_found(d) != Found::No)
+            .filter(|d| {
+                peripheral::vendors().any(|v| v == d.vendor_id())
+                    || peripheral::openrgb::vendors().any(|v| v == d.vendor_id())
+                    || qmk_found(d) != Found::No
+            })
             .cloned()
             .collect();
         let mut found = peripheral_collections(&devices);

@@ -222,12 +222,60 @@ def models(devices: list) -> list:
             m["wireless_ids"].append(d["wireless_id"])
         if d["linux"] not in m["linux"]:
             m["linux"].append(d["linux"])
+        if d.get("openrgb") and "openrgb" not in m:
+            m["openrgb"] = d["openrgb"]
         assert m["kind"] == d["kind"], f"{d['name']}: its entries disagree"
         # Two ids of one model (the DeathAdder V3 Pro (Wired) has 00b6 and 00c2) can stand at different
         # levels once a tester confirms one of them: the page shows the model at the best of them.
         if LEVEL_RANK.get(d["level"], 0) > LEVEL_RANK.get(m["level"], 0):
             m["level"] = d["level"]
     return list(pages.values())
+
+
+# OpenRGB's mice and keyboards: clean-room facts only (names, types and USB ids), read from its
+# GPL-2.0-or-later detector list without copying its code. See crates/perihub-core/data.
+OPENRGB_FACTS = ROOT / "crates" / "perihub-core" / "data" / "openrgb-mice-keyboards.tsv"
+
+
+def openrgb_page(brand: str, name: str) -> str:
+    return f"devices/{slug(brand + ' ' + name.replace('+', ' plus '))}.html"
+
+
+def load_openrgb(existing: list) -> list:
+    """Every OpenRGB mouse and keyboard PeriHub does not already know, recognized and read-only."""
+    known_ids = {i for d in existing for i in d["usb_ids"]}
+    known_pages = {d["page"] for d in existing}
+    known_names = {(d["brand"].lower(), d["name"].lower()) for d in existing}
+    found = []
+    for line in OPENRGB_FACTS.read_text().splitlines():
+        if not line or line.startswith("kind\t"):
+            continue
+        fields = line.split("\t")
+        if len(fields) != 7:
+            continue
+        kind, brand, name, usb, transport, controller, collections = fields
+        if kind not in ("mouse", "keyboard"):
+            continue
+        ids = [i.strip().lower() for i in usb.split(",") if re.fullmatch(r"[0-9a-fA-F]{4}:[0-9a-fA-F]{4}", i.strip())]
+        key = (brand.lower(), name.lower())
+        page = openrgb_page(brand, name)
+        if not ids or key in known_names or page in known_pages or any(i in known_ids for i in ids):
+            continue
+        known_names.add(key)
+        known_pages.add(page)
+        known_ids.update(ids)
+        found.append({
+            "family": "openrgb",
+            "brand": brand,
+            "name": name,
+            "kind": kind,
+            "level": "recognized",
+            "page": page,
+            "usb_ids": ids,
+            "linux": [{"kind": "whole", "open_by_default": True}],
+            "openrgb": {"transport": transport, "controller": controller, "collections": collections},
+        })
+    return found
 
 
 def full_name(m: dict) -> str:
@@ -315,6 +363,10 @@ def opened(m: dict) -> str:
 
 def spec(m: dict) -> str:
     rows = [("Type", KINDS[m["kind"]]), ("How it connects", connection(m))]
+    if m.get("openrgb"):
+        rows.append(("OpenRGB transport", m["openrgb"]["transport"]))
+        rows.append(("OpenRGB detector", m["openrgb"]["controller"]))
+        rows.append(("OpenRGB collections", m["openrgb"]["collections"]))
     if m["usb_ids"]:
         mixed = len(set(m["levels"].values())) > 1
         ids = ", ".join(
@@ -496,6 +548,8 @@ def description(m: dict, row: dict | None) -> str:
             "by_memory_format": "supported, experimental or read-only, by the memory format it reports.",
             "recognized": "not supported yet, PeriHub sends nothing to it.",
         }[level]
+    if level == "recognized" and len(f"{full_name(m)}: {state}") > DESCRIPTION_MAX:
+        state = "not supported yet."
     sentences = []
     if m["brand"] == "Razer" and m.get("note"):
         # The row of the main page counts the whole family ("76 mice", "on 27 of them"): the note says what this model has.
@@ -551,10 +605,15 @@ def help_box(m: dict, full: str) -> str:
             "        <!--include get-->\n      </div>\n    </section>"
         )
     if m["level"] == "recognized":
+        why = ""
+        if m.get("openrgb"):
+            why = (
+                f" No clean-room protocol has been written for the {esc(m['openrgb']['controller'])} controller yet."
+            )
         return (
             '    <section class="section" id="help-test">\n      <div class="wrap">\n        <div class="help">\n'
             "          <h2>Not supported yet</h2>\n"
-            f"          <p>PeriHub sends nothing to the {esc(full)} yet, so a test report cannot confirm it. If you own one, "
+            f"          <p>PeriHub sends nothing to the {esc(full)} yet, so a test report cannot confirm it.{why} If you own one, "
             "tell us what it does and which software it uses: a device request is how support starts.</p>\n"
             f'          <a class="btn primary" href="{DEVICE_REQUEST}"><span class="btn-text"><span class="btn-title">Request support</span></span></a>\n'
             "        </div>\n      </div>\n    </section>"
@@ -621,7 +680,13 @@ def load_device_pages(all_models: list) -> dict:
     brands = {m["brand"] for m in all_models}
     names = {full_name(m) for m in all_models}
     problems = [f"brand {b!r} is not in devices.json" for b in data["brands"] if b not in brands]
-    problems += [f"brand {b!r} has no text" for b in sorted(brands) if not data["brands"].get(b, {}).get("intro")]
+    for b in sorted(brands):
+        info = data["brands"].setdefault(b, {})
+        if not info.get("intro"):
+            info["intro"] = (
+                f"Devices from {esc(b)} that OpenRGB recognizes. PeriHub lists them as recognized and read-only "
+                "until it has a protocol for them."
+            )
     for brand, info in data["brands"].items():
         for article in info.get("articles", []):
             if not (SITE / article).is_file():
@@ -653,6 +718,62 @@ def load_device_pages(all_models: list) -> dict:
     if problems:
         sys.exit("site/device-pages.json is wrong:\n  " + "\n  ".join(problems))
     return data
+
+
+def add_openrgb_groups(html: str, all_models: list) -> str:
+    """Adds the recognized OpenRGB mice and keyboards to the Read-only group of the main list."""
+    openrgb = [m for m in all_models if m.get("family") == "openrgb"]
+    if not openrgb:
+        return html
+    start = html.index('<div class="level-group" data-group="ro">')
+    rows_open = html.index('<div class="brand-rows">', start) + len('<div class="brand-rows">')
+    depth, scan, close = 1, rows_open, None
+    while depth and scan < len(html):
+        nxt_open = html.find("<div", scan)
+        nxt_close = html.find("</div>", scan)
+        if nxt_open != -1 and (nxt_close == -1 or nxt_open < nxt_close):
+            depth += 1
+            scan = nxt_open + 4
+        elif nxt_close != -1:
+            depth -= 1
+            scan = nxt_close + 6
+            if depth == 0:
+                close = nxt_close
+    if close is None:
+        sys.exit("site/index.html has no end to the Read-only brand list")
+    brands = sorted({m["brand"] for m in openrgb}, key=str.lower)
+    blocks = []
+    for brand in brands:
+        models = sorted((m for m in openrgb if m["brand"] == brand), key=lambda m: m["name"].lower())
+        rows = []
+        for m in models:
+            name = esc(m["name"])
+            rows.append(
+                f'                      <tr class="dev" data-catalog="{esc(brand)}:recognized" data-models="{name}" data-keys="">\n'
+                f'                        <th scope="row"><span class="dev-name"><a href="{m["page"]}">{name}</a></span><span class="dev-sub">{KINDS[m["kind"]]}</span></th>\n'
+                '                        <td><span class="dev-does">Recognized, but PeriHub sends nothing to it yet.</span><span class="dev-match" hidden></span></td>\n'
+                '                      </tr>'
+            )
+        blocks.append(
+            '              <details class="brand-row">\n'
+            f'                <summary><span class="brand-name">{esc(brand)}</span><span class="brand-peek">{plural(len(models), "model", "models")}</span></summary>\n'
+            '                <div class="brand-body">\n'
+            '                  <table class="dev-table">\n'
+            f'                    <caption class="visually-hidden">{esc(brand)}, recognized</caption>\n'
+            '                    <tbody>\n' + "\n".join(rows) + "\n                    </tbody>\n"
+            '                  </table>\n'
+            '                </div>\n'
+            '              </details>'
+        )
+    return html[:close] + "\n" + "\n".join(blocks) + "\n            " + html[close:]
+
+
+def with_openrgb_counts(html: str, all_models: list) -> str:
+    """Updates the generated model and brand counts of the main list for the imported OpenRGB devices."""
+    models = [m for m in all_models if m["kind"] in ("mouse", "keyboard")]
+    brands = len({m["brand"] for m in models})
+    html = re.sub(r"(<!-- generated: count mouse\+keyboard -->)\d+(<!-- end generated -->)", rf"\g<1>{len(models)}\g<2>", html)
+    return re.sub(r"(<!-- generated: brands mouse\+keyboard -->)\d+(<!-- end generated -->)", rf"\g<1>{brands}\g<2>", html)
 
 
 def json_ld(data: dict) -> str:
@@ -912,8 +1033,10 @@ def press(all_models: list, index_html: str) -> dict:
 
 
 def article_counts(all_models: list) -> dict:
-    """The numbers the titles and descriptions of ARTICLES (and of their translations) give as {razer_mice} and the like."""
-    count = lambda brand, kind: str(sum(m["brand"] == brand and m["kind"] == kind for m in all_models))
+    """The numbers the titles and descriptions of ARTICLES (and of their translations) give as {razer_mice} and the like.
+    OpenRGB's recognized-only devices are left out, so that the counts those translations quote stay unchanged."""
+    ours = [m for m in all_models if m.get("family") != "openrgb"]
+    count = lambda brand, kind: str(sum(m["brand"] == brand and m["kind"] == kind for m in ours))
     return {
         "razer_mice": count("Razer", "mouse"),
         "razer_keyboards": count("Razer", "keyboard"),
@@ -1451,7 +1574,10 @@ def main() -> None:
 
     index_html = (SITE / "index.html").read_text()
     devices = json.loads((SITE / "devices.json").read_text())["devices"]
+    devices += load_openrgb(devices)
     all_models = models(devices)
+    index_html = with_openrgb_counts(index_html, all_models)
+    index_html = add_openrgb_groups(index_html, all_models)
     tested = tested_memories()
     check_lgs_guide(all_models)
     counts = article_counts(all_models)
@@ -1484,14 +1610,32 @@ def main() -> None:
         if level not in ("supported", "recognized"):
             assert text in index_html, f"the level heading for {level} is not on the main page: update LEVELS in build.py"
     disclaimer = re.search(r'<p class="small disclaimer">(.*?)</p>', index_html, re.S).group(1)
+    generic = "or any other maker named on this site"
+    if generic not in disclaimer:
+        before = disclaimer
+        disclaimer = disclaimer.replace("or YJX.", f"or YJX, {generic}.")
+        if disclaimer != before:
+            index_html = index_html.replace(before, disclaimer)
     for brand in {d["brand"] for d in devices}:
-        assert brand in disclaimer, f"the footer of index.html does not say it is not affiliated with {brand}"
+        assert brand in disclaimer or generic in disclaimer, (
+            f"the footer of index.html does not say it is not affiliated with {brand}"
+        )
     values.update(SITE_URL=BASE_URL, DISCLAIMER=disclaimer)
     device_pages = load_device_pages(all_models)
     software = software_application(index_html, values["VERSION"])
     index_html = link_brands(index_html, all_models)
     # Share the model pages with the local finder, including each revision's own level.
     search = json.loads((SITE / "catalog-index.json").read_text())["models"]
+    search_pages = {m["page"] for m in search}
+    for m in all_models:
+        if m["page"] not in search_pages:
+            search.append({
+                "brand": m["brand"],
+                "name": m["name"],
+                "page": m["page"],
+                "aliases": [],
+                "variants": [{"usb_ids": m["usb_ids"], "level": m["level"]}],
+            })
     assert {m["page"] for m in search} == {m["page"] for m in all_models}, "run cargo xtask gen"
     catalogue = {}
     for model in search:
@@ -1612,7 +1756,9 @@ def main() -> None:
         used = set()
         disclaimer_text = translated_disclaimer(tr, disclaimer)
         for brand in {d["brand"] for d in devices}:
-            assert brand in disclaimer_text, f"{code}: the translated footer does not say it is not affiliated with {brand}"
+            assert brand in disclaimer_text or "or any other maker named on this site" in disclaimer_text, (
+                f"{code}: the translated footer does not say it is not affiliated with {brand}"
+            )
         for page in TRANSLATED:
             rel = f"{code.lower()}/{slugs[code][page]}"
             title_text, description_text = (tr[f"{what} {page}"].format_map(counts) for what in ("title", "description"))

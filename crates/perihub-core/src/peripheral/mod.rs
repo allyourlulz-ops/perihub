@@ -21,6 +21,7 @@ pub mod logitech_hidpp10;
 pub mod logitech_pro_kda;
 pub mod memory;
 pub mod nordic;
+pub mod openrgb;
 pub mod pulsar;
 pub mod qmk;
 pub mod razer;
@@ -91,6 +92,7 @@ pub enum Protocol {
     LogitechHidpp10(logitech_hidpp10::Params),
     LogitechProKda,
     Nordic(nordic::Params),
+    OpenRgb(openrgb::Params),
     Pulsar(pulsar::Params),
     Qmk(qmk::Params),
     Razer(razer::Params),
