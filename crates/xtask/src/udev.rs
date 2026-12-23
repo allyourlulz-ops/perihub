@@ -163,10 +163,10 @@ keyboard's typing. The Z15 and Z20 keyboards are left out."#
         }
         "openrgb" => {
             r#"OpenRGB mice and keyboards (recognized read-only unless a PeriHub driver lists the model; clean-room
-facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only), and a keyboard's
-interface 0 only on Windows. New OpenRGB keyboards are kept closed on Linux where their vendor collection may
-share the interface with typed keys: the peripheral thread also checks the report descriptor before opening a
-keyboard node."#
+facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only), or the vendor
+interface OpenRGB names for a keyboard family. Keyboards whose vendor collection may share its interface with typed
+keys are left closed on Linux; the peripheral thread also reads the report descriptor and refuses a node that carries
+typed keys."#
         }
         _ => panic!("70-perihub.rules: write a header for the device family {family:?} in crates/xtask/src/udev.rs"),
     }

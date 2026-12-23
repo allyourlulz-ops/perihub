@@ -66,13 +66,13 @@ fn reason(controller: &str) -> &'static str {
             "OpenRGB's SteelSeries Apex controllers have no read-back of the per-key lighting. PeriHub's Apex driver covers the models it lists, and leaves these additional Apex models read-only."
         }
         "EVGA USB Keyboard" => {
-            "OpenRGB's EVGA keyboard controller reads the per-mode lighting settings and writes a checksummed feature report. PeriHub's EVGA driver currently covers the X12 and X20 mice; the Z15 and Z20 keyboards are listed read-only until that driver is extended."
+            "OpenRGB reads a mode's saved settings on request and writes checksummed feature reports, but the direct per-key report and the mode read have no acknowledgement that can be checked. PeriHub lists the Z15 and Z20 read-only until its EVGA driver can verify the round trip."
         }
         "Roccat Kone XP Mouse" | "Roccat Kone Pro Mouse" | "Roccat Kone Pro Air Mouse" | "Roccat Burst Mouse" => {
-            "OpenRGB's Roccat controller for this mouse reads the flash configuration and writes a checksummed mode block. PeriHub has not yet verified that write sequence on hardware, so the mouse is recognised read-only."
+            "OpenRGB reads the flash block before writing a checksummed mode block, but does not read it back afterwards. PeriHub lists this Roccat family read-only so it does not overwrite a profile without a verified round trip."
         }
         "Coolermaster Master Mouse" => {
-            "PeriHub's Cooler Master driver covers the MM530, MM711, MM720 and MM730. OpenRGB's controller for this model uses another USB interface; it is listed read-only until that family is added."
+            "PeriHub's Cooler Master driver covers the MM530, MM711, MM720 and MM730. OpenRGB's controller for this model uses another USB interface; it is listed read-only until that family is verified."
         }
         "Alienware" | "Alienware AW410 Keyboard" | "Alienware AW510 Keyboard" => {
             "OpenRGB's Alienware controller reads the platform id and firmware version, but not the current lighting. PeriHub lists the device read-only rather than changing lighting it cannot verify."
@@ -84,7 +84,7 @@ fn reason(controller: &str) -> &'static str {
             "OpenRGB's Lenovo controllers send a full lighting state packet and do not read the current lighting back. PeriHub lists the device read-only rather than writing blind."
         }
         "Sinowealth Keyboard; Sinowealth Keyboard 16" => {
-            "OpenRGB's Sinowealth 0x0016 keyboard controller reads its mode and colour configuration through two layout-dependent collections. PeriHub already has a separate Sinowealth mouse driver; this keyboard is read-only until its two-collection layout is added."
+            "OpenRGB reads the Sinowealth 0x0016 keyboard's mode and colour configuration through two collections, but writes need the LEDs turned off and a delay, and its 132-LED map varies between models. PeriHub lists it read-only until that two-collection round trip is verified."
         }
         "HyperX Pulsefire Dart" | "HyperX Pulsefire Haste" => {
             "OpenRGB detects this HyperX mouse on more than one interface or firmware variant. PeriHub lists it read-only until the interface is fixed by a test report."
@@ -143,7 +143,7 @@ fn leak(s: String) -> &'static str {
 /// Whether the controller belongs to a mouse (opened on interface 0, never a keyboard typing interface) or a
 /// keyboard (closed on Linux where its configuration node may share an interface with typed keys; on Windows
 /// every HID collection has its own path).
-fn transport(kind: Kind, controller: &str, vendor_id: u16) -> (Option<i32>, Option<u16>, bool) {
+fn transport(kind: Kind, controller: &str, vendor_id: u16, product_id: u16) -> (Option<i32>, Option<u16>, bool) {
     if controller == "QMK Keychron" {
         // Never opened by the peripheral thread: the QMK/VIA page owns the raw HID collection.
         return (None, None, false);
@@ -152,9 +152,64 @@ fn transport(kind: Kind, controller: &str, vendor_id: u16) -> (Option<i32>, Opti
         // Corsair's control collection is interface 1 for both the legacy and the V2 protocol.
         return (Some(1), (controller == "Corsair Peripheral").then_some(0xFFC2), true);
     }
+    let keyboard = match controller {
+        "AOC Keyboard" => (Some(1), Some(0xFF19), true),
+        "Alienware AW410 Keyboard" | "Alienware AW510 Keyboard" => (Some(2), Some(0xFF00), true),
+        "Alienware" => (Some(1), None, true),
+        "Anne Pro 2" => (Some(1), None, true),
+        "Asus AURA Core" => (Some(1), None, true),
+        "Asus Aura Keyboard" | "Asus Aura TUF Keyboard" => {
+            let interface = if matches!(product_id, 0x1945 | 0x1899) { 2 } else { 1 };
+            (Some(interface), Some(0xFF00), true)
+        }
+        "Asus Cerberus Mech Keyboard" => (Some(1), Some(0xFF01), true),
+        "Asus Sagaris Keyboard" => (Some(1), Some(0xFF02), true),
+        "CLEVO Keyboard" => (Some(1), None, true),
+        "Cherry Keyboard" => (Some(1), Some(0xFF1C), true),
+        "Coolermaster Masterkeys Keyboards" => (Some(1), Some(0xFF00), true),
+        "Cougar 700K Evo Keyboard" => (Some(3), Some(0xFF00), true),
+        "Dark Project Keyboard" => (Some(2), Some(0xFFC2), true),
+        "Das Keyboard" => (Some(1), None, true),
+        "Ducky Keyboard" => (Some(1), None, true),
+        "EVGA USB Keyboard" => (Some(1), Some(0x0008), true),
+        "Epomaker TH80 Pro" => (Some(2), None, true),
+        "Fnatic Streak" | "Genesis Thor 300" | "SayoDevice E1" => (Some(1), None, true),
+        "HyperX Alloy Elite 2; HyperX Alloy Elite" | "HyperX Alloy Origins"
+        | "HyperX Alloy Origins 60 and 65; HyperX Alloy Origins" | "HyperX Origins 2 65" => (Some(3), None, true),
+        "HyperX Alloy Elite" | "HyperX Alloy FPS" | "HyperX Alloy Origins; HyperX Alloy Origins Core"
+        | "HyperX Eve 1800" => (Some(2), None, true),
+        "Ionico-II 17" => (Some(1), Some(0xFF12), true),
+        "Keychron Keyboard" => (Some(0), Some(0x0001), false),
+        "Keyrox" => (Some(3), Some(0xFF00), true),
+        "Lenovo 4 Zone USB" | "Lenovo USB" | "Lenovo Legion K510" => (Some(1), None, true),
+        "MNT Pocket Reform Keyboard; MNT Reform Keyboard" => (Some(0), Some(0x0001), false),
+        "MSI 3 Zone Keyboard" => (Some(1), None, true),
+        "MSI GL66 Mystic Light Keyboard (64 Byte)" | "MSI MS-1565 Mystic Light Keyboard (64 Byte)" => {
+            (Some(1), Some(0x00FF), true)
+        }
+        "MSI Laptop SteelSeries RGB" => (Some(0), None, false),
+        "MSI Vigor GK30" => (Some(1), Some(0xFF01), true),
+        "Mintaka Keyboard" => (Some(0), Some(0x0001), false),
+        "Mountain Keyboard" => (Some(3), Some(0xFF00), true),
+        "Razer" => (Some(0), None, false),
+        "Roccat Horde Aimo" => (Some(1), Some(0x0B), true),
+        "Roccat Vulcan Keyboard" => (Some(1), None, true),
+        "Sinowealth Keyboard; Sinowealth Keyboard 16" => (Some(1), None, true),
+        "Steel Series APEX" | "Steel Series APEX; Steel Series Apex (Old)" => match product_id {
+            0x1202 | 0x1206 => (Some(0), None, false),
+            0x0616 => (Some(2), None, true),
+            0x1630 | 0x1632 | 0x1644 | 0x1646 => (Some(3), Some(0xFFC0), true),
+            _ => (Some(1), None, true),
+        },
+        "Thermaltake PoseidonZ" => (Some(1), None, true),
+        "Valkyrie" => (Some(2), None, true),
+        "Winbond Gaming Keyboard" => (Some(1), Some(0xFF1B), true),
+        "XPG Summoner Keyboard" => (Some(2), Some(0xFF01), true),
+        _ => (Some(1), None, true),
+    };
     match kind {
         Kind::Mouse => (Some(0), None, true),
-        Kind::Keyboard => (Some(0), None, false),
+        Kind::Keyboard => keyboard,
     }
 }
 
@@ -250,7 +305,7 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
         }
         let controller_static = leak(controller.to_string());
         let family = if controller == "QMK Keychron" { Family::QmkKeychron } else { Family::ReadOnly };
-        let (interface, usage_page, linux) = transport(kind, controller_static, vendor_id);
+        let (interface, usage_page, linux) = transport(kind, controller_static, vendor_id, ids[0]);
         let product_ids: &'static [u16] = Box::leak(ids.into_boxed_slice());
         let model = Model {
             vendor_id,
@@ -319,7 +374,7 @@ mod tests {
             }
         }
         for m in all.iter().filter(|m| matches!(m.protocol, Protocol::OpenRgbFamily(_))) {
-            if m.kind == Kind::Keyboard {
+            if m.kind == Kind::Keyboard && m.interface == Some(0) {
                 assert!(!super::super::opened_on_linux(m), "{}", m.name);
             }
         }

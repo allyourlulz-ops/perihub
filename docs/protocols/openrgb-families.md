@@ -12,8 +12,9 @@ sends lighting without a command that reads the current colours, effect or brigh
 after a change, so PeriHub does not write it blind. Safe changes in PeriHub go through the standard backup,
 read-back and 15-second undo. Every keyboard is kept off its typing interface: on Linux the peripheral
 thread reads the node's report descriptor and refuses a node that carries typed keys, and the generated udev
-rule leaves new OpenRGB keyboards closed on Linux. Mice are opened on interface 0, which carries only
-movements and clicks. No pairing command is sent.
+rule names the vendor collection interface OpenRGB uses, and leaves keyboards whose configuration shares interface
+0 closed on Linux. Mice are opened on interface 0, which carries only movements and clicks. No pairing command is
+sent.
 
 ## QMK Keychron
 
