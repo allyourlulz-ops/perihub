@@ -395,12 +395,14 @@ impl Litra {
         let resolution = u16::from_be_bytes([info[5], info[6]]);
         let mut range = Range::of(min, max, resolution)
             .ok_or_else(|| Error::Protocol(format!("the light reports a single {unit} setting")))?;
-        if function == 2 && self.feature_version >= 1 && flags & 0x08 != 0 {
-            if let Ok(limit) = self.illumination_call(12, &[], "read brightness limit") {
-                let limit = u16::from_be_bytes([limit[0], limit[1]]);
-                if limit > 0 && limit >= range.min && limit < range.max {
-                    range.max = limit - (limit - range.min) % range.step;
-                }
+        if function == 2
+            && self.feature_version >= 1
+            && flags & 0x08 != 0
+            && let Ok(limit) = self.illumination_call(12, &[], "read brightness limit")
+        {
+            let limit = u16::from_be_bytes([limit[0], limit[1]]);
+            if limit > 0 && limit >= range.min && limit < range.max {
+                range.max = limit - (limit - range.min) % range.step;
             }
         }
         Ok(range)
@@ -583,9 +585,12 @@ mod tests {
 
     use super::*;
 
+    /// The synthetic light's answers to each write, returned as zero or more reports to read next.
+    type Replies = Box<dyn FnMut(&[u8]) -> Vec<Vec<u8>> + Send>;
+
     struct Fake {
         written: Arc<Mutex<Vec<Vec<u8>>>>,
-        replies: Arc<Mutex<Box<dyn FnMut(&[u8]) -> Vec<Vec<u8>> + Send>>>,
+        replies: Arc<Mutex<Replies>>,
         pending: Arc<Mutex<VecDeque<Vec<u8>>>>,
     }
 

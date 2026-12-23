@@ -423,10 +423,7 @@ impl LogitechTask {
             dev.grant(Access::Ram);
         } else if lights_drivable(&device) || gkeys_usable(&device) {
             dev.grant(Access::Host);
-        } else if controls_changeable(&device)
-            || backlight_changeable(&device)
-            || hosts_changeable(&device)
-        {
+        } else if controls_changeable(&device) || backlight_changeable(&device) || hosts_changeable(&device) {
             dev.grant(Access::Ram);
         }
         let gkeys_info = if gkeys_usable(&device) {
@@ -1358,7 +1355,8 @@ impl LogitechTask {
             return Err(Error::Invalid("PeriHub does not rename the computers of this device".into()));
         }
         crate::writes::refuse_if_read_only()?;
-        let hosts = self.hosts.as_ref().ok_or_else(|| Error::Invalid("its Easy-Switch computers were not read".into()))?;
+        let hosts =
+            self.hosts.as_ref().ok_or_else(|| Error::Invalid("its Easy-Switch computers were not read".into()))?;
         if !hosts.can_rename {
             return Err(Error::Invalid("this device does not let software rename its computers".into()));
         }

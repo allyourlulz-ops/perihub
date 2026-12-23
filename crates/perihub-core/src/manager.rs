@@ -2421,14 +2421,11 @@ impl Manager {
             let serial = unit_serial(litra::VENDOR_ID, device.product_id(), device.serial_number());
             let key = litra::device_key(device.product_id(), serial.as_deref());
             let saved = self.litra_saved.lock_recover().get(&key).copied();
-            let name = device
-                .product_string()
-                .map(str::trim)
-                .filter(|s| !s.is_empty())
-                .map(str::to_owned);
-            let result = device.open_device(api).map_err(Error::from).map(|hid| {
-                LitraTask::open(Box::new(hid), key.clone(), model, name, saved)
-            });
+            let name = device.product_string().map(str::trim).filter(|s| !s.is_empty()).map(str::to_owned);
+            let result = device
+                .open_device(api)
+                .map_err(Error::from)
+                .map(|hid| LitraTask::open(Box::new(hid), key.clone(), model, name, saved));
             let path = device.path().to_owned();
             let mut slots = self.slots.lock_recover();
             match result {
