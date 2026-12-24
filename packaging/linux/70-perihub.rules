@@ -1045,59 +1045,59 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1272", TAG+="uacc
 KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1273", TAG+="uaccess"
 # ATK Duckbill Ultra
 KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="11a6", TAG+="uaccess"
-# Keychron M3 (read only)
+# Keychron M3
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d033", TAG+="uaccess"
-# Keychron M1 (read only)
+# Keychron M1
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d035", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d059", TAG+="uaccess"
-# Keychron M3 Mini (read only)
+# Keychron M3 Mini
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d036", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d04f", TAG+="uaccess"
-# Keychron M2 (read only)
+# Keychron M2
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03b", TAG+="uaccess"
-# Keychron M2 Mini (read only)
+# Keychron M2 Mini
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03d", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d04d", TAG+="uaccess"
-# Keychron M6 (read only)
+# Keychron M6
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03f", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d060", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d064", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d067", TAG+="uaccess"
-# Keychron M4 (read only)
+# Keychron M4
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d043", TAG+="uaccess"
-# Keychron M7 (read only)
+# Keychron M7
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d044", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d056", TAG+="uaccess"
-# Keychron M5 8K (read only)
+# Keychron M5 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d048", TAG+="uaccess"
-# Keychron M6 8K (read only)
+# Keychron M6 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d049", TAG+="uaccess"
-# Keychron M3 8K (read only)
+# Keychron M3 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d050", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d076", TAG+="uaccess"
-# Keychron M3 Mini 8K (read only)
+# Keychron M3 Mini 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d051", TAG+="uaccess"
-# Keychron M2 8K (read only)
+# Keychron M2 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d052", TAG+="uaccess"
-# Keychron M4 8K (read only)
+# Keychron M4 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d053", TAG+="uaccess"
-# Keychron M1 8K (read only)
+# Keychron M1 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d054", TAG+="uaccess"
-# Keychron M2 Mini 8K (read only)
+# Keychron M2 Mini 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d055", TAG+="uaccess"
-# Keychron 4K mouse (read only)
+# Keychron 4K mouse
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d040", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d046", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d03c", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d037", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d041", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d045", TAG+="uaccess"
-# Keychron 8K Nordic mouse (read only)
+# Keychron 8K Nordic mouse
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d077", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="2801", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d05b", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d078", TAG+="uaccess"
-# Keychron Nape Pro (read only)
+# Keychron Nape Pro
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="0440", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d026", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d029", TAG+="uaccess"

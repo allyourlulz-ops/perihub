@@ -7686,7 +7686,7 @@
       "brand": "Keychron",
       "name": "M3",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m3.html",
       "usb_ids": [
         "3434:d033"
@@ -7700,7 +7700,7 @@
       "brand": "Keychron",
       "name": "M1",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m1.html",
       "usb_ids": [
         "3434:d035",
@@ -7715,7 +7715,7 @@
       "brand": "Keychron",
       "name": "M3 Mini",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m3-mini.html",
       "usb_ids": [
         "3434:d036",
@@ -7730,7 +7730,7 @@
       "brand": "Keychron",
       "name": "M2",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m2.html",
       "usb_ids": [
         "3434:d03b"
@@ -7744,7 +7744,7 @@
       "brand": "Keychron",
       "name": "M2 Mini",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m2-mini.html",
       "usb_ids": [
         "3434:d03d",
@@ -7759,7 +7759,7 @@
       "brand": "Keychron",
       "name": "M6",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m6.html",
       "usb_ids": [
         "3434:d03f",
@@ -7776,7 +7776,7 @@
       "brand": "Keychron",
       "name": "M4",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m4.html",
       "usb_ids": [
         "3434:d043"
@@ -7790,7 +7790,7 @@
       "brand": "Keychron",
       "name": "M7",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m7.html",
       "usb_ids": [
         "3434:d044",
@@ -7805,7 +7805,7 @@
       "brand": "Keychron",
       "name": "M5 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m5-8k.html",
       "usb_ids": [
         "3434:d048"
@@ -7819,7 +7819,7 @@
       "brand": "Keychron",
       "name": "M6 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m6-8k.html",
       "usb_ids": [
         "3434:d049"
@@ -7833,7 +7833,7 @@
       "brand": "Keychron",
       "name": "M3 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m3-8k.html",
       "usb_ids": [
         "3434:d050",
@@ -7848,7 +7848,7 @@
       "brand": "Keychron",
       "name": "M3 Mini 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m3-mini-8k.html",
       "usb_ids": [
         "3434:d051"
@@ -7862,7 +7862,7 @@
       "brand": "Keychron",
       "name": "M2 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m2-8k.html",
       "usb_ids": [
         "3434:d052"
@@ -7876,7 +7876,7 @@
       "brand": "Keychron",
       "name": "M4 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m4-8k.html",
       "usb_ids": [
         "3434:d053"
@@ -7890,7 +7890,7 @@
       "brand": "Keychron",
       "name": "M1 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m1-8k.html",
       "usb_ids": [
         "3434:d054"
@@ -7904,7 +7904,7 @@
       "brand": "Keychron",
       "name": "M2 Mini 8K",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-m2-mini-8k.html",
       "usb_ids": [
         "3434:d055"
@@ -7918,7 +7918,7 @@
       "brand": "Keychron",
       "name": "4K mouse",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-4k-mouse.html",
       "usb_ids": [
         "3434:d040",
@@ -7937,7 +7937,7 @@
       "brand": "Keychron",
       "name": "8K Nordic mouse",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-8k-nordic-mouse.html",
       "usb_ids": [
         "3434:d077",
@@ -7954,7 +7954,7 @@
       "brand": "Keychron",
       "name": "Nape Pro",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "page": "devices/keychron-nape-pro.html",
       "usb_ids": [
         "3434:0440",

@@ -13243,7 +13243,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-4k-mouse.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d037",
         "3434:d03c",
@@ -13269,13 +13269,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -13291,7 +13291,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-8k-nordic-mouse.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:2801",
         "3434:d05b",
@@ -13313,13 +13313,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -14807,7 +14807,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m1.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d035",
         "3434:d059"
@@ -14825,13 +14825,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -14847,7 +14847,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m1-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d054"
       ],
@@ -14863,13 +14863,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -14883,7 +14883,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m2.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d03b"
       ],
@@ -14899,13 +14899,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -14921,7 +14921,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m2-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d052"
       ],
@@ -14937,13 +14937,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -14959,7 +14959,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m2-mini.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d03d",
         "3434:d04d"
@@ -14977,13 +14977,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -14999,7 +14999,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m2-mini-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d055"
       ],
@@ -15015,13 +15015,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15035,7 +15035,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m3.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d033"
       ],
@@ -15051,13 +15051,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15073,7 +15073,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m3-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d050",
         "3434:d076"
@@ -15091,13 +15091,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15113,7 +15113,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m3-mini.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d036",
         "3434:d04f"
@@ -15131,13 +15131,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15153,7 +15153,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m3-mini-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d051"
       ],
@@ -15169,13 +15169,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15189,7 +15189,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m4.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d043"
       ],
@@ -15205,13 +15205,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15227,7 +15227,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m4-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d053"
       ],
@@ -15243,13 +15243,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15265,7 +15265,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m5-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d048"
       ],
@@ -15281,13 +15281,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15301,7 +15301,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m6.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d03f",
         "3434:d060",
@@ -15323,13 +15323,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15345,7 +15345,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m6-8k.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d049"
       ],
@@ -15361,13 +15361,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15381,7 +15381,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-m7.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:d044",
         "3434:d056"
@@ -15399,13 +15399,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -15421,7 +15421,7 @@
       "kind": "mouse",
       "family": "openmouse",
       "page": "devices/keychron-nape-pro.html",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "3434:0440",
         "3434:d026",
@@ -15441,13 +15441,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]

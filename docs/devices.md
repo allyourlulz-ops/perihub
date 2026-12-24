@@ -1321,25 +1321,25 @@ devices; read-only entries are marked in the list.
 | VXE R1 PRO MAX | `373b:1273` | whole mouse | 🧪 Experimental |
 | ATK Duckbill Ultra | `373b:11a6` | whole mouse | 🧪 Experimental |
 | Attack Shark GearHub mouse | wireless only | whole mouse | 👁 Read-only |
-| Keychron M3 | `3434:d033` | whole mouse | 👁 Read-only |
-| Keychron M1 | `3434:d035`, `3434:d059` | whole mouse | 👁 Read-only |
-| Keychron M3 Mini | `3434:d036`, `3434:d04f` | whole mouse | 👁 Read-only |
-| Keychron M2 | `3434:d03b` | whole mouse | 👁 Read-only |
-| Keychron M2 Mini | `3434:d03d`, `3434:d04d` | whole mouse | 👁 Read-only |
-| Keychron M6 | `3434:d03f`, `3434:d060`, `3434:d064`, `3434:d067` | whole mouse | 👁 Read-only |
-| Keychron M4 | `3434:d043` | whole mouse | 👁 Read-only |
-| Keychron M7 | `3434:d044`, `3434:d056` | whole mouse | 👁 Read-only |
-| Keychron M5 8K | `3434:d048` | whole mouse | 👁 Read-only |
-| Keychron M6 8K | `3434:d049` | whole mouse | 👁 Read-only |
-| Keychron M3 8K | `3434:d050`, `3434:d076` | whole mouse | 👁 Read-only |
-| Keychron M3 Mini 8K | `3434:d051` | whole mouse | 👁 Read-only |
-| Keychron M2 8K | `3434:d052` | whole mouse | 👁 Read-only |
-| Keychron M4 8K | `3434:d053` | whole mouse | 👁 Read-only |
-| Keychron M1 8K | `3434:d054` | whole mouse | 👁 Read-only |
-| Keychron M2 Mini 8K | `3434:d055` | whole mouse | 👁 Read-only |
-| Keychron 4K mouse | `3434:d040`, `3434:d046`, `3434:d03c`, `3434:d037`, `3434:d041`, `3434:d045` | whole mouse | 👁 Read-only |
-| Keychron 8K Nordic mouse | `3434:d077`, `3434:2801`, `3434:d05b`, `3434:d078` | whole mouse | 👁 Read-only |
-| Keychron Nape Pro | `3434:0440`, `3434:d026`, `3434:d029` | whole mouse | 👁 Read-only |
+| Keychron M3 | `3434:d033` | whole mouse | 🧪 Experimental |
+| Keychron M1 | `3434:d035`, `3434:d059` | whole mouse | 🧪 Experimental |
+| Keychron M3 Mini | `3434:d036`, `3434:d04f` | whole mouse | 🧪 Experimental |
+| Keychron M2 | `3434:d03b` | whole mouse | 🧪 Experimental |
+| Keychron M2 Mini | `3434:d03d`, `3434:d04d` | whole mouse | 🧪 Experimental |
+| Keychron M6 | `3434:d03f`, `3434:d060`, `3434:d064`, `3434:d067` | whole mouse | 🧪 Experimental |
+| Keychron M4 | `3434:d043` | whole mouse | 🧪 Experimental |
+| Keychron M7 | `3434:d044`, `3434:d056` | whole mouse | 🧪 Experimental |
+| Keychron M5 8K | `3434:d048` | whole mouse | 🧪 Experimental |
+| Keychron M6 8K | `3434:d049` | whole mouse | 🧪 Experimental |
+| Keychron M3 8K | `3434:d050`, `3434:d076` | whole mouse | 🧪 Experimental |
+| Keychron M3 Mini 8K | `3434:d051` | whole mouse | 🧪 Experimental |
+| Keychron M2 8K | `3434:d052` | whole mouse | 🧪 Experimental |
+| Keychron M4 8K | `3434:d053` | whole mouse | 🧪 Experimental |
+| Keychron M1 8K | `3434:d054` | whole mouse | 🧪 Experimental |
+| Keychron M2 Mini 8K | `3434:d055` | whole mouse | 🧪 Experimental |
+| Keychron 4K mouse | `3434:d040`, `3434:d046`, `3434:d03c`, `3434:d037`, `3434:d041`, `3434:d045` | whole mouse | 🧪 Experimental |
+| Keychron 8K Nordic mouse | `3434:d077`, `3434:2801`, `3434:d05b`, `3434:d078` | whole mouse | 🧪 Experimental |
+| Keychron Nape Pro | `3434:0440`, `3434:d026`, `3434:d029` | whole mouse | 🧪 Experimental |
 | Fantech WG14P Yari Pro Wireless 8K | `3151:503d` | whole mouse | 🧪 Experimental |
 | Wooting Analog keyboard | `31e3:1100`, `31e3:1200`, `31e3:1210`, `31e3:1220`, `31e3:1230`, `31e3:1300`, `31e3:1310`, `31e3:1320`, `31e3:1322`, `31e3:1340`, `31e3:1400`, `31e3:1410`, `31e3:1500`, `31e3:1510` | whole keyboard | 👁 Read-only |
 | Microsoft Classic mouse | `045e:0823` | whole mouse | 👁 Read-only |

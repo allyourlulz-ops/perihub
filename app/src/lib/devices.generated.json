@@ -3097,97 +3097,97 @@
         {
           "name": "M3",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M1",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M3 Mini",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M2",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M2 Mini",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M6",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M4",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M7",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M5 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M6 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M3 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M3 Mini 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M2 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M4 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M1 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "M2 Mini 8K",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "4K mouse",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "8K Nordic mouse",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Nape Pro",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "C1 Pro",

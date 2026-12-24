@@ -410,9 +410,7 @@ fn kc8k_query(io: &mut Io, command: u8, args: &[u8]) -> Result<Vec<u8>> {
         frame[2 + i] = *byte;
     }
     let mut reply = [0u8; 64];
-    io.numbered_output_exchange(&frame, &mut reply, TIMEOUT_8K, |a| {
-        a.len() == 64 && a[0] == 0xb4 && a[1] == command
-    })?;
+    io.numbered_output_exchange(&frame, &mut reply, TIMEOUT_8K, |a| a.len() == 64 && a[0] == 0xb4 && a[1] == command)?;
     Ok(reply[1..].to_vec())
 }
 
@@ -424,9 +422,7 @@ fn kc8k_query_settings(io: &mut Io, command: u8, args: &[u8]) -> Result<Vec<u8>>
         frame[2 + i] = *byte;
     }
     let mut reply = [0u8; 21];
-    io.numbered_output_exchange(&frame, &mut reply, TIMEOUT_8K, |a| {
-        a.len() == 21 && a[0] == 0xb6 && a[1] == command
-    })?;
+    io.numbered_output_exchange(&frame, &mut reply, TIMEOUT_8K, |a| a.len() == 21 && a[0] == 0xb6 && a[1] == command)?;
     Ok(reply[1..].to_vec())
 }
 
@@ -440,10 +436,7 @@ fn kc8k_write_settings(io: &mut Io, payload: &[u8; 20]) -> Result<()> {
         a.len() == 21 && a[0] == 0xb6 && (a[1] == command || (a[1] == ACK && a[3] == command))
     })?;
     if reply[1] == ACK && reply[2] != 0 {
-        return Err(Error::Protocol(format!(
-            "the Keychron mouse rejected command {command:#04x} (code {})",
-            reply[2]
-        )));
+        return Err(Error::Protocol(format!("the Keychron mouse rejected command {command:#04x} (code {})", reply[2])));
     }
     Ok(())
 }
@@ -466,9 +459,11 @@ impl Driver {
         if status.len() < 62 {
             return Err(Error::Protocol("short Keychron 8k status".into()));
         }
-        let settings =
-            parse_settings(&status).ok_or_else(|| Error::Protocol("short Keychron 8k settings".into()))?;
-        let flags = if protocol >= 6 && let Some(v) = &version && v.len() > 15 {
+        let settings = parse_settings(&status).ok_or_else(|| Error::Protocol("short Keychron 8k settings".into()))?;
+        let flags = if protocol >= 6
+            && let Some(v) = &version
+            && v.len() > 15
+        {
             [v[11], v[12], v[13], v[15]]
         } else {
             [status[26], status[53], status[60], 0]
@@ -586,17 +581,14 @@ impl Driver {
         };
         if to.polling_hz != from.polling_hz {
             let hz = to.polling_hz.ok_or_else(|| Error::Invalid("polling rate".into()))?;
-            let rate_index = POLLING_RATES
-                .iter()
-                .position(|rate| *rate == hz)
-                .ok_or_else(|| Error::Invalid(format!("{hz} Hz")))? as u8;
+            let rate_index =
+                POLLING_RATES.iter().position(|rate| *rate == hz).ok_or_else(|| Error::Invalid(format!("{hz} Hz")))?
+                    as u8;
             let mut next = state.polling;
             let gear = next.table[..next.count.min(6)].iter().position(|index| *index == rate_index);
             if let Some(gear) = gear {
                 next.level = gear as u8;
-            } else if state.polling_gears
-                && known_supported(&state).contains(&hz)
-            {
+            } else if state.polling_gears && known_supported(&state).contains(&hz) {
                 let level = usize::from(next.level).min(next.count.saturating_sub(1));
                 if level < 6 {
                     next.table[level] = rate_index;
@@ -643,11 +635,8 @@ impl Driver {
             kc8k_write_settings(io, &packet)?;
         }
         if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
-            let value = to
-                .options
-                .get(LIFT_OFF_OPTION)
-                .copied()
-                .ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
+            let value =
+                to.options.get(LIFT_OFF_OPTION).copied().ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
             let code = check_lift_off(&state.lod_choices, value)?;
             let (lod, lod_level) = if state.lod_level_mode { (0, code) } else { (code, 0) };
             let packet = encode_sensor(&state.settings, lod, Some(state.max_speed), Some(lod_level));
@@ -658,8 +647,7 @@ impl Driver {
 }
 
 fn known_supported(state: &Kc8kState) -> Vec<u16> {
-    let mut rates: Vec<u16> =
-        POLLING_RATES.iter().copied().filter(|rate| *rate <= state.model.max_polling).collect();
+    let mut rates: Vec<u16> = POLLING_RATES.iter().copied().filter(|rate| *rate <= state.model.max_polling).collect();
     rates.sort_unstable();
     rates.dedup();
     rates
@@ -716,18 +704,22 @@ impl Driver {
             kc1k_query(io, &payload, receiver).ok().and_then(|p| launcher_firmware(&p))
         };
         let work_mode = identity.as_ref().filter(|v| v.len() > 9).map_or(u8::from(receiver), |v| v[9] & 0x07);
-        if firmware.is_none() && let Some(v) = &identity && v.len() > 8 {
+        if firmware.is_none()
+            && let Some(v) = &identity
+            && v.len() > 8
+        {
             firmware = firmware_nibbles(v[8], v[7]);
         }
         let mut payload = [0u8; 20];
         payload[0] = 0x07;
         let status = kc1k_query(io, &payload, receiver)?;
-        let settings =
-            parse_settings(&status).ok_or_else(|| Error::Protocol("short Keychron 1k settings".into()))?;
+        let settings = parse_settings(&status).ok_or_else(|| Error::Protocol("short Keychron 1k settings".into()))?;
         let model = model_facts(self.product_id).unwrap_or_else(|| facts(100, 26_000, 1000, LOD_8K));
         let mut reading = Reading::default();
         reading.firmware = firmware;
-        if let Some(v) = &identity && v.len() > 11 {
+        if let Some(v) = &identity
+            && v.len() > 11
+        {
             let percent = v[10];
             let state = v[11] & 0x03;
             if percent <= 100 {
@@ -795,15 +787,16 @@ impl Driver {
                 }
                 stages[index] = *dpi;
             }
-            let packet = encode_dpi(active_stage(&state.settings, state.work_mode) as u8, &stages, state.settings.stage_count as u8);
+            let packet = encode_dpi(
+                active_stage(&state.settings, state.work_mode) as u8,
+                &stages,
+                state.settings.stage_count as u8,
+            );
             kc1k_write(io, &packet, receiver)?;
         }
         if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
-            let value = to
-                .options
-                .get(LIFT_OFF_OPTION)
-                .copied()
-                .ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
+            let value =
+                to.options.get(LIFT_OFF_OPTION).copied().ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
             let code = check_lift_off(&state.lod_choices, value)?;
             let packet = encode_sensor(&state.settings, code, None, None);
             kc1k_write(io, &packet, receiver)?;
@@ -839,9 +832,8 @@ impl Driver {
                 ..Default::default()
             });
         }
-        let firmware = kc4k_exchange(io, [0x00, 0x81, 0x00], receiver, false)
-            .ok()
-            .and_then(|v| firmware_nibbles(v[9], v[8]));
+        let firmware =
+            kc4k_exchange(io, [0x00, 0x81, 0x00], receiver, false).ok().and_then(|v| firmware_nibbles(v[9], v[8]));
         let bytes = kc4k_exchange(io, [0x04, 0x81, 0x01], receiver, false)?;
         let power = kc4k_exchange(io, [0x01, 0x81, 0x01], receiver, false)?;
         let flags = bytes[4];
@@ -869,10 +861,7 @@ impl Driver {
         let lod = bytes[43];
         let sleep_seconds = le16(&bytes, 52);
         let debounce = bytes[54];
-        let mut reading = Reading {
-            firmware,
-            ..Default::default()
-        };
+        let mut reading = Reading { firmware, ..Default::default() };
         let percentage = power[6];
         let state = power[5];
         if percentage <= 100 {
@@ -937,11 +926,8 @@ impl Driver {
             }
         }
         if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
-            let value = to
-                .options
-                .get(LIFT_OFF_OPTION)
-                .copied()
-                .ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
+            let value =
+                to.options.get(LIFT_OFF_OPTION).copied().ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
             lod = check_lift_off(LOD_1_2, value)?;
         }
         flags &= 0xb1;
@@ -966,9 +952,7 @@ impl Driver {
         let sum = packet[..63].iter().fold(0u8, |sum, byte| sum.wrapping_add(*byte));
         packet[63] = 0xa1u8.wrapping_sub(sum);
         let mut reply = [0u8; 64];
-        io.output_exchange(&packet, &mut reply, TIMEOUT_4K, |answer| {
-            (answer[0] & 0xbf) == 0x04 && answer[3] == 0x02
-        })?;
+        io.output_exchange(&packet, &mut reply, TIMEOUT_4K, |answer| (answer[0] & 0xbf) == 0x04 && answer[3] == 0x02)?;
         kc4k_exchange(io, [0x0a, 0x81, 0x01], state.receiver, false)?;
         Ok(())
     }
@@ -1076,8 +1060,12 @@ impl Driver {
         };
         let gear_set = if receiver && separate_rates { 1 } else { 0 };
         let active_gears = state.gears[gear_set];
-        let active_rate =
-            active_gears.rates.get(usize::from(active_gears.level)).copied().and_then(|idx| POLLING_RATES.get(usize::from(idx))).copied();
+        let active_rate = active_gears
+            .rates
+            .get(usize::from(active_gears.level))
+            .copied()
+            .and_then(|idx| POLLING_RATES.get(usize::from(idx)))
+            .copied();
         let mut reading = Reading { firmware: Some(firmware), ..Default::default() };
         let percent = power[11];
         let state_charge = if power[10] == 3 { 0 } else { power[10] };
@@ -1121,11 +1109,8 @@ impl Driver {
             sensor_changed = true;
         }
         if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
-            let value = to
-                .options
-                .get(LIFT_OFF_OPTION)
-                .copied()
-                .ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
+            let value =
+                to.options.get(LIFT_OFF_OPTION).copied().ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
             sensor.lod = check_lift_off(LOD_NORDIC, value)?;
             sensor_changed = true;
         }
@@ -1158,10 +1143,9 @@ impl Driver {
         }
         if to.polling_hz != from.polling_hz {
             let hz = to.polling_hz.ok_or_else(|| Error::Invalid("polling rate".into()))?;
-            let rate_index = POLLING_RATES
-                .iter()
-                .position(|rate| *rate == hz)
-                .ok_or_else(|| Error::Invalid(format!("{hz} Hz")))? as u8;
+            let rate_index =
+                POLLING_RATES.iter().position(|rate| *rate == hz).ok_or_else(|| Error::Invalid(format!("{hz} Hz")))?
+                    as u8;
             let set_index = if state.receiver && state.separate_rates { 1 } else { 0 };
             let mut next = state.gears[set_index];
             let gear = next.rates[..next.count.min(6)].iter().position(|index| *index == rate_index);
@@ -1182,13 +1166,14 @@ impl Driver {
             write_le16(&mut packet, 6, state.ble_sleep_seconds);
             packet[9] = state.debounce;
             packet[10..20].copy_from_slice(&state.reserved);
-            let write_gears = |packet: &mut [u8; 64], gears: KcNordicGears, level_at: usize, mask_at: usize, table_at: usize| {
-                packet[level_at] = gears.level;
-                packet[mask_at] = (1u8 << gears.count) - 1;
-                for (index, rate) in gears.rates.iter().enumerate() {
-                    packet[table_at + index] = if *rate > 0 { *rate + 1 } else { 0 };
-                }
-            };
+            let write_gears =
+                |packet: &mut [u8; 64], gears: KcNordicGears, level_at: usize, mask_at: usize, table_at: usize| {
+                    packet[level_at] = gears.level;
+                    packet[mask_at] = (1u8 << gears.count) - 1;
+                    for (index, rate) in gears.rates.iter().enumerate() {
+                        packet[table_at + index] = if *rate > 0 { *rate + 1 } else { 0 };
+                    }
+                };
             write_gears(&mut packet, gears[0], 8, 20, 21);
             if state.separate_rates {
                 write_gears(&mut packet, gears[1], 28, 29, 30);
@@ -1268,9 +1253,7 @@ impl Driver {
             if orientation >= 8 || !(50..=4000).contains(&dpi) || !dpi.is_multiple_of(50) {
                 self.state = Some(State::Nape);
                 return Ok(Reading {
-                    problem: Some(
-                        "this Keychron receiver is not paired to a Nape Pro that PeriHub can control".into(),
-                    ),
+                    problem: Some("this Keychron receiver is not paired to a Nape Pro that PeriHub can control".into()),
                     ..Default::default()
                 });
             }
@@ -1343,9 +1326,7 @@ impl Driver {
                         nape_write(io, &[0xa7, 0x37, low, high])?;
                         let _ = nape_query(io, &[0xa7, 0x36])?;
                     } else {
-                        return Err(Error::Protocol(format!(
-                            "the Nape Pro kept {confirmed} DPI instead of {dpi}"
-                        )));
+                        return Err(Error::Protocol(format!("the Nape Pro kept {confirmed} DPI instead of {dpi}")));
                     }
                 }
             }
