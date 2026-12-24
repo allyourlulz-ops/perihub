@@ -1333,7 +1333,6 @@ impl Driver {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use std::sync::{Arc, Mutex};
@@ -1546,11 +1545,7 @@ mod tests {
 
     #[test]
     fn keychron_nape_reads_and_changes_dpi_and_polling() {
-        let state = Arc::new(Mutex::new(FakeNape {
-            active: 0,
-            dpis: [400, 800, 1600, 3200, 6400],
-            poll_index: 3,
-        }));
+        let state = Arc::new(Mutex::new(FakeNape { active: 0, dpis: [400, 800, 1600, 3200, 6400], poll_index: 3 }));
         let locked = state.clone();
         let hid = FakeHid::new(move |req| {
             let request: [u8; 32] = req.try_into().expect("32-byte Nape report");
