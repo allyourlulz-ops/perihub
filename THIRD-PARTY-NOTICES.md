@@ -644,14 +644,10 @@ SOFTWARE.
 
 ### OpenMouse Bridge
 
-<https://github.com/allyourlulz-ops/openmouse-bridge-logitech> (commit d7d97f5), MIT license: PeriHub
-folds in OpenMouse Bridge's companion features and rewrites its safe offline-control journal
-(`crates/perihub-core/src/companion.rs`), device picture lookup and SHA-256 cache
-(`crates/perihub-core/src/device_images.rs`), process-based game detection and the companion
-configuration shapes, adapted to PeriHub's types. The clean-room drivers for the brands Bridge covers
-are in `crates/perihub-core/src/peripheral/openmouse.rs` (facts only, described in
-`docs/protocols/openmouse-drivers.md`); Bridge's AGPL-licensed bundled drivers were not copied.
-Bridge declares the MIT license in its `Cargo.toml`.
+<https://github.com/allyourlulz-ops/openmouse-bridge-logitech> (commit d7d97f5), MIT license: its list of
+supported brands and USB ids informed PeriHub's clean-room device tables and drivers for those brands
+(`crates/perihub-core/src/peripheral/openmouse.rs`, protocol notes in `docs/protocols/openmouse-drivers.md`).
+Bridge's AGPL-licensed bundled drivers were not copied. Bridge declares the MIT license in its `Cargo.toml`.
 
 ```
 Copyright (c) 2026 OpenMouse Project

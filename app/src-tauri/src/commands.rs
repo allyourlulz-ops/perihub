@@ -1041,7 +1041,6 @@ pub fn app_set_settings(app: AppHandle, state: State<'_, AppState>, settings: Ap
     config.check_updates = settings.check_updates;
     config.battery = perihub_core::battery::BatteryAlerts {
         low_percent: settings.battery.low_percent.clamp(1, 100),
-        cooldown_minutes: settings.battery.cooldown_minutes.clamp(1, perihub_core::battery::MAX_COOLDOWN_MINUTES),
         ..settings.battery
     };
     config.save().map_err(|e| e.to_string())?;

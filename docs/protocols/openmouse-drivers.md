@@ -3,8 +3,7 @@
 How PeriHub talks to the mice and keyboards OpenMouse Bridge supports, written from the published
 protocol facts of [OpenMouse mouse-protocol](https://github.com/OpenMouse-Project/mouse-protocol)
 and [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol)
-(AGPL-3.0; facts only, no code copied) and OpenMouse Bridge's own MIT Rust code (the offline-control
-journal shape and the device picture lookup). The drivers live in
+(AGPL-3.0; facts only, no code copied). The drivers live in
 `crates/perihub-core/src/peripheral/openmouse.rs`; **none has been tried with PeriHub yet**.
 
 ## Which brands
@@ -63,12 +62,3 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
   Attack Shark GearHub ids (`25a7`), Keychron Launcher mice (`3434`: `ffc1` 8k collection, `8c` 1k,
   `ff0a` 4K/Nordic, `ff60` Nape Pro) and WALLHACK K-001 (`3879:0806`, `1caa:0806`, `ffa0`). They are
   listed so the device is recognised while its settings reads wait for hardware captures.
-
-## Companion behaviour
-
-The desktop companion pieces come from OpenMouse Bridge (MIT): a device picture lookup against
-OpenLogi's asset mirror (`assets.openlogi.org` index with SHA-256 checked cache; generic icons
-otherwise), per-app/game profiles with a safe offline-control journal that reads a baseline before
-changing a mouse and restores it when the profile ends or on quit, process-based game detection,
-low-battery alerts with a configurable cooldown, an on-screen alert banner, startup at login,
-verified in-app updates and a local loopback HTTP API on `127.0.0.1:17846` with an Origin allowlist.

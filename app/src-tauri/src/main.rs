@@ -5,8 +5,6 @@ mod autostart;
 mod battery;
 mod clipboard;
 mod commands;
-mod companion;
-mod device_pictures;
 #[cfg(target_os = "linux")]
 mod flatpak;
 mod game_lighting;
@@ -14,9 +12,7 @@ mod github;
 mod key_access;
 mod led_map_files;
 mod logfile;
-mod loopback;
 mod macro_files;
-mod overlay;
 mod pairing;
 mod qmk_access;
 mod quick;
@@ -233,14 +229,9 @@ fn main() {
                 AppProfileEngine::new(manager.clone(), config.app_profiles.clone(), config.lighting_presets.clone());
             let _ = profiles_slot.set(profiles.clone());
             profiles.devices_changed(&manager.status());
-            // Buttons with an action for a given app need the app in focus too, and so do the
-            // companion's per-app and game profiles.
+            // Buttons with an action for a given app need the app in focus too.
             let app_actions = config.logitech_controls.values().any(|w| w.actions.iter().any(|r| r.app.is_some()));
-            let companion_focus = !config.companion.profiles.is_empty()
-                || !config.companion.local_applications.is_empty()
-                || !config.companion.games.is_empty()
-                || !config.companion.custom_games.is_empty();
-            if config.app_profiles.enabled || app_actions || companion_focus {
+            if config.app_profiles.enabled || app_actions {
                 watch_focus(app.handle(), &profiles);
             }
             let game_lighting = GameLighting::new(ManagerLights::new(manager.clone()), config.game_lighting.clone());
@@ -268,8 +259,6 @@ fn main() {
             window::build_tray(app.handle())?;
             battery::start(app.handle().clone());
             updates::watch(app.handle().clone());
-            companion::start(app.handle().clone());
-            loopback::start(app.handle().clone());
             // `perihub-cli app ...` talks to the app here, since the CLI cannot open devices the app holds.
             let quick_app = app.handle().clone();
             if let Err(error) = perihub_core::quick::serve(move |action| quick::run_from_cli(&quick_app, action)) {
@@ -389,7 +378,6 @@ fn main() {
             commands::peripheral_undo,
             commands::peripheral_set_blind,
             commands::peripheral_put_back_blind,
-            device_pictures::device_picture,
             commands::led_maps,
             commands::led_map_get,
             commands::led_map_select,

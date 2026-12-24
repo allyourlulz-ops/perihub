@@ -259,7 +259,6 @@ export default {
   "settings.page.lowBelow": "Low below",
   "settings.page.batteryFull": "Also tell me when it is fully charged",
   "settings.page.batteryNote": "One notification per low-battery cycle; tray icon shows wireless battery levels.",
-  "settings.page.batteryCooldown": "Wait before repeating a low-battery alert",
   "settings.page.updates": "Updates",
   "settings.page.scoop": "PeriHub was installed with Scoop, which also updates it: ",
   "settings.page.microsoftStore": "PeriHub was installed from the Microsoft Store, which also updates it.",

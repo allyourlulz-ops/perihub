@@ -88,7 +88,6 @@ export const creditGroups: CreditGroup[] = [
           "(commit 51f444d, fork addition) The pairing state machine and the parser of the receivers' pairing notifications, ported to Rust, and the receiver registers it documents (docs/protocols/logitech-receiver-pairing.md).",
           "The Easy-Switch hosts (0x1815), host switching, backlight writes, Fn lock host addressing, SmartShift force and polling-rate facts (docs/protocols/logitech-keyboard-state.md, docs/protocols/logitech-mouse-controls.md); protocol facts re-created clean-room from its 0BSD openlogi-hidpp and Apache-2.0 openlogi-device-registry subcrates, no code copied from those crates.",
           "The fixed Litra report, brightness ranges and light state handling (docs/protocols/litra.md). Its name, logo and brand assets are not used.",
-          "The device picture lookup shape and the asset mirror at assets.openlogi.org (index with SHA-256 checked renders), adapted for PeriHub's device pages.",
         ],
       },
       {
@@ -97,7 +96,7 @@ export const creditGroups: CreditGroup[] = [
         license: "MIT license",
         copyright: ["Copyright (c) 2026 OpenMouse Project"],
         notes: [
-          "(commit d7d97f5) The companion profile shapes and safe offline-control journal, the device picture lookup and cache, process-based game detection, and the overlay/loopback ideas folded into PeriHub's desktop companion; its AGPL-bundled drivers were not used (docs/protocols/openmouse-drivers.md).",
+          "(commit d7d97f5) Its list of supported brands and USB ids informed PeriHub's clean-room device tables and drivers for those brands; its AGPL-bundled drivers were not copied (docs/protocols/openmouse-drivers.md).",
         ],
       },
       {

@@ -253,7 +253,6 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
 /// with experimental lighting back to its own settings, and a Logitech keyboard its own lights.
 pub fn quit(app: &AppHandle) {
     app.state::<crate::AppState>().game_lighting.shutdown();
-    crate::companion::shutdown(app);
     app.state::<crate::AppState>().soft.stop_all_and_wait();
     app.state::<crate::AppState>().manager.release_corsair();
     app.state::<crate::AppState>().manager.release_logitech(false);

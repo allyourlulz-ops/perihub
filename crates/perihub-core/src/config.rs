@@ -138,9 +138,6 @@ pub struct AppConfig {
     pub read_only: bool,
     /// Notifications about the battery of wireless devices.
     pub battery: crate::battery::BatteryAlerts,
-    /// OpenMouse Bridge's companion features: per-app/game profiles, tracked games, local
-    /// targets and the loopback API.
-    pub companion: crate::companion::CompanionConfig,
     /// PeriHub already said, the first time the window was closed, that it keeps running in the tray.
     pub close_hint_shown: bool,
     /// The last new version a notification told about: each version is announced once, not at every start.
@@ -172,7 +169,6 @@ impl Default for AppConfig {
             user_led_maps: Vec::new(),
             read_only: false,
             battery: Default::default(),
-            companion: Default::default(),
             close_hint_shown: false,
             update_notified: None,
             language: None,

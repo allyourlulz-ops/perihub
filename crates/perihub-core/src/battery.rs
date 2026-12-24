@@ -21,18 +21,13 @@ pub struct BatteryAlerts {
     pub low_percent: u8,
     /// Also tell when a battery is fully charged.
     pub full: bool,
-    /// Minutes before the same device may be warned about low battery again. 0 turns the cooldown off.
-    pub cooldown_minutes: u64,
 }
 
 impl Default for BatteryAlerts {
     fn default() -> Self {
-        Self { enabled: true, low_percent: 15, full: false, cooldown_minutes: 360 }
+        Self { enabled: true, low_percent: 15, full: false }
     }
 }
-
-/// Largest cooldown the settings accept: seven days.
-pub const MAX_COOLDOWN_MINUTES: u64 = 7 * 24 * 60;
 
 /// The battery must come this far above the limit before the next warning can come.
 const REARM_MARGIN: u8 = 5;
@@ -83,16 +78,10 @@ struct Armed {
 #[derive(Debug, Default)]
 pub struct Tracker {
     seen: HashMap<String, Armed>,
-    /// When each device was last actually warned about a low battery.
-    low_at: HashMap<String, Instant>,
 }
 
 impl Tracker {
     pub fn update(&mut self, entry: &Entry, alerts: &BatteryAlerts) -> Option<Alert> {
-        self.update_at(entry, alerts, Instant::now())
-    }
-
-    pub fn update_at(&mut self, entry: &Entry, alerts: &BatteryAlerts, now: Instant) -> Option<Alert> {
         let first = !self.seen.contains_key(&entry.id);
         let state = self.seen.entry(entry.id.clone()).or_default();
         let limit = alerts.low_percent.min(100);
@@ -102,12 +91,7 @@ impl Tracker {
             state.low_sent = false;
         } else if entry.percent < limit && !state.low_sent {
             state.low_sent = true;
-            let cooldown = Duration::from_secs(alerts.cooldown_minutes.min(MAX_COOLDOWN_MINUTES) * 60);
-            let cooling = self.low_at.get(&entry.id).is_some_and(|at| now.saturating_duration_since(*at) < cooldown);
-            if !cooling {
-                self.low_at.insert(entry.id.clone(), now);
-                alert = Some(Alert::Low);
-            }
+            alert = Some(Alert::Low);
         }
 
         if !entry.full {
@@ -231,11 +215,6 @@ mod tests {
         Entry { id: "mouse:1".into(), name: "Mouse".into(), percent, charging, full: charging && percent >= 100 }
     }
 
-    /// The warning tests that expect every low reading to warn use no cooldown.
-    fn no_cooldown() -> BatteryAlerts {
-        BatteryAlerts { cooldown_minutes: 0, ..Default::default() }
-    }
-
     #[test]
     fn warns_once_when_the_battery_goes_below_the_limit() {
         let (mut tracker, alerts) = (Tracker::default(), BatteryAlerts::default());
@@ -248,7 +227,7 @@ mod tests {
 
     #[test]
     fn warns_again_only_after_the_battery_came_back_up() {
-        let (mut tracker, alerts) = (Tracker::default(), no_cooldown());
+        let (mut tracker, alerts) = (Tracker::default(), BatteryAlerts::default());
         assert_eq!(tracker.update(&entry(10, false), &alerts), Some(Alert::Low));
         // Wobbling around the limit does not warn again.
         assert_eq!(tracker.update(&entry(16, false), &alerts), None);
@@ -261,7 +240,7 @@ mod tests {
 
     #[test]
     fn charging_resets_the_warning_and_is_never_warned_about() {
-        let (mut tracker, alerts) = (Tracker::default(), no_cooldown());
+        let (mut tracker, alerts) = (Tracker::default(), BatteryAlerts::default());
         assert_eq!(tracker.update(&entry(5, true), &alerts), None);
         assert_eq!(tracker.update(&entry(5, false), &alerts), Some(Alert::Low));
         assert_eq!(tracker.update(&entry(6, true), &alerts), None);
@@ -279,11 +258,11 @@ mod tests {
     #[test]
     fn the_limit_and_the_switch_come_from_the_settings() {
         let mut tracker = Tracker::default();
-        let off = BatteryAlerts { enabled: false, ..no_cooldown() };
+        let off = BatteryAlerts { enabled: false, ..Default::default() };
         assert_eq!(tracker.update(&entry(5, false), &off), None);
         // Turned on while still low: no late warning for what was already seen.
-        assert_eq!(tracker.update(&entry(5, false), &no_cooldown()), None);
-        let high = BatteryAlerts { low_percent: 30, ..no_cooldown() };
+        assert_eq!(tracker.update(&entry(5, false), &BatteryAlerts::default()), None);
+        let high = BatteryAlerts { low_percent: 30, ..Default::default() };
         assert_eq!(tracker.update(&entry(29, false), &high), None, "already warned at 5%");
         assert_eq!(tracker.update(&entry(60, false), &high), None);
         assert_eq!(tracker.update(&entry(29, false), &high), Some(Alert::Low));
@@ -291,7 +270,7 @@ mod tests {
 
     #[test]
     fn a_limit_of_100_still_has_a_margin_that_can_be_reached() {
-        let (mut tracker, alerts) = (Tracker::default(), BatteryAlerts { low_percent: 100, ..no_cooldown() });
+        let (mut tracker, alerts) = (Tracker::default(), BatteryAlerts { low_percent: 100, ..Default::default() });
         assert_eq!(tracker.update(&entry(99, false), &alerts), Some(Alert::Low));
         assert_eq!(tracker.update(&entry(100, false), &alerts), None);
         assert_eq!(tracker.update(&entry(99, false), &alerts), Some(Alert::Low));
@@ -317,23 +296,6 @@ mod tests {
     fn a_device_already_full_at_the_start_is_not_announced() {
         let (mut tracker, alerts) = (Tracker::default(), BatteryAlerts { full: true, ..Default::default() });
         assert_eq!(tracker.update(&entry(100, true), &alerts), None);
-    }
-
-    #[test]
-    fn the_low_warning_respects_the_cooldown() {
-        let start = Instant::now();
-        let mut tracker = Tracker::default();
-        let alerts = BatteryAlerts::default();
-        assert_eq!(tracker.update_at(&entry(10, false), &alerts, start), Some(Alert::Low));
-        // Charging re-arms the warning, but the cooldown still holds it back.
-        assert_eq!(tracker.update_at(&entry(50, true), &alerts, start + Duration::from_secs(60)), None);
-        assert_eq!(tracker.update_at(&entry(10, false), &alerts, start + Duration::from_secs(120)), None);
-        // Once the cooldown has passed, a new warning can come.
-        assert_eq!(tracker.update_at(&entry(50, true), &alerts, start + Duration::from_secs(360 * 60)), None);
-        assert_eq!(
-            tracker.update_at(&entry(10, false), &alerts, start + Duration::from_secs(360 * 60 + 1)),
-            Some(Alert::Low)
-        );
     }
 
     #[test]

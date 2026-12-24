@@ -97,13 +97,9 @@
   }
 
   const LOW_LEVELS = [5, 10, 15, 20, 25, 30, 40, 50];
-  const COOLDOWNS = [5, 15, 30, 60, 120, 360, 720, 1440];
 
   /** The levels to choose from, with the one in use if it came from the settings file. */
   const lowLevels = (current: number) => (LOW_LEVELS.includes(current) ? LOW_LEVELS : [...LOW_LEVELS, current].sort((a, b) => a - b));
-  const cooldowns = (current: number) => (COOLDOWNS.includes(current) ? COOLDOWNS : [...COOLDOWNS, current].sort((a, b) => a - b));
-  const cooldownLabel = (minutes: number) =>
-    minutes < 60 ? `${minutes} min` : minutes % 60 === 0 ? `${minutes / 60} h` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 
   async function updateBattery(change: Partial<BatteryAlerts>, input: HTMLInputElement | HTMLSelectElement) {
     if (!settings) return;
@@ -265,15 +261,6 @@
           <input type="checkbox" checked={settings.battery.full} disabled={!settings.battery.enabled}
             onchange={(e) => updateBattery({ full: e.currentTarget.checked }, e.currentTarget)} />
           {t("settings.page.batteryFull")}
-        </label>
-        <label class="setting-row">
-          <span class="label">{t("settings.page.batteryCooldown")}</span>
-          <select value={settings.battery.cooldown_minutes} disabled={!settings.battery.enabled}
-            onchange={(e) => updateBattery({ cooldown_minutes: Number(e.currentTarget.value) }, e.currentTarget)}>
-            {#each cooldowns(settings.battery.cooldown_minutes) as minutes (minutes)}
-              <option value={minutes}>{cooldownLabel(minutes)}</option>
-            {/each}
-          </select>
         </label>
       {/if}
       <p class="muted small">

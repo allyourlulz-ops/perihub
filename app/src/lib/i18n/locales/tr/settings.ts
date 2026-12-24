@@ -259,7 +259,6 @@ export default {
   "settings.page.lowBelow": "Düşük pil eşiği",
   "settings.page.batteryFull": "Pil tamamen dolduğunda da bildir",
   "settings.page.batteryNote": "Pil her azaldığında bir kez bildirim gösterilir. Sistem tepsisi simgesi kablosuz cihazların pil seviyelerini gösterir.",
-  "settings.page.batteryCooldown": "Düşük pil uyarısını yinelemeden önce bekle",
   "settings.page.updates": "Güncellemeler",
   "settings.page.scoop": "PeriHub Scoop ile kuruldu ve güncellemelerini Scoop yapar: ",
   "settings.page.microsoftStore": "PeriHub Microsoft Store üzerinden kuruldu ve güncellemelerini Store yapar.",

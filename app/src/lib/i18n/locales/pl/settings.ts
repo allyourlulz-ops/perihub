@@ -263,7 +263,6 @@ export default {
   "settings.page.lowBelow": "Słaba poniżej",
   "settings.page.batteryFull": "Powiadom mnie też, gdy jest w pełni naładowana",
   "settings.page.batteryNote": "Jedno powiadomienie na cykl słabej baterii; ikona w zasobniku pokazuje poziomy baterii urządzeń bezprzewodowych.",
-  "settings.page.batteryCooldown": "Odstęp przed ponownym powiadomieniem o słabej baterii",
   "settings.page.updates": "Aktualizacje",
   "settings.page.scoop": "PeriHub zainstalowano przez Scoop, który też go aktualizuje: ",
   "settings.page.microsoftStore": "PeriHub zainstalowano ze sklepu Microsoft Store, który też go aktualizuje.",

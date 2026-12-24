@@ -1236,8 +1236,7 @@ PeriHub's own clean-room drivers from published protocol facts (see [protocols/o
 No AGPL code was copied. PeriHub reads and, where the protocol documents writes, changes DPI stages, polling rate,
 lift-off distance, debounce time, angle snapping, ripple control and motion sync, and reads the battery where the
 mouse reports it. Every change goes through the same backup, read-back and 15-second undo as the other experimental
-devices; read-only entries are marked in the list. OpenMouse Bridge's MIT companion pieces (device pictures, app and
-game profiles, alerts and the loopback API) live in PeriHub's settings and desktop integration.
+devices; read-only entries are marked in the list.
 
 <!-- generated: table openmouse -->
 | Device | USB ID | Opened on Linux | Level |

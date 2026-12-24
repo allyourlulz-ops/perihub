@@ -259,7 +259,6 @@ export default {
   "settings.page.lowBelow": "Schwach unter",
   "settings.page.batteryFull": "Benachrichtige mich auch, wenn er voll geladen ist",
   "settings.page.batteryNote": "Eine Benachrichtigung pro Zyklus mit schwachem Akku; das Symbol im Infobereich zeigt die Akkustände kabelloser Geräte.",
-  "settings.page.batteryCooldown": "Wartezeit vor erneuter Akkuwarnung",
   "settings.page.updates": "Updates",
   "settings.page.scoop": "PeriHub wurde mit Scoop installiert, das es auch aktualisiert: ",
   "settings.page.microsoftStore": "PeriHub wurde über den Microsoft Store installiert, der es auch aktualisiert.",
