@@ -1154,10 +1154,9 @@ pub fn app_open_release_notes(version: String) -> CmdResult<()> {
 /// Opens one of PeriHub's protocol notes on GitHub (`docs/protocols/<name>.md`). That folder only.
 #[tauri::command]
 pub fn app_open_protocol_note(doc: String) -> CmdResult<()> {
-    let name = doc
-        .strip_prefix("docs/protocols/")
-        .and_then(|rest| rest.strip_suffix(".md"))
-        .filter(|name| !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'));
+    let name = doc.strip_prefix("docs/protocols/").and_then(|rest| rest.strip_suffix(".md")).filter(|name| {
+        !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    });
     let Some(name) = name else {
         return Err("not a protocol note".to_string());
     };
