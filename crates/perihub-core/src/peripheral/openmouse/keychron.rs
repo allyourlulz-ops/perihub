@@ -1545,7 +1545,7 @@ mod tests {
 
     #[test]
     fn keychron_nape_reads_and_changes_dpi_and_polling() {
-        let state = Arc::new(Mutex::new(FakeNape { active: 0, dpis: [400, 800, 1600, 3200, 6400], poll_index: 3 }));
+        let state = Arc::new(Mutex::new(FakeNape { active: 0, dpis: [400, 800, 1600, 3200, 4000], poll_index: 3 }));
         let locked = state.clone();
         let hid = FakeHid::new(move |req| {
             let request: [u8; 32] = req.try_into().expect("32-byte Nape report");
@@ -1622,7 +1622,7 @@ mod tests {
         assert_eq!(task.info.firmware.as_deref(), Some("v1.2.6"));
         assert_eq!(task.info.battery.map(|b| b.level), Some(88));
         assert_eq!(task.info.active_dpi, Some(1));
-        assert_eq!(task.info.settings.dpi_levels, vec![400, 800, 1600, 3200, 6400]);
+        assert_eq!(task.info.settings.dpi_levels, vec![400, 800, 1600, 3200, 4000]);
         assert_eq!(task.info.settings.polling_hz, Some(1000));
         let mut wanted = task.info.settings.clone();
         wanted.dpi_levels[1] = 1600;
