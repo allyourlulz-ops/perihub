@@ -1505,8 +1505,8 @@ mod tests {
                     s.raw_polling = request[5];
                     s.mask = request[6];
                     s.active = request[7];
-                    for index in 0..DPI_STAGES {
-                        s.stages[index] = (le16(&request, 8 + index * 4), le16(&request, 10 + index * 4));
+                    for (index, stage) in s.stages.iter_mut().enumerate() {
+                        *stage = (le16(&request, 8 + index * 4), le16(&request, 10 + index * 4));
                     }
                     s.lod = request[43];
                     s.sleep_seconds = le16(&request, 52);

@@ -4,7 +4,8 @@ How PeriHub talks to the mice and keyboards OpenMouse Bridge supports, written f
 protocol facts of [OpenMouse mouse-protocol](https://github.com/OpenMouse-Project/mouse-protocol)
 and [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol)
 (AGPL-3.0; facts only, no code copied). The drivers live in
-`crates/perihub-core/src/peripheral/openmouse.rs`; **none has been tried with PeriHub yet**.
+`crates/perihub-core/src/peripheral/openmouse.rs` and its `keychron.rs` submodule; **none has been
+tried with PeriHub yet**.
 
 ## Which brands
 
