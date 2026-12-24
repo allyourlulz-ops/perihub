@@ -1609,7 +1609,8 @@ mod tests {
                     Vec::new()
                 }
                 (0xa7, 0x37) => {
-                    s.dpis[usize::from(s.active)] = u16::from_le_bytes([request[2], request[3]]);
+                    let active = usize::from(s.active);
+                    s.dpis[active] = u16::from_le_bytes([request[2], request[3]]);
                     Vec::new()
                 }
                 other => panic!("unexpected Nape request {other:02x?}"),
