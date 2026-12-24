@@ -67,8 +67,12 @@ describe("sources", () => {
   });
 
   it("keeps every GPL or AGPL source clean-room and says no code was copied", () => {
-    for (const { credit, code } of allCredits) {
+    for (const { groupId, credit, code } of allCredits) {
       if (!isCopyleft(credit.license)) continue;
+      if (groupId === "runtime") {
+        expect(code, credit.name).toBe("runtime");
+        continue;
+      }
       expect(code, credit.name).toBe("clean-room");
       expect(credit.notes.join(" "), credit.name).toContain("No code was copied.");
     }

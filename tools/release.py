@@ -524,10 +524,11 @@ def aur(version: str, deb: str, folder: str) -> None:
     license_source = '"LICENSE-$pkgver::https://raw.githubusercontent.com/hex-dump/perihub/v$pkgver/LICENSE"'
     notices_source = '"THIRD-PARTY-NOTICES.md-$pkgver::https://raw.githubusercontent.com/hex-dump/perihub/v$pkgver/THIRD-PARTY-NOTICES.md"'
     if not re.search(r"THIRD-PARTY-NOTICES\.md-(?:\$pkgver|[\d.]+)::", text):
-        match = re.search(r"(?m)^(\s*)" + re.escape(license_source) + r"\s*$", text)
+        match = re.search(r"(?m)^(\s*)" + re.escape(license_source) + r"(\)?)\s*$", text)
         if not match:
             fail("PKGBUILD: LICENSE source line not found")
-        text = text[: match.end()] + "\n" + match.group(1) + notices_source + text[match.end() :]
+        replacement = match.group(1) + license_source + "\n" + match.group(1) + notices_source + match.group(2)
+        text = text[: match.start()] + replacement + text[match.end() :]
     text = re.sub(
         r"THIRD-PARTY-NOTICES\.md-[\d.]+::(.*/v)[\d.]+(/THIRD-PARTY-NOTICES\.md)",
         rf"THIRD-PARTY-NOTICES.md-{version}::\g<1>{version}\g<2>",
