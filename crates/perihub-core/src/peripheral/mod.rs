@@ -110,6 +110,37 @@ pub enum Protocol {
     Yjx(yjx::Params),
 }
 
+/// The support family of a protocol, matching the families of the catalogue, the device pages and
+/// `app/src/lib/sources.json` (where its sources, licenses and protocol notes are listed).
+pub fn family(protocol: &Protocol) -> &'static str {
+    match protocol {
+        Protocol::Asus(_) => "asus",
+        Protocol::CoolerMaster(_) => "coolermaster",
+        Protocol::CorsairLegacy => "k55-rgb",
+        Protocol::CorsairLegacyMouse(_) => "scimitar-rgb",
+        Protocol::Evga(_) => "evga",
+        Protocol::Evision(_) => "evision",
+        Protocol::LogitechG213 => "g213",
+        Protocol::LogitechG600 => "g600",
+        Protocol::LogitechHidpp10(_) => "logitech-hidpp10",
+        Protocol::LogitechProKda => "logitech-pro-kda",
+        Protocol::Nordic(_) => "nordic",
+        Protocol::OpenMouse(_) => "openmouse",
+        Protocol::OpenRgb(_) => "openrgb",
+        Protocol::OpenRgbFamily(_) => "openrgb",
+        Protocol::Pulsar(_) => "pulsar",
+        Protocol::Qmk(_) => "qmk",
+        Protocol::Razer(_) => "razer",
+        Protocol::RazerKeyboard(_) => "razer-keyboard",
+        Protocol::Roccat(_) => "roccat",
+        Protocol::Sinowealth(_) => "glorious",
+        Protocol::SteelSeries(_) => "steelseries-mice",
+        Protocol::SteelSeriesApex(_) => "steelseries-apex",
+        Protocol::Wraith(_) => "wraith",
+        Protocol::Yjx(_) => "yjx",
+    }
+}
+
 /// A device PeriHub recognizes, from a driver's table.
 #[derive(Debug, Clone, Copy)]
 pub struct Model {
@@ -438,6 +469,8 @@ pub struct PeripheralInfo {
     pub brand: String,
     pub model: String,
     pub kind: Kind,
+    /// The support family, for the source and license shown on the device page.
+    pub family: &'static str,
     /// Where PeriHub knows the protocol from, for the page and the test report.
     pub source: &'static str,
     /// A tester confirmed this model on real hardware (see `confirmed`).

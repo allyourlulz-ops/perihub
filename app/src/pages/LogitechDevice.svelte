@@ -7,6 +7,7 @@
   import { reportRateLabel } from "../lib/keys";
   import { EFFECT, capabilities, effectName, gkeysUsable, kindName, layoutName, lightsDrivable, zoneName } from "../lib/logitechFeatures";
   import DeviceHead from "../components/DeviceHead.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import ExperimentalNotice from "../components/ExperimentalNotice.svelte";
   import Section from "../components/Section.svelte";
   import { acceptNoWarranty, noWarrantyAccepted } from "../lib/noWarranty";
@@ -46,6 +47,18 @@
   const open = $derived(!!device && !!receiver && receiver.open_slots.includes(device.slot));
   /** A device on its own connection that PeriHub did not open, on purpose (its node carries typing): not a fault. */
   const closed = $derived(!!receiver && receiver.direct && !receiver.reachable && !open);
+  /** The support family whose sources this page shows. */
+  const family = $derived(
+    !receiver
+      ? null
+      : receiver.direct
+        ? "logitech-direct"
+        : receiver.bolt
+          ? "bolt"
+          : receiver.unifying
+            ? "unifying"
+            : "lightspeed",
+  );
   /** The DPI can be changed: adjustable DPI and no onboard profiles, whose active profile sets the DPI
    * (as in the core's `dpi_changeable`). */
   const changeable = $derived(!!device?.dpi && !device.onboard && !device.read_only);
@@ -210,6 +223,8 @@
     : null}
   {metrics}
 />
+
+<DeviceSources family={found ? family : null} />
 
 {#if device && receiver && found}
   <ExperimentalNotice

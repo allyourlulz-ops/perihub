@@ -11,6 +11,7 @@
   import ConfirmButton from "../components/ConfirmButton.svelte";
   import NoWarranty from "../components/NoWarranty.svelte";
   import Section from "../components/Section.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
 
   const WARRANTY = "receivers:pairing";
   const hex = (n: number) => n.toString(16).padStart(4, "0");
@@ -176,6 +177,7 @@
           {t("receivers.slots", { paired: r.paired ?? "?", count: r.slot_count })}
           {#if r.family === "nano"} {t("receivers.nanoNote")}{/if}
         </p>
+        <DeviceSources family={r.family === "bolt" ? "bolt" : "unifying"} />
         <table class="slots">
           <tbody>
             {#each r.slots as s (s.slot)}

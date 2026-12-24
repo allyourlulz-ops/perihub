@@ -7,6 +7,7 @@
   import { readOnly } from "../lib/readOnly.svelte";
   import { t } from "../lib/i18n/index.svelte";
   import NoWarranty from "../components/NoWarranty.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
 
   interface Props {
     info: LitraInfo | null;
@@ -121,6 +122,8 @@
 <header class="page-head">
   <h1>{name}</h1>
 </header>
+
+<DeviceSources family="litra" />
 
 {#if connectError && !info}
   <div class="notice error" role="alert">{connectError}</div>

@@ -4,6 +4,8 @@
 
 import { t } from "./i18n/index.svelte";
 
+export type CodeUse = "reused" | "clean-room";
+
 export interface Credit {
   name: string;
   /** Where the project lives. Shown as text: the app has no way to open a website. */
@@ -14,6 +16,16 @@ export interface Credit {
   copyright?: string[];
   /** What PeriHub takes from it, one line each. */
   notes: string[];
+  /** Set when the group alone does not say whether code was reused or only facts were taken. */
+  code?: CodeUse;
+}
+
+/** Whether a source's code was reused or its facts were reimplemented clean-room. */
+export function creditCode(groupId: string, credit: Credit): CodeUse | "runtime" {
+  if (credit.code) return credit.code;
+  if (groupId === "runtime") return "runtime";
+  if (groupId === "facts") return "clean-room";
+  return "reused";
 }
 
 export interface CreditGroup {
@@ -76,8 +88,9 @@ export const creditGroups: CreditGroup[] = [
         name: "claws-mouse-linux",
         link: "https://github.com/naevui/claws-mouse-linux",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 tuxdevv"],
-        notes: ["(commit ed9e0e9) How the mice on the YJX receiver take their reports, the version and settings commands and the layout of the settings (docs/protocols/yjx-mice.md)."],
+        notes: ["(commit ed9e0e9) How the mice on the YJX receiver take their reports, the version and settings commands and the layout of the settings (docs/protocols/yjx-mice.md). No code was copied."],
       },
       {
         name: "OpenLogi",
@@ -94,15 +107,17 @@ export const creditGroups: CreditGroup[] = [
         name: "OpenMouse Bridge",
         link: "https://github.com/allyourlulz-ops/openmouse-bridge-logitech",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 OpenMouse Project"],
         notes: [
-          "(commit d7d97f5) Its list of supported brands and USB ids informed PeriHub's clean-room device tables and drivers for those brands; its AGPL-bundled drivers were not copied (docs/protocols/openmouse-drivers.md).",
+          "(commit d7d97f5) Its list of supported brands and USB ids informed PeriHub's clean-room device tables and drivers for those brands; its AGPL-bundled drivers were not copied (docs/protocols/openmouse-drivers.md). No code was copied.",
         ],
       },
       {
         name: "Redragon-K708-signalrgb-plugin",
         link: "https://github.com/Hamza-ELAKLY/Redragon-K708-signalrgb-plugin",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 Hamza ELAKLY"],
         notes: ["(commit bc0ce62, fork addition) The Redragon K708 Pro's EVision ids (320f:511b, 320f:511c), interface and usage page. Its protocol code was not used."],
       },
@@ -117,6 +132,7 @@ export const creditGroups: CreditGroup[] = [
         name: "EWEADN-GS02-Pro-Control",
         link: "https://github.com/mimuruu/EWEADN-GS02-Pro-Control",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 yudhis"],
         notes: ["(commit f31692d) That some mice of the YJX platform number their reports (f0), the bytes of the reads sent with it, and the battery command (docs/protocols/yjx-mice.md)."],
       },
@@ -124,6 +140,7 @@ export const creditGroups: CreditGroup[] = [
         name: "AulaControl",
         link: "https://github.com/sgtflixy/AulaControl",
         license: "Apache License 2.0",
+        code: "clean-room",
         copyright: [],
         notes: ["(commit 9a526ee) The configuration collection, report and commands of the AULA WIN60 HE, which the Wraith W60 shares, and how its model and lighting are read, and the frame that sets the lighting, from its captures of the vendor's page (docs/protocols/wraith-he.md). No code was copied."],
       },
@@ -131,6 +148,7 @@ export const creditGroups: CreditGroup[] = [
         name: "G213Colors",
         link: "https://github.com/SebiTimeWaster/G213Colors",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2016, 2017 TimeWaster"],
         notes: [
           "(commit 369daa2) The byte layouts of the Logitech G213's fixed colour, breathing and colour cycle commands, which its author captured from the official software, that the keyboard's answer is read after each command, that the keyboard does not keep what is sent, and the range of the times (docs/protocols/logitech-g213.md).",
@@ -140,6 +158,7 @@ export const creditGroups: CreditGroup[] = [
         name: "gdevd",
         link: "https://github.com/R1tschY/gdevd",
         license: "MIT or Apache-2.0, taken under MIT",
+        code: "clean-room",
         copyright: ["Copyright (c) 2016-2019 Sergio Benitez"],
         notes: [
           "(commit 60fcfc3) The Logitech G213's brightness byte, the layout of its wave command and the wave directions, and the command that switches its startup effect (docs/protocols/logitech-g213.md).",
@@ -166,6 +185,7 @@ export const creditGroups: CreditGroup[] = [
         name: "Pulsar-X3-Web-Config",
         link: "https://github.com/santoshpanna/Pulsar-X3-Web-Config",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 Santosh Panna"],
         notes: ["What each USB interface of the Pulsar mice carries, from its protocol notes. Nothing else was taken from it."],
       },
@@ -328,6 +348,22 @@ export const creditGroups: CreditGroup[] = [
         link: "https://github.com/linuxhw/LsUSB",
         license: "Dumps read as data",
         notes: ["Which interfaces the Logitech G600 and the Roccat Kone mice have, from its lsusb -v dumps. " + NO_CODE],
+      },
+      {
+        name: "ratslap",
+        link: "https://gitlab.com/krayon/ratslap",
+        license: "GPL-2.0",
+        notes: [
+          "USB captures of Logitech Gaming Software editing a G300s, and the meaning of the DPI-shift byte (docs/protocols/logitech-g300.md). " + NO_CODE,
+        ],
+      },
+      {
+        name: "litra-rs",
+        link: "https://github.com/timrogers/litra-rs",
+        license: "MIT",
+        notes: [
+          "The brightness ranges used for the Litra Glow and Beam lights (docs/protocols/litra.md). " + NO_CODE,
+        ],
       },
       {
         name: "OpenRazer",

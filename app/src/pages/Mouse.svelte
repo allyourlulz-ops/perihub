@@ -20,6 +20,7 @@
   import DeviceTestReport from "../components/DeviceTestReport.svelte";
   import UnifyingPermission from "../components/UnifyingPermission.svelte";
   import ExperimentalNotice from "../components/ExperimentalNotice.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import { receiverName, receiverTest } from "../lib/testReport";
   import { acceptNoWarranty, noWarrantyAccepted } from "../lib/noWarranty";
   import KeepChangesDialog from "../components/KeepChangesDialog.svelte";
@@ -396,6 +397,8 @@
     </div>
   {/if}
 </header>
+
+<DeviceSources family="logitech-onboard" />
 
 {#if asleep && !info}
   <div class="notice info">

@@ -8,6 +8,7 @@
   import { acceptNoWarranty, noWarrantyAccepted } from "../lib/noWarranty";
   import { peripheralTest } from "../lib/testReport";
   import DeviceHead from "../components/DeviceHead.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import ExperimentalNotice from "../components/ExperimentalNotice.svelte";
   import Section from "../components/Section.svelte";
   import NoteChip from "../components/NoteChip.svelte";
@@ -309,6 +310,8 @@
     : null}
   {metrics}
 />
+
+<DeviceSources family={info?.family} />
 
 {#if connectError && !info}<div class="notice error" role="alert">{connectError}</div>{/if}
 

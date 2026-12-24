@@ -788,6 +788,8 @@ was copied.
   profile, logo and side (see `docs/protocols/logitech-onboard-profiles.md`).
 - The `lsusb -v` dumps of [linuxhw/LsUSB](https://github.com/linuxhw/LsUSB): which interfaces the Logitech G600
   and the Roccat Kone mice have.
+- [ratslap](https://gitlab.com/krayon/ratslap) (GPL-2.0): USB captures of Logitech Gaming Software editing a G300s, and the meaning of the DPI-shift byte (see `docs/protocols/logitech-g300.md`). Facts only, no code copied.
+- [litra-rs](https://github.com/timrogers/litra-rs) (MIT): the brightness ranges used for the Litra Glow and Beam lights (see `docs/protocols/litra.md`). Facts only, no code copied.
 - [OpenRazer](https://github.com/openrazer/openrazer) (GPL-2.0): the Razer report layout and commands, and per mouse
   its USB interface, transaction ids, maximum DPI, lights with a brightness and custom frame width, read as text
   by `tools/openrazer_facts.py` (see `docs/protocols/razer-mice.md`); per keyboard its USB interface, waits

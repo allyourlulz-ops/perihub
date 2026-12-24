@@ -1151,6 +1151,20 @@ pub fn app_open_release_notes(version: String) -> CmdResult<()> {
     .map_err(|e| e.to_string())
 }
 
+/// Opens one of PeriHub's protocol notes on GitHub (`docs/protocols/<name>.md`). That folder only.
+#[tauri::command]
+pub fn app_open_protocol_note(doc: String) -> CmdResult<()> {
+    let name = doc
+        .strip_prefix("docs/protocols/")
+        .and_then(|rest| rest.strip_suffix(".md"))
+        .filter(|name| !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'));
+    let Some(name) = name else {
+        return Err("not a protocol note".to_string());
+    };
+    let url = format!("https://github.com/hex-dump/perihub/blob/main/docs/protocols/{name}.md");
+    perihub_core::softmacro::inject::open_target(&url).map_err(|e| e.to_string())
+}
+
 /// An error in the window's own code, into the log file: a page that stops changing leaves nothing
 /// else behind to look at (issue #40). Cut short, on one line.
 #[tauri::command]
@@ -1262,6 +1276,7 @@ mod tests {
         "app_open_test_form",
         "app_open_support_link",
         "app_open_release_notes",
+        "app_open_protocol_note",
         "app_quit",
         "games_installed",
     ];

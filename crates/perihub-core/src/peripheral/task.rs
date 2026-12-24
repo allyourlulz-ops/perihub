@@ -249,6 +249,7 @@ impl PeripheralTask {
             brand: who.brand,
             model: name,
             kind: model.kind,
+            family: super::family(&model.protocol),
             source: driver.source(),
             tested: crate::confirmed::model_confirmed(who.vendor_id, model.product_ids),
             profiles: driver.profiles(),

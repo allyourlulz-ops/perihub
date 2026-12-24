@@ -1323,6 +1323,8 @@ export interface PeripheralInfo {
   brand: string;
   model: string;
   kind: "mouse" | "keyboard";
+  /** The support family, for the sources and licenses shown on the page. It may be missing in older readings. */
+  family?: string;
   /** Where PeriHub knows the protocol from, e.g. "libratbag (MIT)". */
   source: string;
   /** A tester confirmed this model on real hardware (the core's confirmed.rs). */
@@ -1754,6 +1756,8 @@ export const api = {
   /** Opens the release notes of a version on GitHub. */
   openReleaseNotes: (version: string) => invoke<void>("app_open_release_notes", { version }),
   openSupportLink: (url: string) => invoke<void>("app_open_support_link", { url }),
+  /** Opens one of PeriHub's protocol notes on GitHub. */
+  openProtocolNote: (doc: string) => invoke<void>("app_open_protocol_note", { doc }),
   softMacros: () => invoke<SoftMacrosInfo>("soft_get"),
   /** Saves a macro run by PeriHub; a new one (key 0) gets its trigger key. */
   saveSoftMacro: (item: SoftwareMacro) =>

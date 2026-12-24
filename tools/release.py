@@ -507,30 +507,81 @@ def aur(version: str, deb: str, folder: str) -> None:
     check_version(version)
     folder = Path(folder)
     deb_sum = hashlib.sha256(Path(deb).read_bytes()).hexdigest()
-    # The LICENSE the PKGBUILD downloads is the one at the tag, the same as in the repository.
-    if git("tag", "--list", f"v{version}"):
-        license_bytes = subprocess.run(["git", "show", f"v{version}:LICENSE"], cwd=ROOT, capture_output=True, check=True).stdout
-    else:
-        license_bytes = (ROOT / "LICENSE").read_bytes()
-    license_sum = hashlib.sha256(license_bytes).hexdigest()
+
+    def at_tag(name: str) -> bytes:
+        # The LICENSE and notices in the package are the ones at the tag, the same as in the repository.
+        if git("tag", "--list", f"v{version}"):
+            return subprocess.run(["git", "show", f"v{version}:{name}"], cwd=ROOT, capture_output=True, check=True).stdout
+        return (ROOT / name).read_bytes()
+
+    license_sum = hashlib.sha256(at_tag("LICENSE")).hexdigest()
+    notices_sum = hashlib.sha256(at_tag("THIRD-PARTY-NOTICES.md")).hexdigest()
+
     pkgbuild = folder / "PKGBUILD"
     text = pkgbuild.read_text()
     text = re.sub(r"^pkgver=.*$", f"pkgver={version}", text, flags=re.M)
     text = re.sub(r"^pkgrel=.*$", "pkgrel=1", text, flags=re.M)
-    text = re.sub(r"sha256sums=\('[0-9a-f]{64}'\n(\s+)'[0-9a-f]{64}'\)", rf"sha256sums=('{deb_sum}'\n\1'{license_sum}')", text)
+    license_source = '"LICENSE-$pkgver::https://raw.githubusercontent.com/hex-dump/perihub/v$pkgver/LICENSE"'
+    notices_source = '"THIRD-PARTY-NOTICES.md-$pkgver::https://raw.githubusercontent.com/hex-dump/perihub/v$pkgver/THIRD-PARTY-NOTICES.md"'
+    if not re.search(r"THIRD-PARTY-NOTICES\.md-(?:\$pkgver|[\d.]+)::", text):
+        match = re.search(r"(?m)^(\s*)" + re.escape(license_source) + r"\s*$", text)
+        if not match:
+            fail("PKGBUILD: LICENSE source line not found")
+        text = text[: match.end()] + "\n" + match.group(1) + notices_source + text[match.end() :]
+    text = re.sub(
+        r"THIRD-PARTY-NOTICES\.md-[\d.]+::(.*/v)[\d.]+(/THIRD-PARTY-NOTICES\.md)",
+        rf"THIRD-PARTY-NOTICES.md-{version}::\g<1>{version}\g<2>",
+        text,
+    )
+    if not re.search(r"(?m)^sha256sums=\(", text):
+        fail("PKGBUILD: no sha256sums block")
+    text = re.sub(
+        r"(?ms)^sha256sums=\([^)]*\)",
+        f"sha256sums=('{deb_sum}'\n            '{license_sum}'\n            '{notices_sum}')",
+        text,
+        count=1,
+    )
+    notice_install = (
+        'install -Dm644 "THIRD-PARTY-NOTICES.md-$pkgver" '
+        '"$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES.md"'
+    )
+    if "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES.md" not in text:
+        install = re.search(
+            r'(?m)^(\s*)install -Dm644 "LICENSE-\$pkgver" "\$pkgdir/usr/share/licenses/\$pkgname/LICENSE"\s*$',
+            text,
+        )
+        if not install:
+            fail("PKGBUILD: LICENSE install line not found")
+        text = text[: install.end()] + "\n" + install.group(1) + notice_install + text[install.end() :]
     pkgbuild.write_text(text)
+
     srcinfo = folder / ".SRCINFO"
     s = srcinfo.read_text()
     s = re.sub(r"(pkgver = ).*", rf"\g<1>{version}", s)
     s = re.sub(r"(pkgrel = ).*", r"\g<1>1", s)
     s = re.sub(r"(download/v)[\d.]+(/PeriHub_)[\d.]+(_amd64\.deb)", rf"\g<1>{version}\g<2>{version}\g<3>", s)
     s = re.sub(r"LICENSE-[\d.]+::(.*/v)[\d.]+(/LICENSE)", rf"LICENSE-{version}::\g<1>{version}\g<2>", s)
-    sums = re.findall(r"\tsha256sums = [0-9a-f]{64}\n", s)
-    if len(sums) != 2:
-        fail(".SRCINFO: expected two sha256sums")
-    s = s.replace(sums[0], f"\tsha256sums = {deb_sum}\n", 1).replace(sums[1], f"\tsha256sums = {license_sum}\n", 1)
-    srcinfo.write_text(s)
-    print(f"perihub-bin {version}: .deb {deb_sum[:12]}…, LICENSE {license_sum[:12]}…")
+    notices_line = re.compile(r"(?m)^\tsource = THIRD-PARTY-NOTICES\.md-[\d.]+::(.*/v)[\d.]+(/THIRD-PARTY-NOTICES\.md)$")
+    if notices_line.search(s):
+        s = notices_line.sub(rf"\tsource = THIRD-PARTY-NOTICES.md-{version}::\g<1>{version}\g<2>", s)
+    else:
+        match = re.search(r"(?m)^(\tsource = LICENSE-[\d.]+::.*/v[\d.]+/LICENSE)$", s)
+        if not match:
+            fail(".SRCINFO: LICENSE source line not found")
+        notices = f"\tsource = THIRD-PARTY-NOTICES.md-{version}::https://raw.githubusercontent.com/hex-dump/perihub/v{version}/THIRD-PARTY-NOTICES.md"
+        s = s[: match.end()] + "\n" + notices + s[match.end() :]
+    lines = s.splitlines(keepends=True)
+    sum_lines = [i for i, line in enumerate(lines) if line.startswith("\tsha256sums = ")]
+    if len(sum_lines) not in (2, 3):
+        fail(".SRCINFO: expected two or three sha256sums")
+    lines[sum_lines[0]] = f"\tsha256sums = {deb_sum}\n"
+    lines[sum_lines[1]] = f"\tsha256sums = {license_sum}\n"
+    if len(sum_lines) == 2:
+        lines.insert(sum_lines[1] + 1, f"\tsha256sums = {notices_sum}\n")
+    else:
+        lines[sum_lines[2]] = f"\tsha256sums = {notices_sum}\n"
+    srcinfo.write_text("".join(lines))
+    print(f"perihub-bin {version}: .deb {deb_sum[:12]}…, LICENSE {license_sum[:12]}…, notices {notices_sum[:12]}…")
 
 
 def main() -> None:

@@ -3,6 +3,7 @@
   import { onDestroy } from "svelte";
   import { api, debounce, errorText, type CorsairInfo } from "../lib/api";
   import DeviceHead from "../components/DeviceHead.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import ExperimentalNotice from "../components/ExperimentalNotice.svelte";
   import Section from "../components/Section.svelte";
   import KeepChangesDialog from "../components/KeepChangesDialog.svelte";
@@ -100,6 +101,8 @@
   status={info?.tested ? { kind: "ok", label: t("devices.peripheral.statusTested") } : { kind: "experimental", label: t("devices.peripheral.statusExperimental") }}
   {metrics}
 />
+
+<DeviceSources family={info ? (info.kind === "keyboard" ? "corsair-keyboard" : "corsair-mouse") : null} />
 
 {#if connectError && !info}<div class="notice error" role="alert">{connectError}</div>{/if}
 

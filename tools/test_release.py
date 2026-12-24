@@ -2,6 +2,7 @@
 """Tests of the AppStream metadata checks of tools/release.py: python3 -I -m unittest discover -s tools -p "test_*.py"
 """
 
+import hashlib
 import json
 import os
 import sys
@@ -327,6 +328,79 @@ class Check(unittest.TestCase):
             sys, "argv", ["release.py", "check", str(self.release_dir), self.VERSION, "--write-sums"]
         ):
             release.main()
+
+
+class Aur(unittest.TestCase):
+    PKGBUILD = """# Maintainer: test
+pkgname=perihub-bin
+_pkgname=perihub
+pkgver=0.18.1
+pkgrel=1
+arch=('x86_64')
+url='https://github.com/hex-dump/perihub'
+license=('MIT')
+source=("https://github.com/hex-dump/perihub/releases/download/v$pkgver/PeriHub_${pkgver}_amd64.deb"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/hex-dump/perihub/v$pkgver/LICENSE")
+sha256sums=('8dd88a23860a126261864c1a89eb700849abddd2e300dd017df70a22853d5ab8'
+            '440e353d7bb443f50c947eacbc5a437d4707c6f0595b7fa509d530bab1aef67f')
+
+package() {
+  bsdtar -xf data.tar.* -C "$pkgdir"
+  install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+"""
+    SRCINFO = """pkgbase = perihub-bin
+\tpkgdesc = One app
+\tpkgver = 0.18.1
+\tpkgrel = 1
+\turl = https://github.com/hex-dump/perihub
+\tarch = x86_64
+\tlicense = MIT
+\tsource = https://github.com/hex-dump/perihub/releases/download/v0.18.1/PeriHub_0.18.1_amd64.deb
+\tsource = LICENSE-0.18.1::https://raw.githubusercontent.com/hex-dump/perihub/v0.18.1/LICENSE
+\tsha256sums = 8dd88a23860a126261864c1a89eb700849abddd2e300dd017df70a22853d5ab8
+\tsha256sums = 440e353d7bb443f50c947eacbc5a437d4707c6f0595b7fa509d530bab1aef67f
+
+pkgname = perihub-bin
+"""
+
+    def test_the_aur_package_ships_the_notices_and_updates_idempotently(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "LICENSE").write_text("MIT license\n", encoding="utf-8")
+            (root / "THIRD-PARTY-NOTICES.md").write_text("Third-party notices\n", encoding="utf-8")
+            folder = root / "aur"
+            folder.mkdir()
+            (folder / "PKGBUILD").write_text(self.PKGBUILD, encoding="utf-8")
+            (folder / ".SRCINFO").write_text(self.SRCINFO, encoding="utf-8")
+            deb = root / "PeriHub_9.8.7_amd64.deb"
+            deb.write_bytes(b"deb")
+
+            def run():
+                with mock.patch.object(release, "ROOT", root), mock.patch.object(release, "git", return_value=""):
+                    release.aur("9.8.7", str(deb), str(folder))
+
+            run()
+            pkgbuild = (folder / "PKGBUILD").read_text(encoding="utf-8")
+            srcinfo = (folder / ".SRCINFO").read_text(encoding="utf-8")
+            notices_sum = hashlib.sha256(b"Third-party notices\n").hexdigest()
+            license_sum = hashlib.sha256(b"MIT license\n").hexdigest()
+            self.assertEqual(pkgbuild.count("THIRD-PARTY-NOTICES.md-$pkgver"), 2)
+            self.assertIn(notices_sum, pkgbuild)
+            self.assertIn(license_sum, pkgbuild)
+            self.assertIn(
+                'install -Dm644 "THIRD-PARTY-NOTICES.md-$pkgver" '
+                '"$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES.md"',
+                pkgbuild,
+            )
+            self.assertEqual(srcinfo.count("\tsource = THIRD-PARTY-NOTICES.md-"), 1)
+            self.assertIn("THIRD-PARTY-NOTICES.md-9.8.7::", srcinfo)
+            self.assertIn(f"\tsha256sums = {notices_sum}\n", srcinfo)
+            self.assertEqual(srcinfo.count("\tsha256sums = "), 3)
+
+            run()
+            self.assertEqual((folder / "PKGBUILD").read_text(encoding="utf-8"), pkgbuild)
+            self.assertEqual((folder / ".SRCINFO").read_text(encoding="utf-8"), srcinfo)
 
 
 if __name__ == "__main__":

@@ -333,6 +333,7 @@ mod tests {
             brand: model.brand.to_string(),
             model: model.name.to_string(),
             kind: model.kind,
+            family: crate::peripheral::family(&model.protocol),
             source: "",
             tested: false,
             profiles: 1,

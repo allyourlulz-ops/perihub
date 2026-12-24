@@ -7,6 +7,7 @@
   import { api, errorText, type QmkAccess, type QmkKeyboard } from "../lib/api";
   import Status from "../components/Status.svelte";
   import ExperimentalNotice from "../components/ExperimentalNotice.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import { t } from "../lib/i18n/index.svelte";
 
   interface Props {
@@ -77,6 +78,8 @@
 <ExperimentalNotice lead={t("devices.qmk.lead")} summary={t("devices.qmk.summary")}>
   {t("devices.qmk.noticeBody")} <b>{t("devices.qmk.noticeBold")}</b>{t("devices.qmk.noticeAfter")}
 </ExperimentalNotice>
+
+<DeviceSources family="qmk" />
 
 {#each keyboards as k (k.key)}
   <section class="card col">

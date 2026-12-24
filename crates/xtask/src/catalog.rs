@@ -85,33 +85,7 @@ const APEX_INTERFACE: i32 = 1;
 
 /// The family of a driver's table, as the device list names its section.
 pub fn family(protocol: &Protocol) -> Option<&'static str> {
-    Some(match protocol {
-        Protocol::Asus(_) => "asus",
-        Protocol::SteelSeries(_) => "steelseries-mice",
-        Protocol::SteelSeriesApex(_) => "steelseries-apex",
-        Protocol::Razer(_) => "razer",
-        Protocol::RazerKeyboard(_) => "razer-keyboard",
-        Protocol::Yjx(_) => "yjx",
-        Protocol::Wraith(_) => "wraith",
-        Protocol::OpenRgb(_) => "openrgb",
-        Protocol::OpenRgbFamily(_) => "openrgb",
-        Protocol::Sinowealth(_) => "glorious",
-        Protocol::CorsairLegacy => "k55-rgb",
-        Protocol::CorsairLegacyMouse(_) => "scimitar-rgb",
-        Protocol::LogitechG213 => "g213",
-        Protocol::LogitechProKda => "logitech-pro-kda",
-        Protocol::LogitechG600 => "g600",
-        Protocol::LogitechHidpp10(_) => "logitech-hidpp10",
-        Protocol::Roccat(_) => "roccat",
-        Protocol::Pulsar(_) => "pulsar",
-        Protocol::CoolerMaster(_) => "coolermaster",
-        Protocol::Nordic(_) => "nordic",
-        Protocol::OpenMouse(_) => "openmouse",
-        Protocol::Evga(_) => "evga",
-        Protocol::Evision(_) => "evision",
-        // Known by their collection and serial number, not by a USB id.
-        Protocol::Qmk(_) => return None,
-    })
+    Some(peripheral::family(protocol))
 }
 
 /// The level of a device in a driver's table: supported once a tester confirmed it (see

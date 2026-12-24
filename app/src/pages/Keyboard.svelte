@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { api, type KeyboardInfo, type KeyboardLighting as LightingState } from "../lib/api";
   import type { KeyCap } from "../lib/keys";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import KeyboardLighting from "./KeyboardLighting.svelte";
   import KeyboardKeys from "./KeyboardKeys.svelte";
   import KeyboardLayout from "../components/KeyboardLayout.svelte";
@@ -87,6 +88,8 @@
     {/if}
   </div>
 </header>
+
+<DeviceSources family="apex" />
 
 {#if error && !info}
   <div class="notice error" role="alert">{error}</div>
