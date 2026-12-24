@@ -474,8 +474,7 @@ impl Driver {
         let lod_level_mode = flags[3] & 0x10 != 0;
         let known_model = model_facts(self.product_id);
         let model = known_model.unwrap_or_else(|| facts(100, 26_000, 1000, LOD_8K));
-        let mut reading = Reading::default();
-        reading.firmware = firmware;
+        let mut reading = Reading { firmware, ..Default::default() };
         if status[19] & 0x7f <= 100 {
             reading.battery = Some((status[19] & 0x7f, status[19] & 0x80 != 0));
         }
@@ -493,7 +492,7 @@ impl Driver {
         let dpi_limits = DpiLimits { min: model.dpi_min, max: max_dpi, step };
         reading.limits.dpi = Some(dpi_limits);
 
-        let (polling_sets, polling_selected, mut polling) = if separate_polling {
+        let (polling_sets, polling_selected, polling) = if separate_polling {
             let reply = kc8k_query_settings(io, SET_READ_POLLING_SETS, &[])?;
             let parse = |set: usize| -> Kc8kPollingSet {
                 let level = reply.get(1 + set).copied().unwrap_or(0);
@@ -715,15 +714,14 @@ impl Driver {
         let status = kc1k_query(io, &payload, receiver)?;
         let settings = parse_settings(&status).ok_or_else(|| Error::Protocol("short Keychron 1k settings".into()))?;
         let model = model_facts(self.product_id).unwrap_or_else(|| facts(100, 26_000, 1000, LOD_8K));
-        let mut reading = Reading::default();
-        reading.firmware = firmware;
+        let mut reading = Reading { firmware, ..Default::default() };
         if let Some(v) = &identity
             && v.len() > 11
         {
             let percent = v[10];
             let state = v[11] & 0x03;
             if percent <= 100 {
-                reading.battery = Some((percent, matches!(state, 1 | 2)));
+                reading.battery = Some((percent, matches!(state, 1..=2)));
             }
         }
         let active = active_stage(&settings, work_mode);
@@ -845,7 +843,7 @@ impl Driver {
                 ..Default::default()
             });
         }
-        let polling_index = if raw_polling > 1 { raw_polling - 1 } else { 0 };
+        let polling_index = raw_polling.saturating_sub(1);
         let mut stage_count = 0usize;
         let mut mask = bytes[6];
         while mask != 0 {
@@ -865,7 +863,7 @@ impl Driver {
         let percentage = power[6];
         let state = power[5];
         if percentage <= 100 {
-            reading.battery = Some((percentage, matches!(state, 1 | 2 | 3)));
+            reading.battery = Some((percentage, matches!(state, 1..=3)));
         }
         reading.active_dpi = Some((active + 1) as u8);
         reading.settings.dpi_levels = stages[..stage_count].iter().map(|(x, _)| *x).collect();
@@ -919,7 +917,7 @@ impl Driver {
                 if from.dpi_levels.get(index) == Some(dpi) {
                     continue;
                 }
-                if !(100..=26_000).contains(dpi) || !(dpi - 100).is_multiple_of(50) {
+                if !(100..=26_000).contains(dpi) || !(*dpi - 100).is_multiple_of(50) {
                     return Err(Error::Invalid(format!("{dpi} DPI")));
                 }
                 stages[index] = (*dpi, *dpi);
@@ -1070,7 +1068,7 @@ impl Driver {
         let percent = power[11];
         let state_charge = if power[10] == 3 { 0 } else { power[10] };
         if percent <= 100 {
-            reading.battery = Some((percent, matches!(state_charge, 1 | 2)));
+            reading.battery = Some((percent, matches!(state_charge, 1..=2)));
         }
         reading.active_dpi = Some((active + 1) as u8);
         reading.settings.dpi_levels = sensor.stages[..stage_count].iter().map(|(x, _)| *x).collect();
@@ -1101,7 +1099,7 @@ impl Driver {
                 if from.dpi_levels.get(index) == Some(dpi) {
                     continue;
                 }
-                if !(100..=30_000).contains(dpi) || !(dpi - 100).is_multiple_of(50) {
+                if !(100..=30_000).contains(dpi) || !(*dpi - 100).is_multiple_of(50) {
                     return Err(Error::Invalid(format!("{dpi} DPI")));
                 }
                 sensor.stages[index] = (*dpi, *dpi);
@@ -1278,7 +1276,7 @@ impl Driver {
         let battery = nape_query(io, &[0xa7, 0x31]).ok().and_then(|reply| {
             let percent = reply[2];
             let state = reply[3];
-            (percent <= 100).then_some((percent, matches!(state, 1 | 2)))
+            (percent <= 100).then_some((percent, matches!(state, 1..=2)))
         });
         let mut reading = Reading { firmware, battery, ..Default::default() };
         reading.active_dpi = Some((stage + 1) as u8);
