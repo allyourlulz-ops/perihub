@@ -57,8 +57,61 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
   stage at 12, and the 9-byte DPI record at `77 + stage × 9` (u16le DPI at bytes 2–3).
 - **Wooting** (`31e3`, usage page `ff55`): 8-byte feature command framing with magic `d1 da` and
   `get_version` command `0x01`; PeriHub reads the version string read-only.
+- **Keychron Launcher mice** (`3434`): Launcher picks one of four HID collections, and PeriHub's
+  clean-room driver handles each of them. Reads are firmware, battery, active DPI, polling rate and
+  lift-off distance; changes are DPI stage values, polling rate and lift-off distance only (no pairing
+  commands, buttons, lighting or profiles).
+  - **8k collection** (`ffc1`, 63-byte numbered output report `b3` and 20-byte `b5`; answers on `b4`
+    and `b6`): `04` reads the ASCII firmware and `06` the status. Status byte 1 is the active profile,
+    bytes 2–4 give each connection (USB, 2.4 GHz, Bluetooth) a low nibble DPI stage and high nibble
+    polling gear, bytes 5–14 hold five little-endian 16-bit DPI stages, byte 15 holds the 2-bit
+    lift-off code (bits 0–1), ripple (2), angle snapping (3), motion sync (4) and reversed scroll (6),
+    byte 16 the stage count, byte 17 debounce, byte 18 sleep minutes and byte 19 battery (low 7 bits
+    percent, bit 7 charging). Bytes 26/53/60 (or, from protocol version 6, bytes 11–13 and 15 of the
+    `02` answer) are feature flags: byte 0 bit 3 reports DPI limits at status bytes 40–42, bit 4
+    rewritable polling gears; byte 2 bit 1 keeps separate polling tables; byte 3 bit 4 selects the
+    lift-off level byte. Bytes 43–48 index the six rates 125/500/1000/2000/4000/8000 Hz, byte 49
+    their count and byte 61 holds the lift-off level (low nibble) and count (high nibble). `40`
+    writes the DPI block (active stage in bytes 1–3, five stages from byte 4, count in byte 14), `41`
+    writes the polling gear/table (or `4b` reads both connection tables and `4a` writes them), and
+    `42` writes sensor options: lift-off code or level, ripple/angle/motion sync as 1 on or 2 off,
+    scroll direction as 2 reversed or 1 forward, 20K FPS as 2 on or 1 off, and the lift-off level byte.
+    Writes are acknowledged by `e4 <code> <command>`, code 0 success; the 8k protocol stores them
+    without a save command.
+  - **1k collection** (`8c`, 20-byte feature report `51`): the same command set and status layout as
+    the 8k collection, with fixed polling gears 0–2 for 125/500/1000 Hz. `06` returns identity and
+    battery (byte 9 connection, byte 10 percent, low nibble parameter and byte 11 bits 0–1 charge
+    state), `04` the ASCII firmware, and `07` the status block; `40`, `41` and `42` write the same
+    DPI, polling and sensor blocks.
+  - **4K collection** (`ff0a`, 64-byte report 0, byte 63 checksum `a1 − Σ bytes 0–62`; byte 0 OR
+    `40` routes through a receiver, whose replies echo that bit): `00 81 00` reads version (model ID
+    in bytes 4–5; firmware from bytes 9 and 8 nibbles), `01 81 01` power (charge state byte 5,
+    percent byte 6, profile byte 7) and `04 81 01` settings (flags byte 4, polling byte 5 where 0 or
+    1 is 125 Hz and n+1 is the n-th higher rate of 125/500/1000/2000/4000 Hz, stage mask byte 6,
+    active stage byte 7, five X/Y little-endian 16-bit stages from byte 8, lift-off code byte 43
+    (1 = 1 mm, 2 = 2 mm), sleep seconds byte 52 and debounce byte 54). `04 b5 02` writes the same
+    block (flags masked `b1`, stage mask `(1 << count) − 1`) and `0a 81 01` saves it.
+  - **8K Nordic collection** (`0xff0a`, same 64-byte framing and routing): models are the G3 Air
+    (`d077`) and LM7 Air (`2801`), with receivers `d05b` and `d078` reporting the paired mouse's
+    vendor and product ids in bytes 6–9 of the unrouted `01 81 01` status reply. `00 81 00` gives
+    firmware (byte 9 major, byte 8 nibbles), `04 81 01` the sensor block (flags bytes 4–10:
+    angle snapping, ripple, motion sync, full speed, 20K FPS, lift-down, glass; lift-off code byte 11
+    where 0/1/2 = 0.7/1/2 mm; signed angle byte 12; active stage 13; stage mask 14; five X/Y pairs
+    from 15; stage colours from 43), `04 83 03` the system block (sleep seconds bytes 4–5, Bluetooth
+    sleep 6–7, active gear 8, debounce 9, reserved 10–19, gear mask 20 and table 21–26; a second 2.4
+    GHz set at 28–35 from firmware 1.6.0), and `01 81 01` power (charge state byte 10 with 3 as
+    none, percent 11). `04 bc 02` writes the sensor block, `04 98 04` or `04 a0 04` the system block
+    (two gear sets), and `0a 81 01` saves either.
+  - **Nape Pro** (`ff60`, raw HID usage `61`, 32-byte report 0): command `a1` reads the ASCII
+    firmware; misc group `a7` exposes `0d` polling (all-zero reply means 1000 Hz and 125/500/1000 Hz;
+    otherwise bit mask byte 5 over 8000/4000/2000/1000/500/250/125 Hz with the active index in byte
+    6), `0e` sets the polling gear, `31` reads battery (percent byte 2, charge state byte 3),
+    `20` orientation, `21`/`22` read/select the DPI stage, `24`/`23` read/write a stage's DPI in
+    50–4000 steps of 50, and `36`/`37` read/write the custom DPI used when an active stage refuses
+    the 16-bit value. Nape Pro exposes no lift-off distance. Its Link receivers `d026` and `d029` are
+    checked (orientation under 8, DPI in range) before anything is written.
 - **Placeholder drivers** (read-only identification): Ninjutso current/legacy families (`093a`,
   `1915`), Orbital (`1915`, usage page `ff0a`), Microsoft Classic/Pro (`045e:0823`, `082a`), the
-  Attack Shark GearHub ids (`25a7`), Keychron Launcher mice (`3434`: `ffc1` 8k collection, `8c` 1k,
-  `ff0a` 4K/Nordic, `ff60` Nape Pro) and WALLHACK K-001 (`3879:0806`, `1caa:0806`, `ffa0`). They are
+  Attack Shark GearHub ids (`25a7`) and WALLHACK K-001 (`3879:0806`, `1caa:0806`, `ffa0`). They are
   listed so the device is recognised while its settings reads wait for hardware captures.
+

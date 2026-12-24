@@ -9,6 +9,8 @@ use super::task::Driver;
 use super::{Choice, Command, DpiLimits, Effect, Io, Kind, Model, Protocol, Reading, Settings};
 use crate::error::{Error, Result};
 
+mod keychron;
+
 const TIMEOUT: Duration = Duration::from_millis(700);
 
 #[derive(Debug, Clone, Copy)]
@@ -22,6 +24,11 @@ pub enum Family {
     WallhackMouse,
     X11,
     Wooting,
+    Keychron8K,
+    Keychron1K,
+    Keychron4K,
+    Keychron8KNordic,
+    KeychronNape,
     Placeholder,
 }
 
@@ -228,41 +235,115 @@ pub const MODELS: &[Model] = &[
     // Attack Shark's GearHub family (product ids change between firmware revisions).
     placeholder(0x25a7, &[], "Attack Shark", "GearHub mouse", Kind::Mouse, Some(0xffff), None),
     // Keychron Launcher mice.
-    placeholder(0x3434, &[0xd033], "Keychron", "M3", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd035, 0xd059], "Keychron", "M1", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd036, 0xd04f], "Keychron", "M3 Mini", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd03b], "Keychron", "M2", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd03d, 0xd04d], "Keychron", "M2 Mini", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd03f, 0xd060, 0xd064, 0xd067], "Keychron", "M6", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd043], "Keychron", "M4", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd044, 0xd056], "Keychron", "M7", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd048], "Keychron", "M5 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd049], "Keychron", "M6 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd050, 0xd076], "Keychron", "M3 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd051], "Keychron", "M3 Mini 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd052], "Keychron", "M2 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd053], "Keychron", "M4 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd054], "Keychron", "M1 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(0x3434, &[0xd055], "Keychron", "M2 Mini 8K", Kind::Mouse, Some(0xffc1), None),
-    placeholder(
+    openmouse(0x3434, &[0xd033], "Keychron", "M3", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(0x3434, &[0xd035, 0xd059], "Keychron", "M1", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(
+        0x3434,
+        &[0xd036, 0xd04f],
+        "Keychron",
+        "M3 Mini",
+        Kind::Mouse,
+        None,
+        Some(0xffc1),
+        Family::Keychron8K,
+    ),
+    openmouse(0x3434, &[0xd03b], "Keychron", "M2", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(
+        0x3434,
+        &[0xd03d, 0xd04d],
+        "Keychron",
+        "M2 Mini",
+        Kind::Mouse,
+        None,
+        Some(0xffc1),
+        Family::Keychron8K,
+    ),
+    openmouse(
+        0x3434,
+        &[0xd03f, 0xd060, 0xd064, 0xd067],
+        "Keychron",
+        "M6",
+        Kind::Mouse,
+        None,
+        Some(0xffc1),
+        Family::Keychron8K,
+    ),
+    openmouse(0x3434, &[0xd043], "Keychron", "M4", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(
+        0x3434,
+        &[0xd044, 0xd056],
+        "Keychron",
+        "M7",
+        Kind::Mouse,
+        None,
+        Some(0xffc1),
+        Family::Keychron8K,
+    ),
+    openmouse(0x3434, &[0xd048], "Keychron", "M5 8K", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(0x3434, &[0xd049], "Keychron", "M6 8K", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(
+        0x3434,
+        &[0xd050, 0xd076],
+        "Keychron",
+        "M3 8K",
+        Kind::Mouse,
+        None,
+        Some(0xffc1),
+        Family::Keychron8K,
+    ),
+    openmouse(
+        0x3434,
+        &[0xd051],
+        "Keychron",
+        "M3 Mini 8K",
+        Kind::Mouse,
+        None,
+        Some(0xffc1),
+        Family::Keychron8K,
+    ),
+    openmouse(0x3434, &[0xd052], "Keychron", "M2 8K", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(0x3434, &[0xd053], "Keychron", "M4 8K", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(0x3434, &[0xd054], "Keychron", "M1 8K", Kind::Mouse, None, Some(0xffc1), Family::Keychron8K),
+    openmouse(
+        0x3434,
+        &[0xd055],
+        "Keychron",
+        "M2 Mini 8K",
+        Kind::Mouse,
+        None,
+        Some(0xffc1),
+        Family::Keychron8K,
+    ),
+    openmouse(
         0x3434,
         &[0xd040, 0xd046, 0xd03c, 0xd037, 0xd041, 0xd045],
         "Keychron",
         "4K mouse",
         Kind::Mouse,
-        Some(0xff0a),
         None,
+        Some(0xff0a),
+        Family::Keychron4K,
     ),
-    placeholder(
+    openmouse(
         0x3434,
         &[0xd077, 0x2801, 0xd05b, 0xd078],
         "Keychron",
         "8K Nordic mouse",
         Kind::Mouse,
-        Some(0xff0a),
         None,
+        Some(0xff0a),
+        Family::Keychron8KNordic,
     ),
-    placeholder(0x3434, &[0x0440, 0xd026, 0xd029], "Keychron", "Nape Pro", Kind::Mouse, Some(0xff60), None),
+    openmouse(
+        0x3434,
+        &[0x0440, 0xd026, 0xd029],
+        "Keychron",
+        "Nape Pro",
+        Kind::Mouse,
+        None,
+        Some(0xff60),
+        Family::KeychronNape,
+    ),
     // Fantech.
     openmouse(
         0x3151,
@@ -307,6 +388,8 @@ fn finish(family: &Family) -> &'static str {
         Family::WallhackMouse => "OpenMouse protocol facts (AGPL-3.0, clean-room)",
         Family::X11 => "OpenMouse Bridge / mouse-protocol facts (clean-room)",
         Family::Wooting => "OpenMouse keyboard-protocol facts (AGPL-3.0, clean-room)",
+        Family::Keychron8K | Family::Keychron1K | Family::Keychron4K | Family::Keychron8KNordic
+        | Family::KeychronNape => "OpenMouse / Keychron Launcher protocol facts (AGPL-3.0, clean-room)",
         Family::Placeholder => "OpenMouse protocol catalogue (clean-room)",
     }
 }
@@ -321,17 +404,27 @@ pub struct OpenMouse {
     finalmouse: Option<FinalmouseState>,
     compx_profile: Vec<u8>,
     wallhack_stage: Option<u8>,
+    keychron: Option<keychron::Driver>,
     source: &'static str,
 }
 
 impl OpenMouse {
     pub fn new(params: Params) -> Self {
+        let keychron = match params.family {
+            Family::Keychron8K => Some(keychron::Driver::new(keychron::Kind::EightK)),
+            Family::Keychron1K => Some(keychron::Driver::new(keychron::Kind::OneK)),
+            Family::Keychron4K => Some(keychron::Driver::new(keychron::Kind::FourK)),
+            Family::Keychron8KNordic => Some(keychron::Driver::new(keychron::Kind::EightKNordic)),
+            Family::KeychronNape => Some(keychron::Driver::new(keychron::Kind::Nape)),
+            _ => None,
+        };
         Self {
             params,
             zaun: None,
             finalmouse: None,
             compx_profile: Vec::new(),
             wallhack_stage: None,
+            keychron,
             source: finish(&params.family),
         }
     }
@@ -646,6 +739,9 @@ fn wallhack_write(io: &mut Io, address: u16, payload: &[u8]) -> Result<[u8; 63]>
 
 impl Driver for OpenMouse {
     fn commands(&self) -> Vec<Command> {
+        if let Some(keychron) = &self.keychron {
+            return keychron.commands();
+        }
         match self.params.family {
             Family::Zaunkoenig(_) => vec![command_at(&[0x03], 0, Effect::Change, "write configuration")],
             Family::Finalmouse(_) => vec![
@@ -679,7 +775,18 @@ impl Driver for OpenMouse {
             ],
             Family::X11 => vec![command_at(&[0x06, 0x09], 0, Effect::Change, "set polling rate")],
             Family::Wooting => vec![command_at(&[0xd1, 0xda, 0x01], 0, Effect::Read, "read version")],
-            Family::Placeholder => Vec::new(),
+            Family::Keychron8K
+            | Family::Keychron1K
+            | Family::Keychron4K
+            | Family::Keychron8KNordic
+            | Family::KeychronNape
+            | Family::Placeholder => Vec::new(),
+        }
+    }
+
+    fn identify(&mut self, _vendor_id: u16, product_id: u16) {
+        if let Some(keychron) = &mut self.keychron {
+            keychron.identify(product_id);
         }
     }
 
@@ -700,6 +807,9 @@ impl Driver for OpenMouse {
     }
 
     fn read(&mut self, io: &mut Io) -> Result<Reading> {
+        if let Some(keychron) = &mut self.keychron {
+            return keychron.read(io);
+        }
         match self.params.family {
             Family::Zaunkoenig(p) => self.read_zaunkoenig(io, p),
             Family::Finalmouse(p) => self.read_finalmouse(io, p),
@@ -710,6 +820,11 @@ impl Driver for OpenMouse {
             Family::WallhackMouse => self.read_wallhack(io),
             Family::X11 => self.read_x11(io),
             Family::Wooting => self.read_wooting(io),
+            Family::Keychron8K
+            | Family::Keychron1K
+            | Family::Keychron4K
+            | Family::Keychron8KNordic
+            | Family::KeychronNape => unreachable!("keychron driver"),
             Family::Placeholder => Ok(Reading {
                 details: vec![("Protocol".into(), "OpenMouse protocol, settings read not implemented yet".into())],
                 ..Default::default()
@@ -718,6 +833,9 @@ impl Driver for OpenMouse {
     }
 
     fn apply(&mut self, io: &mut Io, from: &Settings, to: &Settings) -> Result<()> {
+        if let Some(keychron) = &mut self.keychron {
+            return keychron.apply(io, from, to);
+        }
         match self.params.family {
             Family::Zaunkoenig(p) => self.apply_zaunkoenig(io, from, to, p),
             Family::Finalmouse(p) => self.apply_finalmouse(io, from, to, p),
@@ -727,7 +845,13 @@ impl Driver for OpenMouse {
             Family::Fantech => self.apply_fantech(io, from, to),
             Family::WallhackMouse => self.apply_wallhack(io, from, to),
             Family::X11 => self.apply_x11(io, from, to),
-            Family::Wooting | Family::Placeholder => Ok(()),
+            Family::Wooting
+            | Family::Keychron8K
+            | Family::Keychron1K
+            | Family::Keychron4K
+            | Family::Keychron8KNordic
+            | Family::KeychronNape
+            | Family::Placeholder => Ok(()),
         }
     }
 
