@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "Eksportuj",
+  "devices.presets.import": "Importuj",
+  "devices.presets.exported": "Wyeksportowano ustawienia podświetlenia.",
+  "devices.presets.imported": "Zapisano ustawienia podświetlenia.",
+  "devices.presets.preview": "Podgląd importu",
+  "devices.presets.confirm": "Zapisz ustawienia",
+  "devices.presets.invalid": "Nie udało się zaimportować podświetlenia. Nic nie zmieniono. {reason}",
+  "devices.presets.incompatible": "Ustawienia nie pasują do stref, klawiszy lub efektów tej klawiatury. Nic nie zmieniono.",
+  "devices.presets.editor": "Wybierz zapisane podświetlenie, aby wczytać je do edytora. Klawiatura zmieni się dopiero po zastosowaniu ustawień.",
   "devices.capability.backlight": "Podświetlenie klawiatury",
   "devices.capability.battery": "Poziom baterii",
   "devices.capability.brightness": "Jasność podświetlenia",

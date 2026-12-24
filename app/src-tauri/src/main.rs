@@ -11,6 +11,7 @@ mod game_lighting;
 mod github;
 mod key_access;
 mod led_map_files;
+mod lighting_files;
 mod logfile;
 mod macro_files;
 mod pairing;
@@ -322,6 +323,11 @@ fn main() {
             commands::kb_get_presets,
             commands::kb_save_preset,
             commands::kb_delete_preset,
+            lighting_files::logitech_presets,
+            lighting_files::logitech_delete_preset,
+            lighting_files::lighting_export,
+            lighting_files::lighting_preview,
+            lighting_files::lighting_import,
             key_access::kb_key_access,
             key_access::kb_grant_key_access,
             key_access::kb_revoke_key_access,

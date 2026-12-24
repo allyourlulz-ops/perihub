@@ -3,7 +3,9 @@
   // mode off: an effect for each zone, a colour for each group of keys, and the brightness. Everything
   // stays in the keyboard's RAM; the core gives the lights back when asked, when G HUB or Solaar starts,
   // and when PeriHub quits. Experimental: the "No warranty" box comes first.
-  import { api, errorText, type LightMemory, type LightsLook, type LogitechLive, type UnsupportedReceiverDevice } from "../lib/api";
+  import { api, errorText, type LightMemory, type LightsLook, type LogitechLive, type LogitechPreset, type UnsupportedReceiverDevice } from "../lib/api";
+  import { fitsEditor } from "../lib/lightingPresets";
+  import LightingTransfer from "./LightingTransfer.svelte";
   import {
     EFFECT,
     canonicalEffect,
@@ -110,7 +112,53 @@
   $effect(() => {
     if (loaded || !live) return;
     loaded = true;
-    const look = live.host?.look ?? live.saved_look;
+    loadLook(live.host?.look ?? live.saved_look);
+    brightness = live.lighting?.brightness ?? null;
+  });
+
+  let saved = $state<LogitechPreset[]>([]);
+  let presetName = $state("");
+  let presetError = $state("");
+  let saving = $state(false);
+  let ready = $state(false);
+
+  $effect(() => {
+    let active = true;
+    ready = false;
+    saved = [];
+    presetError = presetName = "";
+    api.logitechPresets(name).then(
+      (items) => { if (active) { saved = items; ready = true; } },
+      (e) => { if (active) presetError = String(e); },
+    );
+    return () => { active = false; };
+  });
+
+  async function editPreset(remove?: string) {
+    if (saving || !ready) return;
+    saving = true;
+    presetError = "";
+    try {
+      if (remove !== undefined) {
+        saved = await api.deleteLogitechPreset(name, remove);
+      } else {
+        const current = look();
+        if (!fitsEditor(current, lighting)) {
+          presetError = t("devices.presets.incompatible");
+          return;
+        }
+        const batch = await api.importLightings(name, { keyboard: "logitech", presets: [{ name: presetName.trim(), look: current }] });
+        if (batch.keyboard === "logitech") saved = batch.presets;
+        presetName = "";
+      }
+    } catch (e) {
+      presetError = String(e);
+    } finally {
+      saving = false;
+    }
+  }
+
+  function loadLook(look: LightsLook | null) {
     for (const zone of zones) {
       const shown = look?.zones.find((z) => z.zone === zone.index);
       const perKey = shown?.effect === EFFECT.fixed && zone.location === 1 && !!look?.keys.length;
@@ -125,8 +173,7 @@
       const key = look?.keys.find(([k]) => group.keys.includes(k));
       groupColors[group.name] = key?.[1] ?? "#ffffff";
     }
-    brightness = live.lighting?.brightness ?? null;
-  });
+  }
 
   function effectsOf(zone: (typeof zones)[number]) {
     const ids = [...new Set(zone.effects.filter((e) => settableEffect(e.id)).map((e) => canonicalEffect(e.id)))];
@@ -411,6 +458,35 @@
     <p class="small muted">{t("devices.lights.keepsBrightness", { name })}</p>
   {/if}
 
+  {#key name}
+    <section class="col presets">
+      <h2>{t("devices.lighting.saved")}</h2>
+      <p class="small muted">{t("devices.presets.editor")}</p>
+      <LightingTransfer
+        model={name}
+        saved={{ keyboard: "logitech", presets: saved }}
+        compatible={(look) => fitsEditor(look, lighting)}
+        disabled={!ready || saving}
+        onimport={(batch) => { if (batch.keyboard === "logitech") saved = batch.presets; }}
+      />
+      {#if saved.length}
+        <div class="row wrap">
+          {#each saved as preset (preset.name)}
+            <span class="chip">
+              <button class="ghost" disabled={!live || !!busy || readOnly.on || !fitsEditor(preset.look, lighting)} onclick={() => loadLook(preset.look)}>{preset.name}</button>
+              <button class="ghost" disabled={saving} aria-label={t("devices.lighting.deleteName", { name: preset.name })} onclick={() => editPreset(preset.name)}>×</button>
+            </span>
+          {/each}
+        </div>
+      {/if}
+      <form class="row wrap" onsubmit={(e) => { e.preventDefault(); editPreset(); }}>
+        <input aria-label={t("devices.lighting.presetName")} placeholder={t("devices.lighting.presetPlaceholder")} maxlength="40" bind:value={presetName} />
+        <button type="submit" disabled={!live || !ready || saving || !presetName.trim()}>{t("devices.lighting.saveCurrent")}</button>
+      </form>
+      {#if presetError}<div class="notice error" role="alert">{presetError}</div>{/if}
+    </section>
+  {/key}
+
   {#if live?.light_memory && memory}
     <fieldset class="col zone memory">
       <legend>{t("devices.lights.memTitle")}</legend>
@@ -479,6 +555,14 @@
 </div>
 
 <style>
+  .presets {
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+
+  .presets .chip button { padding: 2px 4px; }
+
   .lights {
     gap: 12px;
     margin-top: 14px;

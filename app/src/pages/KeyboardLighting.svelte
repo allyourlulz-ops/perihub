@@ -4,6 +4,7 @@
   import { Tween } from "svelte/motion";
   import { api, debounce, errorText, type KeyboardLighting, type LightingPreset, type Rgb } from "../lib/api";
   import { ZONES } from "../lib/effects";
+  import LightingTransfer from "../components/LightingTransfer.svelte";
   import KeyAccessPermission from "../components/KeyAccessPermission.svelte";
   import { readOnly } from "../lib/readOnly.svelte";
   import { t, type MessageKey } from "../lib/i18n/index.svelte";
@@ -284,6 +285,11 @@
       <span class="muted small">{t("devices.lighting.usedBy")}</span>
     </div>
     <p class="muted small">{t("devices.lighting.savedNote")}</p>
+    <LightingTransfer
+      saved={{ keyboard: "apex", presets: saved }}
+      disabled={!loaded}
+      onimport={(batch) => { if (batch.keyboard === "apex") saved = batch.presets; }}
+    />
     {#if saved.length}
       <div class="row wrap">
         {#each saved as preset (preset.name)}

@@ -57,6 +57,15 @@ export interface LightingPreset {
   lighting: KeyboardLighting;
 }
 
+export interface LogitechPreset {
+  name: string;
+  look: LightsLook;
+}
+
+export type LightingBatch =
+  | { keyboard: "apex"; presets: LightingPreset[] }
+  | { keyboard: "logitech"; presets: LogitechPreset[] };
+
 /** Permission to read the keyboard's key presses, for reactive lighting (Linux). */
 export interface KeyAccess {
   /** PeriHub can read key presses now (null: keyboard not connected). */
@@ -1632,6 +1641,11 @@ export const api = {
     invoke<LightMemoryLive>("logitech_undo_light_memory", { receiverId, slot }),
   logitechSetGkeys: (receiverId: number, slot: number, settings: GKeySettings) =>
     invoke<void>("logitech_set_gkeys", { receiverId, slot, settings }),
+  logitechPresets: (model: string) => invoke<LogitechPreset[]>("logitech_presets", { model }),
+  deleteLogitechPreset: (model: string, name: string) => invoke<LogitechPreset[]>("logitech_delete_preset", { model, name }),
+  exportLightings: (batch: LightingBatch) => invoke<boolean>("lighting_export", { batch }),
+  previewLightings: (model: string | null) => invoke<LightingBatch | null>("lighting_preview", { model }),
+  importLightings: (model: string | null, batch: LightingBatch) => invoke<LightingBatch>("lighting_import", { model, batch }),
   presets: () => invoke<LightingPreset[]>("kb_get_presets"),
   savePreset: (name: string, lighting: KeyboardLighting) =>
     invoke<LightingPreset[]>("kb_save_preset", { name, lighting }),

@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "Exporter",
+  "devices.presets.import": "Importer",
+  "devices.presets.exported": "Éclairages exportés.",
+  "devices.presets.imported": "Éclairages enregistrés.",
+  "devices.presets.preview": "Aperçu de l’importation",
+  "devices.presets.confirm": "Enregistrer les éclairages",
+  "devices.presets.invalid": "Importation des éclairages impossible. Aucune modification. {reason}",
+  "devices.presets.incompatible": "Ces éclairages ne correspondent pas aux zones, touches ou effets de ce clavier. Aucune modification.",
+  "devices.presets.editor": "Sélectionnez un éclairage pour le charger dans l’éditeur. Le clavier ne change que lorsque vous l’appliquez.",
   "devices.capability.backlight": "Rétroéclairage du clavier",
   "devices.capability.battery": "Niveau de batterie",
   "devices.capability.brightness": "Luminosité de l'éclairage",

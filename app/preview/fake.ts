@@ -186,6 +186,7 @@ export const answers: Record<string, unknown> = {
   kb_system_layout: { legends: "us", name: "us", source: "localectl", physical: "ansi" },
   kb_backups: [],
   kb_get_presets: [],
+  logitech_presets: [],
   mouse_get_state: mouseState,
   mouse_live: live,
   mouse_backups: [],

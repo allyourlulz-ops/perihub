@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "Exportieren",
+  "devices.presets.import": "Importieren",
+  "devices.presets.exported": "Beleuchtungen exportiert.",
+  "devices.presets.imported": "Beleuchtungen gespeichert.",
+  "devices.presets.preview": "Importvorschau",
+  "devices.presets.confirm": "Beleuchtungen speichern",
+  "devices.presets.invalid": "Import der Beleuchtungen fehlgeschlagen. Nichts wurde geändert. {reason}",
+  "devices.presets.incompatible": "Die Beleuchtungen passen nicht zu den Zonen, Tasten oder Effekten dieser Tastatur. Nichts wurde geändert.",
+  "devices.presets.editor": "Wähle eine Beleuchtung, um sie im Editor zu laden. Die Tastatur ändert sich erst beim Anwenden.",
   "devices.capability.backlight": "Tastaturbeleuchtung",
   "devices.capability.battery": "Akkustand",
   "devices.capability.brightness": "Beleuchtungshelligkeit",

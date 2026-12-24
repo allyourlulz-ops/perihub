@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "Dışa aktar",
+  "devices.presets.import": "İçe aktar",
+  "devices.presets.exported": "Aydınlatmalar dışa aktarıldı.",
+  "devices.presets.imported": "Aydınlatmalar kaydedildi.",
+  "devices.presets.preview": "İçe aktarma önizlemesi",
+  "devices.presets.confirm": "Aydınlatmaları kaydet",
+  "devices.presets.invalid": "Aydınlatmalar içe aktarılamadı. Hiçbir şey değişmedi. {reason}",
+  "devices.presets.incompatible": "Aydınlatmalar bu klavyenin bölgeleri, tuşları veya efektleriyle uyumlu değil. Hiçbir şey değişmedi.",
+  "devices.presets.editor": "Düzenleyiciye yüklemek için bir aydınlatma seçin. Uygulayana kadar klavye değişmez.",
   "devices.capability.backlight": "Klavye arka aydınlatması",
   "devices.capability.battery": "Pil seviyesi",
   "devices.capability.brightness": "Aydınlatma parlaklığı",

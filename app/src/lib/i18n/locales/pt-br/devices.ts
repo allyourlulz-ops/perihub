@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "Exportar",
+  "devices.presets.import": "Importar",
+  "devices.presets.exported": "Iluminações exportadas.",
+  "devices.presets.imported": "Iluminações salvas.",
+  "devices.presets.preview": "Prévia da importação",
+  "devices.presets.confirm": "Salvar iluminações",
+  "devices.presets.invalid": "Não foi possível importar as iluminações. Nada foi alterado. {reason}",
+  "devices.presets.incompatible": "As iluminações não correspondem às zonas, teclas ou efeitos deste teclado. Nada foi alterado.",
+  "devices.presets.editor": "Selecione uma iluminação para carregá-la no editor. O teclado só muda quando você a aplica.",
   "devices.capability.backlight": "Luz de fundo do teclado",
   "devices.capability.battery": "Nível da bateria",
   "devices.capability.brightness": "Brilho da iluminação",

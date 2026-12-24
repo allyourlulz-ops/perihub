@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "Export",
+  "devices.presets.import": "Import",
+  "devices.presets.exported": "Lighting presets exported.",
+  "devices.presets.imported": "Lighting presets saved.",
+  "devices.presets.preview": "Import preview",
+  "devices.presets.confirm": "Save presets",
+  "devices.presets.invalid": "Could not import lighting presets. Nothing was changed. {reason}",
+  "devices.presets.incompatible": "These lighting presets don’t match this keyboard’s zones, keys or effects. Nothing was changed.",
+  "devices.presets.editor": "Select a saved lighting to load it in the editor. The keyboard won’t change until you apply it.",
   "devices.capability.backlight": "Keyboard backlight",
   "devices.capability.battery": "Battery level",
   "devices.capability.brightness": "Lighting brightness",

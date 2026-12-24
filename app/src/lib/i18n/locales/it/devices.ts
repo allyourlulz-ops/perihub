@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "Esporta",
+  "devices.presets.import": "Importa",
+  "devices.presets.exported": "Illuminazioni esportate.",
+  "devices.presets.imported": "Illuminazioni salvate.",
+  "devices.presets.preview": "Anteprima dell’importazione",
+  "devices.presets.confirm": "Salva illuminazioni",
+  "devices.presets.invalid": "Impossibile importare le illuminazioni. Nessuna modifica. {reason}",
+  "devices.presets.incompatible": "Queste illuminazioni non corrispondono alle zone, ai tasti o agli effetti della tastiera. Nessuna modifica.",
+  "devices.presets.editor": "Seleziona un’illuminazione per caricarla nell’editor. La tastiera non cambia finché non la applichi.",
   "devices.capability.backlight": "Retroilluminazione della tastiera",
   "devices.capability.battery": "Livello della batteria",
   "devices.capability.brightness": "Luminosità dell'illuminazione",

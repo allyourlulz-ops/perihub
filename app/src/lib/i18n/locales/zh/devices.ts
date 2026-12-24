@@ -1,4 +1,13 @@
 export default {
+  "devices.presets.export": "导出",
+  "devices.presets.import": "导入",
+  "devices.presets.exported": "灯光预设已导出。",
+  "devices.presets.imported": "灯光预设已保存。",
+  "devices.presets.preview": "导入预览",
+  "devices.presets.confirm": "保存预设",
+  "devices.presets.invalid": "无法导入灯光预设。未做任何更改。{reason}",
+  "devices.presets.incompatible": "这些预设与此键盘的分区、按键或灯光效果不兼容。未做任何更改。",
+  "devices.presets.editor": "选择已保存的灯光以载入编辑器。应用后，键盘灯光才会改变。",
   "devices.capability.backlight": "键盘背光",
   "devices.capability.battery": "电量",
   "devices.capability.brightness": "灯光亮度",
