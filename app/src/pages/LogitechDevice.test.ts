@@ -8,6 +8,9 @@ const api = vi.hoisted(() => ({
   logitechSetDpi: vi.fn(),
   logitechResetDpi: vi.fn(),
   logitechDriveLights: vi.fn(),
+  logitechPresets: vi.fn(async () => []),
+  previewLightings: vi.fn(),
+  importLightings: vi.fn(),
   logitechGiveBackLights: vi.fn(),
   logitechSetBrightness: vi.fn(),
   logitechSetGkeys: vi.fn(),
@@ -277,6 +280,39 @@ describe("a Logitech keyboard whose lights PeriHub can drive", () => {
     live = { ...live, host: null };
     await open(props);
     expect(driver()).toBe("A program, such as G HUB");
+  });
+
+  it("refuses a look with an unsupported logo effect before offering to save", async () => {
+    const look = { zones: [
+      { zone: 0, effect: 1, color: "#00ff00", period_ms: null, direction: null },
+      { zone: 1, effect: 22, color: null, period_ms: 2500, direction: 0 },
+    ], keys: [] };
+    api.previewLightings.mockResolvedValueOnce({ keyboard: "logitech", presets: [{ name: "Wave", look }] });
+    await open(props);
+    await fireEvent.click(screen.getByRole("button", { name: "Import" }));
+    expect(screen.getByText(/don’t match this keyboard/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Save presets" })).toBeNull();
+    expect(api.importLightings).not.toHaveBeenCalled();
+    expect(api.logitechDriveLights).not.toHaveBeenCalled();
+  });
+
+  it("previews a portable look, then loads it in the editor without driving the keyboard", async () => {
+    const look = { zones: [
+      { zone: 0, effect: 22, color: null, period_ms: 2500, direction: 1 },
+      { zone: 1, effect: 1, color: "#abcdef", period_ms: null, direction: null },
+    ], keys: [] };
+    const batch = { keyboard: "logitech", presets: [{ name: "Focus (2)", look }] };
+    api.previewLightings.mockResolvedValueOnce(batch);
+    api.importLightings.mockResolvedValueOnce(batch);
+    await open(props);
+    await fireEvent.click(screen.getByRole("button", { name: "Import" }));
+    expect(screen.getByText("Focus (2)")).toBeTruthy();
+    expect(api.importLightings).not.toHaveBeenCalled();
+    await fireEvent.click(screen.getByRole("button", { name: "Save presets" }));
+    expect(api.importLightings).toHaveBeenCalledWith("G915 X LS", batch);
+    await fireEvent.click(screen.getByRole("button", { name: "Focus (2)" }));
+    expect((screen.getByRole("spinbutton", { name: "Seconds" }) as HTMLInputElement).value).toBe("2.5");
+    expect(api.logitechDriveLights).not.toHaveBeenCalled();
   });
 
   it("offers nothing that changes the lights in read-only mode", async () => {

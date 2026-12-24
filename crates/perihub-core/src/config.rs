@@ -30,6 +30,13 @@ pub struct LightingPreset {
     pub lighting: KeyboardLighting,
 }
 
+/// A named Logitech host-mode look, separate from the look driven at startup.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LogitechPreset {
+    pub name: String,
+    pub look: crate::hidpp::host::Look,
+}
+
 /// What to change while an app is in focus.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AppRule {
@@ -101,6 +108,8 @@ pub struct AppConfig {
     /// Start hidden in the system tray.
     pub start_hidden: bool,
     pub lighting_presets: Vec<LightingPreset>,
+    /// Named looks by model, not receiver or slot, so they follow the keyboard across connections.
+    pub logitech_presets: std::collections::HashMap<String, Vec<LogitechPreset>>,
     pub app_profiles: AppProfiles,
     /// Lighting driven by games.
     pub game_lighting: GameLightingConfig,
@@ -124,6 +133,8 @@ pub struct AppConfig {
     /// What the G keys, M keys and MR key of the Logitech keyboards PeriHub knows by their features run,
     /// and whether PeriHub gets them, by settings key (see `crate::hidpp::gkeys`).
     pub logitech_gkeys: std::collections::HashMap<String, crate::hidpp::gkeys::GKeySettings>,
+    /// The state last sent to each Litra light, by its settings key (`crate::litra::device_key`).
+    pub litra: std::collections::HashMap<String, crate::litra::LightState>,
     /// Keyboards with a raw HID collection the user turned on as VIA keyboards, by "vvvv:pppp".
     pub qmk_keyboards: Vec<String>,
     /// The LED map the user picked for a keyboard, by its key ("vvvv:pppp"): the id of a shipped map or of one in
@@ -152,6 +163,7 @@ impl Default for AppConfig {
             keyboard: KeyboardConfig::default(),
             start_hidden: false,
             lighting_presets: Vec::new(),
+            logitech_presets: std::collections::HashMap::new(),
             app_profiles: AppProfiles::default(),
             game_lighting: GameLightingConfig::default(),
             check_updates: true,
@@ -161,6 +173,7 @@ impl Default for AppConfig {
             logitech_looks: std::collections::HashMap::new(),
             logitech_drive: Vec::new(),
             logitech_gkeys: std::collections::HashMap::new(),
+            litra: std::collections::HashMap::new(),
             qmk_keyboards: Vec::new(),
             led_map_choices: std::collections::HashMap::new(),
             user_led_maps: Vec::new(),

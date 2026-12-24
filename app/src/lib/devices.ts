@@ -1,4 +1,5 @@
 import { models } from "../../../site/catalog-index.json";
+import openrgbTsv from "../../../crates/perihub-core/data/openrgb-mice-keyboards.tsv?raw";
 import { t } from "./i18n/index.svelte";
 
 export type Level = "supported" | "experimental" | "read_only" | "by_memory_format" | "recognized";
@@ -69,6 +70,8 @@ export const LEVELS: { level: Level; label: string; note: string }[] = [
 export const brands: DeviceBrand[] = [];
 type Revision = { brand: string; name: string; level: string; linux: { kind: string } };
 const revisions = new Map<string, Revision[]>();
+const knownIds = new Set<string>();
+const knownNames = new Set<string>();
 for (const { brand, name, kind, level, variants, aliases } of models) {
   let group = brands.find((b) => b.brand === brand);
   if (!group) {
@@ -76,16 +79,56 @@ for (const { brand, name, kind, level, variants, aliases } of models) {
     brands.push(group);
   }
   group.models.push({ name, kind: kind as DeviceModel["kind"], level: level as Level, aliases });
+  knownNames.add(`${brand.toLowerCase()}\0${name.toLowerCase()}`);
   for (const variant of variants) {
     const ids = [...variant.usb_ids];
     if ("wireless_id" in variant) ids.push(variant.wireless_id);
     if ("bluetooth_id" in variant) ids.push(variant.bluetooth_id);
     const keys = new Set(ids.filter((id): id is string => !!id)
       .flatMap((id) => [id.replace(":", ""), id.slice(-4)]));
+    for (const id of ids.filter((id): id is string => !!id)) knownIds.add(id.toLowerCase());
     for (const key of keys) {
       const entries = revisions.get(key) ?? [];
       entries.push({ brand, name, level: variant.level, linux: variant.linux });
       revisions.set(key, entries);
+    }
+  }
+}
+
+type OpenRgbRow = { brand: string; name: string; kind: DeviceModel["kind"]; usbIds: string[] };
+
+/** The mice and keyboards OpenRGB recognizes, from its clean-room facts. Only facts are kept:
+ * names, types and USB ids, with no code from OpenRGB (GPL-2.0-or-later). */
+function openRgbRows(text: string): OpenRgbRow[] {
+  const rows: OpenRgbRow[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line || line.startsWith("kind\t")) continue;
+    const [kind, brand, name, usb] = line.split("\t");
+    if ((kind !== "mouse" && kind !== "keyboard") || !brand || !name || !usb) continue;
+    const usbIds = usb.split(",").map((id) => id.trim().toLowerCase())
+      .filter((id) => /^[0-9a-f]{4}:[0-9a-f]{4}$/.test(id));
+    if (usbIds.length) rows.push({ brand, name, kind, usbIds });
+  }
+  return rows;
+}
+
+for (const row of openRgbRows(openrgbTsv)) {
+  const key = `${row.brand.toLowerCase()}\0${row.name.toLowerCase()}`;
+  if (knownNames.has(key) || row.usbIds.some((id) => knownIds.has(id))) continue;
+  let group = brands.find((b) => b.brand === row.brand);
+  if (!group) {
+    group = { brand: row.brand, models: [] };
+    brands.push(group);
+  }
+  group.models.push({ name: row.name, kind: row.kind, level: "recognized" });
+  knownNames.add(key);
+  for (const id of row.usbIds) {
+    knownIds.add(id);
+    const keys = [id.replace(":", ""), id.slice(-4)];
+    for (const lookup of keys) {
+      const entries = revisions.get(lookup) ?? [];
+      entries.push({ brand: row.brand, name: row.name, level: "recognized", linux: { kind: "whole" } });
+      revisions.set(lookup, entries);
     }
   }
 }

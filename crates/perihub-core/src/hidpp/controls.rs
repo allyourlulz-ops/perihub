@@ -18,8 +18,47 @@
 use serde::{Deserialize, Serialize};
 
 use super::buttons::ButtonRule;
-use super::{HidppDevice, feature};
+use super::{EXTENDED_RATES_HZ, HidppDevice, feature};
 use crate::error::{Error, Result};
+
+/// Polling rate in Hz of a 0x8060 interval in milliseconds.
+fn rate_ms_to_hz(ms: u8) -> u16 {
+    1000 / u16::from(ms)
+}
+
+/// Sets the ratchet's force (0x2111 function 2), `torque` 1 to 100 percent of the maximum; mode and threshold are
+/// sent as 0 ("do not change"), then the reply is checked.
+pub fn set_smartshift_torque(dev: &mut HidppDevice, torque: u8) -> Result<()> {
+    if !(1..=100).contains(&torque) {
+        return Err(Error::Invalid("the SmartShift force goes from 1 to 100".into()));
+    }
+    let reply = dev.call(feature::SMART_SHIFT_ENHANCED, 2, &[0, 0, torque])?;
+    verify(reply[2] == torque, "SmartShift force")
+}
+
+/// Sets the polling rate in Hz (0x8061 function 3 or 0x8060 function 2), then reads it back.
+pub fn set_report_rate(dev: &mut HidppDevice, now: &MouseControls, hz: u16) -> Result<()> {
+    if !now.report_rates_hz.contains(&hz) {
+        return Err(Error::Invalid(format!("this device does not offer {hz} Hz on this connection")));
+    }
+    if dev.has_feature(feature::EXTENDED_REPORT_RATE) {
+        let index = EXTENDED_RATES_HZ
+            .iter()
+            .position(|&rate| rate == hz)
+            .ok_or_else(|| Error::Invalid(format!("this device does not offer {hz} Hz")))? as u8;
+        let wireless = dev.is_behind_receiver() || dev.is_over_bluetooth();
+        dev.call(feature::EXTENDED_REPORT_RATE, 3, &[index])?;
+        verify(dev.extended_report_rate(wireless)?.0 == Some(hz), "polling rate")
+    } else if dev.has_feature(feature::REPORT_RATE) {
+        let ms = (1..=8u8)
+            .find(|&ms| rate_ms_to_hz(ms) == hz)
+            .ok_or_else(|| Error::Invalid(format!("this device does not offer {hz} Hz")))?;
+        dev.call(feature::REPORT_RATE, 2, &[ms])?;
+        verify(dev.call(feature::REPORT_RATE, 1, &[])?[0] == ms, "polling rate")
+    } else {
+        Err(Error::FeatureMissing(feature::REPORT_RATE))
+    }
+}
 
 /// The SmartShift threshold that keeps the wheel ratcheted at any speed.
 pub const ALWAYS_RATCHET: u8 = 0xFF;
@@ -102,6 +141,10 @@ pub struct SmartShiftNow {
     pub default_threshold: u8,
     /// Read from 0x2111, and set there.
     pub enhanced: bool,
+    /// The ratchet's force, in percent of the maximum (1 to 100), on a 0x2111 wheel that reports it.
+    pub torque: Option<u8>,
+    /// The wheel reports and accepts a tunable torque (0x2111 function 0, bit 0).
+    pub has_torque: bool,
 }
 
 /// The high-resolution wheel (0x2121): what it can do (function 0), how it reports now (function 1) and
@@ -193,6 +236,10 @@ pub struct MouseControls {
     pub pointer: Option<Pointer>,
     /// Fork addition: the Fn key swap (0x40A0, 0x40A2 or 0x40A3).
     pub fn_swap: Option<FnSwap>,
+    /// The polling rate in use, in Hz, from 0x8061 or 0x8060.
+    pub report_rate_hz: Option<u16>,
+    /// The polling rates the device offers on this connection, in Hz.
+    pub report_rates_hz: Vec<u16>,
     /// Every answer as it came, such as "2110 function 0: 02 0a 0a", for test reports.
     pub replies: Vec<String>,
     /// What could not be read.
@@ -212,6 +259,10 @@ pub struct Remap {
 #[serde(default)]
 pub struct ControlsWanted {
     pub smartshift: Option<SmartShift>,
+    /// The ratchet's force (1 to 100) on a device with 0x2111 tunable torque.
+    pub smartshift_torque: Option<u8>,
+    /// Polling rate in Hz.
+    pub report_rate: Option<u16>,
     pub high_resolution: Option<bool>,
     pub wheel_inverted: Option<bool>,
     pub thumb_inverted: Option<bool>,
@@ -245,6 +296,14 @@ pub enum ControlChange {
         free_spin: bool,
         threshold: u8,
     },
+    /// The ratchet's force on a 0x2111 wheel (1 to 100 percent).
+    SmartShiftTorque {
+        torque: u8,
+    },
+    /// Polling rate in Hz.
+    ReportRate {
+        hz: u16,
+    },
     HiresWheel {
         high_resolution: bool,
         inverted: bool,
@@ -271,6 +330,8 @@ impl ControlChange {
     pub fn into_wanted(self, mut wanted: ControlsWanted) -> ControlsWanted {
         match self {
             Self::SmartShift { free_spin, threshold } => wanted.smartshift = Some(SmartShift { free_spin, threshold }),
+            Self::SmartShiftTorque { torque } => wanted.smartshift_torque = Some(torque),
+            Self::ReportRate { hz } => wanted.report_rate = Some(hz),
             Self::HiresWheel { high_resolution, inverted } => {
                 wanted.high_resolution = Some(high_resolution);
                 wanted.wheel_inverted = Some(inverted);
@@ -324,6 +385,29 @@ impl MouseControls {
         if has(feature::HIRES_SCROLLING) && !has(feature::HIRES_WHEEL) {
             let read = out.call(dev, feature::HIRES_SCROLLING, 0, &[], 1).map(|r| r[0] & 0x01 != 0);
             out.hires_scrolling = out.keep("high-resolution scrolling (0x2120)", read)?;
+        }
+        if has(feature::EXTENDED_REPORT_RATE) {
+            let wireless = dev.is_behind_receiver() || dev.is_over_bluetooth();
+            let read = dev.extended_report_rates(wireless).and_then(|(rates, _)| {
+                let (hz, _) = dev.extended_report_rate(wireless)?;
+                Ok((hz, rates))
+            });
+            if let Some((hz, rates)) = out.keep("polling rate (0x8061)", read)? {
+                out.report_rate_hz = hz;
+                out.report_rates_hz = rates;
+            }
+        } else if has(feature::REPORT_RATE) {
+            let read = (|| -> Result<(Option<u16>, Vec<u16>)> {
+                let list = dev.call(feature::REPORT_RATE, 0, &[])?[0];
+                let ms = dev.call(feature::REPORT_RATE, 1, &[])?[0];
+                let rates = (0..8).filter(|bit| list & (1 << bit) != 0).map(|bit| rate_ms_to_hz(bit + 1)).collect();
+                let hz = (1..=8).contains(&ms).then(|| rate_ms_to_hz(ms));
+                Ok((hz, rates))
+            })();
+            if let Some((hz, rates)) = out.keep("polling rate (0x8060)", read)? {
+                out.report_rate_hz = hz;
+                out.report_rates_hz = rates;
+            }
         }
         if has(feature::MOUSE_POINTER) {
             let read = out.call(dev, feature::MOUSE_POINTER, 0, &[], 3).map(|r| parse_pointer(&r));
@@ -404,7 +488,29 @@ impl MouseControls {
         if r[1] == 0 {
             return Err(Error::Protocol("invalid SmartShift threshold 0".into()));
         }
-        Ok(SmartShiftNow { free_spin, threshold: r[1], default_threshold: r[2], enhanced })
+        if enhanced {
+            let caps = self.call(dev, feature::SMART_SHIFT_ENHANCED, 0, &[], 4)?;
+            let has_torque = caps[0] & 0x01 != 0;
+            let torque = if has_torque {
+                match r[2] {
+                    0 => None,
+                    1..=100 => Some(r[2]),
+                    other => return Err(Error::Protocol(format!("SmartShift torque {other}, not 1 to 100"))),
+                }
+            } else {
+                None
+            };
+            Ok(SmartShiftNow { free_spin, threshold: r[1], default_threshold: caps[1], enhanced, torque, has_torque })
+        } else {
+            Ok(SmartShiftNow {
+                free_spin,
+                threshold: r[1],
+                default_threshold: r[2],
+                enhanced,
+                torque: None,
+                has_torque: false,
+            })
+        }
     }
 
     fn hires(&mut self, dev: &mut HidppDevice) -> Result<HiresWheel> {
@@ -551,11 +657,19 @@ pub fn set_hires_scrolling(dev: &mut HidppDevice, on: bool) -> Result<()> {
     verify((dev.call(feature::HIRES_SCROLLING, 0, &[])?[0] & 0x01 != 0) == on, "high-resolution scrolling")
 }
 
-/// Fork addition: sets the Fn key swap (function 1 of the feature it was read from), then reads it back.
+/// Fork addition: sets the Fn key swap (function 1 of the feature it was read from), then reads it back. On a
+/// multi-host keyboard (0x40A3) the write names the current host slot, read from 0x1815, because the MX Keys S
+/// firmware ignores the 0xff "current host" selector on writes.
 pub fn set_fn_swap(dev: &mut HidppDevice, now: &FnSwap, media_first: bool) -> Result<()> {
     let v = u8::from(media_first);
     if now.feature == feature::K375S_FN_INVERSION {
-        dev.call(now.feature, 1, &[K375S_PREFIX, v])?;
+        let host = match dev.call(feature::HOSTS_INFO, 0, &[]) {
+            Ok(info) if info[3] != 0xFF => info[3],
+            Ok(_) => K375S_PREFIX,
+            Err(Error::FeatureMissing(_)) => K375S_PREFIX,
+            Err(error) => return Err(error),
+        };
+        dev.call(now.feature, 1, &[host, v])?;
         verify((dev.call(now.feature, 0, &[K375S_PREFIX])?[1] & 0x01 != 0) == media_first, "Fn key swap")
     } else {
         dev.call(now.feature, 1, &[v])?;
@@ -661,6 +775,8 @@ pub(crate) fn set_thumb_diversion(dev: &mut HidppDevice, on: bool) -> Result<()>
 pub fn own(now: &MouseControls) -> ControlsWanted {
     ControlsWanted {
         smartshift: now.smartshift.map(|s| SmartShift { free_spin: s.free_spin, threshold: s.threshold }),
+        smartshift_torque: now.smartshift.and_then(|s| s.torque),
+        report_rate: now.report_rate_hz,
         high_resolution: now.hires_wheel.map(|w| w.high_resolution),
         wheel_inverted: now.hires_wheel.map(|w| w.inverted),
         thumb_inverted: now.thumbwheel.map(|t| t.inverted),
@@ -689,6 +805,12 @@ pub fn apply(dev: &mut HidppDevice, now: &MouseControls, wanted: &ControlsWanted
     if wanted.thumb_inverted.is_some() && now.thumbwheel.is_none() {
         failed.push("thumb wheel state unavailable".into());
     }
+    if wanted.smartshift_torque.is_some() && now.smartshift.is_none_or(|s| !s.enhanced || !s.has_torque) {
+        failed.push("SmartShift force unavailable".into());
+    }
+    if wanted.report_rate.is_some() && now.report_rate_hz.is_none() {
+        failed.push("polling rate unavailable".into());
+    }
     let mut check = |what: String, result: Result<()>| match result {
         Ok(()) => Ok(()),
         Err(e @ (Error::Unreachable | Error::Hid(_))) => Err(e),
@@ -699,6 +821,15 @@ pub fn apply(dev: &mut HidppDevice, now: &MouseControls, wanted: &ControlsWanted
     };
     if let (Some(s), Some(read)) = (wanted.smartshift, now.smartshift) {
         check("SmartShift".into(), set_smartshift(dev, s, read.enhanced))?;
+    }
+    if let (Some(torque), Some(read)) = (wanted.smartshift_torque, now.smartshift)
+        && read.enhanced
+        && read.has_torque
+    {
+        check("SmartShift force".into(), set_smartshift_torque(dev, torque))?;
+    }
+    if let (Some(hz), Some(_)) = (wanted.report_rate, now.report_rate_hz) {
+        check("polling rate".into(), set_report_rate(dev, now, hz))?;
     }
     if let Some(wheel) = now.hires_wheel
         && (wanted.high_resolution.is_some() || wanted.wheel_inverted.is_some())
@@ -736,6 +867,9 @@ pub(crate) mod tests {
         pub ignore_thumb_write: bool,
         pub dpi: u16,
         pub smartshift: [u8; 3],
+        pub torque: u8,
+        pub torque_capable: bool,
+        pub rate_index: u8,
         pub wheel_mode: u8,
         pub thumb: [u8; 2],
         /// (cid, task, flags, group, group mask, remapped to, reporting flags)
@@ -757,6 +891,9 @@ pub(crate) mod tests {
                 ignore_thumb_write: false,
                 dpi: 1000,
                 smartshift: [2, 10, 10],
+                torque: 50,
+                torque_capable: false,
+                rate_index: 3,
                 wheel_mode: 0x00,
                 thumb: [0, 0],
                 controls: vec![
@@ -785,7 +922,9 @@ pub(crate) mod tests {
                     vec![self.features.iter().position(|&f| f == id).unwrap_or(0) as u8]
                 }
                 (0x0000, 1) => vec![4, 5, p[2]],
-                (0x2110, 0) | (0x2111, 1) => self.smartshift.to_vec(),
+                (0x2110, 0) => self.smartshift.to_vec(),
+                (0x2111, 0) => vec![u8::from(self.torque_capable), self.smartshift[2], 50, 100],
+                (0x2111, 1) => vec![self.smartshift[0], self.smartshift[1], self.torque],
                 (0x2110, 1) | (0x2111, 2) => {
                     self.sent.push(request.to_vec());
                     if p[0] != 0 {
@@ -794,8 +933,24 @@ pub(crate) mod tests {
                     if p[1] != 0 {
                         self.smartshift[1] = p[1];
                     }
+                    if p[2] != 0 {
+                        self.torque = p[2];
+                    }
+                    vec![self.smartshift[0], self.smartshift[1], self.torque]
+                }
+                (0x8061, 0) => vec![0, 0x7F],
+                (0x8061, 2) => vec![self.rate_index],
+                (0x8061, 3) => {
+                    self.rate_index = p[0];
+                    self.sent.push(request.to_vec());
                     vec![]
                 }
+                (0x1815, 0) => vec![0, 0x03, 3, 0],
+                (0x1815, 1) => match p[0] {
+                    0 => vec![0, 1, 5, 1, 0, 0],
+                    other => vec![other, 0, 0, 0, 0, 0],
+                },
+                (0x1815, 7) => vec![p[0], 0],
                 (0x2121, 0) => vec![15, 0x0C],
                 (0x2121, 1) => vec![self.wheel_mode],
                 (0x2121, 2) => {
@@ -880,7 +1035,14 @@ pub(crate) mod tests {
         assert!(read.read_errors.is_empty(), "{:?}", read.read_errors);
         assert_eq!(
             read.smartshift,
-            Some(SmartShiftNow { free_spin: false, threshold: 10, default_threshold: 10, enhanced: false })
+            Some(SmartShiftNow {
+                free_spin: false,
+                threshold: 10,
+                default_threshold: 10,
+                enhanced: false,
+                torque: None,
+                has_torque: false,
+            })
         );
         let wheel = read.hires_wheel.unwrap();
         assert_eq!(wheel.multiplier, 15);
@@ -968,10 +1130,27 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn switching_the_computer_and_diverting_for_good_are_never_sent() {
+    fn switching_the_computer_is_sent_as_a_notify_and_cookies_are_never_sent() {
         let (mut dev, _, written) = open(SimMouse::new(), false);
         dev.grant(super::super::Access::Full);
-        assert!(dev.call(feature::CHANGE_HOST, 1, &[1]).is_err());
+        dev.switch_host(1).unwrap();
+        assert!(
+            written.lock().unwrap().iter().any(|r| r[2] == 10 && r[3] >> 4 == 1 && r[4] == 1),
+            "the host switch was sent: {:?}",
+            written.lock().unwrap()
+        );
+        // The second host is the current one; past the count is refused.
+        assert!(dev.switch_host(0).is_err());
+        assert!(dev.switch_host(3).is_err());
+        // Host cookies (functions 2 and up) are never sent.
+        assert!(dev.call(feature::CHANGE_HOST, 2, &[0]).is_err());
+        assert!(dev.notify(feature::CHANGE_HOST, 2, &[0]).is_err());
+    }
+
+    #[test]
+    fn diverting_for_good_and_unknown_reporting_flags_are_never_sent() {
+        let (mut dev, _, written) = open(SimMouse::new(), false);
+        dev.grant(super::super::Access::Full);
         // Persistently diverted, forced raw XY, analytics after the remapping, the left button diverted.
         assert!(dev.call(feature::REPROG_CONTROLS_V4, 3, &[0x00, 0x53, 0x0C, 0x00, 0x00]).is_err());
         assert!(dev.call(feature::REPROG_CONTROLS_V4, 3, &[0x00, 0xC3, 0xC0, 0x00, 0x00]).is_err());
@@ -979,6 +1158,28 @@ pub(crate) mod tests {
         assert!(dev.call(feature::REPROG_CONTROLS_V4, 3, &[0x00, 0x50, 0x03, 0x00, 0x00]).is_err());
         // Refused before the feature's index is even asked.
         assert!(written.lock().unwrap().iter().all(|r| r[2] == 0), "{:02x?}", written.lock().unwrap());
+    }
+
+    #[test]
+    fn smartshift_force_and_polling_rate_are_read_and_set() {
+        let mut mouse = SimMouse::new();
+        mouse.features[14] = 0x2111;
+        mouse.features.push(0x8061);
+        mouse.torque_capable = true;
+        let features = mouse.features.clone();
+        let (mut dev, state, _) = open(mouse, false);
+        dev.grant(super::super::Access::Ram);
+        let now = MouseControls::read(&mut dev, &features).unwrap();
+        let shift = now.smartshift.unwrap();
+        assert!(shift.enhanced && shift.has_torque && shift.torque == Some(50));
+        assert_eq!(now.report_rate_hz, Some(1000));
+        assert_eq!(now.report_rates_hz, [125, 250, 500, 1000, 2000, 4000, 8000]);
+        let wanted = ControlsWanted { smartshift_torque: Some(75), report_rate: Some(2000), ..Default::default() };
+        assert!(apply(&mut dev, &now, &wanted).unwrap().is_empty());
+        assert_eq!(state.lock().unwrap().torque, 75);
+        assert_eq!(state.lock().unwrap().rate_index, 4);
+        assert!(set_smartshift_torque(&mut dev, 0).is_err() && set_smartshift_torque(&mut dev, 101).is_err());
+        assert!(set_report_rate(&mut dev, &now, 333).is_err());
     }
 
     #[test]

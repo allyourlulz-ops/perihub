@@ -26,6 +26,7 @@
   let error = $state<string | null>(null);
   let version = $state("");
   let showCredits = $state(false);
+  let showSources = $state(false);
   let showNotes = $state(false);
 
   // Autostart can also change outside PeriHub, for example in Task Manager.
@@ -452,6 +453,7 @@
             <button onclick={() => (showNotes = true)}>{t("settings.page.whatsNew")}</button>
           {/if}
           <button onclick={() => (showCredits = true)}>{t("settings.page.credits")}</button>
+          <button onclick={() => (showSources = true)}>{t("settings.page.sources")}</button>
         </div>
       </div>
     </section>
@@ -466,6 +468,12 @@
 {#if showCredits}
   {#await import("../components/CreditsDialog.svelte") then { default: CreditsDialog }}
     <CreditsDialog onclose={() => (showCredits = false)} />
+  {/await}
+{/if}
+
+{#if showSources}
+  {#await import("../components/SourcesDialog.svelte") then { default: SourcesDialog }}
+    <SourcesDialog onclose={() => (showSources = false)} />
   {/await}
 {/if}
 

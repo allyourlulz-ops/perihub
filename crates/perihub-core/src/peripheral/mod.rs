@@ -21,6 +21,10 @@ pub mod logitech_hidpp10;
 pub mod logitech_pro_kda;
 pub mod memory;
 pub mod nordic;
+pub mod openmouse;
+pub mod openrgb;
+pub mod openrgb_families;
+pub mod openrgb_roccat;
 pub mod pulsar;
 pub mod qmk;
 pub mod razer;
@@ -91,6 +95,9 @@ pub enum Protocol {
     LogitechHidpp10(logitech_hidpp10::Params),
     LogitechProKda,
     Nordic(nordic::Params),
+    OpenMouse(openmouse::Params),
+    OpenRgb(openrgb::Params),
+    OpenRgbFamily(openrgb_families::Params),
     Pulsar(pulsar::Params),
     Qmk(qmk::Params),
     Razer(razer::Params),
@@ -101,6 +108,37 @@ pub enum Protocol {
     SteelSeriesApex(steelseries_apex::Params),
     Wraith(wraith::Params),
     Yjx(yjx::Params),
+}
+
+/// The support family of a protocol, matching the families of the catalogue, the device pages and
+/// `app/src/lib/sources.json` (where its sources, licenses and protocol notes are listed).
+pub fn family(protocol: &Protocol) -> &'static str {
+    match protocol {
+        Protocol::Asus(_) => "asus",
+        Protocol::CoolerMaster(_) => "coolermaster",
+        Protocol::CorsairLegacy => "k55-rgb",
+        Protocol::CorsairLegacyMouse(_) => "scimitar-rgb",
+        Protocol::Evga(_) => "evga",
+        Protocol::Evision(_) => "evision",
+        Protocol::LogitechG213 => "g213",
+        Protocol::LogitechG600 => "g600",
+        Protocol::LogitechHidpp10(_) => "logitech-hidpp10",
+        Protocol::LogitechProKda => "logitech-pro-kda",
+        Protocol::Nordic(_) => "nordic",
+        Protocol::OpenMouse(_) => "openmouse",
+        Protocol::OpenRgb(_) => "openrgb",
+        Protocol::OpenRgbFamily(_) => "openrgb",
+        Protocol::Pulsar(_) => "pulsar",
+        Protocol::Qmk(_) => "qmk",
+        Protocol::Razer(_) => "razer",
+        Protocol::RazerKeyboard(_) => "razer-keyboard",
+        Protocol::Roccat(_) => "roccat",
+        Protocol::Sinowealth(_) => "glorious",
+        Protocol::SteelSeries(_) => "steelseries-mice",
+        Protocol::SteelSeriesApex(_) => "steelseries-apex",
+        Protocol::Wraith(_) => "wraith",
+        Protocol::Yjx(_) => "yjx",
+    }
 }
 
 /// A device PeriHub recognizes, from a driver's table.
@@ -121,7 +159,7 @@ pub struct Model {
 
 /// Every model of every driver.
 pub fn models() -> impl Iterator<Item = &'static Model> {
-    asus::MODELS
+    let base: Vec<&'static Model> = asus::MODELS
         .iter()
         .chain(steelseries_models::MODELS)
         .chain(steelseries_apex::MODELS)
@@ -139,14 +177,21 @@ pub fn models() -> impl Iterator<Item = &'static Model> {
         .chain(corsair_legacy::MODELS)
         .chain(corsair_legacy_mouse::MODELS)
         .chain(nordic::MODELS)
+        .chain(openmouse::MODELS)
         .chain(evga::MODELS)
         .chain(evision::MODELS)
         .chain(yjx::MODELS)
         .chain(wraith::MODELS)
+        .chain(openrgb::MODELS)
+        .collect();
+    let generated = openrgb_families::models(&base);
+    base.into_iter().chain(generated)
 }
 
 pub fn find(vendor_id: u16, product_id: u16) -> Option<&'static Model> {
-    models().find(|m| m.vendor_id == vendor_id && m.product_ids.contains(&product_id))
+    models()
+        .find(|m| m.vendor_id == vendor_id && m.product_ids.contains(&product_id))
+        .or_else(|| models().find(|m| m.vendor_id == vendor_id && m.product_ids.is_empty()))
 }
 
 /// Whether 70-perihub.rules opens the model's configuration interface on Linux. Where it does not,
@@ -158,6 +203,7 @@ pub fn opened_on_linux(model: &Model) -> bool {
     match model.protocol {
         Protocol::Wraith(_) | Protocol::Evision(_) | Protocol::LogitechG213 | Protocol::LogitechProKda => false,
         Protocol::RazerKeyboard(p) => p.linux,
+        Protocol::OpenRgbFamily(p) => p.linux,
         _ => true,
     }
 }
@@ -423,6 +469,8 @@ pub struct PeripheralInfo {
     pub brand: String,
     pub model: String,
     pub kind: Kind,
+    /// The support family, for the source and license shown on the device page.
+    pub family: &'static str,
     /// Where PeriHub knows the protocol from, for the page and the test report.
     pub source: &'static str,
     /// A tester confirmed this model on real hardware (see `confirmed`).

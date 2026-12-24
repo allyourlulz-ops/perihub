@@ -551,12 +551,18 @@ SOFTWARE.
 
 ### OpenLogi
 
-<https://github.com/AprilNEA/OpenLogi> (commit 51f444d), MIT license (the project is dual-licensed MIT or Apache-2.0;
-this fork takes it under MIT): the pairing state machine and the parser of the receivers' pairing notifications
+<https://github.com/AprilNEA/OpenLogi>, MIT license (the project is dual-licensed MIT or Apache-2.0;
+this fork takes its MIT code under MIT; its `openlogi-hidpp` subcrate is 0BSD and its `openlogi-device-registry` and
+`openlogi-hidpp-derive` subcrates are MIT OR Apache-2.0): the pairing state machine and the parser of the receivers' pairing notifications
 (`crates/openlogi-device/src/pairing.rs`, `pairing/notification.rs`, `pairing/registers.rs`), ported to
 `crates/perihub-core/src/hidpp/pairing.rs` with their copyright header kept, and the receiver registers it documents
-(see `docs/protocols/logitech-receiver-pairing.md`). Added by the `logitech-unifying` fork. OpenLogi's name, logo and
-brand assets are reserved by its author and are not used.
+(see `docs/protocols/logitech-receiver-pairing.md`); the Easy-Switch host details, host switching, backlight writes,
+Fn lock host addressing, SmartShift Enhanced force and polling-rate handling, and the Litra light report and state
+handling (`crates/perihub-core/src/hidpp/keyboard_state.rs`, `controls.rs`, `litra.rs`; see
+`docs/protocols/logitech-keyboard-state.md`, `logitech-mouse-controls.md` and `litra.md`). The HID++ layouts of those
+newer additions were re-created clean-room from protocol facts in OpenLogi's 0BSD `openlogi-hidpp` and Apache-2.0
+`openlogi-device-registry` subcrates, and no code from those subcrates was copied. Added by the `logitech-unifying`
+fork. OpenLogi's name, logo and brand assets are reserved by its author and are not used.
 
 ```
 MIT License
@@ -580,6 +586,25 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+OpenLogi's `openlogi-hidpp` subcrate is under the BSD Zero Clause License, reproduced for its protocol facts:
+
+```
+BSD Zero Clause License
+
+Copyright (c) 2025 Lukas Schulte Pelkum
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
 ```
 
 ### Redragon-K708-signalrgb-plugin
@@ -617,6 +642,32 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### OpenMouse Bridge
+
+<https://github.com/allyourlulz-ops/openmouse-bridge-logitech> (commit d7d97f5), MIT license: its list of
+supported brands and USB ids informed PeriHub's clean-room device tables and drivers for those brands
+(`crates/perihub-core/src/peripheral/openmouse.rs`, protocol notes in `docs/protocols/openmouse-drivers.md`).
+Bridge's AGPL-licensed bundled drivers were not copied. Bridge declares the MIT license in its `Cargo.toml`.
+
+```
+Copyright (c) 2026 OpenMouse Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ## Facts only, no code
 
 These projects are under the GPL. PeriHub took only facts from them (commands, byte layouts, USB ids,
@@ -627,8 +678,14 @@ was copied.
   the `logitech-unifying` fork, USB ids and figures only: the Logitech G102 LIGHTSYNC id `046d:c089` and the PRO X
   SUPERLIGHT 2 cable id `046d:c09b`, the ASUS ROG Gladius III Wireless AimPoint (`0b05:1a70`, `1a72`) and ROG Harpe Ace
   Mini (`0b05:1b63`) with their DPI ranges and number of profiles, and the list of Razer wireless mice it drives, which
-  were then added through OpenRazer's facts and `tools/auto-add.json`. OpenMouse Bridge's own drivers say they are ported
-  from this AGPL code, so nothing of Bridge was used either. No code was copied.
+  were then added through OpenRazer's facts and `tools/auto-add.json`. Its published protocol facts were used clean-room
+  for PeriHub's own drivers covering Zaunkoenig, Finalmouse, Endgame Gear, Teevolution, VGN, Scyrox, WLMouse, Lamzu,
+  moddoMOUSE, Ninjutso, Orbital, ATK, Attack Shark, Keychron Launcher mice (8k `0xffc1`, 1k `0x8c`, 4K and 8K Nordic
+  `0xff0a`, Nape Pro `0xff60`), Fantech, Microsoft, WALLHACK, Delux and Pulsar (see
+  `docs/protocols/openmouse-drivers.md`). No code was copied.
+- [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol) (AGPL-3.0): the Wooting
+  feature command framing, product ids and version command used by PeriHub's clean-room Wooting driver (see
+  `docs/protocols/openmouse-drivers.md`). No code was copied.
 - [Solaar](https://github.com/pwr-Solaar/Solaar) (GPL-2.0), for the `logitech-unifying` fork: the HID++ Nano receivers,
   their interface and that they never unpair, the Unifying pairing-information and name sub-registers, and how the Fn
   key swap (0x40a0, 0x40a2, 0x40a3) and high-resolution scrolling (0x2120) features are read and set (see
@@ -643,7 +700,9 @@ was copied.
   `docs/protocols/keyboard-layouts.md`), and the Logitech G213's USB id, the collection that takes its lighting commands,
   its five lighting areas, the bytes of its lighting commands and that its answer is read after each (see
   `docs/protocols/logitech-g213.md`), and that the Logitech G815's HID++ collections are on interface 1, usage page
-  `ff43`, usages `0602` (20-byte reports) and `0604` (64-byte reports) (see `docs/protocols/logitech-usb-hidpp.md`).
+  `ff43`, usages `0602` (20-byte reports) and `0604` (64-byte reports) (see `docs/protocols/logitech-usb-hidpp.md`);
+  and its detector list and controller sources for the OpenRGB mice and keyboards whose protocol families were
+  re-created clean-room (see `docs/protocols/openrgb-families.md`).
 - [g810-led](https://github.com/MatMoul/g810-led) (GPL-3.0), commit efa3c35: the same lighting commands as sent to the
   Logitech G213 (`src/classes/Keyboard.cpp`, `Keyboard.h`): the numbers of the effect groups and of the wave variants,
   that the keyboard needs no "commit", and the byte of an effect that stores it (see `docs/protocols/logitech-g213.md`);
@@ -730,6 +789,8 @@ was copied.
   profile, logo and side (see `docs/protocols/logitech-onboard-profiles.md`).
 - The `lsusb -v` dumps of [linuxhw/LsUSB](https://github.com/linuxhw/LsUSB): which interfaces the Logitech G600
   and the Roccat Kone mice have.
+- [ratslap](https://gitlab.com/krayon/ratslap) (GPL-2.0): USB captures of Logitech Gaming Software editing a G300s, and the meaning of the DPI-shift byte (see `docs/protocols/logitech-g300.md`). Facts only, no code copied.
+- [litra-rs](https://github.com/timrogers/litra-rs) (MIT): the brightness ranges used for the Litra Glow and Beam lights (see `docs/protocols/litra.md`). Facts only, no code copied.
 - [OpenRazer](https://github.com/openrazer/openrazer) (GPL-2.0): the Razer report layout and commands, and per mouse
   its USB interface, transaction ids, maximum DPI, lights with a brightness and custom frame width, read as text
   by `tools/openrazer_facts.py` (see `docs/protocols/razer-mice.md`); per keyboard its USB interface, waits

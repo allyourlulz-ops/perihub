@@ -3,7 +3,8 @@
   // closes it and focus goes back to what opened it.
   import { onMount } from "svelte";
   import { t } from "../lib/i18n/index.svelte";
-  import { NOT_AFFILIATED, NOTICES_FILE, OWN_LICENSE, creditGroups } from "../lib/credits";
+  import { NOT_AFFILIATED, NOTICES_FILE, OWN_LICENSE, creditCode, creditGroups } from "../lib/credits";
+  import { codeLabel } from "../lib/sources";
 
   interface Props {
     onclose: () => void;
@@ -68,10 +69,12 @@
           {#if group.intro}<p class="muted small">{group.intro}</p>{/if}
           <ul class="list">
             {#each group.credits as credit (credit.name)}
+              {@const code = creditCode(group.id, credit)}
               <li class="col">
                 <div class="row wrap name">
                   <b>{credit.name}</b>
                   <span class="chip">{credit.license}</span>
+                  <span class="chip" class:clean={code === "clean-room"}>{codeLabel(code)}</span>
                 </div>
                 <code class="link small">{credit.link}</code>
                 {#each credit.copyright ?? [] as line (line)}
@@ -164,6 +167,11 @@
   .chip {
     white-space: normal;
     font-weight: 500;
+  }
+
+  .chip.clean {
+    border-color: var(--line-strong);
+    color: var(--accent-2);
   }
 
   .link {

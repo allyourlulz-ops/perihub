@@ -102,7 +102,8 @@ describe("SupportedDevices", () => {
   it("lists the generated brands by default", () => {
     render(SupportedDevices);
     expect(generated.length).toBeGreaterThan(5);
-    for (const b of generated) expect(screen.getByText(b.brand)).toBeTruthy();
+    // A brand can share its name with a model of another brand (Everest and Mountain Everest).
+    for (const b of generated) expect(screen.getAllByText(b.brand).length).toBeGreaterThan(0);
   });
 });
 
@@ -118,6 +119,15 @@ describe("generated devices", () => {
   it("includes the tested devices", () => {
     const find = (brand: string, name: string) => generated.find((b) => b.brand === brand)?.models.find((m) => m.name === name);
     expect(find("SteelSeries", "Apex 3 TKL")?.level).toBe("supported");
+    expect(find("Logitech", "G502 HERO")?.level).toBe("supported");
+  });
+
+  it("lists OpenRGB mice and keyboards with the level their driver gives them without changing a confirmed model", () => {
+    const find = (brand: string, name: string) => generated.find((b) => b.brand === brand)?.models.find((m) => m.name === name);
+    expect(find("Keychron", "Q1 Max")?.level).toBe("experimental");
+    expect(find("Keychron", "Q1 Max")?.kind).toBe("keyboard");
+    expect(find("Bloody", "W60 Pro")?.level).toBe("experimental");
+    expect(find("Bloody", "W60 Pro")?.kind).toBe("mouse");
     expect(find("Logitech", "G502 HERO")?.level).toBe("supported");
   });
 });

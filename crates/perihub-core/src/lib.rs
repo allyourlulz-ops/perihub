@@ -20,6 +20,7 @@ pub mod hidpp;
 pub mod kblayout;
 pub mod keyboard;
 pub mod ledmap;
+pub mod litra;
 pub mod logitech;
 pub mod manager;
 pub mod mouse;

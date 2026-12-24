@@ -11,6 +11,7 @@ mod game_lighting;
 mod github;
 mod key_access;
 mod led_map_files;
+mod lighting_files;
 mod logfile;
 mod macro_files;
 mod pairing;
@@ -220,6 +221,7 @@ fn main() {
             let _ = soft_slot.set((soft.clone(), manager.clone()));
             // The G keys of Logitech keyboards run software macros (see perihub_core::hidpp::gkeys).
             manager.set_logitech_gkeys(config.logitech_gkeys.clone());
+            manager.set_litra_saved(config.litra.clone());
             let macros = soft.clone();
             manager.set_gkey_handler(Arc::new(move |key| macros.press(key)));
             soft.watch_mouse(manager.mouse_id());
@@ -321,6 +323,11 @@ fn main() {
             commands::kb_get_presets,
             commands::kb_save_preset,
             commands::kb_delete_preset,
+            lighting_files::logitech_presets,
+            lighting_files::logitech_delete_preset,
+            lighting_files::lighting_export,
+            lighting_files::lighting_preview,
+            lighting_files::lighting_import,
             key_access::kb_key_access,
             key_access::kb_grant_key_access,
             key_access::kb_revoke_key_access,
@@ -344,6 +351,9 @@ fn main() {
             commands::logitech_set_control,
             commands::logitech_set_actions,
             commands::logitech_reset_controls,
+            commands::logitech_switch_host,
+            commands::logitech_rename_host,
+            commands::logitech_set_backlight,
             commands::logitech_drive_lights,
             commands::logitech_give_back_lights,
             commands::logitech_set_brightness,
@@ -351,6 +361,8 @@ fn main() {
             commands::logitech_keep_light_memory,
             commands::logitech_undo_light_memory,
             commands::logitech_set_gkeys,
+            commands::litra_live,
+            commands::litra_set,
             commands::mouse_save_profile,
             commands::mouse_restore_factory,
             commands::mouse_backups,
@@ -407,6 +419,7 @@ fn main() {
             commands::app_open_test_form,
             commands::app_open_support_link,
             commands::app_open_release_notes,
+            commands::app_open_protocol_note,
             soft_macros::soft_get,
             soft_macros::soft_save,
             soft_macros::soft_delete,

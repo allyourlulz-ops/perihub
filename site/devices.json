@@ -6501,6 +6501,1582 @@
       }
     },
     {
+      "family": "openmouse",
+      "brand": "Zaunkoenig",
+      "name": "M3K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/zaunkoenig-m3k.html",
+      "usb_ids": [
+        "0483:a462"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Zaunkoenig",
+      "name": "M2K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/zaunkoenig-m2k.html",
+      "usb_ids": [
+        "0483:a3cf"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Ultralight X (wireless)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-ultralight-x-wireless.html",
+      "usb_ids": [
+        "361d:0100"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Ultralight X (wired)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-ultralight-x-wired.html",
+      "usb_ids": [
+        "361d:0102"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Starlight X (wireless)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-starlight-x-wireless.html",
+      "usb_ids": [
+        "361d:0300",
+        "361d:0301"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Finalmouse",
+      "name": "Starlight X (wired)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/finalmouse-starlight-x-wired.html",
+      "usb_ids": [
+        "361d:0310",
+        "361d:0311"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "OP1we",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-op1we.html",
+      "usb_ids": [
+        "3367:1962",
+        "3367:1972"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "OP1we receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-op1we-receiver.html",
+      "usb_ids": [
+        "3367:1961",
+        "3367:1970"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "XM2we receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-xm2we-receiver.html",
+      "usb_ids": [
+        "3367:1960",
+        "3367:1968",
+        "3367:1982"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Endgame Gear",
+      "name": "OP1 8K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/endgame-gear-op1-8k.html",
+      "usb_ids": [
+        "3367:1964",
+        "3367:1966",
+        "3367:1976",
+        "3367:1978",
+        "3367:1980"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Teevolution",
+      "name": "Terra Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/teevolution-terra-pro.html",
+      "usb_ids": [
+        "3554:f520",
+        "3554:f522"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Teevolution",
+      "name": "Terra Pro receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/teevolution-terra-pro-receiver.html",
+      "usb_ids": [
+        "3554:f523"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Teevolution",
+      "name": "Terra Pro 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/teevolution-terra-pro-8k.html",
+      "usb_ids": [
+        "3554:f5bb"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VGN",
+      "name": "Dragonfly F2 Master+ receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vgn-dragonfly-f2-master-plus-receiver.html",
+      "usb_ids": [
+        "3554:fb56"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VGN",
+      "name": "Dragonfly F2 Master+",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vgn-dragonfly-f2-master-plus.html",
+      "usb_ids": [
+        "3554:fb57"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8S",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8s.html",
+      "usb_ids": [
+        "3554:f515"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8S (Turbo 8K receiver)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8s-turbo-8k-receiver.html",
+      "usb_ids": [
+        "3554:f517"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8.html",
+      "usb_ids": [
+        "3554:f5f6"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Scyrox",
+      "name": "V8 (8K receiver)",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/scyrox-v8-8k-receiver.html",
+      "usb_ids": [
+        "3554:f5f7"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Pulsar",
+      "name": "4K Wireless Receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/pulsar-4k-wireless-receiver.html",
+      "usb_ids": [
+        "3554:f509"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast X V2",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-x-v2.html",
+      "usb_ids": [
+        "36a7:a856",
+        "36a7:a857"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast G",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-g.html",
+      "usb_ids": [
+        "36a7:a860",
+        "36a7:a861"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Huan",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-huan.html",
+      "usb_ids": [
+        "36a7:a863",
+        "36a7:a864"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Miao",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-miao.html",
+      "usb_ids": [
+        "36a7:a866",
+        "36a7:a867"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Mini Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-mini-pro.html",
+      "usb_ids": [
+        "36a7:a868",
+        "36a7:a869"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast X Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-x-pro.html",
+      "usb_ids": [
+        "36a7:a870",
+        "36a7:a871"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Strider",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-strider.html",
+      "usb_ids": [
+        "36a7:a872",
+        "36a7:a873"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Ying",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-ying.html",
+      "usb_ids": [
+        "36a7:a874",
+        "36a7:a875"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Sword X",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-sword-x.html",
+      "usb_ids": [
+        "36a7:a878",
+        "36a7:a879"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Max",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-max.html",
+      "usb_ids": [
+        "36a7:a880",
+        "36a7:a881"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "1K receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-1k-receiver.html",
+      "usb_ids": [
+        "36a7:a882"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast X",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-x.html",
+      "usb_ids": [
+        "36a7:a883",
+        "36a7:a884"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WLMouse",
+      "name": "Beast Mini",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wlmouse-beast-mini.html",
+      "usb_ids": [
+        "36a7:a885",
+        "36a7:a886"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Maya X V2",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-maya-x-v2.html",
+      "usb_ids": [
+        "373e:0016"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Maya X",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-maya-x.html",
+      "usb_ids": [
+        "373e:001c",
+        "373e:001d",
+        "373e:001e"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "CRDRAKO",
+      "name": "KO-ONE",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/crdrako-ko-one.html",
+      "usb_ids": [
+        "373e:006a",
+        "373e:006b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "LunaFury",
+      "name": "LUNA33",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lunafury-luna33.html",
+      "usb_ids": [
+        "373e:0032",
+        "373e:0033"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "LunaFury",
+      "name": "TYPE33",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lunafury-type33.html",
+      "usb_ids": [
+        "373e:0054",
+        "373e:0084"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "R5 Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-r5-ultra.html",
+      "usb_ids": [
+        "373e:0046",
+        "373e:0047"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "R6",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-r6.html",
+      "usb_ids": [
+        "373e:0021",
+        "373e:0022"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "R8",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-r8.html",
+      "usb_ids": [
+        "373e:003a",
+        "373e:003b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Vancer",
+      "name": "Akitsu Medium 3950",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vancer-akitsu-medium-3950.html",
+      "usb_ids": [
+        "373e:0066",
+        "373e:0067"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Vancer",
+      "name": "Akitsu 3395",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vancer-akitsu-3395.html",
+      "usb_ids": [
+        "373e:0009",
+        "373e:000a"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "RAWM",
+      "name": "Leviathan V4 GT",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/rawm-leviathan-v4-gt.html",
+      "usb_ids": [
+        "373e:0098",
+        "373e:0099"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Inca 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-inca-8k.html",
+      "usb_ids": [
+        "37b0:0009",
+        "37b0:000f",
+        "37b0:0010"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Paro Aurora",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-paro-aurora.html",
+      "usb_ids": [
+        "37b0:0007",
+        "37b0:000d",
+        "37b0:000e"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Tachi",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-tachi.html",
+      "usb_ids": [
+        "37b0:0005",
+        "37b0:000b",
+        "37b0:000c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Maya",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-maya.html",
+      "usb_ids": [
+        "37b0:0011",
+        "37b0:0013",
+        "37b0:0015"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Thorn",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-thorn.html",
+      "usb_ids": [
+        "37b0:0017",
+        "37b0:0019",
+        "37b0:001b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Atlantis OG Champion",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-atlantis-og-champion.html",
+      "usb_ids": [
+        "37b0:0025",
+        "37b0:0027"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Lamzu",
+      "name": "Atlantis Mini",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/lamzu-atlantis-mini.html",
+      "usb_ids": [
+        "37b0:0028",
+        "37b0:002a",
+        "37b0:002b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "moddoMOUSE",
+      "name": "moddoMOUSE",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/moddomouse-moddomouse.html",
+      "usb_ids": [],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "X11",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/attack-shark-x11.html",
+      "usb_ids": [
+        "1d57:fa55",
+        "1d57:fa60",
+        "1d57:fa61"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Delux",
+      "name": "M600 Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/delux-m600-pro.html",
+      "usb_ids": [
+        "1d57:fa71"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Delux",
+      "name": "M800 Pro",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/delux-m800-pro.html",
+      "usb_ids": [
+        "248a:5b2e",
+        "248a:5b2f"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V2",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v2.html",
+      "usb_ids": [
+        "1915:ae11",
+        "1915:ae12",
+        "1915:ae13",
+        "1915:ae14",
+        "1915:ae15",
+        "1915:ae16"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V2 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v2-receiver.html",
+      "usb_ids": [
+        "1915:ae1c",
+        "1915:ae8c",
+        "1915:ae8a"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V3",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v3.html",
+      "usb_ids": [
+        "093a:e010"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "Sora V3 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-sora-v3-receiver.html",
+      "usb_ids": [
+        "093a:eb02"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "TEN / TEN AIR",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-ten-ten-air.html",
+      "usb_ids": [
+        "093a:e020",
+        "093a:ea01"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Ninjutso",
+      "name": "TEN / TEN AIR receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/ninjutso-ten-ten-air-receiver.html",
+      "usb_ids": [
+        "093a:eb01"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Ghost / Pathfinder V2",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-ghost-pathfinder-v2.html",
+      "usb_ids": [
+        "1915:080c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Ghost / Pathfinder V2 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-ghost-pathfinder-v2-receiver.html",
+      "usb_ids": [
+        "1915:080b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Pathfinder V1",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-pathfinder-v1.html",
+      "usb_ids": [
+        "1915:0747"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Orbital",
+      "name": "Pathfinder V1 receiver",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/orbital-pathfinder-v1-receiver.html",
+      "usb_ids": [
+        "1915:0746"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 PRO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-pro.html",
+      "usb_ids": [
+        "373b:1014"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 PRO MAX",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-pro-max.html",
+      "usb_ids": [
+        "373b:1015"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "X1 PRO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-x1-pro.html",
+      "usb_ids": [
+        "373b:1016"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "X1 PRO MAX",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-x1-pro-max.html",
+      "usb_ids": [
+        "373b:1017"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-ultra.html",
+      "usb_ids": [
+        "373b:102e",
+        "373b:103c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "F1 Ultimate 2.0",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-f1-ultimate-2-0.html",
+      "usb_ids": [
+        "373b:11e4",
+        "373b:129c"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "ZERO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-zero.html",
+      "usb_ids": [
+        "373b:1154",
+        "373b:124e"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "PHANTOM ULTIMATE",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-phantom-ultimate.html",
+      "usb_ids": [
+        "373b:1296",
+        "373b:12ce",
+        "373b:12f5"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "A9 Pro Max",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-a9-pro-max.html",
+      "usb_ids": [
+        "373b:1117"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "A9 Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-a9-ultra.html",
+      "usb_ids": [
+        "373b:1119"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VXE",
+      "name": "R1",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vxe-r1.html",
+      "usb_ids": [
+        "373b:1271"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VXE",
+      "name": "R1 PRO",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vxe-r1-pro.html",
+      "usb_ids": [
+        "373b:1272"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "VXE",
+      "name": "R1 PRO MAX",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/vxe-r1-pro-max.html",
+      "usb_ids": [
+        "373b:1273"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "ATK",
+      "name": "Duckbill Ultra",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/atk-duckbill-ultra.html",
+      "usb_ids": [
+        "373b:11a6"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Attack Shark",
+      "name": "GearHub mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/attack-shark-gearhub-mouse.html",
+      "usb_ids": [],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m3.html",
+      "usb_ids": [
+        "3434:d033"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M1",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m1.html",
+      "usb_ids": [
+        "3434:d035",
+        "3434:d059"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3 Mini",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m3-mini.html",
+      "usb_ids": [
+        "3434:d036",
+        "3434:d04f"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m2.html",
+      "usb_ids": [
+        "3434:d03b"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2 Mini",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m2-mini.html",
+      "usb_ids": [
+        "3434:d03d",
+        "3434:d04d"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M6",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m6.html",
+      "usb_ids": [
+        "3434:d03f",
+        "3434:d060",
+        "3434:d064",
+        "3434:d067"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M4",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m4.html",
+      "usb_ids": [
+        "3434:d043"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M7",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m7.html",
+      "usb_ids": [
+        "3434:d044",
+        "3434:d056"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M5 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m5-8k.html",
+      "usb_ids": [
+        "3434:d048"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M6 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m6-8k.html",
+      "usb_ids": [
+        "3434:d049"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m3-8k.html",
+      "usb_ids": [
+        "3434:d050",
+        "3434:d076"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M3 Mini 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m3-mini-8k.html",
+      "usb_ids": [
+        "3434:d051"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m2-8k.html",
+      "usb_ids": [
+        "3434:d052"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M4 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m4-8k.html",
+      "usb_ids": [
+        "3434:d053"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M1 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m1-8k.html",
+      "usb_ids": [
+        "3434:d054"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "M2 Mini 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-m2-mini-8k.html",
+      "usb_ids": [
+        "3434:d055"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "4K mouse",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-4k-mouse.html",
+      "usb_ids": [
+        "3434:d040",
+        "3434:d046",
+        "3434:d03c",
+        "3434:d037",
+        "3434:d041",
+        "3434:d045"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "8K Nordic mouse",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-8k-nordic-mouse.html",
+      "usb_ids": [
+        "3434:d077",
+        "3434:2801",
+        "3434:d05b",
+        "3434:d078"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "Nape Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-nape-pro.html",
+      "usb_ids": [
+        "3434:0440",
+        "3434:d026",
+        "3434:d029"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Fantech",
+      "name": "WG14P Yari Pro Wireless 8K",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/fantech-wg14p-yari-pro-wireless-8k.html",
+      "usb_ids": [
+        "3151:503d"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Wooting",
+      "name": "Analog keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/wooting-analog-keyboard.html",
+      "usb_ids": [
+        "31e3:1100",
+        "31e3:1200",
+        "31e3:1210",
+        "31e3:1220",
+        "31e3:1230",
+        "31e3:1300",
+        "31e3:1310",
+        "31e3:1320",
+        "31e3:1322",
+        "31e3:1340",
+        "31e3:1400",
+        "31e3:1410",
+        "31e3:1500",
+        "31e3:1510"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Microsoft",
+      "name": "Classic mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/microsoft-classic-mouse.html",
+      "usb_ids": [
+        "045e:0823"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Microsoft",
+      "name": "Pro mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/microsoft-pro-mouse.html",
+      "usb_ids": [
+        "045e:082a"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WALLHACK",
+      "name": "M-001",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/wallhack-m-001.html",
+      "usb_ids": [
+        "3879:1110"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WALLHACK",
+      "name": "K-001",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/wallhack-k-001.html",
+      "usb_ids": [
+        "3879:0806"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "WALLHACK",
+      "name": "K-001 (1caa)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/wallhack-k-001-1caa.html",
+      "usb_ids": [
+        "1caa:0806"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
       "family": "evga",
       "brand": "EVGA",
       "name": "X12",
@@ -6874,6 +8450,5649 @@
       "confirmed_by": {
         "login": "bandai223",
         "issue": 301
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Bloody",
+      "name": "B820R",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/bloody-b820r.html",
+      "usb_ids": [
+        "09da:fa10"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Bloody",
+      "name": "W60 Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/bloody-w60-pro.html",
+      "usb_ids": [
+        "09da:37ea"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Bloody",
+      "name": "W70 Max",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/bloody-w70-max.html",
+      "usb_ids": [
+        "09da:79ef"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Bloody",
+      "name": "W90 Max",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/bloody-w90-max.html",
+      "usb_ids": [
+        "09da:3666"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Bloody",
+      "name": "W90 Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/bloody-w90-pro.html",
+      "usb_ids": [
+        "09da:39b6"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Bloody",
+      "name": "MP 50RS",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/bloody-mp-50rs.html",
+      "usb_ids": [
+        "09da:fa60"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Advanced",
+      "name": "GTA 250 USB Gaming Mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/advanced-gta-250-usb-gaming-mouse.html",
+      "usb_ids": [
+        "30fa:1030"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Alienware",
+      "name": "AW410K",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/alienware-aw410k.html",
+      "usb_ids": [
+        "04f2:1968"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Alienware",
+      "name": "AW510K",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/alienware-aw510k.html",
+      "usb_ids": [
+        "04f2:1830"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Anko",
+      "name": "KM43243952 USB Gaming Mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/anko-km43243952-usb-gaming-mouse.html",
+      "usb_ids": [
+        "30fa:1440"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Anko",
+      "name": "KM43277483 USB Gaming Mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/anko-km43277483-usb-gaming-mouse.html",
+      "usb_ids": [
+        "30fa:1540"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Anne Pro",
+      "name": "2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/anne-pro-2.html",
+      "usb_ids": [
+        "04d9:8008",
+        "04d9:8009",
+        "04d9:a292",
+        "04d9:a293",
+        "04d9:a297"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "AntEsports",
+      "name": "GM600 USB Gaming Mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/antesports-gm600-usb-gaming-mouse.html",
+      "usb_ids": [
+        "30fa:1040"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "AOC",
+      "name": "GK500",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/aoc-gk500.html",
+      "usb_ids": [
+        "3938:1178",
+        "3938:1229"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "AOC",
+      "name": "GM500",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/aoc-gm500.html",
+      "usb_ids": [
+        "3938:1179"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "Aura Core",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-aura-core.html",
+      "usb_ids": [
+        "0b05:1854",
+        "0b05:1866",
+        "0b05:1869"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "Cerberus Mech",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-cerberus-mech.html",
+      "usb_ids": [
+        "195d:2047"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Azoth 2.4GHz",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-azoth-2-4ghz.html",
+      "usb_ids": [
+        "0b05:1a85"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Azoth USB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-azoth-usb.html",
+      "usb_ids": [
+        "0b05:1a83"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Claymore",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-claymore.html",
+      "usb_ids": [
+        "0b05:184d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Falchion (Wired)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-falchion-wired.html",
+      "usb_ids": [
+        "0b05:193c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Falchion (Wireless)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-falchion-wireless.html",
+      "usb_ids": [
+        "0b05:193e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Gladius III Core",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-gladius-iii-core.html",
+      "usb_ids": [
+        "0b05:1c8d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Gladius III Wireless Bluetooth",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-gladius-iii-wireless-bluetooth.html",
+      "usb_ids": [
+        "0b05:1981"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Keris Wireless Bluetooth",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-keris-wireless-bluetooth.html",
+      "usb_ids": [
+        "0b05:1962"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Spatha Wired",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-spatha-wired.html",
+      "usb_ids": [
+        "0b05:181c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Spatha Wireless",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-spatha-wireless.html",
+      "usb_ids": [
+        "0b05:1824"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Claw",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-claw.html",
+      "usb_ids": [
+        "195d:1016"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Evolve",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-evolve.html",
+      "usb_ids": [
+        "0b05:185b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Flare",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-flare.html",
+      "usb_ids": [
+        "0b05:1875"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Flare CoD Black Ops 4 Edition",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-flare-cod-black-ops-4-edition.html",
+      "usb_ids": [
+        "0b05:18af"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Flare II",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-flare-ii.html",
+      "usb_ids": [
+        "0b05:19fe"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Flare II Animate",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-flare-ii-animate.html",
+      "usb_ids": [
+        "0b05:19fc"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Flare PNK LTD",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-flare-pnk-ltd.html",
+      "usb_ids": [
+        "0b05:18cf"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Impact II Gundam",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-impact-ii-gundam.html",
+      "usb_ids": [
+        "0b05:189e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope.html",
+      "usb_ids": [
+        "0b05:18f8"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope II",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-ii.html",
+      "usb_ids": [
+        "0b05:1ab3"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope II 96 RX Wireless USB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-ii-96-rx-wireless-usb.html",
+      "usb_ids": [
+        "0b05:1b78"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope II 96 Wireless USB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-ii-96-wireless-usb.html",
+      "usb_ids": [
+        "0b05:1aae"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope II RX",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-ii-rx.html",
+      "usb_ids": [
+        "0b05:1ab5"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope NX Wireless Deluxe 2.4GHz",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-nx-wireless-deluxe-2-4ghz.html",
+      "usb_ids": [
+        "0b05:19f8"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope NX Wireless Deluxe USB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-nx-wireless-deluxe-usb.html",
+      "usb_ids": [
+        "0b05:19f6"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope RX",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-rx.html",
+      "usb_ids": [
+        "0b05:1951"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope RX EVA-02 Edition",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-rx-eva-02-edition.html",
+      "usb_ids": [
+        "0b05:1b12"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope RX TKL Wireless Deluxe",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-rx-tkl-wireless-deluxe.html",
+      "usb_ids": [
+        "0b05:1a05"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope TKL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-tkl.html",
+      "usb_ids": [
+        "0b05:190c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "ROG Strix Scope TKL PNK LTD",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-rog-strix-scope-tkl-pnk-ltd.html",
+      "usb_ids": [
+        "0b05:1954"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "Sagaris GK1100",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-sagaris-gk1100.html",
+      "usb_ids": [
+        "0b05:1835"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "TUF Gaming K1",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-tuf-gaming-k1.html",
+      "usb_ids": [
+        "0b05:1945"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "TUF Gaming K3",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-tuf-gaming-k3.html",
+      "usb_ids": [
+        "0b05:194b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "TUF Gaming K3 GEN II",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-tuf-gaming-k3-gen-ii.html",
+      "usb_ids": [
+        "0b05:1b30"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "TUF Gaming K3 GEN II MIKU EDITION",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-tuf-gaming-k3-gen-ii-miku-edition.html",
+      "usb_ids": [
+        "0b05:1c5e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "TUF Gaming K5",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-tuf-gaming-k5.html",
+      "usb_ids": [
+        "0b05:1899"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ASUS",
+      "name": "TUF Gaming K7",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/asus-tuf-gaming-k7.html",
+      "usb_ids": [
+        "0b05:18aa"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Attack Shark",
+      "name": "K86 (USB Cable)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/attack-shark-k86-usb-cable.html",
+      "usb_ids": [
+        "3151:4015"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard CCF MX 1.0 TKL BL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-ccf-mx-1-0-tkl-bl.html",
+      "usb_ids": [
+        "046a:00ca"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard CCF MX 1.0 TKL NBL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-ccf-mx-1-0-tkl-nbl.html",
+      "usb_ids": [
+        "046a:00cb"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard CCF MX 8.0 TKL BL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-ccf-mx-8-0-tkl-bl.html",
+      "usb_ids": [
+        "046a:00c9"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard G80-3000 TKL NBL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-g80-3000-tkl-nbl.html",
+      "usb_ids": [
+        "046a:00c3"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard G80-3000 TKL NBL KOREAN",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-g80-3000-tkl-nbl-korean.html",
+      "usb_ids": [
+        "046a:00cd"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard G80-3000 TKL RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-g80-3000-tkl-rgb.html",
+      "usb_ids": [
+        "046a:00c5"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard G80-3000N FL RGB (EU)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-g80-3000n-fl-rgb-eu.html",
+      "usb_ids": [
+        "046a:00de"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard G80-3000N FL RGB (US)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-g80-3000n-fl-rgb-us.html",
+      "usb_ids": [
+        "046a:00e1"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard G80-3000N TKL RGB (EU)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-g80-3000n-tkl-rgb-eu.html",
+      "usb_ids": [
+        "046a:00dd"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard G80-3000N TKL RGB (US)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-g80-3000n-tkl-rgb-us.html",
+      "usb_ids": [
+        "046a:00e0"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MV BOARD 3.0 FL RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mv-board-3-0-fl-rgb.html",
+      "usb_ids": [
+        "046a:00c7"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX 1.0 FL BL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-1-0-fl-bl.html",
+      "usb_ids": [
+        "046a:00ab"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX 1.0 FL NBL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-1-0-fl-nbl.html",
+      "usb_ids": [
+        "046a:00d2"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX 1.0 FL RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-1-0-fl-rgb.html",
+      "usb_ids": [
+        "046a:00d3"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 1.0 TKL RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-1-0-tkl-rgb.html",
+      "usb_ids": [
+        "046a:00ac"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 10.0 FL RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-10-0-fl-rgb.html",
+      "usb_ids": [
+        "046a:00bb"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 10.0N FL RGB (EU)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-10-0n-fl-rgb-eu.html",
+      "usb_ids": [
+        "046a:00df"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 10.0N FL RGB (US)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-10-0n-fl-rgb-us.html",
+      "usb_ids": [
+        "046a:00e2"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 2.0S FL NBL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-2-0s-fl-nbl.html",
+      "usb_ids": [
+        "046a:00ce"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 2.0S FL RGB (EU)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-2-0s-fl-rgb-eu.html",
+      "usb_ids": [
+        "046a:01a6"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 2.0S FL RGB (US)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-2-0s-fl-rgb-us.html",
+      "usb_ids": [
+        "046a:00c4"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 3.0S FL NBL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-3-0s-fl-nbl.html",
+      "usb_ids": [
+        "046a:0077"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 3.0S FL RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-3-0s-fl-rgb.html",
+      "usb_ids": [
+        "046a:0079"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 3.0S FL RGB KOREAN",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-3-0s-fl-rgb-korean.html",
+      "usb_ids": [
+        "046a:0083"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cherry",
+      "name": "Keyboard MX BOARD 8.0 TKL RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cherry-keyboard-mx-board-8-0-tkl-rgb.html",
+      "usb_ids": [
+        "046a:00b7"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Clevo",
+      "name": "Clevo Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/clevo-clevo-keyboard.html",
+      "usb_ids": [
+        "048d:600b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "CK530",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-ck530.html",
+      "usb_ids": [
+        "2516:009f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "CK530 V2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-ck530-v2.html",
+      "usb_ids": [
+        "2516:0147"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "CK550 V1 / CK552",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-ck550-v1-ck552.html",
+      "usb_ids": [
+        "2516:007f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "CK550 V2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-ck550-v2.html",
+      "usb_ids": [
+        "2516:0145"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MasterKeys Pro L",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-masterkeys-pro-l.html",
+      "usb_ids": [
+        "2516:003b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MasterKeys Pro L White",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-masterkeys-pro-l-white.html",
+      "usb_ids": [
+        "2516:0047"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MasterKeys Pro S",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-masterkeys-pro-s.html",
+      "usb_ids": [
+        "2516:003c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MK730",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-mk730.html",
+      "usb_ids": [
+        "2516:008f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MK750",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-mk750.html",
+      "usb_ids": [
+        "2516:0067"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MK850",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-mk850.html",
+      "usb_ids": [
+        "2516:0069"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MM712",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/cooler-master-mm712.html",
+      "usb_ids": [
+        "2516:0169"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MP750 Large",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/cooler-master-mp750-large.html",
+      "usb_ids": [
+        "2516:0107"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MP750 Medium",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/cooler-master-mp750-medium.html",
+      "usb_ids": [
+        "2516:0105"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "MP750 XL",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/cooler-master-mp750-xl.html",
+      "usb_ids": [
+        "2516:0109"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK620 Black",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk620-black.html",
+      "usb_ids": [
+        "2516:0157"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK620 White",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk620-white.html",
+      "usb_ids": [
+        "2516:0159"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK622 Black",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk622-black.html",
+      "usb_ids": [
+        "2516:0149"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK622 White",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk622-white.html",
+      "usb_ids": [
+        "2516:014b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK630",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk630.html",
+      "usb_ids": [
+        "2516:0089"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK650",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk650.html",
+      "usb_ids": [
+        "2516:008d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK652",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk652.html",
+      "usb_ids": [
+        "2516:015d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cooler Master",
+      "name": "SK653",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cooler-master-sk653.html",
+      "usb_ids": [
+        "2516:01ab"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Dark Core RGB SE (Wired)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-dark-core-rgb-se-wired.html",
+      "usb_ids": [
+        "1b1c:1b4b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Glaive RGB",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-glaive-rgb.html",
+      "usb_ids": [
+        "1b1c:1b34"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Glaive RGB PRO",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-glaive-rgb-pro.html",
+      "usb_ids": [
+        "1b1c:1b74"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Harpoon RGB PRO",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-harpoon-rgb-pro.html",
+      "usb_ids": [
+        "1b1c:1b75"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Ironclaw RGB",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-ironclaw-rgb.html",
+      "usb_ids": [
+        "1b1c:1b5d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K65 LUX RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k65-lux-rgb.html",
+      "usb_ids": [
+        "1b1c:1b37"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K65 RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k65-rgb.html",
+      "usb_ids": [
+        "1b1c:1b17"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K65 RGB RAPIDFIRE",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k65-rgb-rapidfire.html",
+      "usb_ids": [
+        "1b1c:1b39"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K68 RED",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k68-red.html",
+      "usb_ids": [
+        "1b1c:1b3f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K68 RED SHADOW",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k68-red-shadow.html",
+      "usb_ids": [
+        "1b1c:1ba5"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K68 RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k68-rgb.html",
+      "usb_ids": [
+        "1b1c:1b4f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K70 LUX",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k70-lux.html",
+      "usb_ids": [
+        "1b1c:1b36"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K70 LUX RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k70-lux-rgb.html",
+      "usb_ids": [
+        "1b1c:1b33"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K70 RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k70-rgb.html",
+      "usb_ids": [
+        "1b1c:1b13"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K70 RGB MK.2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k70-rgb-mk-2.html",
+      "usb_ids": [
+        "1b1c:1b49"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K70 RGB MK.2 Low Profile",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k70-rgb-mk-2-low-profile.html",
+      "usb_ids": [
+        "1b1c:1b55"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K70 RGB MK.2 SE",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k70-rgb-mk-2-se.html",
+      "usb_ids": [
+        "1b1c:1b6b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K70 RGB RAPIDFIRE",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k70-rgb-rapidfire.html",
+      "usb_ids": [
+        "1b1c:1b38"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K95 RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k95-rgb.html",
+      "usb_ids": [
+        "1b1c:1b11"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K95 RGB PLATINUM",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k95-rgb-platinum.html",
+      "usb_ids": [
+        "1b1c:1b2d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "K95 RGB PLATINUM SE",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-k95-rgb-platinum-se.html",
+      "usb_ids": [
+        "1b1c:1b82"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Katar Pro V2",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-katar-pro-v2.html",
+      "usb_ids": [
+        "1b1c:1bba"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "M65",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-m65.html",
+      "usb_ids": [
+        "1b1c:1b12"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "M65 PRO",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-m65-pro.html",
+      "usb_ids": [
+        "1b1c:1b2e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "M65 RGB Elite",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-m65-rgb-elite.html",
+      "usb_ids": [
+        "1b1c:1b5a"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Nightsword",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-nightsword.html",
+      "usb_ids": [
+        "1b1c:1b5c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Sabre RGB",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-sabre-rgb.html",
+      "usb_ids": [
+        "1b1c:1b2f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Scimitar Elite RGB",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-scimitar-elite-rgb.html",
+      "usb_ids": [
+        "1b1c:1b8b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Scimitar PRO RGB",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/corsair-scimitar-pro-rgb.html",
+      "usb_ids": [
+        "1b1c:1b3e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Strafe",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-strafe.html",
+      "usb_ids": [
+        "1b1c:1b20"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Strafe MK.2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-strafe-mk-2.html",
+      "usb_ids": [
+        "1b1c:1b48"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Corsair",
+      "name": "Strafe Red",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/corsair-strafe-red.html",
+      "usb_ids": [
+        "1b1c:1b44"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cougar",
+      "name": "700K EVO Gaming Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/cougar-700k-evo-gaming-keyboard.html",
+      "usb_ids": [
+        "060b:7010"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Cougar",
+      "name": "Revenger ST",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/cougar-revenger-st.html",
+      "usb_ids": [
+        "12cf:0412"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Dark Project",
+      "name": "KD3B V2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/dark-project-kd3b-v2.html",
+      "usb_ids": [
+        "195d:2061"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Das Keyboard",
+      "name": "Q4 RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/das-keyboard-q4-rgb.html",
+      "usb_ids": [
+        "24f0:2037"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Das Keyboard",
+      "name": "Q5 RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/das-keyboard-q5-rgb.html",
+      "usb_ids": [
+        "24f0:2020"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Das Keyboard",
+      "name": "Q5S RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/das-keyboard-q5s-rgb.html",
+      "usb_ids": [
+        "24f0:209a"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Dell",
+      "name": "G Series LED Controller",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/dell-g-series-led-controller.html",
+      "usb_ids": [
+        "187c:0550",
+        "187c:0551"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Ducky",
+      "name": "One 2 RGB TKL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/ducky-one-2-rgb-tkl.html",
+      "usb_ids": [
+        "04d9:0356"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Ducky",
+      "name": "Shine 7/Ducky One 2 RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/ducky-shine-7-ducky-one-2-rgb.html",
+      "usb_ids": [
+        "04d9:0348"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Epomaker",
+      "name": "TH80 Pro (USB Cable)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/epomaker-th80-pro-usb-cable.html",
+      "usb_ids": [
+        "3151:4010"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Everest",
+      "name": "GT-100 RGB",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/everest-gt-100-rgb.html",
+      "usb_ids": [
+        "258a:0029"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "EVGA",
+      "name": "Z15 Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/evga-z15-keyboard.html",
+      "usb_ids": [
+        "3842:260e",
+        "3842:2608"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "EVGA",
+      "name": "Z20 Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/evga-z20-keyboard.html",
+      "usb_ids": [
+        "3842:260a",
+        "3842:2610"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Fnatic",
+      "name": "miniStreak",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/fnatic-ministreak.html",
+      "usb_ids": [
+        "2f0e:0102"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Fnatic",
+      "name": "Streak",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/fnatic-streak.html",
+      "usb_ids": [
+        "2f0e:0101"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Fnatic",
+      "name": "Streak65",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/fnatic-streak65.html",
+      "usb_ids": [
+        "2f0e:0105"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Genesis",
+      "name": "Thor 300",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/genesis-thor-300.html",
+      "usb_ids": [
+        "258a:0090"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Gigabyte",
+      "name": "Aorus M2",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/gigabyte-aorus-m2.html",
+      "usb_ids": [
+        "1044:7a40"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Glorious",
+      "name": "Model I",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/glorious-model-i.html",
+      "usb_ids": [
+        "22d4:1503"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Elite 2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-elite-2.html",
+      "usb_ids": [
+        "0951:1711"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Elite 2 (HP)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-elite-2-hp.html",
+      "usb_ids": [
+        "03f0:058f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Elite RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-elite-rgb.html",
+      "usb_ids": [
+        "0951:16be"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy FPS RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-fps-rgb.html",
+      "usb_ids": [
+        "0951:16dc"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Origins",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-origins.html",
+      "usb_ids": [
+        "0951:16e5"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Origins (HP)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-origins-hp.html",
+      "usb_ids": [
+        "03f0:0591"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Origins 60",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-origins-60.html",
+      "usb_ids": [
+        "0951:1734"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Origins 60 (HP)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-origins-60-hp.html",
+      "usb_ids": [
+        "03f0:0c8e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Origins 65 (HP)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-origins-65-hp.html",
+      "usb_ids": [
+        "03f0:038f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Origins Core",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-origins-core.html",
+      "usb_ids": [
+        "0951:16e6"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Alloy Origins Core (HP)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-alloy-origins-core-hp.html",
+      "usb_ids": [
+        "03f0:098f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Eve 1800 (HP)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-eve-1800-hp.html",
+      "usb_ids": [
+        "03f0:08c2"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Origins 2 65 (HP)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/hyperx-origins-2-65-hp.html",
+      "usb_ids": [
+        "03f0:0cc2"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Core",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-core.html",
+      "usb_ids": [
+        "0951:16de"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Core (HP)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-core-hp.html",
+      "usb_ids": [
+        "03f0:0d8f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Dart (Wired)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-dart-wired.html",
+      "usb_ids": [
+        "0951:16e2",
+        "0951:088e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Dart (Wireless)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-dart-wireless.html",
+      "usb_ids": [
+        "0951:16e1",
+        "0951:068e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire FPS Pro",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-fps-pro.html",
+      "usb_ids": [
+        "0951:16d7"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Haste",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-haste.html",
+      "usb_ids": [
+        "03f0:0f8f",
+        "03f0:1727"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Raid",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-raid.html",
+      "usb_ids": [
+        "0951:16e4"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Surge",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-surge.html",
+      "usb_ids": [
+        "0951:16d3"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Surge (HP)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-surge-hp.html",
+      "usb_ids": [
+        "03f0:0490"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Ionico",
+      "name": "Ionico Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/ionico-ionico-keyboard.html",
+      "usb_ids": [
+        "048d:ce00"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C1 Pro",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c1-pro.html",
+      "usb_ids": [
+        "3434:0510"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C1 Pro 8K",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c1-pro-8k.html",
+      "usb_ids": [
+        "3434:0521",
+        "3434:051d",
+        "3434:051e"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C1 Pro V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c1-pro-v2.html",
+      "usb_ids": [
+        "3434:0516"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C2 Pro",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c2-pro.html",
+      "usb_ids": [
+        "3434:0520"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C2 Pro 8K",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c2-pro-8k.html",
+      "usb_ids": [
+        "3434:0522",
+        "3434:052d"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C2 Pro V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c2-pro-v2.html",
+      "usb_ids": [
+        "3434:0526"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C3 Pro",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c3-pro.html",
+      "usb_ids": [
+        "3434:0433"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "C3 Pro 8K",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-c3-pro-8k.html",
+      "usb_ids": [
+        "3434:0530",
+        "3434:0531",
+        "3434:0532"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Gaming Keyboard 1",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/keychron-gaming-keyboard-1.html",
+      "usb_ids": [
+        "05ac:024f"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K0 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k0-max.html",
+      "usb_ids": [
+        "3434:0a06"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K1 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k1-max.html",
+      "usb_ids": [
+        "3434:0a10",
+        "3434:0a11",
+        "3434:0a12"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K1 V6",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k1-v6.html",
+      "usb_ids": [
+        "3434:0d10",
+        "3434:0d11",
+        "3434:0d12"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K10 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k10-he.html",
+      "usb_ids": [
+        "3434:0ea0",
+        "3434:0ea1"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K10 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k10-max.html",
+      "usb_ids": [
+        "3434:0aa0",
+        "3434:0aa1",
+        "3434:0aa2"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K10 V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k10-v2.html",
+      "usb_ids": [
+        "3434:0da0",
+        "3434:0da1",
+        "3434:0da2"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K11 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k11-max.html",
+      "usb_ids": [
+        "3434:0ab3",
+        "3434:0ab4",
+        "3434:0ab5"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K13 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k13-max.html",
+      "usb_ids": [
+        "3434:0ad0",
+        "3434:0ad1",
+        "3434:0ad2"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K15 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k15-max.html",
+      "usb_ids": [
+        "3434:0af0",
+        "3434:0af1"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K17 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k17-max.html",
+      "usb_ids": [
+        "3434:0a00",
+        "3434:0a01",
+        "3434:0a02"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K2 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k2-he.html",
+      "usb_ids": [
+        "3434:0e20",
+        "3434:0e21",
+        "3434:0e22"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K2 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k2-max.html",
+      "usb_ids": [
+        "3434:0a20",
+        "3434:0a21",
+        "3434:0a22"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K2 V3",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k2-v3.html",
+      "usb_ids": [
+        "3434:0d20",
+        "3434:0d21",
+        "3434:0d22"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K3 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k3-max.html",
+      "usb_ids": [
+        "3434:0a30",
+        "3434:0a31",
+        "3434:0a32"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K3 V3",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k3-v3.html",
+      "usb_ids": [
+        "3434:0d30",
+        "3434:0d31",
+        "3434:0d32"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K4 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k4-he.html",
+      "usb_ids": [
+        "3434:0e40",
+        "3434:0e41",
+        "3434:0e42"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K4 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k4-max.html",
+      "usb_ids": [
+        "3434:0a40",
+        "3434:0a41",
+        "3434:0a42"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K4 V3",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k4-v3.html",
+      "usb_ids": [
+        "3434:0d40",
+        "3434:0d41",
+        "3434:0d42"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K5 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k5-max.html",
+      "usb_ids": [
+        "3434:0a50",
+        "3434:0a51",
+        "3434:0a52",
+        "3434:0a58"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K5 V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k5-v2.html",
+      "usb_ids": [
+        "3434:0d50",
+        "3434:0d51",
+        "3434:0d52"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K6 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k6-he.html",
+      "usb_ids": [
+        "3434:0e60"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K7 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k7-max.html",
+      "usb_ids": [
+        "3434:0a70",
+        "3434:0a71",
+        "3434:0a72",
+        "3434:0a76"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K8 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k8-he.html",
+      "usb_ids": [
+        "3434:0e80",
+        "3434:0e81",
+        "3434:0e82"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K8 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k8-max.html",
+      "usb_ids": [
+        "3434:0a80",
+        "3434:0a81",
+        "3434:0a82"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K8 Pro",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k8-pro.html",
+      "usb_ids": [
+        "3434:0280",
+        "3434:0281",
+        "3434:0282"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K8 V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k8-v2.html",
+      "usb_ids": [
+        "3434:0d80",
+        "3434:0d81",
+        "3434:0d82"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "K9 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-k9-max.html",
+      "usb_ids": [
+        "3434:0a90"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q0",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q0.html",
+      "usb_ids": [
+        "3434:0130"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q0 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q0-max.html",
+      "usb_ids": [
+        "3434:0800"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q0 Plus",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q0-plus.html",
+      "usb_ids": [
+        "3434:0131"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q1 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q1-he.html",
+      "usb_ids": [
+        "3434:0b10",
+        "3434:0b11",
+        "3434:0b12"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q1 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q1-max.html",
+      "usb_ids": [
+        "3434:0810",
+        "3434:0811",
+        "3434:0812"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q1 V1",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q1-v1.html",
+      "usb_ids": [
+        "3434:0100",
+        "3434:0101",
+        "3434:0102",
+        "3434:0103"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q1 V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q1-v2.html",
+      "usb_ids": [
+        "3434:0106",
+        "3434:0107",
+        "3434:0108",
+        "3434:0109",
+        "3434:010a",
+        "3434:010b"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q10",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q10.html",
+      "usb_ids": [
+        "3434:01a1",
+        "3434:01a3"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q10 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q10-max.html",
+      "usb_ids": [
+        "3434:08a0",
+        "3434:08a1"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q11",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q11.html",
+      "usb_ids": [
+        "3434:01e0",
+        "3434:01e1"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q12",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q12.html",
+      "usb_ids": [
+        "3434:01d1",
+        "3434:01d3"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q12 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q12-he.html",
+      "usb_ids": [
+        "3434:0bc0",
+        "3434:0bc1"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q12 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q12-max.html",
+      "usb_ids": [
+        "3434:08c3",
+        "3434:08c4"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q13 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q13-max.html",
+      "usb_ids": [
+        "3434:08d0",
+        "3434:08d2"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q14 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q14-max.html",
+      "usb_ids": [
+        "3434:08e0"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q15 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q15-max.html",
+      "usb_ids": [
+        "3434:08f0"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q2.html",
+      "usb_ids": [
+        "3434:0110",
+        "3434:0111",
+        "3434:0112",
+        "3434:0113",
+        "3434:0114",
+        "3434:0115"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q2 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q2-he.html",
+      "usb_ids": [
+        "3434:0b20"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q2 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q2-max.html",
+      "usb_ids": [
+        "3434:0820",
+        "3434:0821"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q3",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q3.html",
+      "usb_ids": [
+        "3434:0120",
+        "3434:0121",
+        "3434:0122",
+        "3434:0123",
+        "3434:0124",
+        "3434:0125"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q3 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q3-he.html",
+      "usb_ids": [
+        "3434:0b30",
+        "3434:0b31",
+        "3434:0b32"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q3 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q3-max.html",
+      "usb_ids": [
+        "3434:0830",
+        "3434:0831"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q4",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q4.html",
+      "usb_ids": [
+        "3434:0140",
+        "3434:0142"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q4 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q4-he.html",
+      "usb_ids": [
+        "3434:0b40"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q5",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q5.html",
+      "usb_ids": [
+        "3434:0150",
+        "3434:0151",
+        "3434:0152",
+        "3434:0153"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q5 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q5-he.html",
+      "usb_ids": [
+        "3434:0b50",
+        "3434:0b51",
+        "3434:0b52"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q5 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q5-max.html",
+      "usb_ids": [
+        "3434:0850",
+        "3434:0851",
+        "3434:0852"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q6",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q6.html",
+      "usb_ids": [
+        "3434:0160",
+        "3434:0161",
+        "3434:0162",
+        "3434:0163"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q6 HE",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q6-he.html",
+      "usb_ids": [
+        "3434:0b60",
+        "3434:0b61",
+        "3434:0b62"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q6 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q6-max.html",
+      "usb_ids": [
+        "3434:0860",
+        "3434:0861"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q60 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q60-max.html",
+      "usb_ids": [
+        "3434:08c0"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q65 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q65-max.html",
+      "usb_ids": [
+        "3434:08b0"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q7",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q7.html",
+      "usb_ids": [
+        "3434:0170",
+        "3434:0172"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q8",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q8.html",
+      "usb_ids": [
+        "3434:0180",
+        "3434:0181",
+        "3434:0182",
+        "3434:0183"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q8 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q8-max.html",
+      "usb_ids": [
+        "3434:0880"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q9",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q9.html",
+      "usb_ids": [
+        "3434:0190",
+        "3434:0191",
+        "3434:0192",
+        "3434:0193"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "Q9 Plus",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-q9-plus.html",
+      "usb_ids": [
+        "3434:0194"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "S1",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-s1.html",
+      "usb_ids": [
+        "3434:0410"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V1",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v1.html",
+      "usb_ids": [
+        "3434:0317",
+        "3434:0310",
+        "3434:0311",
+        "3434:0312",
+        "3434:0313",
+        "3434:0314",
+        "3434:0315"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V1 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v1-max.html",
+      "usb_ids": [
+        "3434:0f10",
+        "3434:0913",
+        "3434:0914",
+        "3434:0915"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V10",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v10.html",
+      "usb_ids": [
+        "3434:03a1",
+        "3434:03a3"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V10 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v10-max.html",
+      "usb_ids": [
+        "3434:09a0",
+        "3434:09a1"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v2.html",
+      "usb_ids": [
+        "3434:0327",
+        "3434:0320",
+        "3434:0321",
+        "3434:0322",
+        "3434:0323",
+        "3434:0324",
+        "3434:0325"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V2 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v2-max.html",
+      "usb_ids": [
+        "3434:0920",
+        "3434:0921",
+        "3434:0922"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V3",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v3.html",
+      "usb_ids": [
+        "3434:0337",
+        "3434:0330",
+        "3434:0331",
+        "3434:0332",
+        "3434:0333",
+        "3434:0334",
+        "3434:0335"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V3 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v3-max.html",
+      "usb_ids": [
+        "3434:0933",
+        "3434:0934",
+        "3434:0935"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V4",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v4.html",
+      "usb_ids": [
+        "3434:0340",
+        "3434:0342"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V4 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v4-max.html",
+      "usb_ids": [
+        "3434:0940",
+        "3434:0941"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V5",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v5.html",
+      "usb_ids": [
+        "3434:0350",
+        "3434:0351",
+        "3434:0352",
+        "3434:0353"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V5 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v5-max.html",
+      "usb_ids": [
+        "3434:0950",
+        "3434:0951",
+        "3434:0952"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V6",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v6.html",
+      "usb_ids": [
+        "3434:0367",
+        "3434:0360",
+        "3434:0361",
+        "3434:0362",
+        "3434:0363"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V6 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v6-max.html",
+      "usb_ids": [
+        "3434:0960",
+        "3434:0961",
+        "3434:0962"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V6 V2",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v6-v2.html",
+      "usb_ids": [
+        "3434:0368"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V7",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v7.html",
+      "usb_ids": [
+        "3434:0370",
+        "3434:0372"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V8",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v8.html",
+      "usb_ids": [
+        "3434:0380",
+        "3434:0381",
+        "3434:0382",
+        "3434:0383"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Keychron",
+      "name": "V8 Max",
+      "kind": "keyboard",
+      "level": "experimental",
+      "page": "devices/keychron-v8-max.html",
+      "usb_ids": [
+        "3434:0980",
+        "3434:0981"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "5 2020",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-5-2020.html",
+      "usb_ids": [
+        "048d:c955"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "5 2021",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-5-2021.html",
+      "usb_ids": [
+        "048d:c965"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "5 2021 Ideapad",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-5-2021-ideapad.html",
+      "usb_ids": [
+        "048d:c963"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "5 2022",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-5-2022.html",
+      "usb_ids": [
+        "048d:c975"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "5 2022 Ideapad",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-5-2022-ideapad.html",
+      "usb_ids": [
+        "048d:c973"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "5 2023",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-5-2023.html",
+      "usb_ids": [
+        "048d:c985"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "5 2023 Ideapad",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-5-2023-ideapad.html",
+      "usb_ids": [
+        "048d:c984"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 5 Gen 10",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-5-gen-10.html",
+      "usb_ids": [
+        "048d:c195"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7 Gen 10",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7-gen-10.html",
+      "usb_ids": [
+        "048d:c197"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7 Gen 5",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7-gen-5.html",
+      "usb_ids": [
+        "048d:c956"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7 Gen 6",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7-gen-6.html",
+      "usb_ids": [
+        "048d:c968"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7 Gen 7",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7-gen-7.html",
+      "usb_ids": [
+        "048d:c978"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7 Gen 8",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7-gen-8.html",
+      "usb_ids": [
+        "048d:c988"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7 Gen 9",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7-gen-9.html",
+      "usb_ids": [
+        "048d:c997",
+        "048d:c998"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7S Gen 5",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7s-gen-5.html",
+      "usb_ids": [
+        "048d:c957"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7S Gen 6",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7s-gen-6.html",
+      "usb_ids": [
+        "048d:c967"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7S Gen 7",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7s-gen-7.html",
+      "usb_ids": [
+        "048d:c977"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion 7S Gen 8",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-7s-gen-8.html",
+      "usb_ids": [
+        "048d:c987"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion K510 Mini Pro",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-k510-mini-pro.html",
+      "usb_ids": [
+        "17ef:619a"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion M300",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-m300.html",
+      "usb_ids": [
+        "17ef:60e4"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Lenovo",
+      "name": "Legion Y740",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/lenovo-legion-y740.html",
+      "usb_ids": [
+        "048d:c935"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Logitech",
+      "name": "G813 RGB Mechanical Gaming Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/logitech-g813-rgb-mechanical-gaming-keyboard.html",
+      "usb_ids": [
+        "046d:c232"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Logitech",
+      "name": "HID++ 2.0 G515 LS TKL (wireless)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/logitech-hid-plus-plus-2-0-g515-ls-tkl-wireless.html",
+      "usb_ids": [
+        "046d:40b4"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MNT",
+      "name": "Pocket Reform Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/mnt-pocket-reform-keyboard.html",
+      "usb_ids": [
+        "1209:6d06"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MNT",
+      "name": "Reform Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/mnt-reform-keyboard.html",
+      "usb_ids": [
+        "1209:6d02"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Mountain",
+      "name": "Everest",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/mountain-everest.html",
+      "usb_ids": [
+        "3282:0001"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "3-Zone Laptop",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-3-zone-laptop.html",
+      "usb_ids": [
+        "1770:ff00"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "Keyboard MS_1565",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-keyboard-ms-1565.html",
+      "usb_ids": [
+        "1462:1601"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "Laptop Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-laptop-keyboard.html",
+      "usb_ids": [
+        "1038:1122"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "Laptop Lightbar",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-laptop-lightbar.html",
+      "usb_ids": [
+        "1038:1161"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "Mystic Light MS_1562",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-mystic-light-ms-1562.html",
+      "usb_ids": [
+        "1462:1562"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "Mystic Light MS_1563",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-mystic-light-ms-1563.html",
+      "usb_ids": [
+        "1462:1563"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "Mystic Light MS_1564",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-mystic-light-ms-1564.html",
+      "usb_ids": [
+        "1462:1564"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "MSI",
+      "name": "Vigor GK30 controller",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/msi-vigor-gk30-controller.html",
+      "usb_ids": [
+        "0db0:0b30"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "NZXT",
+      "name": "Lift",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/nzxt-lift.html",
+      "usb_ids": [
+        "1e71:2100"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Other",
+      "name": "Holtek USB Gaming Mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/other-holtek-usb-gaming-mouse.html",
+      "usb_ids": [
+        "04d9:a070"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Other",
+      "name": "N5312A USB Optical Mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/other-n5312a-usb-optical-mouse.html",
+      "usb_ids": [
+        "4e53:5406"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Other",
+      "name": "Np93 ALPHA - Gaming Mouse",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/other-np93-alpha-gaming-mouse.html",
+      "usb_ids": [
+        "04d8:fd0a"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Other",
+      "name": "Sinowealth Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/other-sinowealth-keyboard.html",
+      "usb_ids": [
+        "258a:010c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Other",
+      "name": "Winbond Gaming Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/other-winbond-gaming-keyboard.html",
+      "usb_ids": [
+        "0416:b23c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Patriot",
+      "name": "Viper V550",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/patriot-viper-v550.html",
+      "usb_ids": [
+        "0c45:7e18"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Razer",
+      "name": "Blackwidow V4 Pro 75% (Wired)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/razer-blackwidow-v4-pro-75-wired.html",
+      "usb_ids": [
+        "1532:02b3"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Razer",
+      "name": "Blackwidow V4 Pro 75% (Wireless)",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/razer-blackwidow-v4-pro-75-wireless.html",
+      "usb_ids": [
+        "1532:02b4"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Razer",
+      "name": "Mamba Hyperflux (Wired)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/razer-mamba-hyperflux-wired.html",
+      "usb_ids": [
+        "1532:0069"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Razer",
+      "name": "Naga Classic",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/razer-naga-classic.html",
+      "usb_ids": [
+        "1532:0093"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Razer",
+      "name": "Tartarus Chroma",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/razer-tartarus-chroma.html",
+      "usb_ids": [
+        "1532:0208"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Razer",
+      "name": "Tartarus Pro",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/razer-tartarus-pro.html",
+      "usb_ids": [
+        "1532:0244"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Red Square",
+      "name": "Keyrox TKL Classic",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/red-square-keyrox-tkl-classic.html",
+      "usb_ids": [
+        "0416:c345"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M602 Griffin",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m602-griffin.html",
+      "usb_ids": [
+        "04d9:fc38"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M711 Cobra",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m711-cobra.html",
+      "usb_ids": [
+        "04d9:fc30"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M715 Dagger",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m715-dagger.html",
+      "usb_ids": [
+        "04d9:fc39"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M716 Inquisitor",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m716-inquisitor.html",
+      "usb_ids": [
+        "04d9:fc3a"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M801 Sniper",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m801-sniper.html",
+      "usb_ids": [
+        "04d9:fc58"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M808 Storm",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m808-storm.html",
+      "usb_ids": [
+        "04d9:fc5f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M810 Taipan",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m810-taipan.html",
+      "usb_ids": [
+        "04d9:fa7e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M908 Impact",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m908-impact.html",
+      "usb_ids": [
+        "04d9:fc4d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M914 NIX",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m914-nix.html",
+      "usb_ids": [
+        "25a7:fa7b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M914 NIX (Wireless)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m914-nix-wireless.html",
+      "usb_ids": [
+        "25a7:fa7c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M921 Azzinoth",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m921-azzinoth.html",
+      "usb_ids": [
+        "04d9:fc40"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Redragon",
+      "name": "M987 Reaping",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/redragon-m987-reaping.html",
+      "usb_ids": [
+        "04d9:fc69"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Burst Core",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/roccat-burst-core.html",
+      "usb_ids": [
+        "1e7d:2de6"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Burst Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/roccat-burst-pro.html",
+      "usb_ids": [
+        "1e7d:2de1"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Horde Aimo",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-horde-aimo.html",
+      "usb_ids": [
+        "1e7d:303e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Kone Aimo",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/roccat-kone-aimo.html",
+      "usb_ids": [
+        "1e7d:2e27"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Kone Aimo 16K",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/roccat-kone-aimo-16k.html",
+      "usb_ids": [
+        "1e7d:2e2c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Kone Pro",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/roccat-kone-pro.html",
+      "usb_ids": [
+        "1e7d:2c88"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Kone Pro Air",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/roccat-kone-pro-air.html",
+      "usb_ids": [
+        "1e7d:2c8e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Kone Pro Air (Wired)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/roccat-kone-pro-air-wired.html",
+      "usb_ids": [
+        "1e7d:2c92"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Kone XP",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/roccat-kone-xp.html",
+      "usb_ids": [
+        "1e7d:2c8b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Magma",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-magma.html",
+      "usb_ids": [
+        "1e7d:3124"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Magma Mini",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-magma-mini.html",
+      "usb_ids": [
+        "1e7d:69a0"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Pyro",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-pyro.html",
+      "usb_ids": [
+        "1e7d:314c"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Vulcan 100 Aimo",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-vulcan-100-aimo.html",
+      "usb_ids": [
+        "1e7d:307a"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Vulcan 120-Series Aimo",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-vulcan-120-series-aimo.html",
+      "usb_ids": [
+        "1e7d:3098"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Vulcan II",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-vulcan-ii.html",
+      "usb_ids": [
+        "1e7d:2f4e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Vulcan II Max",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-vulcan-ii-max.html",
+      "usb_ids": [
+        "1e7d:2ee2"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Vulcan Pro",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-vulcan-pro.html",
+      "usb_ids": [
+        "1e7d:30f7"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Vulcan TKL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-vulcan-tkl.html",
+      "usb_ids": [
+        "1e7d:2fee"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Roccat",
+      "name": "Vulcan TKL Pro",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/roccat-vulcan-tkl-pro.html",
+      "usb_ids": [
+        "1e7d:311a"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SayoDevice",
+      "name": "E1",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/sayodevice-e1.html",
+      "usb_ids": [
+        "8089:0007"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex (OG)/Apex Fnatic",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-og-apex-fnatic.html",
+      "usb_ids": [
+        "1038:1202"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex 350",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-350.html",
+      "usb_ids": [
+        "1038:1206"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex 9 Mini",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-9-mini.html",
+      "usb_ids": [
+        "1038:1620"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex M750",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-m750.html",
+      "usb_ids": [
+        "1038:0616"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex Pro 3",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-pro-3.html",
+      "usb_ids": [
+        "1038:1640"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex Pro TKL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-pro-tkl.html",
+      "usb_ids": [
+        "1038:1614"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex Pro TKL 2023 Wired",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-pro-tkl-2023-wired.html",
+      "usb_ids": [
+        "1038:1628"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex Pro TKL 2023 Wireless",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-pro-tkl-2023-wireless.html",
+      "usb_ids": [
+        "1038:1630",
+        "1038:1632"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex Pro TKL Gen 3 Wired",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-pro-tkl-gen-3-wired.html",
+      "usb_ids": [
+        "1038:1642"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "SteelSeries",
+      "name": "Apex Pro TKL Gen 3 Wireless",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/steelseries-apex-pro-tkl-gen-3-wireless.html",
+      "usb_ids": [
+        "1038:1644",
+        "1038:1646"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 3
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Tecknet",
+      "name": "M008",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/tecknet-m008.html",
+      "usb_ids": [
+        "04d9:fc05"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Thermaltake",
+      "name": "Poseidon Z RGB",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/thermaltake-poseidon-z-rgb.html",
+      "usb_ids": [
+        "264a:3006"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Trust",
+      "name": "GXT 114",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/trust-gxt-114.html",
+      "usb_ids": [
+        "145f:026d"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Trust",
+      "name": "GXT 180",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/trust-gxt-180.html",
+      "usb_ids": [
+        "145f:0248"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Turtle Beach",
+      "name": "Vulcan II",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/turtle-beach-vulcan-ii.html",
+      "usb_ids": [
+        "10f5:501b"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Turtle Beach",
+      "name": "Vulcan II TKL",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/turtle-beach-vulcan-ii-tkl.html",
+      "usb_ids": [
+        "10f5:5023"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Turtle Beach",
+      "name": "Vulcan II TKL Pro",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/turtle-beach-vulcan-ii-tkl-pro.html",
+      "usb_ids": [
+        "10f5:5001"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "VSG",
+      "name": "Mintaka",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/vsg-mintaka.html",
+      "usb_ids": [
+        "05ac:0256"
+      ],
+      "linux": {
+        "kind": "closed"
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "XPG",
+      "name": "Summoner Gaming Keyboard",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/xpg-summoner-gaming-keyboard.html",
+      "usb_ids": [
+        "125f:9418"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 2
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ZET",
+      "name": "GAMING Edge Air Elit",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/zet-gaming-edge-air-elit.html",
+      "usb_ids": [
+        "25a7:fa49"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ZET",
+      "name": "GAMING Edge Air Elit (Wireless)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/zet-gaming-edge-air-elit-wireless.html",
+      "usb_ids": [
+        "25a7:fa48"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ZET",
+      "name": "GAMING Edge Air Pro",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/zet-gaming-edge-air-pro.html",
+      "usb_ids": [
+        "25a7:fa40"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "ZET",
+      "name": "GAMING Edge Air Pro (Wireless)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/zet-gaming-edge-air-pro-wireless.html",
+      "usb_ids": [
+        "25a7:fa3f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
       }
     }
   ]

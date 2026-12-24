@@ -983,9 +983,12 @@ mod tests {
             assert!(opened_on_linux(m), "{name}: only interface 1 is opened, it carries no typing");
         }
         // The Apex Pro TKL changes protocol with its firmware, the Apex Pro 3 has another display, the Apex 3 TKL
-        // has its own driver, and the other models are not added yet.
+        // has its own driver, and the other models are only listed from OpenRGB read-only, not driven here.
         for id in [0x1614, 0x1640, 0x1622, 0x161A, 0x1628, 0x1630] {
-            assert!(find(STEELSERIES, id).is_none(), "{id:04x}");
+            assert!(
+                find(STEELSERIES, id).is_none_or(|m| !matches!(m.protocol, Protocol::SteelSeriesApex(_))),
+                "{id:04x}"
+            );
         }
     }
 

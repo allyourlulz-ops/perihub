@@ -4,6 +4,8 @@
 
 import { t } from "./i18n/index.svelte";
 
+export type CodeUse = "reused" | "clean-room";
+
 export interface Credit {
   name: string;
   /** Where the project lives. Shown as text: the app has no way to open a website. */
@@ -14,6 +16,16 @@ export interface Credit {
   copyright?: string[];
   /** What PeriHub takes from it, one line each. */
   notes: string[];
+  /** Set when the group alone does not say whether code was reused or only facts were taken. */
+  code?: CodeUse;
+}
+
+/** Whether a source's code was reused or its facts were reimplemented clean-room. */
+export function creditCode(groupId: string, credit: Credit): CodeUse | "runtime" {
+  if (credit.code) return credit.code;
+  if (groupId === "runtime") return "runtime";
+  if (groupId === "facts") return "clean-room";
+  return "reused";
 }
 
 export interface CreditGroup {
@@ -76,22 +88,36 @@ export const creditGroups: CreditGroup[] = [
         name: "claws-mouse-linux",
         link: "https://github.com/naevui/claws-mouse-linux",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 tuxdevv"],
-        notes: ["(commit ed9e0e9) How the mice on the YJX receiver take their reports, the version and settings commands and the layout of the settings (docs/protocols/yjx-mice.md)."],
+        notes: ["(commit ed9e0e9) How the mice on the YJX receiver take their reports, the version and settings commands and the layout of the settings (docs/protocols/yjx-mice.md). No code was copied."],
       },
       {
         name: "OpenLogi",
         link: "https://github.com/AprilNEA/OpenLogi",
-        license: "MIT license (dual MIT or Apache-2.0, taken under MIT)",
-        copyright: ["Copyright (c) 2026 AprilNEA"],
+        license: "MIT license (dual MIT or Apache-2.0, taken under MIT; openlogi-hidpp is 0BSD)",
+        copyright: ["Copyright (c) 2026 AprilNEA", "Copyright (c) 2025 Lukas Schulte Pelkum"],
         notes: [
-          "(commit 51f444d, fork addition) The pairing state machine and the parser of the receivers' pairing notifications, ported to Rust, and the receiver registers it documents (docs/protocols/logitech-receiver-pairing.md). Its name, logo and brand assets are not used.",
+          "(commit 51f444d, fork addition) The pairing state machine and the parser of the receivers' pairing notifications, ported to Rust, and the receiver registers it documents (docs/protocols/logitech-receiver-pairing.md).",
+          "The Easy-Switch hosts (0x1815), host switching, backlight writes, Fn lock host addressing, SmartShift force and polling-rate facts (docs/protocols/logitech-keyboard-state.md, docs/protocols/logitech-mouse-controls.md); protocol facts re-created clean-room from its 0BSD openlogi-hidpp and Apache-2.0 openlogi-device-registry subcrates, no code copied from those crates.",
+          "The fixed Litra report, brightness ranges and light state handling (docs/protocols/litra.md). Its name, logo and brand assets are not used.",
+        ],
+      },
+      {
+        name: "OpenMouse Bridge",
+        link: "https://github.com/allyourlulz-ops/openmouse-bridge-logitech",
+        license: "MIT license",
+        code: "clean-room",
+        copyright: ["Copyright (c) 2026 OpenMouse Project"],
+        notes: [
+          "(commit d7d97f5) Its list of supported brands and USB ids informed PeriHub's clean-room device tables and drivers for those brands; its AGPL-bundled drivers were not copied (docs/protocols/openmouse-drivers.md). No code was copied.",
         ],
       },
       {
         name: "Redragon-K708-signalrgb-plugin",
         link: "https://github.com/Hamza-ELAKLY/Redragon-K708-signalrgb-plugin",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 Hamza ELAKLY"],
         notes: ["(commit bc0ce62, fork addition) The Redragon K708 Pro's EVision ids (320f:511b, 320f:511c), interface and usage page. Its protocol code was not used."],
       },
@@ -106,6 +132,7 @@ export const creditGroups: CreditGroup[] = [
         name: "EWEADN-GS02-Pro-Control",
         link: "https://github.com/mimuruu/EWEADN-GS02-Pro-Control",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 yudhis"],
         notes: ["(commit f31692d) That some mice of the YJX platform number their reports (f0), the bytes of the reads sent with it, and the battery command (docs/protocols/yjx-mice.md)."],
       },
@@ -113,6 +140,7 @@ export const creditGroups: CreditGroup[] = [
         name: "AulaControl",
         link: "https://github.com/sgtflixy/AulaControl",
         license: "Apache License 2.0",
+        code: "clean-room",
         copyright: [],
         notes: ["(commit 9a526ee) The configuration collection, report and commands of the AULA WIN60 HE, which the Wraith W60 shares, and how its model and lighting are read, and the frame that sets the lighting, from its captures of the vendor's page (docs/protocols/wraith-he.md). No code was copied."],
       },
@@ -120,6 +148,7 @@ export const creditGroups: CreditGroup[] = [
         name: "G213Colors",
         link: "https://github.com/SebiTimeWaster/G213Colors",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2016, 2017 TimeWaster"],
         notes: [
           "(commit 369daa2) The byte layouts of the Logitech G213's fixed colour, breathing and colour cycle commands, which its author captured from the official software, that the keyboard's answer is read after each command, that the keyboard does not keep what is sent, and the range of the times (docs/protocols/logitech-g213.md).",
@@ -129,6 +158,7 @@ export const creditGroups: CreditGroup[] = [
         name: "gdevd",
         link: "https://github.com/R1tschY/gdevd",
         license: "MIT or Apache-2.0, taken under MIT",
+        code: "clean-room",
         copyright: ["Copyright (c) 2016-2019 Sergio Benitez"],
         notes: [
           "(commit 60fcfc3) The Logitech G213's brightness byte, the layout of its wave command and the wave directions, and the command that switches its startup effect (docs/protocols/logitech-g213.md).",
@@ -155,6 +185,7 @@ export const creditGroups: CreditGroup[] = [
         name: "Pulsar-X3-Web-Config",
         link: "https://github.com/santoshpanna/Pulsar-X3-Web-Config",
         license: "MIT license",
+        code: "clean-room",
         copyright: ["Copyright (c) 2026 Santosh Panna"],
         notes: ["What each USB interface of the Pulsar mice carries, from its protocol notes. Nothing else was taken from it."],
       },
@@ -192,7 +223,7 @@ export const creditGroups: CreditGroup[] = [
         link: "https://gitlab.com/CalcProgrammer1/OpenRGB",
         license: "GPL-2.0-or-later",
         notes: [
-          "The Apex 8-zone lighting protocol, the interface and usage page of each ASUS mouse's configuration collection, and for the Glorious mice the usage page of theirs, how their reports are split over collections on Windows, and that a reading right after a write is incomplete, and the interface and usage page of the Logitech G600's, and the name and USB id of a white Corsair K70 PRO MINI WIRELESS and of the black and white K60 RGB PRO TKL (docs/protocols/corsair-bragi.md), and the values of the Corsair keyboards' physical layout property and how it reads a Logitech keyboard's layout code (docs/protocols/keyboard-layouts.md), and the Logitech G213's USB id, the collection that takes its lighting commands, its five lighting areas, the bytes of its lighting commands and that its answer is read after each (docs/protocols/logitech-g213.md), and that the Logitech G815's HID++ collections are on interface 1, usage page ff43, usages 0602 (20-byte reports) and 0604 (64-byte reports) (docs/protocols/logitech-usb-hidpp.md), and the Corsair K55 RGB's interface and usage page, its zone lighting packet and the feature report fallback of its identification (docs/protocols/corsair-legacy.md), and the Corsair SCIMITAR RGB's and HARPOON RGB's interface, usage page and legacy controller detection, and the SCIMITAR RGB's lighting switch (docs/protocols/corsair-legacy-mouse.md), and the ids and interfaces of the ASUS mice libratbag does not have (docs/protocols/asus-rog.md). " + NO_CODE,
+          "The Apex 8-zone lighting protocol, the interface and usage page of each ASUS mouse's configuration collection, and for the Glorious mice the usage page of theirs, how their reports are split over collections on Windows, and that a reading right after a write is incomplete, and the interface and usage page of the Logitech G600's, and the name and USB id of a white Corsair K70 PRO MINI WIRELESS and of the black and white K60 RGB PRO TKL (docs/protocols/corsair-bragi.md), and the values of the Corsair keyboards' physical layout property and how it reads a Logitech keyboard's layout code (docs/protocols/keyboard-layouts.md), and the Logitech G213's USB id, the collection that takes its lighting commands, its five lighting areas, the bytes of its lighting commands and that its answer is read after each (docs/protocols/logitech-g213.md), and that the Logitech G815's HID++ collections are on interface 1, usage page ff43, usages 0602 (20-byte reports) and 0604 (64-byte reports) (docs/protocols/logitech-usb-hidpp.md), and the Corsair K55 RGB's interface and usage page, its zone lighting packet and the feature report fallback of its identification (docs/protocols/corsair-legacy.md), and the Corsair SCIMITAR RGB's and HARPOON RGB's interface, usage page and legacy controller detection, and the SCIMITAR RGB's lighting switch (docs/protocols/corsair-legacy-mouse.md), and the ids and interfaces of the ASUS mice libratbag does not have (docs/protocols/asus-rog.md), and the detector list and controller sources for the OpenRGB mice and keyboards whose protocol families were re-created clean-room (docs/protocols/openrgb-families.md). " + NO_CODE,
         ],
       },
       {
@@ -319,6 +350,22 @@ export const creditGroups: CreditGroup[] = [
         notes: ["Which interfaces the Logitech G600 and the Roccat Kone mice have, from its lsusb -v dumps. " + NO_CODE],
       },
       {
+        name: "ratslap",
+        link: "https://gitlab.com/krayon/ratslap",
+        license: "GPL-2.0",
+        notes: [
+          "USB captures of Logitech Gaming Software editing a G300s, and the meaning of the DPI-shift byte (docs/protocols/logitech-g300.md). " + NO_CODE,
+        ],
+      },
+      {
+        name: "litra-rs",
+        link: "https://github.com/timrogers/litra-rs",
+        license: "MIT",
+        notes: [
+          "The brightness ranges used for the Litra Glow and Beam lights (docs/protocols/litra.md). " + NO_CODE,
+        ],
+      },
+      {
         name: "OpenRazer",
         link: "https://github.com/openrazer/openrazer",
         license: "GPL-2.0",
@@ -333,6 +380,15 @@ export const creditGroups: CreditGroup[] = [
         notes: [
           "The battery request of the YJX mice and where their settings hold the lift-off distance (docs/protocols/yjx-mice.md). " + NO_CODE,
           "(commit 7f0c253, fork addition) USB ids and figures only: the Logitech G102 LIGHTSYNC (046d:c089) and PRO X SUPERLIGHT 2 cable (046d:c09b) ids, the ASUS ROG Gladius III Wireless AimPoint and ROG Harpe Ace Mini, and its list of Razer wireless mice. " + NO_CODE,
+          "Clean-room protocol facts for Zaunkoenig, Finalmouse, Endgame Gear, Teevolution, VGN, Scyrox, WLMouse, Lamzu, moddoMOUSE, Ninjutso, Orbital, ATK, Attack Shark, Keychron Launcher mice (8k 0xffc1, 1k 0x8c, 4K and 8K Nordic 0xff0a, Nape Pro 0xff60), Fantech, Microsoft, WALLHACK, Delux and Pulsar (docs/protocols/openmouse-drivers.md). " + NO_CODE,
+        ],
+      },
+      {
+        name: "OpenMouse keyboard-protocol",
+        link: "https://github.com/OpenMouse-Project/keyboard-protocol",
+        license: "AGPL-3.0",
+        notes: [
+          "The Wooting feature command framing, product ids and version command used by PeriHub's clean-room Wooting driver (docs/protocols/openmouse-drivers.md). " + NO_CODE,
         ],
       },
       {

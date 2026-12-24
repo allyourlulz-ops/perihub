@@ -12,9 +12,11 @@ use perihub_core::hidpp::buttons::ButtonRule;
 use perihub_core::hidpp::controls::{ControlChange, ControlsWanted};
 use perihub_core::hidpp::gkeys::GKeySettings;
 use perihub_core::hidpp::host::Look;
+use perihub_core::hidpp::keyboard_state::{Backlight, BacklightChange};
 use perihub_core::hidpp::light_memory::LightMemory;
 use perihub_core::hidpp::profile::{LedEffect, ProfileSettings};
 use perihub_core::keyboard::{Keymap, KeymapRestore};
+use perihub_core::litra::{Change as LitraChange, LitraInfo};
 use perihub_core::logitech::{LightMemoryLive, LogitechLive};
 use perihub_core::mouse::{MouseLive, MouseRestore, MouseState};
 use perihub_core::peripheral::{BlindValue, PeripheralInfo, Settings};
@@ -327,6 +329,41 @@ pub async fn logitech_reset_controls(state: State<'_, AppState>, receiver_id: u1
     save_logitech_controls(&state, key, ControlsWanted::default())
 }
 
+/// Switches a Logitech device to another Easy-Switch computer (experimental). The device leaves this computer.
+#[tauri::command]
+pub async fn logitech_switch_host(state: State<'_, AppState>, receiver_id: u16, slot: u8, host: u8) -> CmdResult<()> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.switch_host(host))).await
+}
+
+/// Renames the computer on an Easy-Switch slot of a Logitech device (experimental).
+#[tauri::command]
+pub async fn logitech_rename_host(
+    state: State<'_, AppState>,
+    receiver_id: u16,
+    slot: u8,
+    host: u8,
+    name: String,
+) -> CmdResult<()> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.rename_host(host, name))).await
+}
+
+/// Changes the backlight of a Logitech keyboard (experimental), read back from the keyboard.
+#[tauri::command]
+pub async fn logitech_set_backlight(
+    state: State<'_, AppState>,
+    receiver_id: u16,
+    slot: u8,
+    change: BacklightChange,
+) -> CmdResult<Backlight> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.set_backlight(change))).await
+}
+
 /// Takes the lights of a keyboard PeriHub knows by its features over (host mode, experimental) and
 /// shows `look`, or shows it if PeriHub drives them already. The look and the wish are saved in the
 /// settings: PeriHub takes the lights with it every time the keyboard connects, at every start too,
@@ -440,6 +477,26 @@ pub async fn logitech_undo_light_memory(
     writes_allowed()?;
     let manager = state.manager.clone();
     blocking(move || manager.logitech(receiver_id, slot)?.call(|d| d.undo_light_memory())).await
+}
+
+/// Reads a Litra light's state and what it can do.
+#[tauri::command]
+pub async fn litra_live(state: State<'_, AppState>, key: String) -> CmdResult<LitraInfo> {
+    let manager = state.manager.clone();
+    blocking(move || manager.litra(&key)?.call(|l| l.live())).await
+}
+
+/// Changes a Litra light (power, brightness or colour temperature), read back where the light answers HID++.
+#[tauri::command]
+pub async fn litra_set(state: State<'_, AppState>, key: String, change: LitraChange) -> CmdResult<LitraInfo> {
+    writes_allowed()?;
+    let manager = state.manager.clone();
+    let info = blocking(move || manager.litra(&key)?.call(move |l| l.set(change))).await?;
+    let mut config = state.config.lock().unwrap();
+    config.litra.insert(info.key.clone(), info.state);
+    state.manager.set_litra_saved(config.litra.clone());
+    config.save().map_err(|e| e.to_string())?;
+    Ok(info)
 }
 
 /// Turns a keyboard with a raw HID collection on or off as a VIA keyboard ("vvvv:pppp"). PeriHub
@@ -1094,6 +1151,19 @@ pub fn app_open_release_notes(version: String) -> CmdResult<()> {
     .map_err(|e| e.to_string())
 }
 
+/// Opens one of PeriHub's protocol notes on GitHub (`docs/protocols/<name>.md`). That folder only.
+#[tauri::command]
+pub fn app_open_protocol_note(doc: String) -> CmdResult<()> {
+    let name = doc.strip_prefix("docs/protocols/").and_then(|rest| rest.strip_suffix(".md")).filter(|name| {
+        !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    });
+    let Some(name) = name else {
+        return Err("not a protocol note".to_string());
+    };
+    let url = format!("https://github.com/hex-dump/perihub/blob/main/docs/protocols/{name}.md");
+    perihub_core::softmacro::inject::open_target(&url).map_err(|e| e.to_string())
+}
+
 /// An error in the window's own code, into the log file: a page that stops changing leaves nothing
 /// else behind to look at (issue #40). Cut short, on one line.
 #[tauri::command]
@@ -1123,7 +1193,11 @@ mod tests {
         "logitech_set_control",
         "logitech_set_actions",
         "logitech_reset_controls",
+        "logitech_switch_host",
+        "logitech_rename_host",
+        "logitech_set_backlight",
         "logitech_drive_lights",
+        "litra_set",
         "logitech_set_brightness",
         "logitech_save_light_memory",
         "logitech_undo_light_memory",
@@ -1163,6 +1237,7 @@ mod tests {
         "mouse_get_state",
         "mouse_live",
         "logitech_live",
+        "litra_live",
         // Without host mode it only stops PeriHub taking the lights; giving them back is refused by
         // the core in read-only mode, and the app gives them back before read-only mode goes on.
         "logitech_give_back_lights",
@@ -1200,6 +1275,7 @@ mod tests {
         "app_open_test_form",
         "app_open_support_link",
         "app_open_release_notes",
+        "app_open_protocol_note",
         "app_quit",
         "games_installed",
     ];

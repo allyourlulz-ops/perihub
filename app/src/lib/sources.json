@@ -1,0 +1,656 @@
+{
+  "about": "Where PeriHub's hardware support comes from: per support family, the source projects, their licenses, whether code was reused or the support is a clean-room reimplementation from facts, and the protocol notes. Every source here must have a notice in THIRD-PARTY-NOTICES.md and an entry in app/src/lib/credits.ts; tools/test_sources.py and app/src/lib/sources.test.ts check it.",
+  "sources": {
+    "libratbag": {
+      "credit": "libratbag",
+      "name": "libratbag",
+      "link": "https://github.com/libratbag/libratbag",
+      "license": "MIT license",
+      "code": "reused",
+      "note": "Logitech, ASUS, Glorious, Roccat and G600 device tables, protocol code and HID++ details; the ASUS, SinoWealth, G600, Roccat and HID++ 1.0 drivers were rewritten in Rust."
+    },
+    "claws": {
+      "credit": "claws-mouse-linux",
+      "name": "claws-mouse-linux",
+      "link": "https://github.com/naevui/claws-mouse-linux",
+      "license": "MIT license",
+      "code": "clean-room",
+      "note": "YJX transport, version and settings commands and settings layout, used as facts."
+    },
+    "openlogi": {
+      "credit": "OpenLogi",
+      "name": "OpenLogi",
+      "link": "https://github.com/AprilNEA/OpenLogi",
+      "license": "MIT license (dual MIT or Apache-2.0, taken under MIT; openlogi-hidpp is 0BSD)",
+      "code": "reused",
+      "note": "Pairing state machine, Litra report layout and HID++ handling, ported under MIT; some protocol facts were re-created clean-room from its subcrates."
+    },
+    "openmouse-bridge": {
+      "credit": "OpenMouse Bridge",
+      "name": "OpenMouse Bridge",
+      "link": "https://github.com/allyourlulz-ops/openmouse-bridge-logitech",
+      "license": "MIT license",
+      "code": "clean-room",
+      "note": "Its list of supported brands and USB ids informed the clean-room device tables; no code copied."
+    },
+    "redragon-k708": {
+      "credit": "Redragon-K708-signalrgb-plugin",
+      "name": "Redragon-K708-signalrgb-plugin",
+      "link": "https://github.com/Hamza-ELAKLY/Redragon-K708-signalrgb-plugin",
+      "license": "MIT license",
+      "code": "clean-room",
+      "note": "Redragon K708 Pro ids, interface and usage page; its protocol code was not used."
+    },
+    "eweadn": {
+      "credit": "EWEADN-GS02-Pro-Control",
+      "name": "EWEADN-GS02-Pro-Control",
+      "link": "https://github.com/mimuruu/EWEADN-GS02-Pro-Control",
+      "license": "MIT license",
+      "code": "clean-room",
+      "note": "YJX report-number framing and battery command, used as facts."
+    },
+    "aula": {
+      "credit": "AulaControl",
+      "name": "AulaControl",
+      "link": "https://github.com/sgtflixy/AulaControl",
+      "license": "Apache License 2.0",
+      "code": "clean-room",
+      "note": "Wraith W60/W669 configuration and lighting facts; no code copied."
+    },
+    "g213colors": {
+      "credit": "G213Colors",
+      "name": "G213Colors",
+      "link": "https://github.com/SebiTimeWaster/G213Colors",
+      "license": "MIT license",
+      "code": "clean-room",
+      "note": "G213 command byte layouts and timing facts."
+    },
+    "gdevd": {
+      "credit": "gdevd",
+      "name": "gdevd",
+      "link": "https://github.com/R1tschY/gdevd",
+      "license": "MIT or Apache-2.0, taken under MIT",
+      "code": "clean-room",
+      "note": "G213 brightness and wave command facts."
+    },
+    "apex3": {
+      "credit": "apex-3-tkl (gorkemgun)",
+      "name": "apex-3-tkl",
+      "link": "https://github.com/gorkemgun/apex-3-tkl",
+      "license": "MIT license",
+      "code": "reused",
+      "note": "SteelSeries Apex 3 TKL key mapping."
+    },
+    "pulsar-linux": {
+      "credit": "pulsar-mouse-linux",
+      "name": "pulsar-mouse-linux",
+      "link": "https://github.com/packerlschupfer/pulsar-mouse-linux",
+      "license": "MIT license",
+      "code": "reused",
+      "note": "Pulsar Sonix and CrazyLight protocols, device tables and profiles."
+    },
+    "pulsar-x3": {
+      "credit": "Pulsar-X3-Web-Config",
+      "name": "Pulsar-X3-Web-Config",
+      "link": "https://github.com/santoshpanna/Pulsar-X3-Web-Config",
+      "license": "MIT license",
+      "code": "clean-room",
+      "note": "What each USB interface of the Pulsar mice carries, read as protocol notes."
+    },
+    "lamzu": {
+      "credit": "lamzu-cfg",
+      "name": "lamzu-cfg",
+      "link": "https://github.com/LeadSun/lamzu-cfg",
+      "license": "MIT or Apache-2.0, taken under MIT",
+      "code": "reused",
+      "note": "Lamzu Atlantis frames, checksum and addresses."
+    },
+    "rivalcfg": {
+      "credit": "rivalcfg",
+      "name": "rivalcfg",
+      "link": "https://github.com/flozz/rivalcfg",
+      "license": "WTFPL, which asks for nothing: credited out of courtesy",
+      "code": "reused",
+      "note": "SteelSeries mouse profiles and reports."
+    },
+    "openrgb": {
+      "credit": "OpenRGB",
+      "name": "OpenRGB",
+      "link": "https://gitlab.com/CalcProgrammer1/OpenRGB",
+      "license": "GPL-2.0-or-later",
+      "code": "clean-room",
+      "note": "Protocol facts, device ids and interfaces from its controllers and detector lists; no code copied."
+    },
+    "solaar": {
+      "credit": "Solaar",
+      "name": "Solaar",
+      "link": "https://github.com/pwr-Solaar/Solaar",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "HID++ features, receiver ids, profile layouts and device facts; no code copied."
+    },
+    "solaar-fork": {
+      "credit": "Solaar (fork additions)",
+      "name": "Solaar",
+      "link": "https://github.com/pwr-Solaar/Solaar",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "Nano receivers, pairing registers, Fn swap and high-resolution scrolling facts; no code copied."
+    },
+    "g810led": {
+      "credit": "g810-led",
+      "name": "g810-led",
+      "link": "https://github.com/MatMoul/g810-led",
+      "license": "GPL-3.0",
+      "code": "clean-room",
+      "note": "Logitech lighting commands, ids and feature facts; no code copied."
+    },
+    "openrgb-hidpp": {
+      "credit": "OpenRGB, Logitech HID++ 2.0 controller (Controllers/LogitechController/LogitechHIDPP20Controller)",
+      "name": "OpenRGB",
+      "link": "https://gitlab.com/CalcProgrammer1/OpenRGB",
+      "license": "GPL-2.0-or-later",
+      "code": "clean-room",
+      "note": "Logitech HID++ 0x8080 and 0x8070 facts; no code copied."
+    },
+    "openrgb-issues": {
+      "credit": "OpenRGB, issues 1782 and 2305",
+      "name": "OpenRGB",
+      "link": "https://gitlab.com/CalcProgrammer1/OpenRGB",
+      "license": "GPL-2.0-or-later",
+      "code": "clean-room",
+      "note": "Cooler Master app USB captures and product ids; facts only."
+    },
+    "openrgb-evga": {
+      "credit": "OpenRGB, EVGA drivers (Controllers/EVGAUSBController)",
+      "name": "OpenRGB",
+      "link": "https://gitlab.com/CalcProgrammer1/OpenRGB",
+      "license": "GPL-2.0-or-later",
+      "code": "clean-room",
+      "note": "EVGA X12/X20 ids, interfaces and lighting reports; facts only."
+    },
+    "openrgb-apex": {
+      "credit": "OpenRGB, SteelSeries Apex controller (Controllers/SteelSeriesController)",
+      "name": "OpenRGB",
+      "link": "https://gitlab.com/CalcProgrammer1/OpenRGB",
+      "license": "GPL-2.0-or-later",
+      "code": "clean-room",
+      "note": "Apex Pro, 7, 5 and 9 ids, interfaces, commands and colour frames; facts only."
+    },
+    "apex-tux": {
+      "credit": "apex-tux",
+      "name": "apex-tux",
+      "link": "https://github.com/not-jan/apex-tux",
+      "license": "Unlicense",
+      "code": "clean-room",
+      "note": "OLED display picture format; credited facts."
+    },
+    "openrgb-evision": {
+      "credit": "OpenRGB, EVision keyboard controllers (Controllers/EVisionKeyboardController)",
+      "name": "OpenRGB",
+      "link": "https://gitlab.com/CalcProgrammer1/OpenRGB",
+      "license": "GPL-2.0-or-later",
+      "code": "clean-room",
+      "note": "EVision keyboard ids, protocol and key colours; facts only."
+    },
+    "openevison": {
+      "credit": "OpenEVision",
+      "name": "OpenEVision",
+      "link": "https://github.com/iefedev/OpenEVision",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "EVision configuration and key-table checks; facts only."
+    },
+    "linux": {
+      "credit": "Linux kernel",
+      "name": "Linux kernel",
+      "link": "https://github.com/torvalds/linux",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "HID++ request layout, receiver ids and Roccat interface facts; no code copied."
+    },
+    "logi-ghub": {
+      "credit": "logi-ghub-linux",
+      "name": "logi-ghub-linux",
+      "link": "https://github.com/theo-antonescu/logi-ghub-linux",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "G HUB capture notes for Logitech lighting; facts only."
+    },
+    "logirgb": {
+      "credit": "logirgb",
+      "name": "logirgb",
+      "link": "https://github.com/mevdschee/logirgb",
+      "license": "MIT",
+      "code": "clean-room",
+      "note": "Logitech HID++ feature specifications and 0x8100 research notes; facts only."
+    },
+    "libhidpp": {
+      "credit": "libhidpp",
+      "name": "libhidpp",
+      "link": "https://github.com/cvuchener/hidpp",
+      "license": "GPL-3.0",
+      "code": "clean-room",
+      "note": "Logitech profile formats 1-3 and LED block names; facts only."
+    },
+    "lsusb": {
+      "credit": "linuxhw/LsUSB",
+      "name": "linuxhw/LsUSB",
+      "link": "https://github.com/linuxhw/LsUSB",
+      "license": "Dumps read as data",
+      "code": "clean-room",
+      "note": "USB interfaces from lsusb -v dumps."
+    },
+    "openrazer": {
+      "credit": "OpenRazer",
+      "name": "OpenRazer",
+      "link": "https://github.com/openrazer/openrazer",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "Razer report layout, commands and per-device tables; facts only."
+    },
+    "openmouse-mouse": {
+      "credit": "OpenMouse mouse-protocol",
+      "name": "OpenMouse mouse-protocol",
+      "link": "https://github.com/OpenMouse-Project/mouse-protocol",
+      "license": "AGPL-3.0",
+      "code": "clean-room",
+      "note": "Protocol facts for Zaunkoenig, Finalmouse, Endgame Gear, CompX brands, moddoMOUSE, Ninjutso, Orbital, ATK, Attack Shark, Delux, Pulsar, YJX and the Keychron Launcher 8k (0xffc1), 1k (0x8c), 4K and 8K Nordic (0xff0a) and Nape Pro (0xff60) protocols; no code copied."
+    },
+    "openmouse-keyboard": {
+      "credit": "OpenMouse keyboard-protocol",
+      "name": "OpenMouse keyboard-protocol",
+      "link": "https://github.com/OpenMouse-Project/keyboard-protocol",
+      "license": "AGPL-3.0",
+      "code": "clean-room",
+      "note": "Wooting feature command framing, product ids and version command; no code copied."
+    },
+    "ghelper": {
+      "credit": "G-Helper",
+      "name": "G-Helper",
+      "link": "https://github.com/seerge/g-helper",
+      "license": "GPL-3.0",
+      "code": "clean-room",
+      "note": "ASUS mouse models' settings and ranges; facts only."
+    },
+    "ckbnext": {
+      "credit": "ckb-next",
+      "name": "ckb-next",
+      "link": "https://github.com/ckb-next/ckb-next",
+      "license": "GPL-2.0-only",
+      "code": "clean-room",
+      "note": "Corsair protocol and older Corsair device packets; facts only."
+    },
+    "openlinkhub": {
+      "credit": "OpenLinkHub",
+      "name": "OpenLinkHub",
+      "link": "https://github.com/jurkovic-nikola/OpenLinkHub",
+      "license": "GPL-3.0",
+      "code": "clean-room",
+      "note": "Corsair interface, keep-alive and LED count facts."
+    },
+    "qmk": {
+      "credit": "QMK",
+      "name": "QMK",
+      "link": "https://github.com/qmk/qmk_firmware",
+      "license": "GPL-2.0-or-later",
+      "code": "clean-room",
+      "note": "VIA commands, raw HID collection and descriptor facts; no code copied."
+    },
+    "vial-qmk": {
+      "credit": "vial-qmk",
+      "name": "vial-qmk",
+      "link": "https://github.com/vial-kb/vial-qmk",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "Vial and VialRGB commands and serial facts; no code copied."
+    },
+    "vial-gui": {
+      "credit": "vial-gui",
+      "name": "vial-gui",
+      "link": "https://github.com/vial-kb/vial-gui",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "How Vial finds keyboards by serial; facts only."
+    },
+    "litra-rs": {
+      "credit": "litra-rs",
+      "name": "litra-rs",
+      "link": "https://github.com/timrogers/litra-rs",
+      "license": "MIT",
+      "code": "clean-room",
+      "note": "Litra brightness ranges; facts only."
+    },
+    "ratslap": {
+      "credit": "ratslap",
+      "name": "ratslap",
+      "link": "https://gitlab.com/krayon/ratslap",
+      "license": "GPL-2.0",
+      "code": "clean-room",
+      "note": "G300 USB captures and DPI-shift meaning; facts only."
+    }
+  },
+  "families": [
+    {
+      "id": "apex",
+      "title": "SteelSeries Apex 3 TKL",
+      "docs": ["docs/protocols/steelseries-apex.md"],
+      "uses": [
+        { "source": "apex3" },
+        { "source": "openrgb", "note": "8-zone RGB protocol facts; no code copied." }
+      ]
+    },
+    {
+      "id": "logitech-onboard",
+      "title": "Logitech mice with onboard profiles (HID++ 2.0)",
+      "docs": [
+        "docs/protocols/logitech-onboard-profiles.md",
+        "docs/protocols/logitech-mouse-controls.md",
+        "docs/protocols/logitech-receiver-pairing.md"
+      ],
+      "uses": [
+        { "source": "libratbag" },
+        { "source": "solaar" },
+        { "source": "openlogi" },
+        { "source": "logirgb" },
+        { "source": "libhidpp" }
+      ]
+    },
+    {
+      "id": "logitech-direct",
+      "title": "Logitech devices on their own connection (HID++ 2.0)",
+      "docs": [
+        "docs/protocols/logitech-usb-hidpp.md",
+        "docs/protocols/logitech-keyboard-state.md",
+        "docs/protocols/logitech-keyboard-lighting.md",
+        "docs/protocols/logitech-mouse-controls.md",
+        "docs/protocols/logitech-receiver-pairing.md"
+      ],
+      "uses": [
+        { "source": "libratbag" },
+        { "source": "solaar" },
+        { "source": "solaar-fork" },
+        { "source": "openlogi" },
+        { "source": "g810led" },
+        { "source": "openrgb-hidpp" },
+        { "source": "logi-ghub" },
+        { "source": "logirgb" }
+      ]
+    },
+    {
+      "id": "lightspeed",
+      "title": "Logitech LIGHTSPEED receivers",
+      "docs": ["docs/protocols/logitech-receiver-pairing.md"],
+      "uses": [
+        { "source": "libratbag" },
+        { "source": "solaar" },
+        { "source": "solaar-fork" },
+        { "source": "openlogi" },
+        { "source": "linux" }
+      ]
+    },
+    {
+      "id": "bolt",
+      "title": "Logi Bolt receivers",
+      "docs": ["docs/protocols/logitech-receiver-pairing.md", "docs/protocols/logitech-mouse-controls.md"],
+      "uses": [
+        { "source": "solaar" },
+        { "source": "solaar-fork" },
+        { "source": "openlogi" },
+        { "source": "linux" }
+      ]
+    },
+    {
+      "id": "unifying",
+      "title": "Logitech Unifying receivers",
+      "docs": ["docs/protocols/logitech-receiver-pairing.md", "docs/protocols/logitech-usb-hidpp.md"],
+      "uses": [
+        { "source": "solaar" },
+        { "source": "solaar-fork" },
+        { "source": "openlogi" },
+        { "source": "linux" }
+      ]
+    },
+    {
+      "id": "g300",
+      "title": "Logitech G300",
+      "docs": ["docs/protocols/logitech-g300.md"],
+      "uses": [
+        { "source": "libratbag", "code": "clean-room", "note": "G300 report numbers and profile layout, read as facts; no code copied." },
+        { "source": "ratslap" }
+      ]
+    },
+    {
+      "id": "corsair-mouse",
+      "title": "Corsair mice (Bragi protocol)",
+      "docs": ["docs/protocols/corsair-bragi.md"],
+      "uses": [
+        { "source": "ckbnext" },
+        { "source": "openlinkhub" },
+        { "source": "openrgb" }
+      ]
+    },
+    {
+      "id": "corsair-keyboard",
+      "title": "Corsair keyboards (Bragi protocol)",
+      "docs": ["docs/protocols/corsair-bragi.md", "docs/protocols/keyboard-layouts.md"],
+      "uses": [
+        { "source": "ckbnext" },
+        { "source": "openlinkhub" },
+        { "source": "openrgb" }
+      ]
+    },
+    {
+      "id": "corsair-receiver",
+      "title": "Corsair wireless receivers",
+      "docs": ["docs/protocols/corsair-bragi.md"],
+      "uses": [
+        { "source": "ckbnext" },
+        { "source": "openlinkhub" }
+      ]
+    },
+    {
+      "id": "asus",
+      "title": "ASUS ROG and TUF mice",
+      "docs": ["docs/protocols/asus-rog.md"],
+      "uses": [
+        { "source": "libratbag" },
+        { "source": "openrgb" },
+        { "source": "ghelper" }
+      ]
+    },
+    {
+      "id": "steelseries-mice",
+      "title": "SteelSeries mice",
+      "docs": ["docs/protocols/steelseries-mice.md"],
+      "uses": [{ "source": "rivalcfg" }]
+    },
+    {
+      "id": "steelseries-apex",
+      "title": "SteelSeries Apex Pro, Apex 7, Apex 5 and Apex 9 TKL",
+      "docs": ["docs/protocols/steelseries-apex.md"],
+      "uses": [
+        { "source": "openrgb-apex" },
+        { "source": "apex-tux" }
+      ]
+    },
+    {
+      "id": "razer",
+      "title": "Razer mice",
+      "docs": ["docs/protocols/razer-mice.md", "docs/protocols/keyboard-layouts.md"],
+      "uses": [{ "source": "openrazer" }]
+    },
+    {
+      "id": "razer-keyboard",
+      "title": "Razer keyboards",
+      "docs": ["docs/protocols/razer-keyboards.md", "docs/protocols/keyboard-layouts.md"],
+      "uses": [{ "source": "openrazer" }]
+    },
+    {
+      "id": "yjx",
+      "title": "YJX wireless mice",
+      "docs": ["docs/protocols/yjx-mice.md"],
+      "uses": [
+        { "source": "claws" },
+        { "source": "eweadn" },
+        { "source": "openmouse-mouse" }
+      ]
+    },
+    {
+      "id": "wraith",
+      "title": "Wraith W60 and Artery W669 keyboards",
+      "docs": ["docs/protocols/wraith-he.md"],
+      "uses": [{ "source": "aula" }]
+    },
+    {
+      "id": "openrgb",
+      "title": "OpenRGB mice and keyboards (recognized or read-only)",
+      "docs": ["docs/protocols/openrgb-families.md", "docs/protocols/openrgb-bloody.md"],
+      "uses": [{ "source": "openrgb" }]
+    },
+    {
+      "id": "glorious",
+      "title": "Glorious mice (SinoWealth)",
+      "docs": ["docs/protocols/sinowealth-glorious.md"],
+      "uses": [{ "source": "libratbag" }]
+    },
+    {
+      "id": "k55-rgb",
+      "title": "Corsair K55 RGB",
+      "docs": ["docs/protocols/corsair-legacy.md"],
+      "uses": [
+        { "source": "ckbnext" },
+        { "source": "openrgb" }
+      ]
+    },
+    {
+      "id": "scimitar-rgb",
+      "title": "Corsair SCIMITAR RGB and HARPOON RGB",
+      "docs": ["docs/protocols/corsair-legacy-mouse.md"],
+      "uses": [
+        { "source": "ckbnext" },
+        { "source": "openrgb" }
+      ]
+    },
+    {
+      "id": "g213",
+      "title": "Logitech G213 Prodigy",
+      "docs": ["docs/protocols/logitech-g213.md"],
+      "uses": [
+        { "source": "openrgb" },
+        { "source": "g810led" },
+        { "source": "g213colors" },
+        { "source": "gdevd" }
+      ]
+    },
+    {
+      "id": "logitech-pro-kda",
+      "title": "Logitech PRO K/DA keyboard",
+      "docs": ["docs/protocols/logitech-pro-kda.md", "docs/protocols/logitech-keyboard-lighting.md"],
+      "uses": [
+        { "source": "openrgb-hidpp" },
+        { "source": "g810led" },
+        { "source": "solaar" },
+        { "source": "logirgb" }
+      ]
+    },
+    {
+      "id": "g600",
+      "title": "Logitech G600",
+      "docs": ["docs/protocols/logitech-g600.md"],
+      "uses": [
+        { "source": "libratbag" },
+        { "source": "openrgb" },
+        { "source": "lsusb" }
+      ]
+    },
+    {
+      "id": "logitech-hidpp10",
+      "title": "Older Logitech HID++ 1.0 mice",
+      "docs": ["docs/protocols/logitech-hidpp10.md"],
+      "uses": [
+        { "source": "libratbag" },
+        { "source": "solaar" }
+      ]
+    },
+    {
+      "id": "roccat",
+      "title": "Roccat Kone mice",
+      "docs": ["docs/protocols/roccat-kone.md"],
+      "uses": [
+        { "source": "libratbag" },
+        { "source": "linux" },
+        { "source": "lsusb" }
+      ]
+    },
+    {
+      "id": "pulsar",
+      "title": "Pulsar wired mice (Sonix)",
+      "docs": ["docs/protocols/pulsar-sonix.md"],
+      "uses": [
+        { "source": "pulsar-linux" },
+        { "source": "pulsar-x3" }
+      ]
+    },
+    {
+      "id": "coolermaster",
+      "title": "Cooler Master mice",
+      "docs": ["docs/protocols/coolermaster-mm.md"],
+      "uses": [{ "source": "openrgb-issues" }]
+    },
+    {
+      "id": "nordic",
+      "title": "Pulsar CrazyLight and Lamzu Atlantis",
+      "docs": ["docs/protocols/nordic-mice.md"],
+      "uses": [
+        { "source": "pulsar-linux" },
+        { "source": "lamzu" }
+      ]
+    },
+    {
+      "id": "openmouse",
+      "title": "OpenMouse Bridge brands",
+      "docs": ["docs/protocols/openmouse-drivers.md"],
+      "uses": [
+        { "source": "openmouse-mouse" },
+        { "source": "openmouse-keyboard" },
+        { "source": "openmouse-bridge" }
+      ]
+    },
+    {
+      "id": "evga",
+      "title": "EVGA X12 and X20",
+      "docs": ["docs/protocols/evga-mice.md"],
+      "uses": [{ "source": "openrgb-evga" }]
+    },
+    {
+      "id": "evision",
+      "title": "EVision keyboards",
+      "docs": ["docs/protocols/evision.md"],
+      "uses": [
+        { "source": "openrgb-evision" },
+        { "source": "openevison" },
+        { "source": "redragon-k708" }
+      ]
+    },
+    {
+      "id": "qmk",
+      "title": "QMK keyboards with VIA or Vial",
+      "docs": ["docs/protocols/qmk-via-vial.md"],
+      "uses": [
+        { "source": "qmk" },
+        { "source": "vial-qmk" },
+        { "source": "vial-gui" }
+      ]
+    },
+    {
+      "id": "litra",
+      "title": "Logitech Litra lights",
+      "docs": ["docs/protocols/litra.md"],
+      "uses": [
+        { "source": "openlogi" },
+        { "source": "litra-rs" }
+      ]
+    }
+  ]
+}

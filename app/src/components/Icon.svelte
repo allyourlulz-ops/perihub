@@ -2,7 +2,7 @@
   // Line icons for the sidebar, drawn on a 24×24 grid.
   interface Props {
     size?: number;
-    name: "keyboard" | "mouse" | "profiles" | "settings" | "report" | "heart" | "chat" | "discord" | "issue" | "star" | "coffee" | "close";
+    name: "keyboard" | "mouse" | "profiles" | "settings" | "report" | "heart" | "chat" | "discord" | "issue" | "star" | "coffee" | "close" | "light";
   }
 
   let { name, size = 20 }: Props = $props();
@@ -38,6 +38,8 @@
     <path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 3.5v2.5M12 3.5v2.5" />
   {:else if name === "close"}
     <path d="M6 6l12 12M18 6 6 18" />
+  {:else if name === "light"}
+    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.8.9.8 1.5V16h5.4v-.6c0-.6.3-1.1.8-1.5A6 6 0 0 0 12 3z" />
   {:else if name === "report"}
     <path d="M21 3 3 10.5l7 3 3 7.5z" />
     <path d="M10 13.5 21 3" />

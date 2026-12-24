@@ -7,13 +7,16 @@
   import { reportRateLabel } from "../lib/keys";
   import { EFFECT, capabilities, effectName, gkeysUsable, kindName, layoutName, lightsDrivable, zoneName } from "../lib/logitechFeatures";
   import DeviceHead from "../components/DeviceHead.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import ExperimentalNotice from "../components/ExperimentalNotice.svelte";
   import Section from "../components/Section.svelte";
   import { acceptNoWarranty, noWarrantyAccepted } from "../lib/noWarranty";
   import { receiverTest } from "../lib/testReport";
   import DeviceTestReport from "../components/DeviceTestReport.svelte";
+  import LogitechBacklight from "../components/LogitechBacklight.svelte";
   import LogitechControls from "../components/LogitechControls.svelte";
   import LogitechGKeys from "../components/LogitechGKeys.svelte";
+  import LogitechHosts from "../components/LogitechHosts.svelte";
   import LogitechLights from "../components/LogitechLights.svelte";
   import NoWarranty from "../components/NoWarranty.svelte";
   import UnifyingPermission from "../components/UnifyingPermission.svelte";
@@ -44,6 +47,18 @@
   const open = $derived(!!device && !!receiver && receiver.open_slots.includes(device.slot));
   /** A device on its own connection that PeriHub did not open, on purpose (its node carries typing): not a fault. */
   const closed = $derived(!!receiver && receiver.direct && !receiver.reachable && !open);
+  /** The support family whose sources this page shows. */
+  const family = $derived(
+    !receiver
+      ? null
+      : receiver.direct
+        ? "logitech-direct"
+        : receiver.bolt
+          ? "bolt"
+          : receiver.unifying
+            ? "unifying"
+            : "lightspeed",
+  );
   /** The DPI can be changed: adjustable DPI and no onboard profiles, whose active profile sets the DPI
    * (as in the core's `dpi_changeable`). */
   const changeable = $derived(!!device?.dpi && !device.onboard && !device.read_only);
@@ -53,12 +68,20 @@
   const hasGkeys = $derived(!!device && gkeysUsable(device));
   /** Fork addition: an office device (such as the M325) that PeriHub supports through its receiver. */
   const office = $derived(!!device?.office && !receiver?.direct);
-  /** Any experimental control is offered on this device. */
-  const experimental = $derived(changeable || drivable || hasGkeys || office);
   /** The "No warranty" box is asked once per model. */
   const warrantyKey = $derived(`dpi:${name}`);
 
   let live = $state<LogitechLive | null>(null);
+  /** Any experimental control is offered on this device. */
+  const experimental = $derived(
+    changeable ||
+      drivable ||
+      hasGkeys ||
+      office ||
+      !!live?.controls_changeable ||
+      !!live?.hosts_changeable ||
+      !!live?.backlight_changeable,
+  );
   let dpi = $state<number | null>(null);
   let busy = $state<string | null>(null);
   let error = $state<string | null>(null);
@@ -201,6 +224,8 @@
   {metrics}
 />
 
+<DeviceSources family={found ? family : null} />
+
 {#if device && receiver && found}
   <ExperimentalNotice
     lead={office ? t("devices.logitech.leadOffice") : experimental ? t("devices.peripheral.leadExperimental") : receiver.direct ? t("devices.peripheral.leadReadOnly") : t("devices.logitech.leadNotSupported")}
@@ -217,6 +242,8 @@
       <b>{t("devices.peripheral.experimental")}</b> {t("devices.logitech.noticeLights", { name, kind })}
     {:else if hasGkeys}
       <b>{t("devices.peripheral.experimental")}</b> {t("devices.logitech.noticeGkeys", { name, kind })}
+    {:else if live?.controls_changeable || live?.hosts_changeable || live?.backlight_changeable}
+      <b>{t("devices.peripheral.experimental")}</b> {t("devices.peripheral.leadExperimental")}
     {:else if closed && device.read_errors.some((error) => error.includes("shares a device node with the keyboard's typing"))}
       {t("devices.logitech.sharedKeyboard")}
     {:else if receiver.direct}
@@ -310,6 +337,31 @@
 
       {#if live?.controls}
         <LogitechControls receiverId={receiver.product_id} slot={device.slot} {name} {kind} {live} {open} changed={refresh} />
+      {/if}
+
+      {#if live && (device.easy_switch || live.hosts)}
+        <LogitechHosts
+          receiverId={receiver.product_id}
+          slot={device.slot}
+          {name}
+          {live}
+          {open}
+          easySwitch={device.easy_switch ?? null}
+          changed={refresh}
+        />
+      {/if}
+
+      {#if live && (live.backlight || device.backlight)}
+        {@const b = (live.backlight ?? device.backlight)!}
+        <LogitechBacklight
+          receiverId={receiver.product_id}
+          slot={device.slot}
+          {name}
+          backlight={b}
+          changeable={!!live.backlight_changeable}
+          {open}
+          changed={refresh}
+        />
       {/if}
 
       {#if device.lighting}

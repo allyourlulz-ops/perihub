@@ -186,6 +186,7 @@ export const answers: Record<string, unknown> = {
   kb_system_layout: { legends: "us", name: "us", source: "localectl", physical: "ansi" },
   kb_backups: [],
   kb_get_presets: [],
+  logitech_presets: [],
   mouse_get_state: mouseState,
   mouse_live: live,
   mouse_backups: [],
@@ -236,6 +237,7 @@ if (typeof location !== "undefined" && new URLSearchParams(location.search).get(
       brand: "Razer",
       model: "DeathAdder V2",
       kind: "mouse",
+      family: "razer",
       source: "OpenRazer (facts only)",
       tested: false,
       profiles: 1,
@@ -279,6 +281,7 @@ if (typeof location !== "undefined" && new URLSearchParams(location.search).get(
       brand: "ROCCAT",
       model: "Vulcan TKL",
       kind: "keyboard",
+      family: "openrgb",
       source: "libratbag (MIT)",
       tested: false,
       profiles: 5,
@@ -329,6 +332,7 @@ if (typeof location !== "undefined" && new URLSearchParams(location.search).get(
     brand: "Razer",
     model: "Basilisk V3",
     kind: "mouse",
+    family: "razer",
     source: "OpenRazer (facts only)",
     tested: false,
     profiles: 1,
@@ -378,6 +382,7 @@ if (typeof location !== "undefined" && new URLSearchParams(location.search).get(
     brand: "Razer",
     model: "BlackWidow V3",
     kind: "keyboard",
+    family: "razer-keyboard",
     source: "OpenRazer (facts only)",
     tested: false,
     profiles: 1,
@@ -485,7 +490,7 @@ if (typeof location !== "undefined" && new URLSearchParams(location.search).get(
     const keys = caps.map((c) => (c.usage >= 0xe0 && c.usage <= 0xe7 ? { type: "modifier" as const, bit: 1 << (c.usage - 0xe0) } : c.usage === 0xf1 ? null : { type: "key" as const, usage: c.usage }));
     const [vendor, product] = key.split(":").map((h) => parseInt(h, 16));
     return {
-      key, vendor_id: vendor, product_id: product, brand: "Razer", model, kind: "keyboard", source: "OpenRazer (facts only)",
+      key, vendor_id: vendor, product_id: product, brand: "Razer", model, kind: "keyboard", family: "razer-keyboard", source: "OpenRazer (facts only)",
       tested: false, profiles: 1, firmware: "1.01", battery: null, active_profile: null, active_dpi: null, readable: true,
       settings: {
         dpi_levels: [], polling_hz: 1000, options: {}, leds: [{ mode: 1, brightness: 80, color: "#000000" }],

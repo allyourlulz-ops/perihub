@@ -48,8 +48,12 @@ pub mod feature {
     pub const BATTERY_STATUS: u16 = 0x1000;
     /// Easy-Switch: the computers a keyboard or mouse can connect to.
     pub const CHANGE_HOST: u16 = 0x1814;
+    /// Easy-Switch host details: the paired computers' names, OS and connection.
+    pub const HOSTS_INFO: u16 = 0x1815;
     /// The backlight of a keyboard (the second version of the feature; 0x1981 is the first).
     pub const BACKLIGHT2: u16 = 0x1982;
+    /// LED illumination (Litra lights): power, brightness in lumens and colour temperature.
+    pub const ILLUMINATION: u16 = 0x1990;
     /// LED software control: the lights without colour (DPI and profile indicators, a logo that breathes).
     pub const LED_SW_CONTROL: u16 = 0x1300;
     pub const BATTERY_VOLTAGE: u16 = 0x1001;
@@ -124,7 +128,9 @@ const ALLOWED_FEATURES: &[u16] = &[
     feature::DEVICE_NAME,
     feature::BATTERY_STATUS,
     feature::CHANGE_HOST,
+    feature::HOSTS_INFO,
     feature::BACKLIGHT2,
+    feature::ILLUMINATION,
     feature::LED_SW_CONTROL,
     feature::BATTERY_VOLTAGE,
     feature::UNIFIED_BATTERY,
@@ -171,9 +177,23 @@ const READ_ONLY_CALLS: &[(u16, u8)] = &[
     (feature::BATTERY_STATUS, 0),
     // Easy-Switch: how many computers and which one is current. Not function 1, which switches to another one.
     (feature::CHANGE_HOST, 0),
+    // Host details: feature info, one slot, one name chunk and the OS version. Not function 4, which renames.
+    (feature::HOSTS_INFO, 0),
+    (feature::HOSTS_INFO, 1),
+    (feature::HOSTS_INFO, 3),
+    (feature::HOSTS_INFO, 7),
     // The backlight: its state (0) and its number of levels (2). Not function 1, which sets it.
     (feature::BACKLIGHT2, 0),
     (feature::BACKLIGHT2, 2),
+    // Illumination: power, brightness and colour temperature state, info and levels.
+    (feature::ILLUMINATION, 0),
+    (feature::ILLUMINATION, 2),
+    (feature::ILLUMINATION, 3),
+    (feature::ILLUMINATION, 5),
+    (feature::ILLUMINATION, 7),
+    (feature::ILLUMINATION, 8),
+    (feature::ILLUMINATION, 10),
+    (feature::ILLUMINATION, 12),
     // The lights without colour: how many (0), what each one is and can show (1), what it shows now (4). Not 2 (who
     // drives them: no source says which answer is which) nor the functions that set or save (3, 5).
     (feature::LED_SW_CONTROL, 0),
@@ -226,6 +246,7 @@ const READ_ONLY_CALLS: &[(u16, u8)] = &[
     // (0), the high-resolution wheel's capabilities, mode and ratchet switch (0, 1, 3), the thumb wheel's status (1),
     // the controls' count, information and reporting (0, 1, 2).
     (feature::SMART_SHIFT, 0),
+    (feature::SMART_SHIFT_ENHANCED, 0),
     (feature::SMART_SHIFT_ENHANCED, 1),
     (feature::HIRES_WHEEL, 0),
     (feature::HIRES_WHEEL, 1),
@@ -247,10 +268,10 @@ const READ_ONLY_CALLS: &[(u16, u8)] = &[
 /// (0x03) a control's presses, and the same with its movement (raw XY, 0x22 and 0x33). Never a persistent divert.
 pub const REPORTING_FLAGS_SENT: [u8; 5] = [0x00, 0x02, 0x03, 0x22, 0x33];
 
-/// Calls never sent, whatever PeriHub may send to the device: switching it to another computer (0x1814
-/// function 1, the device would leave this one); 0x1B04 function 3 with reporting flags other than
-/// [`REPORTING_FLAGS_SENT`] or anything after the remapping (persistent divert, forced raw XY, analytics), and a
-/// divert of the left button (see docs/protocols/logitech-mouse-controls.md).
+/// Calls never sent, whatever PeriHub may send to the device: 0x1814 functions 2 and up (host cookies, not
+/// exposed); 0x1B04 function 3 with reporting flags other than [`REPORTING_FLAGS_SENT`] or anything after the
+/// remapping (persistent divert, forced raw XY, analytics), and a divert of the left button (see
+/// docs/protocols/logitech-mouse-controls.md).
 fn is_never_sent(feature: u16, function: u8, params: &[u8]) -> bool {
     let reporting = || {
         let flags = params.get(2).copied().unwrap_or(0);
@@ -262,7 +283,7 @@ fn is_never_sent(feature: u16, function: u8, params: &[u8]) -> bool {
             || (flags != 0 && !controls::software_button(cid))
             || (flags & 0x20 != 0 && !controls::gesture_button(cid))
     };
-    (feature == feature::CHANGE_HOST && function != 0)
+    (feature == feature::CHANGE_HOST && function > 1)
         || (feature == feature::REPROG_CONTROLS_V4 && function == 3 && reporting())
 }
 
@@ -306,6 +327,11 @@ fn is_host_call(feature: u16, function: u8, params: &[u8]) -> bool {
         (feature::PER_KEY_LIGHTING_V2, 1 | 5 | 6) => true,
         // End of a frame, in RAM (persistence 0).
         (feature::PER_KEY_LIGHTING_V2, 7) => first == 0,
+        // The host a device leaves this computer for, its host names and its personal backlight: settings the
+        // keyboard keeps itself, which its page may change while PeriHub drives its lights in host mode.
+        (feature::CHANGE_HOST, 1) => true,
+        (feature::HOSTS_INFO, 4) => true,
+        (feature::BACKLIGHT2, 1) => true,
         _ => false,
     }
 }
@@ -1245,15 +1271,14 @@ impl HidppDevice {
         if index == 0 { Err(Error::FeatureMissing(id)) } else { Ok(index) }
     }
 
-    fn call(&mut self, feature: u16, function: u8, params: &[u8]) -> Result<[u8; 16]> {
+    /// Checks that `feature` function `function` may be sent with `params` to this device, returning the label of
+    /// the change when it is one (a call that only reads returns `None`).
+    fn check_allowed(&self, feature: u16, function: u8, params: &[u8]) -> Result<Option<String>> {
         // Every call that is not a read changes something, if only in RAM: none in read-only mode.
         let change =
             (!is_read_call(feature, function, params)).then(|| format!("HID++ {feature:#06x} function {function}"));
         if is_never_sent(feature, function, params) {
             return Err(Error::Invalid(format!("PeriHub never sends HID++ {feature:#06x} function {function}")));
-        }
-        if let Some(kind) = &change {
-            crate::writes::allow(&self.label, kind, params)?;
         }
         match self.access {
             Access::ReadOnly if !is_read_call(feature, function, params) => {
@@ -1274,6 +1299,14 @@ impl HidppDevice {
             }
             _ => {}
         }
+        Ok(change)
+    }
+
+    fn call(&mut self, feature: u16, function: u8, params: &[u8]) -> Result<[u8; 16]> {
+        let change = self.check_allowed(feature, function, params)?;
+        if let Some(kind) = &change {
+            crate::writes::allow(&self.label, kind, params)?;
+        }
         let index = self.feature_index(feature)?;
         if change.is_some() {
             self.changes += 1;
@@ -1291,6 +1324,29 @@ impl HidppDevice {
             (Some(kind), _) => crate::writes::sent(&self.label, kind, params, &result),
             (None, _) => {}
         }
+        result
+    }
+
+    /// Sends a change without waiting for an answer. For a request the device acts on by leaving this connection,
+    /// such as Easy-Switch (`0x1814` function 1): it switches to another computer and usually resets, so no
+    /// answer comes. The call checks access and writes exactly as [`Self::call`] does.
+    pub fn notify(&mut self, feature: u16, function: u8, params: &[u8]) -> Result<()> {
+        if params.len() > LONG_LEN - 4 {
+            return Err(Error::Invalid("too many HID++ parameters".into()));
+        }
+        let change = self.check_allowed(feature, function, params)?;
+        let kind = change.unwrap_or_else(|| format!("HID++ {feature:#06x} function {function}"));
+        crate::writes::allow(&self.label, &kind, params)?;
+        let index = self.feature_index(feature)?;
+        let mut packet = [0u8; LONG_LEN];
+        packet[0] = REPORT_LONG;
+        packet[1] = self.device_index;
+        packet[2] = index;
+        packet[3] = (function << 4) | SOFTWARE_ID;
+        packet[4..4 + params.len()].copy_from_slice(params);
+        self.changes += 1;
+        let result = self.send(&packet, false);
+        crate::writes::sent(&self.label, &kind, params, &result);
         result
     }
 

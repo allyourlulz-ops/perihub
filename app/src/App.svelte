@@ -16,6 +16,7 @@
   import { kindIcon, kindName } from "./lib/logitechFeatures";
   import type { ReceiverReport, UnsupportedReceiverDevice } from "./lib/api";
   import G300 from "./pages/G300.svelte";
+  import Litra from "./pages/Litra.svelte";
   import Peripheral from "./pages/Peripheral.svelte";
   import QmkKeyboards from "./pages/QmkKeyboards.svelte";
   import Settings from "./pages/Settings.svelte";
@@ -41,6 +42,7 @@
     | "g300"
     | "corsair"
     | "logitech"
+    | "litra"
     | "peripheral"
     | "qmk"
     | "report"
@@ -56,6 +58,7 @@
     "g300",
     "corsair",
     "logitech",
+    "litra",
     "peripheral",
     "qmk",
     "report",
@@ -144,6 +147,7 @@
     peripheral_error: null,
     qmk: [],
     receivers: [],
+    litra: [],
     logitech_programs: [],
     sandboxed: false,
     scanned: false,
@@ -172,6 +176,12 @@
     status.corsair.find((d) => hex(d.product_id) === tab) ?? (page === "corsair" ? status.corsair[0] : undefined) ?? null,
   );
 
+  /** The Litra light on screen: the one in the address, or the first one. */
+  const litraShown = $derived(
+    (status.litra ?? []).find((l) => l.key === tab) ??
+      (page === "litra" ? (status.litra ?? [])[0] : undefined) ??
+      null,
+  );
   /** The device of another brand on screen: the one in the address ("vvvv-pppp"), or the first one. */
   const peripheralTab = (key: string) => key.replace(":", "-");
   const peripheralShown = $derived(
@@ -193,6 +203,7 @@
   const g300There = $derived(!!(status.g300 || status.g300_error));
   const corsairThere = $derived(status.corsair.length > 0 || !!status.corsair_error);
   const peripheralThere = $derived(status.peripherals.length > 0 || !!status.peripheral_error);
+  const litraThere = $derived((status.litra ?? []).length > 0 || !!status.litra_error);
   const anyDevice = $derived(
     keyboardThere ||
       mouseThere ||
@@ -200,6 +211,7 @@
       logitechDevices.length > 0 ||
       corsairThere ||
       peripheralThere ||
+      litraThere ||
       status.qmk.length > 0,
   );
   /** Until the first detection pass is over, nothing is listed: no report offered for devices not looked at yet. */
@@ -214,6 +226,7 @@
     if (corsairThere) return "corsair";
     if (peripheralThere) return "peripheral";
     if (status.qmk.length > 0) return "qmk";
+    if (litraThere) return "litra";
     return "report";
   }
 
@@ -562,6 +575,28 @@
         </span>
       </button>
     {/each}
+    {#each status.litra ?? [] as light (light.key)}
+      <button
+        class:active={page === "litra" && litraShown?.key === light.key}
+        aria-current={page === "litra" && litraShown?.key === light.key ? "page" : undefined}
+        onclick={() => go("litra", light.key)}
+      >
+        <Icon name="light" />
+        <span class="col tight">
+          <span class="name">Logitech {light.model}</span>
+          <Status kind="experimental" label={t("shell.status.experimental")} />
+        </span>
+      </button>
+    {/each}
+    {#if (status.litra ?? []).length === 0 && status.litra_error}
+      <button class:active={page === "litra"} aria-current={page === "litra" ? "page" : undefined} onclick={() => go("litra")}>
+        <Icon name="light" />
+        <span class="col tight">
+          <span class="name">Logitech Litra</span>
+          <Status kind="warn" label={t("shell.status.notOpened")} />
+        </span>
+      </button>
+    {/if}
     {#if status.qmk.length > 0}
       <button class:active={page === "qmk"} aria-current={page === "qmk" ? "page" : undefined} onclick={() => go("qmk")}>
         <Icon name="keyboard" />
@@ -746,6 +781,8 @@
           />{/key}
       {:else if page === "peripheral"}
         {#key peripheralShown?.key}<Peripheral info={peripheralShown} error={status.peripheral_error} />{/key}
+      {:else if page === "litra"}
+        {#key litraShown?.key}<Litra info={litraShown} error={status.litra_error ?? null} />{/key}
       {:else if page === "qmk"}
         <QmkKeyboards keyboards={status.qmk} onopen={(key) => go("peripheral", peripheralTab(key))} />
       {:else if page === "report"}

@@ -10,6 +10,7 @@
   import { g300Test } from "../lib/testReport";
   import Status from "../components/Status.svelte";
   import ExperimentalNotice from "../components/ExperimentalNotice.svelte";
+  import DeviceSources from "../components/DeviceSources.svelte";
   import DeviceTestReport from "../components/DeviceTestReport.svelte";
   import G300ProfileEditor from "../components/G300ProfileEditor.svelte";
   import KeepChangesDialog from "../components/KeepChangesDialog.svelte";
@@ -122,6 +123,8 @@
   <h1>{t("mouse.g300.title")}</h1>
   {#if info && !info.editable}<Status kind="readonly" label={t("mouse.page.readOnly")} chip />{/if}
 </header>
+
+<DeviceSources family="g300" />
 
 {#if connectError && !info}<div class="notice error" role="alert">{connectError}</div>{/if}
 

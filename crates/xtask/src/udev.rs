@@ -156,10 +156,24 @@ interface 1, a vendor collection only. Interface 2, with the keys a button bound
             r#"Pulsar CrazyLight and Lamzu Atlantis on their cable (experimental, untested; protocol from pulsar-mouse-linux
 and lamzu-cfg): interface 1, which carries their configuration and the mouse's own input, never a keyboard's typing."#
         }
+        "openmouse" => {
+            r#"Mice and keyboards of the brands OpenMouse Bridge covers (experimental or read-only, untested; clean-room
+protocol facts, no AGPL code copied): the whole device where no configuration interface is documented, or interface 2
+for the X11 family whose settings channel lives on interface 2. Keyboards are opened whole only where their command
+collection is documented; otherwise they stay closed from typing on Linux."#
+        }
         "evga" => {
             r#"EVGA mice on their cable (lighting; facts from OpenRGB, untested): the X12's interface 1 (its LED collection) and
 the X20's interface 2 (a vendor collection), which may also carry the keys their own buttons send, never a
 keyboard's typing. The Z15 and Z20 keyboards are left out."#
+        }
+        "openrgb" => {
+            r#"OpenRGB mice and keyboards (experimental when a PeriHub driver lists controls for the model, otherwise
+read only; clean-room facts from OpenRGB, GPL-2.0, no code copied): a mouse's interface 0 (movements and clicks only)
+unless OpenRGB names a vendor collection for it (the Roccat mice on interface 1, 2 or 3 as listed), or the vendor
+interface OpenRGB names for a keyboard family. Keyboards whose vendor collection may share its interface with typed
+keys are left closed on Linux; the peripheral thread also reads the report descriptor and refuses a node that carries
+typed keys."#
         }
         _ => panic!("70-perihub.rules: write a header for the device family {family:?} in crates/xtask/src/udev.rs"),
     }
