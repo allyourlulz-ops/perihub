@@ -1332,3 +1332,307 @@ impl Driver {
         Ok(())
     }
 }
+
+
+#[cfg(test)]
+mod tests {
+    use std::sync::{Arc, Mutex};
+
+    use crate::peripheral::fake::FakeHid;
+    use crate::peripheral::find;
+    use crate::peripheral::task::start_for_test;
+
+    use super::*;
+
+    fn temp(name: &str) -> std::path::PathBuf {
+        let root = std::env::temp_dir().join(format!("perihub-test-keychron-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        root
+    }
+
+    fn reply_with_id(id: u8, payload: &[u8], len: usize) -> Vec<u8> {
+        let mut reply = vec![id];
+        reply.extend_from_slice(payload);
+        reply.resize(len, 0);
+        reply
+    }
+
+    #[test]
+    fn keychron_8k_reads_and_changes_dpi_polling_and_lift_off() {
+        let status = Arc::new(Mutex::new({
+            let mut p = vec![0u8; 63];
+            p[0] = 0x06;
+            p[2] = (2 << 4) | 1;
+            p[3] = p[2];
+            p[4] = p[2];
+            for (index, dpi) in [400u16, 800, 1600, 3200, 6400].iter().enumerate() {
+                p[5 + index * 2..7 + index * 2].copy_from_slice(&dpi.to_le_bytes());
+            }
+            p[15] = 1;
+            p[16] = 5;
+            p[17] = 8;
+            p[18] = 5;
+            p[19] = 80;
+            p[43..49].copy_from_slice(&[0, 1, 2, 3, 4, 5]);
+            p[49] = 6;
+            p
+        }));
+        let state = status.clone();
+        let hid = FakeHid::new(move |req| {
+            let mut s = state.lock().unwrap();
+            match (req[0], req[1]) {
+                (0xb3, 0x04) => {
+                    let mut p = vec![0u8; 63];
+                    p[0] = 0x04;
+                    p[1] = 6;
+                    p[2..8].copy_from_slice(b"v1.0.3");
+                    vec![reply_with_id(0xb4, &p, 64)]
+                }
+                (0xb3, 0x06) => vec![reply_with_id(0xb4, &s, 64)],
+                (0xb5, SET_VERSION) => {
+                    let mut v = vec![0u8; 20];
+                    v[0] = SET_VERSION;
+                    v[1] = 6;
+                    v[8] = 1;
+                    v[11] = 0x10;
+                    vec![reply_with_id(0xb6, &v, 21)]
+                }
+                (0xb5, SET_DPI) => {
+                    let p = &req[1..];
+                    for index in 0..DPI_STAGES {
+                        s[5 + index * 2..7 + index * 2].copy_from_slice(&p[4 + index * 2..6 + index * 2]);
+                    }
+                    vec![reply_with_id(0xb6, &[SET_DPI], 21)]
+                }
+                (0xb5, SET_POLLING) => {
+                    let p = &req[1..];
+                    let level = p[1];
+                    s[2] = (level << 4) | (s[2] & 0x0f);
+                    s[3] = s[2];
+                    s[4] = s[2];
+                    let count = usize::from(p[9]).min(6);
+                    s[43..49].fill(0);
+                    s[43..43 + count].copy_from_slice(&p[3..3 + count]);
+                    s[49] = count as u8;
+                    vec![reply_with_id(0xb6, &[SET_POLLING], 21)]
+                }
+                (0xb5, SET_SENSOR) => {
+                    let p = &req[1..];
+                    s[15] = (s[15] & !0x03) | (p[1] & 0x03);
+                    vec![reply_with_id(0xb6, &[SET_SENSOR], 21)]
+                }
+                other => panic!("unexpected Keychron 8k request {other:02x?}"),
+            }
+        });
+        hid.0.lock().unwrap().numbered_output = true;
+        let model = find(0x3434, 0xd060).expect("Keychron M6");
+        let mut task = start_for_test(Box::new(hid), model, 0xd060, true, temp("8k")).unwrap();
+        assert_eq!(task.info.problem, None);
+        assert_eq!(task.info.firmware.as_deref(), Some("v1.0.3"));
+        assert_eq!(task.info.battery.map(|b| b.level), Some(80));
+        assert_eq!(task.info.active_dpi, Some(2));
+        assert_eq!(task.info.settings.dpi_levels, vec![400, 800, 1600, 3200, 6400]);
+        assert_eq!(task.info.settings.polling_hz, Some(1000));
+        assert_eq!(task.info.settings.options.get(LIFT_OFF_OPTION), Some(&1));
+        let mut wanted = task.info.settings.clone();
+        wanted.dpi_levels[1] = 1200;
+        wanted.polling_hz = Some(500);
+        wanted.options.insert(LIFT_OFF_OPTION.into(), 2);
+        task.change(&wanted, false, None).unwrap();
+        assert_eq!(task.info.settings, wanted);
+        let _ = std::fs::remove_dir_all(task.backups());
+    }
+
+    struct Fake4k {
+        flags: u8,
+        raw_polling: u8,
+        mask: u8,
+        active: u8,
+        stages: [(u16, u16); DPI_STAGES],
+        lod: u8,
+        sleep_seconds: u16,
+        debounce: u8,
+        percent: u8,
+        charge: u8,
+    }
+
+    #[test]
+    fn keychron_4k_reads_and_changes_dpi_polling_and_lift_off() {
+        let state = Arc::new(Mutex::new(Fake4k {
+            flags: 0x31,
+            raw_polling: 3,
+            mask: 0x1f,
+            active: 1,
+            stages: [(400, 400), (800, 800), (1600, 1600), (3200, 3200), (6400, 6400)],
+            lod: 1,
+            sleep_seconds: 300,
+            debounce: 8,
+            percent: 75,
+            charge: 0,
+        }));
+        let locked = state.clone();
+        let hid = FakeHid::new(move |req| {
+            let request: [u8; 64] = req.try_into().expect("64-byte Keychron 4K report");
+            let sum = request[..63].iter().fold(0u8, |sum, byte| sum.wrapping_add(*byte));
+            assert_eq!(request[63], 0xa1u8.wrapping_sub(sum), "checksum");
+            let mut s = locked.lock().unwrap();
+            let mut answer = [0u8; 64];
+            answer[0] = request[0];
+            answer[3] = request[3];
+            match (request[0] & 0xbf, request[3]) {
+                (0x01, 0x01) => {
+                    answer[5] = s.charge;
+                    answer[6] = s.percent;
+                }
+                (0x00, 0x00) => {
+                    answer[8] = 0x23;
+                    answer[9] = 1;
+                }
+                (0x04, 0x01) => {
+                    answer[4] = s.flags;
+                    answer[5] = s.raw_polling;
+                    answer[6] = s.mask;
+                    answer[7] = s.active;
+                    for (index, (x, y)) in s.stages.iter().enumerate() {
+                        write_le16(&mut answer, 8 + index * 4, *x);
+                        write_le16(&mut answer, 10 + index * 4, *y);
+                    }
+                    answer[43] = s.lod;
+                    write_le16(&mut answer, 52, s.sleep_seconds);
+                    answer[54] = s.debounce;
+                }
+                (0x04, 0x02) => {
+                    s.flags = request[4];
+                    s.raw_polling = request[5];
+                    s.mask = request[6];
+                    s.active = request[7];
+                    for index in 0..DPI_STAGES {
+                        s.stages[index] = (le16(&request, 8 + index * 4), le16(&request, 10 + index * 4));
+                    }
+                    s.lod = request[43];
+                    s.sleep_seconds = le16(&request, 52);
+                    s.debounce = request[54];
+                }
+                (0x0a, 0x01) => {}
+                other => panic!("unexpected Keychron 4K request {other:02x?}"),
+            }
+            let sum = answer[..63].iter().fold(0u8, |sum, byte| sum.wrapping_add(*byte));
+            answer[63] = 0xa1u8.wrapping_sub(sum);
+            vec![answer.to_vec()]
+        });
+        let model = find(0x3434, 0xd040).expect("Keychron 4K mouse");
+        let mut task = start_for_test(Box::new(hid), model, 0xd040, true, temp("4k")).unwrap();
+        assert_eq!(task.info.problem, None);
+        assert_eq!(task.info.firmware.as_deref(), Some("v1.2.3"));
+        assert_eq!(task.info.battery.map(|b| (b.level, b.charging)), Some((75, false)));
+        assert_eq!(task.info.active_dpi, Some(2));
+        assert_eq!(task.info.settings.dpi_levels, vec![400, 800, 1600, 3200, 6400]);
+        assert_eq!(task.info.settings.polling_hz, Some(1000));
+        assert_eq!(task.info.settings.options.get(LIFT_OFF_OPTION), Some(&1));
+        let mut wanted = task.info.settings.clone();
+        wanted.dpi_levels[1] = 1600;
+        wanted.polling_hz = Some(2000);
+        wanted.options.insert(LIFT_OFF_OPTION.into(), 2);
+        task.change(&wanted, false, None).unwrap();
+        assert_eq!(task.info.settings, wanted);
+        let _ = std::fs::remove_dir_all(task.backups());
+    }
+
+    struct FakeNape {
+        active: u8,
+        dpis: [u16; DPI_STAGES],
+        poll_index: u8,
+    }
+
+    #[test]
+    fn keychron_nape_reads_and_changes_dpi_and_polling() {
+        let state = Arc::new(Mutex::new(FakeNape {
+            active: 0,
+            dpis: [400, 800, 1600, 3200, 6400],
+            poll_index: 3,
+        }));
+        let locked = state.clone();
+        let hid = FakeHid::new(move |req| {
+            let request: [u8; 32] = req.try_into().expect("32-byte Nape report");
+            let mut s = locked.lock().unwrap();
+            let mut answer = [0u8; 32];
+            match (request[0], request[1]) {
+                (0xa1, _) => {
+                    answer[0] = 0xa1;
+                    answer[1..8].copy_from_slice(b"v1.2.6\0");
+                    vec![answer.to_vec()]
+                }
+                (0xa7, 0x0d) => {
+                    answer[0] = 0xa7;
+                    answer[1] = 0x0d;
+                    answer[5] = (1 << 3) | (1 << 4) | (1 << 6);
+                    answer[6] = s.poll_index;
+                    vec![answer.to_vec()]
+                }
+                (0xa7, 0x20) => {
+                    answer[0] = 0xa7;
+                    answer[1] = 0x20;
+                    vec![answer.to_vec()]
+                }
+                (0xa7, 0x21) => {
+                    answer[0] = 0xa7;
+                    answer[1] = 0x21;
+                    answer[2] = s.active;
+                    vec![answer.to_vec()]
+                }
+                (0xa7, 0x24) => {
+                    let stage = usize::from(request[2]);
+                    answer[0] = 0xa7;
+                    answer[1] = 0x24;
+                    answer[2..4].copy_from_slice(&s.dpis[stage].to_le_bytes());
+                    vec![answer.to_vec()]
+                }
+                (0xa7, 0x31) => {
+                    answer[0] = 0xa7;
+                    answer[1] = 0x31;
+                    answer[2] = 88;
+                    answer[3] = 0;
+                    vec![answer.to_vec()]
+                }
+                (0xa7, 0x36) => {
+                    answer[0] = 0xa7;
+                    answer[1] = 0x36;
+                    answer[2..4].copy_from_slice(&s.dpis[usize::from(s.active)].to_le_bytes());
+                    vec![answer.to_vec()]
+                }
+                (0xa7, 0x0e) => {
+                    s.poll_index = request[2];
+                    Vec::new()
+                }
+                (0xa7, 0x22) => {
+                    s.active = request[2];
+                    Vec::new()
+                }
+                (0xa7, 0x23) => {
+                    let stage = usize::from(request[2]);
+                    s.dpis[stage] = u16::from_le_bytes([request[3], request[4]]);
+                    Vec::new()
+                }
+                (0xa7, 0x37) => {
+                    s.dpis[usize::from(s.active)] = u16::from_le_bytes([request[2], request[3]]);
+                    Vec::new()
+                }
+                other => panic!("unexpected Nape request {other:02x?}"),
+            }
+        });
+        let model = find(0x3434, 0x0440).expect("Keychron Nape Pro");
+        let mut task = start_for_test(Box::new(hid), model, 0x0440, true, temp("nape")).unwrap();
+        assert_eq!(task.info.problem, None);
+        assert_eq!(task.info.firmware.as_deref(), Some("v1.2.6"));
+        assert_eq!(task.info.battery.map(|b| b.level), Some(88));
+        assert_eq!(task.info.active_dpi, Some(1));
+        assert_eq!(task.info.settings.dpi_levels, vec![400, 800, 1600, 3200, 6400]);
+        assert_eq!(task.info.settings.polling_hz, Some(1000));
+        let mut wanted = task.info.settings.clone();
+        wanted.dpi_levels[1] = 1600;
+        wanted.polling_hz = Some(500);
+        task.change(&wanted, false, None).unwrap();
+        assert_eq!(task.info.settings, wanted);
+        let _ = std::fs::remove_dir_all(task.backups());
+    }
+}
