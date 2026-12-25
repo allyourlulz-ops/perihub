@@ -212,9 +212,7 @@ impl Driver {
         } else {
             None
         };
-        let mut reading = Reading::default();
-        reading.firmware = firmware;
-        reading.battery = battery;
+        let mut reading = Reading { firmware, battery, ..Default::default() };
         if let Some(firmware) = receiver_firmware {
             reading.details.push(("Receiver firmware".into(), firmware));
         }
@@ -254,7 +252,7 @@ fn legacy_high_rate(product_id: u16) -> bool {
 }
 
 fn supports_low_lod(effective: u16) -> bool {
-    matches!(effective, 0xae14 | 0xae15 | 0xae16)
+    matches!(effective, 0xae14..=0xae16)
 }
 
 fn legacy_report(command: u8, profile: u8, value: Option<u8>) -> [u8; 32] {
@@ -786,8 +784,9 @@ mod tests {
                         data[7] = state.battery;
                         data[8] = state.charging;
                         data[11] = state.stage_count;
-                        for (index, stage) in state.stages.iter().enumerate() {
-                            let encoded = stage / 50 - 1;
+                        let count = usize::from(state.stage_count).clamp(1, 4);
+                        for (index, stage) in state.stages.iter().take(count).enumerate() {
+                            let encoded = (*stage / 50).saturating_sub(1);
                             data[12 + index * 2] = (encoded & 0xff) as u8;
                             data[13 + index * 2] = (encoded >> 8) as u8;
                         }

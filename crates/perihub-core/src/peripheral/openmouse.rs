@@ -30,7 +30,8 @@ pub enum Family {
     Keychron4K,
     Keychron8KNordic,
     KeychronNape,
-    Ninjutso(ninjutso::Kind),
+    NinjutsoLegacy,
+    NinjutsoCurrent,
     Placeholder,
 }
 
@@ -208,7 +209,7 @@ pub const MODELS: &[Model] = &[
         Kind::Mouse,
         None,
         Some(0xff00),
-        Family::Ninjutso(ninjutso::Kind::Legacy),
+        Family::NinjutsoLegacy,
     ),
     openmouse(
         0x1915,
@@ -218,7 +219,7 @@ pub const MODELS: &[Model] = &[
         Kind::Mouse,
         None,
         Some(0xff00),
-        Family::Ninjutso(ninjutso::Kind::Legacy),
+        Family::NinjutsoLegacy,
     ),
     openmouse(
         0x093a,
@@ -228,7 +229,7 @@ pub const MODELS: &[Model] = &[
         Kind::Mouse,
         None,
         Some(0xff00),
-        Family::Ninjutso(ninjutso::Kind::Current),
+        Family::NinjutsoCurrent,
     ),
     openmouse(
         0x093a,
@@ -238,7 +239,7 @@ pub const MODELS: &[Model] = &[
         Kind::Mouse,
         None,
         Some(0xff00),
-        Family::Ninjutso(ninjutso::Kind::Current),
+        Family::NinjutsoCurrent,
     ),
     openmouse(
         0x093a,
@@ -248,7 +249,7 @@ pub const MODELS: &[Model] = &[
         Kind::Mouse,
         None,
         Some(0xff00),
-        Family::Ninjutso(ninjutso::Kind::Current),
+        Family::NinjutsoCurrent,
     ),
     openmouse(
         0x093a,
@@ -258,7 +259,7 @@ pub const MODELS: &[Model] = &[
         Kind::Mouse,
         None,
         Some(0xff00),
-        Family::Ninjutso(ninjutso::Kind::Current),
+        Family::NinjutsoCurrent,
     ),
     // Orbital.
     placeholder(0x1915, &[0x080c], "Orbital", "Ghost / Pathfinder V2", Kind::Mouse, Some(0xff0a), None),
@@ -390,7 +391,9 @@ fn finish(family: &Family) -> &'static str {
         | Family::Keychron4K
         | Family::Keychron8KNordic
         | Family::KeychronNape => "OpenMouse / Keychron Launcher protocol facts (AGPL-3.0, clean-room)",
-        Family::Ninjutso(_) => "OpenMouse / Ninjutso protocol facts (AGPL-3.0, clean-room)",
+        Family::NinjutsoLegacy | Family::NinjutsoCurrent => {
+            "OpenMouse / Ninjutso protocol facts (AGPL-3.0, clean-room)"
+        }
         Family::Placeholder => "OpenMouse protocol catalogue (clean-room)",
     }
 }
@@ -422,7 +425,8 @@ impl OpenMouse {
             _ => None,
         };
         let ninjutso = match params.family {
-            Family::Ninjutso(kind) => Some(ninjutso::Driver::new(kind)),
+            Family::NinjutsoLegacy => Some(ninjutso::Driver::new(ninjutso::Kind::Legacy)),
+            Family::NinjutsoCurrent => Some(ninjutso::Driver::new(ninjutso::Kind::Current)),
             _ => None,
         };
         Self {
@@ -792,7 +796,8 @@ impl Driver for OpenMouse {
             | Family::Keychron4K
             | Family::Keychron8KNordic
             | Family::KeychronNape
-            | Family::Ninjutso(_)
+            | Family::NinjutsoLegacy
+            | Family::NinjutsoCurrent
             | Family::Placeholder => Vec::new(),
         }
     }
@@ -844,7 +849,7 @@ impl Driver for OpenMouse {
             | Family::Keychron4K
             | Family::Keychron8KNordic
             | Family::KeychronNape => unreachable!("keychron driver"),
-            Family::Ninjutso(_) => unreachable!("ninjutso driver"),
+            Family::NinjutsoLegacy | Family::NinjutsoCurrent => unreachable!("ninjutso driver"),
             Family::Placeholder => Ok(Reading {
                 details: vec![("Protocol".into(), "OpenMouse protocol, settings read not implemented yet".into())],
                 problem: Some("this OpenMouse model is recognized but its settings are not implemented yet".into()),
@@ -875,7 +880,8 @@ impl Driver for OpenMouse {
             | Family::Keychron4K
             | Family::Keychron8KNordic
             | Family::KeychronNape
-            | Family::Ninjutso(_)
+            | Family::NinjutsoLegacy
+            | Family::NinjutsoCurrent
             | Family::Placeholder => Ok(()),
         }
     }
@@ -1602,10 +1608,10 @@ mod tests {
             (0x3434, 0xd077, Family::Keychron8KNordic, 0xff0a),
             (0x3434, 0x0440, Family::KeychronNape, 0xff60),
             (0x31e3, 0x1100, Family::Wooting, 0xff55),
-            (0x1915, 0xae11, Family::Ninjutso(ninjutso::Kind::Legacy), 0xff00),
-            (0x1915, 0xae8c, Family::Ninjutso(ninjutso::Kind::Legacy), 0xff00),
-            (0x093a, 0xe010, Family::Ninjutso(ninjutso::Kind::Current), 0xff00),
-            (0x093a, 0xeb01, Family::Ninjutso(ninjutso::Kind::Current), 0xff00),
+            (0x1915, 0xae11, Family::NinjutsoLegacy, 0xff00),
+            (0x1915, 0xae8c, Family::NinjutsoLegacy, 0xff00),
+            (0x093a, 0xe010, Family::NinjutsoCurrent, 0xff00),
+            (0x093a, 0xeb01, Family::NinjutsoCurrent, 0xff00),
         ];
         for &(vendor, product, family, usage) in cases {
             let model = crate::peripheral::find(vendor, product).expect("registered model");
