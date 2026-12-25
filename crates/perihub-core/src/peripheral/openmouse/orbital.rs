@@ -905,4 +905,44 @@ mod tests {
         assert!(task.info.settings.dpi_levels.is_empty());
         let _ = std::fs::remove_dir_all(task.backups());
     }
+
+    #[test]
+    fn fuzz_orbital_codecs() {
+        for raw in 0..=u8::MAX {
+            if let Some(index) = decode_rate_index(raw) {
+                assert!(index <= 5);
+                assert_eq!(decode_rate_index(rate_code(index)), Some(index));
+            }
+            let stages = count_stages(raw);
+            assert!((1..=DPI_STAGES).contains(&stages));
+        }
+        for index in 0..=5u8 {
+            assert_eq!(decode_rate_index(rate_code(index)), Some(index));
+        }
+        for kind in [Kind::DmsV1, Kind::DmsV2] {
+            let rates = polling_rates(kind);
+            assert!(!rates.is_empty());
+            assert!(rates.iter().all(|hz| POLLING_RATES.contains(hz)));
+        }
+        let mut seed = 0x0f1e_2d3c_4b5a_6978u64;
+        let mut next = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        for _ in 0..2000 {
+            let mut packet: [u8; 64] = std::array::from_fn(|_| next() as u8);
+            let routed = next() & 1 == 0;
+            let first = next() as u8;
+            let second = next() as u8;
+            let third = next() as u8;
+            let command = [first, second, third];
+            finish_packet(&mut packet, routed, command);
+            assert_eq!(packet[0] & 0xbf, command[0]);
+            assert_eq!((packet[2], packet[3]), (command[1], command[2]));
+            let sum = packet[..63].iter().fold(0u8, |sum, byte| sum.wrapping_add(*byte));
+            assert_eq!(packet[63], 0xa1u8.wrapping_sub(sum));
+        }
+    }
 }

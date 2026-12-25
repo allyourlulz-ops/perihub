@@ -1083,4 +1083,42 @@ mod tests {
         assert_eq!(task.info.settings, wanted);
         let _ = std::fs::remove_dir_all(task.backups());
     }
+
+    #[test]
+    fn fuzz_ninjutso_codecs() {
+        for dpi in 0..=u16::MAX {
+            for direct in [false, true] {
+                if let Ok(encoded) = current_encode_dpi(dpi, direct) {
+                    assert_eq!(current_decode_dpi(&encoded, direct).unwrap(), dpi, "{dpi} direct={direct}");
+                }
+            }
+            if let Ok(encoded) = legacy_encode_dpi(dpi) {
+                assert_eq!(legacy_decode_dpi(encoded[0], encoded[1]), dpi, "{dpi}");
+            }
+        }
+        for rate in 0..=u16::MAX {
+            if let Some(code) = current_polling_code(rate) {
+                assert_eq!(current_polling_rate(code), Some(rate));
+            }
+        }
+        for code in 0..=u8::MAX {
+            if let Some(hz) = current_polling_rate(code) {
+                assert_eq!(current_polling_code(hz), Some(code));
+            }
+        }
+        let mut seed = 0x1234_5678_9abc_def0u64;
+        let mut next = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        for _ in 0..5000 {
+            let len = (next() % 12) as usize;
+            let bytes: Vec<u8> = (0..len).map(|_| next() as u8).collect();
+            let direct = next() & 1 == 0;
+            let _ = current_decode_dpi(&bytes, direct);
+            let _ = decode_current_firmware(&bytes);
+        }
+    }
 }

@@ -1748,4 +1748,58 @@ mod tests {
             assert!(!io.changes_allowed(), "{vendor:04x}:{product:04x}");
         }
     }
+
+    #[test]
+    fn openmouse_codecs_hold_for_every_value() {
+        // CompX DPI: every supported value round-trips, and every decodable stage is a valid DPI.
+        for dpi in (50u16..=42_000).step_by(50) {
+            if let Some(encoded) = compx_encode_dpi(dpi) {
+                assert_eq!(compx_decode_dpi(&encoded), Some(dpi), "{dpi} -> {encoded:?}");
+            }
+        }
+        for low in 0..=u8::MAX {
+            for flags in 0..=u8::MAX {
+                let checksum = 0x55u8.wrapping_sub(low.wrapping_add(low).wrapping_add(flags));
+                let stage = [low, low, flags, checksum];
+                let decoded = compx_decode_dpi(&stage);
+                if let Some(dpi) = decoded {
+                    assert!(dpi >= 50 && dpi.is_multiple_of(50), "{dpi} from {stage:02x?}");
+                    if let Some(encoded) = compx_encode_dpi(dpi) {
+                        assert_eq!(compx_decode_dpi(&encoded), Some(dpi), "{dpi} -> {encoded:?}");
+                    }
+                }
+            }
+        }
+        for code in 0..=u8::MAX {
+            if let Some(hz) = compx_decode_polling(code) {
+                assert_eq!(compx_encode_polling(hz), Some(code), "{hz} Hz");
+            }
+        }
+        for hz in 0..=u16::MAX {
+            if let Some(code) = compx_encode_polling(hz) {
+                assert_eq!(compx_decode_polling(code), Some(hz), "{hz} Hz");
+            }
+        }
+        // Zaunkoenig: every configuration word the M3K or M2K can report encodes back to itself.
+        for p in [ZAUN_M3K, ZAUN_M2K] {
+            for word in 0..=u16::MAX {
+                let Ok(config) = zaun_decode(word, p) else { continue };
+                assert!(config.dpi >= p.dpi_step && config.dpi <= p.dpi_max);
+                assert!((1..=3).contains(&config.lift_off_mm));
+                let settings = zaun_settings(config, p);
+                assert!(settings.polling_hz.is_some());
+                if let Ok(encoded) = zaun_encode(config, p) {
+                    assert_eq!(encoded, word, "{word:#06x} -> {config:?}");
+                    assert_eq!(zaun_decode(encoded, p).unwrap(), config);
+                }
+            }
+        }
+        // Finalmouse's battery curve never goes back on the scale.
+        let mut previous = 0;
+        for millivolts in 0..=u16::MAX {
+            let percent = finalmouse_battery_percent(millivolts);
+            assert!(percent <= 100 && percent >= previous, "{millivolts} mV: {percent} < {previous}");
+            previous = percent;
+        }
+    }
 }

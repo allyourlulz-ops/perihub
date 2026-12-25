@@ -107,6 +107,8 @@ fn is_main(collection: &str) -> bool {
 
 /// Zeros at the end of a report from which they are left out of `data`.
 const TRIM_FROM: usize = 8;
+/// The longest a transcript event's bytes may be: a report descriptor, the largest report there is.
+const MAX_EVENT_LEN: usize = 65_536;
 
 impl Event {
     /// The event for `bytes` as they went or came, with the zeros at the end left out of the text.
@@ -142,16 +144,21 @@ impl Event {
             if word.eq_ignore_ascii_case("xx") {
                 bytes.push(None);
             } else {
-                let byte = u8::from_str_radix(word, 16)
-                    .ok()
-                    .filter(|_| word.len() == 2)
-                    .ok_or_else(|| Error::Invalid(format!("transcript: {word:?} is not a byte in hex")))?;
+                let parsed = if word.len() == 2 && word.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    u8::from_str_radix(word, 16).ok()
+                } else {
+                    None
+                };
+                let byte = parsed.ok_or_else(|| Error::Invalid(format!("transcript: {word:?} is not a byte in hex")))?;
                 bytes.push(Some(byte));
             }
         }
         if let Some(len) = self.len {
             if len < bytes.len() {
                 return Err(Error::Invalid(format!("transcript: length {len} is shorter than the data")));
+            }
+            if len > MAX_EVENT_LEN {
+                return Err(Error::Invalid(format!("transcript: length {len} is longer than {MAX_EVENT_LEN} bytes")));
             }
             bytes.resize(len, Some(0));
         }

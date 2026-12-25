@@ -442,19 +442,20 @@ pub fn summarize(link: Link, frames: &[Frame], target: &Target, steps: &[Step], 
         text,
         "→ goes to the device, ← comes from it; (00×N): N zero bytes; ×N: N times in a row; +s: seconds into the step"
     );
-    let first_step = steps.iter().map(|s| s.at_ms * 1000).min();
+    let first_step = steps.iter().map(|s| s.at_ms.saturating_mul(1000)).min();
     if let (Some(started), Some(first)) = (started, first_step)
-        && started > first + 1_000_000
+        && started > first.saturating_add(1_000_000)
     {
         let _ = writeln!(
             text,
             "The capture started {:.1} s after step 1 began (where USBPcap's copy of the descriptors is): what the software did before that is not in the recording.",
-            (started - first) as f64 / 1_000_000.0
+            started.saturating_sub(first) as f64 / 1_000_000.0
         );
     }
 
     // The steps, in the order they started; what came before the first one is a step of its own.
-    let mut bounds: Vec<(i64, String)> = steps.iter().map(|s| (s.at_ms * 1000, s.name.clone())).collect();
+    let mut bounds: Vec<(i64, String)> =
+        steps.iter().map(|s| (s.at_ms.saturating_mul(1000), s.name.clone())).collect();
     bounds.sort_by_key(|b| b.0);
     let start = bounds.first().map_or(i64::MIN, |b| b.0);
     // Each section with the times it covers.
@@ -463,7 +464,7 @@ pub fn summarize(link: Link, frames: &[Frame], target: &Target, steps: &[Step], 
     if !before.is_empty() || bounds.is_empty() {
         let from = before.first().map_or(0, |t| t.time_us);
         let name = if bounds.is_empty() { "Recording".to_string() } else { "Before the first step".to_string() };
-        let lines = before.iter().map(|t| (t.time_us - from, line(t, &device))).collect();
+        let lines = before.iter().map(|t| (t.time_us.saturating_sub(from), line(t, &device))).collect();
         let to = if bounds.is_empty() { i64::MAX } else { start };
         sections.push(Section { title: name, from: i64::MIN, to, lines });
     }
@@ -472,9 +473,10 @@ pub fn summarize(link: Link, frames: &[Frame], target: &Target, steps: &[Step], 
         let lines = kept
             .iter()
             .filter(|t| t.time_us >= *from && t.time_us < to)
-            .map(|t| (t.time_us - from, line(t, &device)))
+            .map(|t| (t.time_us.saturating_sub(*from), line(t, &device)))
             .collect();
-        let title = format!("Step {}: {name} (at {:.1} s)", n + 1, (from - start) as f64 / 1_000_000.0);
+        let title =
+            format!("Step {}: {name} (at {:.1} s)", n + 1, from.saturating_sub(start) as f64 / 1_000_000.0);
         sections.push(Section { title, from: *from, to, lines });
     }
     let total: usize = sections.iter().map(|s| s.lines.len()).sum();

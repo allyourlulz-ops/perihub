@@ -72,7 +72,8 @@ pub fn summarize(descriptor: &[u8]) -> Option<Vec<TopCollection>> {
                     0x8 | 0x9 | 0xB => {
                         if let Some((_, bits)) = found.last_mut().filter(|_| depth > 0) {
                             let slot = bits.entry(globals.id).or_default();
-                            slot[[0x8, 0x9, 0xB].iter().position(|&t| t == tag)?] += globals.size * globals.count;
+                            let index = [0x8, 0x9, 0xB].iter().position(|&t| t == tag)?;
+                            slot[index] = slot[index].saturating_add(globals.size.saturating_mul(globals.count));
                         }
                     }
                     0xA => {

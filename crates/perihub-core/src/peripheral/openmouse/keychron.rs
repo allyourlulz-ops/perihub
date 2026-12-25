@@ -1665,4 +1665,35 @@ mod tests {
         let unknown = KcNordicGears { level: 1, count: 6, rates: [0, 9, 2, 5, 3, 4] };
         assert_eq!(nordic_rate(unknown), None);
     }
+
+    #[test]
+    fn fuzz_keychron_settings_and_firmware_parsers() {
+        let mut seed = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        for _ in 0..5000 {
+            let len = (next() % 32) as usize;
+            let payload: Vec<u8> = (0..len).map(|_| next() as u8).collect();
+            if let Some(settings) = parse_settings(&payload) {
+                assert!((1..=DPI_STAGES).contains(&settings.stage_count));
+                assert!(settings.lod <= 3);
+                let mode = next() as u8;
+                assert!(active_stage(&settings, mode) < settings.stage_count);
+                let _ = active_gear(&settings, mode);
+                let encoded = encode_dpi(settings.levels, &settings.stages, settings.stage_count as u8);
+                assert_eq!(encoded.len(), 20);
+                let _ = encode_sensor(&settings, settings.lod, Some(true), Some(1));
+            }
+            if let Some(text) = launcher_firmware(&payload) {
+                assert!(text.starts_with('v') && !text.trim().is_empty(), "{text:?}");
+            }
+            let major = next() as u8;
+            let nibbles = next() as u8;
+            let _ = firmware_nibbles(major, nibbles);
+        }
+    }
 }

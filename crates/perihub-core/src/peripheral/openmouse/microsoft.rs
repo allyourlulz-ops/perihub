@@ -412,4 +412,30 @@ mod tests {
         assert_eq!(&write(PROP_DISTANCE_WRITE)[..4], &[0x24, 0xb8, 1, 0x00], "Low lift-off code");
         let _ = std::fs::remove_dir_all(task.backups());
     }
+
+    #[test]
+    fn microsoft_rate_and_dpi_tables_hold_for_every_value() {
+        for code in 0..=u8::MAX {
+            let hz = polling_rate(code);
+            assert!(matches!(hz, 125 | 500 | 1000), "{code:#04x} -> {hz}");
+            assert_eq!(polling_rate(polling_code(hz).expect("a known rate")), hz);
+        }
+        for hz in 0..=u16::MAX {
+            if let Some(code) = polling_code(hz) {
+                assert_eq!(polling_rate(code), hz);
+            }
+        }
+        for kind in [Kind::Classic, Kind::Pro] {
+            let limits = kind.dpi_limits();
+            assert!(limits.accepts(limits.min), "{kind:?}");
+            assert!(limits.accepts(limits.max), "{kind:?}");
+            assert!(kind.read_offset() + 2 <= RESPONSE_LEN, "{kind:?}");
+            assert!(kind.report_len() >= 3 + 3, "{kind:?}");
+            for dpi in 0..=u16::MAX {
+                if limits.accepts(dpi) {
+                    assert!(dpi >= limits.min && dpi <= limits.max && (dpi - limits.min).is_multiple_of(limits.step));
+                }
+            }
+        }
+    }
 }

@@ -210,8 +210,10 @@ impl UsbmonStream {
             }
             let secs = i64::from_le_bytes(head[16..24].try_into().unwrap());
             let micros = i32::from_le_bytes(head[24..28].try_into().unwrap());
-            frames
-                .push(Frame { time_us: secs * 1_000_000 + i64::from(micros), data: self.buf[at..at + total].to_vec() });
+            frames.push(Frame {
+                time_us: secs.saturating_mul(1_000_000).saturating_add(i64::from(micros)),
+                data: self.buf[at..at + total].to_vec(),
+            });
             at += total;
         }
         self.buf.drain(..at);
