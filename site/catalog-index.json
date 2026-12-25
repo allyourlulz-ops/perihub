@@ -2,9 +2,9 @@
   "schema_version": 1,
   "about": "Unified PeriHub device catalog search index, generated from the driver tables (cargo xtask index).",
   "counts": {
-    "models": 892,
-    "records": 928,
-    "usb_ids": 1240,
+    "models": 894,
+    "records": 934,
+    "usb_ids": 1242,
     "brands": 76
   },
   "models": [
@@ -214,7 +214,7 @@
         "04d9:8009",
         "04d9:a292",
         "04d9:a293",
-        "04d9:a297"
+        "3311:a297"
       ],
       "variants": [
         {
@@ -222,8 +222,28 @@
             "04d9:8008",
             "04d9:8009",
             "04d9:a292",
-            "04d9:a293",
-            "04d9:a297"
+            "04d9:a293"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "interface",
+            "interface": 1,
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        },
+        {
+          "usb_ids": [
+            "3311:a297"
           ],
           "transports": [
             "usb"
@@ -12923,13 +12943,33 @@
       "page": "devices/hyperx-pulsefire-dart-wired.html",
       "level": "read_only",
       "ids": [
-        "0951:088e",
+        "03f0:088e",
         "0951:16e2"
       ],
       "variants": [
         {
           "usb_ids": [
-            "0951:088e",
+            "03f0:088e"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "interface",
+            "interface": 0,
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        },
+        {
+          "usb_ids": [
             "0951:16e2"
           ],
           "transports": [
@@ -12966,13 +13006,33 @@
       "page": "devices/hyperx-pulsefire-dart-wireless.html",
       "level": "read_only",
       "ids": [
-        "0951:068e",
+        "03f0:068e",
         "0951:16e1"
       ],
       "variants": [
         {
           "usb_ids": [
-            "0951:068e",
+            "03f0:068e"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "interface",
+            "interface": 0,
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        },
+        {
+          "usb_ids": [
             "0951:16e1"
           ],
           "transports": [
@@ -13047,13 +13107,33 @@
       "level": "read_only",
       "ids": [
         "03f0:0f8f",
-        "03f0:1727"
+        "0951:1727"
       ],
       "variants": [
         {
           "usb_ids": [
-            "03f0:0f8f",
-            "03f0:1727"
+            "03f0:0f8f"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "interface",
+            "interface": 0,
+            "open_by_default": true
+          },
+          "level": "read_only",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "not_applicable",
+            "readback": "not_applicable",
+            "persistence_after_replug": "not_applicable",
+            "restore": "not_applicable"
+          }
+        },
+        {
+          "usb_ids": [
+            "0951:1727"
           ],
           "transports": [
             "usb"
@@ -13228,6 +13308,44 @@
             "readback": "not_applicable",
             "persistence_after_replug": "not_applicable",
             "restore": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-4k-link-receiver",
+      "brand": "Keychron",
+      "name": "4K Link receiver",
+      "full_name": "Keychron 4K Link receiver",
+      "aliases": [
+        "4KLinkreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-4k-link-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "3434:d038"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d038"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -14786,6 +14904,44 @@
           "linux": {
             "kind": "closed",
             "open_by_default": false
+          },
+          "level": "experimental",
+          "feature_evidence": {
+            "read": "supported_by_driver",
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keychron-link-1k-receiver",
+      "brand": "Keychron",
+      "name": "Link 1K receiver",
+      "full_name": "Keychron Link 1K receiver",
+      "aliases": [
+        "Link1Kreceiver"
+      ],
+      "kind": "mouse",
+      "family": "openmouse",
+      "page": "devices/keychron-link-1k-receiver.html",
+      "level": "experimental",
+      "ids": [
+        "3434:d030"
+      ],
+      "variants": [
+        {
+          "usb_ids": [
+            "3434:d030"
+          ],
+          "transports": [
+            "usb"
+          ],
+          "linux": {
+            "kind": "whole",
+            "open_by_default": true
           },
           "level": "experimental",
           "feature_evidence": {
@@ -35185,8 +35341,8 @@
             "usb"
           ],
           "linux": {
-            "kind": "whole",
-            "open_by_default": true
+            "kind": "closed",
+            "open_by_default": false
           },
           "level": "read_only",
           "feature_evidence": {
@@ -35227,8 +35383,8 @@
             "usb"
           ],
           "linux": {
-            "kind": "whole",
-            "open_by_default": true
+            "kind": "closed",
+            "open_by_default": false
           },
           "level": "read_only",
           "feature_evidence": {
@@ -35843,8 +35999,8 @@
             "usb"
           ],
           "linux": {
-            "kind": "whole",
-            "open_by_default": true
+            "kind": "closed",
+            "open_by_default": false
           },
           "level": "read_only",
           "feature_evidence": {

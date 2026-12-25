@@ -56,13 +56,11 @@ fn queue_profile_update(engine: &Arc<AppProfileEngine>, profiles: AppProfiles, p
         Some(sender) => sender.clone(),
         None => {
             let (sender, receiver) = mpsc::channel::<ProfileUpdate>();
-            let spawned = std::thread::Builder::new()
-                .name("perihub-profiles".into())
-                .spawn(move || {
-                    while let Ok((engine, profiles, presets)) = receiver.recv() {
-                        engine.set_profiles(profiles, presets);
-                    }
-                });
+            let spawned = std::thread::Builder::new().name("perihub-profiles".into()).spawn(move || {
+                while let Ok((engine, profiles, presets)) = receiver.recv() {
+                    engine.set_profiles(profiles, presets);
+                }
+            });
             if spawned.is_err() {
                 drop(slot);
                 engine.set_profiles(profiles, presets);
@@ -276,19 +274,17 @@ pub fn kb_save_preset(
         return Err("the preset needs a name".into());
     }
     let key = preset_name_key(&name);
-    save_profiles(&state, |presets, profiles| {
-        match presets.iter_mut().find(|p| preset_name_key(&p.name) == key) {
-            Some(preset) => {
-                let old = std::mem::replace(&mut preset.name, name.clone());
-                preset.lighting = lighting;
-                if old != name {
-                    for rule in profiles.rules.iter_mut().filter(|r| r.lighting.as_deref() == Some(old.as_str())) {
-                        rule.lighting = Some(name.clone());
-                    }
+    save_profiles(&state, |presets, profiles| match presets.iter_mut().find(|p| preset_name_key(&p.name) == key) {
+        Some(preset) => {
+            let old = std::mem::replace(&mut preset.name, name.clone());
+            preset.lighting = lighting;
+            if old != name {
+                for rule in profiles.rules.iter_mut().filter(|r| r.lighting.as_deref() == Some(old.as_str())) {
+                    rule.lighting = Some(name.clone());
                 }
             }
-            None => presets.push(LightingPreset { name, lighting }),
         }
+        None => presets.push(LightingPreset { name, lighting }),
     })?;
     Ok(kb_get_presets(state))
 }
@@ -299,7 +295,8 @@ pub fn kb_delete_preset(state: State<'_, AppState>, name: String) -> CmdResult<V
     let key = preset_name_key(&name);
     save_profiles(&state, |presets, profiles| {
         presets.retain(|p| preset_name_key(&p.name) != key);
-        for rule in profiles.rules.iter_mut().filter(|r| r.lighting.as_ref().is_some_and(|n| preset_name_key(n) == key)) {
+        for rule in profiles.rules.iter_mut().filter(|r| r.lighting.as_ref().is_some_and(|n| preset_name_key(n) == key))
+        {
             rule.lighting = None;
         }
     })?;
@@ -618,10 +615,8 @@ pub fn led_map_get(state: State<'_, AppState>, id: String) -> CmdResult<perihub_
 #[tauri::command]
 pub fn led_map_select(state: State<'_, AppState>, key: String, id: Option<String>) -> CmdResult<()> {
     led_map_device(&key)?;
-    update_config(&state, |next| {
-        perihub_core::ledmap::choose(next, perihub_core::ledmap::EVISION, &key, id.as_deref())
-    })
-    .map(|_| ())
+    update_config(&state, |next| perihub_core::ledmap::choose(next, perihub_core::ledmap::EVISION, &key, id.as_deref()))
+        .map(|_| ())
 }
 
 /// Keeps a map of the user's own (checked first) and picks it for the keyboard. Returns it as kept: its id may be new.

@@ -540,7 +540,12 @@ mod tests {
         let a = parse_notification(note::DEVICE_DISCOVERY, 0xFF, info).unwrap();
         assert_eq!(
             a,
-            Notification::DiscoveryInfo { counter: 5, kind: 2, address: [0xDE, 0xAD, 0xBE, 0xEF, 1, 2], authentication: 0 }
+            Notification::DiscoveryInfo {
+                counter: 5,
+                kind: 2,
+                address: [0xDE, 0xAD, 0xBE, 0xEF, 1, 2],
+                authentication: 0
+            }
         );
         let b = parse_notification(note::DEVICE_DISCOVERY, 0xFF, name).unwrap();
         assert_eq!(b, Notification::DiscoveryName { counter: 5, name: "MX Ky".into() });
