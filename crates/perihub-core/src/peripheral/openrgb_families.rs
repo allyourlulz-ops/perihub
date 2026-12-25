@@ -411,8 +411,8 @@ mod tests {
                 if v == 0 || p == 0 {
                     continue;
                 }
-                let covered = all.iter().any(|m| m.vendor_id == v && m.product_ids.contains(&p))
-                    || corsair.contains(&(v, p));
+                let covered =
+                    all.iter().any(|m| m.vendor_id == v && m.product_ids.contains(&p)) || corsair.contains(&(v, p));
                 assert!(covered, "no model for {v:04x}:{p:04x} ({controller})");
             }
         }
