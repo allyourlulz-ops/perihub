@@ -1416,8 +1416,7 @@ impl OpenMouse {
             }
         };
         let bytes = if buf[0] == 0x06 { &buf[1..n] } else { &buf[..n] };
-        let payload =
-            if bytes.len() >= 4 && bytes[0] == 0x09 && bytes[1] == 0x01 { &bytes[2..] } else { bytes };
+        let payload = if bytes.len() >= 4 && bytes[0] == 0x09 && bytes[1] == 0x01 { &bytes[2..] } else { bytes };
         let Some(&[code, inverse]) = payload.get(..2) else {
             reading.problem = Some("the X11 polling feature report was too short".into());
             return Ok(reading);

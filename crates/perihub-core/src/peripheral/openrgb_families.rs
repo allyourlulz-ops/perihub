@@ -341,7 +341,9 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
         for vendor_id in vendors {
             let mut ids: Vec<u16> = pairs
                 .iter()
-                .filter(|(v, p)| *v == vendor_id && !known_ids.contains(&(*v, *p)) && !generated_ids.contains(&(*v, *p)))
+                .filter(|(v, p)| {
+                    *v == vendor_id && !known_ids.contains(&(*v, *p)) && !generated_ids.contains(&(*v, *p))
+                })
                 .map(|(_, p)| *p)
                 .collect();
             ids.sort_unstable();
@@ -353,9 +355,7 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
             let family = match (controller, kind) {
                 ("QMK Keychron", _) => Family::QmkKeychron,
                 ("Roccat Kone XP Mouse", _) => Family::RoccatKoneXp,
-                ("Roccat Burst Mouse", _) => {
-                    Family::RoccatBurst { leds: if ids.contains(&0x2DE1) { 2 } else { 1 } }
-                }
+                ("Roccat Burst Mouse", _) => Family::RoccatBurst { leds: if ids.contains(&0x2DE1) { 2 } else { 1 } },
                 ("Roccat Kone Pro Mouse", _) => Family::RoccatKonePro { leds: 2 },
                 _ => Family::ReadOnly,
             };

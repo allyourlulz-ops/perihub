@@ -1101,33 +1101,18 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d078", TAG+="uacc
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="0440", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d026", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d029", TAG+="uaccess"
+# Keychron Link 1K receiver
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d030", TAG+="uaccess"
+# Keychron 4K Link receiver
+KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d038", TAG+="uaccess"
 # Fantech WG14P Yari Pro Wireless 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="503d", TAG+="uaccess"
-# Wooting Analog keyboard (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1100", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1200", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1210", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1220", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1230", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1300", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1310", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1320", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1322", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1340", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1400", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1410", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1500", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="31e3", ATTRS{idProduct}=="1510", TAG+="uaccess"
 # Microsoft Classic mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="0823", TAG+="uaccess"
 # Microsoft Pro mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="082a", TAG+="uaccess"
 # WALLHACK M-001
 KERNEL=="hidraw*", ATTRS{idVendor}=="3879", ATTRS{idProduct}=="1110", TAG+="uaccess"
-# WALLHACK K-001 (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="3879", ATTRS{idProduct}=="0806", TAG+="uaccess"
-# WALLHACK K-001 (1caa) (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="1caa", ATTRS{idProduct}=="0806", TAG+="uaccess"
 
 # EVGA mice on their cable (lighting; facts from OpenRGB, untested): the X12's interface 1 (its LED collection) and
 # the X20's interface 2 (a vendor collection), which may also carry the keys their own buttons send, never a
@@ -1184,7 +1169,8 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="8008", ENV{ID_USB
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="8009", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a292", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a293", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a297", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+# Anne Pro 2 (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="3311", ATTRS{idProduct}=="a297", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # AntEsports GM600 USB Gaming Mouse (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1040", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # AOC GK500 (read only)
@@ -1458,8 +1444,8 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="4010", ENV{ID_USB
 # Everest GT-100 RGB (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0029", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # EVGA Z15 Keyboard (read only)
-KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="260e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="2608", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="260e", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 # EVGA Z20 Keyboard (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="260a", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="3842", ATTRS{idProduct}=="2610", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
@@ -1506,16 +1492,19 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16de", ENV{ID_USB
 # HyperX Pulsefire Core (HP) (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0d8f", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire Dart (Wired) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="088e", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# HyperX Pulsefire Dart (Wired) (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16e2", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="088e", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# HyperX Pulsefire Dart (Wireless) (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="068e", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire Dart (Wireless) (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16e1", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="068e", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire FPS Pro (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16d7", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire Haste (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0f8f", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="1727", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
+# HyperX Pulsefire Haste (read only)
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="1727", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire Raid (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16e4", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"
 # HyperX Pulsefire Surge (read only)

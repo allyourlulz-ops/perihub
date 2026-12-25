@@ -16,8 +16,7 @@ pub struct ReceiversPairing {
 pub async fn receivers_pairing() -> Result<ReceiversPairing, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let (opened, refused) = pairing::open_receivers(None).map_err(|e| e.to_string())?;
-        let receivers =
-            opened.iter().filter_map(|r| pairing::read_receiver(&mut r.io(), r.product_id)).collect();
+        let receivers = opened.iter().filter_map(|r| pairing::read_receiver(&mut r.io(), r.product_id)).collect();
         Ok(ReceiversPairing { receivers, refused })
     })
     .await

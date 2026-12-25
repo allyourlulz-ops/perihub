@@ -171,14 +171,7 @@ impl Identity {
         product: Option<&str>,
     ) -> Self {
         let (brand, name) = qmk::names(manufacturer, product, model);
-        Self {
-            vendor_id,
-            product_id,
-            brand,
-            name,
-            unit: None,
-            folder: format!("qmk-{vendor_id:04x}-{product_id:04x}"),
-        }
+        Self { vendor_id, product_id, brand, name, unit: None, folder: format!("qmk-{vendor_id:04x}-{product_id:04x}") }
     }
 }
 

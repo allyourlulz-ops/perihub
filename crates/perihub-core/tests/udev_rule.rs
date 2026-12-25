@@ -303,8 +303,7 @@ fn keyboards_without_a_known_configuration_interface_stay_closed() {
 
 #[test]
 fn packaged_rules_install_only_the_verified_interface_rules() {
-    let conf: serde_json::Value =
-        serde_json::from_str(include_str!("../../../app/src-tauri/tauri.conf.json")).unwrap();
+    let conf: serde_json::Value = serde_json::from_str(include_str!("../../../app/src-tauri/tauri.conf.json")).unwrap();
     for target in ["deb", "rpm"] {
         let files = conf["bundle"]["linux"][target]["files"].as_object().expect("tauri rules");
         let mut names: Vec<&str> = files.keys().map(|path| path.rsplit('/').next().unwrap()).collect();
@@ -318,9 +317,7 @@ fn packaged_rules_install_only_the_verified_interface_rules() {
         }
     }
     for removed in ["74-perihub-openrgb.rules", "76-perihub-logitech.rules"] {
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../packaging/linux")
-            .join(removed);
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packaging/linux").join(removed);
         assert!(!path.exists(), "{removed} is still packaged or present");
     }
 }

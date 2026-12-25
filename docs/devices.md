@@ -1340,13 +1340,15 @@ devices; read-only entries are marked in the list.
 | Keychron 4K mouse | `3434:d040`, `3434:d046`, `3434:d03c`, `3434:d037`, `3434:d041`, `3434:d045` | whole mouse | 🧪 Experimental |
 | Keychron 8K Nordic mouse | `3434:d077`, `3434:2801`, `3434:d05b`, `3434:d078` | whole mouse | 🧪 Experimental |
 | Keychron Nape Pro | `3434:0440`, `3434:d026`, `3434:d029` | whole mouse | 🧪 Experimental |
+| Keychron Link 1K receiver | `3434:d030` | whole mouse | 🧪 Experimental |
+| Keychron 4K Link receiver | `3434:d038` | whole mouse | 🧪 Experimental |
 | Fantech WG14P Yari Pro Wireless 8K | `3151:503d` | whole mouse | 🧪 Experimental |
-| Wooting Analog keyboard | `31e3:1100`, `31e3:1200`, `31e3:1210`, `31e3:1220`, `31e3:1230`, `31e3:1300`, `31e3:1310`, `31e3:1320`, `31e3:1322`, `31e3:1340`, `31e3:1400`, `31e3:1410`, `31e3:1500`, `31e3:1510` | whole keyboard | 👁 Read-only |
+| Wooting Analog keyboard | `31e3:1100`, `31e3:1200`, `31e3:1210`, `31e3:1220`, `31e3:1230`, `31e3:1300`, `31e3:1310`, `31e3:1320`, `31e3:1322`, `31e3:1340`, `31e3:1400`, `31e3:1410`, `31e3:1500`, `31e3:1510` | — | 👁 Read-only |
 | Microsoft Classic mouse | `045e:0823` | whole mouse | 👁 Read-only |
 | Microsoft Pro mouse | `045e:082a` | whole mouse | 👁 Read-only |
 | WALLHACK M-001 | `3879:1110` | whole mouse | 🧪 Experimental |
-| WALLHACK K-001 | `3879:0806` | whole keyboard | 👁 Read-only |
-| WALLHACK K-001 (1caa) | `1caa:0806` | whole keyboard | 👁 Read-only |
+| WALLHACK K-001 | `3879:0806` | — | 👁 Read-only |
+| WALLHACK K-001 (1caa) | `1caa:0806` | — | 👁 Read-only |
 <!-- end generated -->
 
 ## Something else?

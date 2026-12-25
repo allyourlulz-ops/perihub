@@ -7967,6 +7967,34 @@
     },
     {
       "family": "openmouse",
+      "brand": "Keychron",
+      "name": "Link 1K receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-link-1k-receiver.html",
+      "usb_ids": [
+        "3434:d030"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
+      "brand": "Keychron",
+      "name": "4K Link receiver",
+      "kind": "mouse",
+      "level": "experimental",
+      "page": "devices/keychron-4k-link-receiver.html",
+      "usb_ids": [
+        "3434:d038"
+      ],
+      "linux": {
+        "kind": "whole"
+      }
+    },
+    {
+      "family": "openmouse",
       "brand": "Fantech",
       "name": "WG14P Yari Pro Wireless 8K",
       "kind": "mouse",
@@ -8003,7 +8031,7 @@
         "31e3:1510"
       ],
       "linux": {
-        "kind": "whole"
+        "kind": "closed"
       }
     },
     {
@@ -8059,7 +8087,7 @@
         "3879:0806"
       ],
       "linux": {
-        "kind": "whole"
+        "kind": "closed"
       }
     },
     {
@@ -8073,7 +8101,7 @@
         "1caa:0806"
       ],
       "linux": {
-        "kind": "whole"
+        "kind": "closed"
       }
     },
     {
@@ -8628,8 +8656,22 @@
         "04d9:8008",
         "04d9:8009",
         "04d9:a292",
-        "04d9:a293",
-        "04d9:a297"
+        "04d9:a293"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 1
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "Anne Pro",
+      "name": "2",
+      "kind": "keyboard",
+      "level": "read_only",
+      "page": "devices/anne-pro-2.html",
+      "usb_ids": [
+        "3311:a297"
       ],
       "linux": {
         "kind": "interface",
@@ -10658,8 +10700,8 @@
       "level": "read_only",
       "page": "devices/evga-z15-keyboard.html",
       "usb_ids": [
-        "3842:260e",
-        "3842:2608"
+        "3842:2608",
+        "3842:260e"
       ],
       "linux": {
         "kind": "interface",
@@ -11005,8 +11047,22 @@
       "level": "read_only",
       "page": "devices/hyperx-pulsefire-dart-wired.html",
       "usb_ids": [
-        "0951:16e2",
-        "0951:088e"
+        "03f0:088e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Dart (Wired)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-dart-wired.html",
+      "usb_ids": [
+        "0951:16e2"
       ],
       "linux": {
         "kind": "interface",
@@ -11021,8 +11077,22 @@
       "level": "read_only",
       "page": "devices/hyperx-pulsefire-dart-wireless.html",
       "usb_ids": [
-        "0951:16e1",
-        "0951:068e"
+        "03f0:068e"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Dart (Wireless)",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-dart-wireless.html",
+      "usb_ids": [
+        "0951:16e1"
       ],
       "linux": {
         "kind": "interface",
@@ -11052,8 +11122,22 @@
       "level": "read_only",
       "page": "devices/hyperx-pulsefire-haste.html",
       "usb_ids": [
-        "03f0:0f8f",
-        "03f0:1727"
+        "03f0:0f8f"
+      ],
+      "linux": {
+        "kind": "interface",
+        "interface": 0
+      }
+    },
+    {
+      "family": "openrgb",
+      "brand": "HyperX",
+      "name": "Pulsefire Haste",
+      "kind": "mouse",
+      "level": "read_only",
+      "page": "devices/hyperx-pulsefire-haste.html",
+      "usb_ids": [
+        "0951:1727"
       ],
       "linux": {
         "kind": "interface",
@@ -11142,9 +11226,9 @@
       "level": "experimental",
       "page": "devices/keychron-c1-pro-8k.html",
       "usb_ids": [
-        "3434:0521",
         "3434:051d",
-        "3434:051e"
+        "3434:051e",
+        "3434:0521"
       ],
       "linux": {
         "kind": "closed"
@@ -12271,13 +12355,13 @@
       "level": "experimental",
       "page": "devices/keychron-v1.html",
       "usb_ids": [
-        "3434:0317",
         "3434:0310",
         "3434:0311",
         "3434:0312",
         "3434:0313",
         "3434:0314",
-        "3434:0315"
+        "3434:0315",
+        "3434:0317"
       ],
       "linux": {
         "kind": "closed"
@@ -12291,10 +12375,10 @@
       "level": "experimental",
       "page": "devices/keychron-v1-max.html",
       "usb_ids": [
-        "3434:0f10",
         "3434:0913",
         "3434:0914",
-        "3434:0915"
+        "3434:0915",
+        "3434:0f10"
       ],
       "linux": {
         "kind": "closed"
@@ -12338,13 +12422,13 @@
       "level": "experimental",
       "page": "devices/keychron-v2.html",
       "usb_ids": [
-        "3434:0327",
         "3434:0320",
         "3434:0321",
         "3434:0322",
         "3434:0323",
         "3434:0324",
-        "3434:0325"
+        "3434:0325",
+        "3434:0327"
       ],
       "linux": {
         "kind": "closed"
@@ -12374,13 +12458,13 @@
       "level": "experimental",
       "page": "devices/keychron-v3.html",
       "usb_ids": [
-        "3434:0337",
         "3434:0330",
         "3434:0331",
         "3434:0332",
         "3434:0333",
         "3434:0334",
-        "3434:0335"
+        "3434:0335",
+        "3434:0337"
       ],
       "linux": {
         "kind": "closed"
@@ -12473,11 +12557,11 @@
       "level": "experimental",
       "page": "devices/keychron-v6.html",
       "usb_ids": [
-        "3434:0367",
         "3434:0360",
         "3434:0361",
         "3434:0362",
-        "3434:0363"
+        "3434:0363",
+        "3434:0367"
       ],
       "linux": {
         "kind": "closed"

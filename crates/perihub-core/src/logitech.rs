@@ -529,11 +529,7 @@ impl LogitechTask {
         };
         task.taken_file = Some(taken_file(&task.device.settings_key()));
         // Unit tests share one simulated device key, so keep the note in memory only there.
-        task.light_undo_file = if cfg!(test) {
-            None
-        } else {
-            Some(light_undo_file(&task.device.settings_key()))
-        };
+        task.light_undo_file = if cfg!(test) { None } else { Some(light_undo_file(&task.device.settings_key())) };
         task.adopt_left_behind()?;
         task.apply_saved_controls()?;
         task.take_buttons()?;
@@ -957,7 +953,8 @@ impl LogitechTask {
             Some((before, at)) => {
                 let millis = at.saturating_duration_since(Instant::now()).as_millis().min(u128::from(u64::MAX)) as u64;
                 let deadline = unix_now().saturating_add(millis.div_ceil(1000));
-                let text = serde_json::to_string(&PendingLightUndo { before: before.clone(), deadline }).unwrap_or_default();
+                let text =
+                    serde_json::to_string(&PendingLightUndo { before: before.clone(), deadline }).unwrap_or_default();
                 path.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|()| std::fs::write(path, text))
             }
             None => match std::fs::remove_file(path) {

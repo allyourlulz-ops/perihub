@@ -3190,6 +3190,16 @@
           "level": "experimental"
         },
         {
+          "name": "Link 1K receiver",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
+          "name": "4K Link receiver",
+          "kind": "mouse",
+          "level": "experimental"
+        },
+        {
           "name": "C1 Pro",
           "kind": "keyboard",
           "level": "experimental"

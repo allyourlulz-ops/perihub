@@ -781,11 +781,7 @@ impl Driver {
                 }
                 stages[index] = *dpi;
             }
-            let packet = encode_dpi(
-                state.settings.levels,
-                &stages,
-                state.settings.stage_count as u8,
-            );
+            let packet = encode_dpi(state.settings.levels, &stages, state.settings.stage_count as u8);
             kc1k_write(io, &packet, receiver)?;
         }
         if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {

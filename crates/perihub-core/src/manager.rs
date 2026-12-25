@@ -2244,12 +2244,8 @@ impl Manager {
             let unit = unit_serial(device.vendor_id(), device.product_id(), device.serial_number());
             let ambiguous =
                 unit_counts.get(&(device.vendor_id(), device.product_id(), unit.clone())).copied().unwrap_or(0) > 1;
-            let who = if is_qmk {
-                qmk_identity(&device, model)
-            } else {
-                Identity::of(model, device.product_id())
-            }
-            .with_unit(unit);
+            let who = if is_qmk { qmk_identity(&device, model) } else { Identity::of(model, device.product_id()) }
+                .with_unit(unit);
             let changes = self.untested_saves && !ambiguous;
             let result = if matches!(model.protocol, Protocol::Sinowealth(_)) {
                 open_sinowealth(api, &devices, &device)
@@ -2569,19 +2565,17 @@ impl Manager {
             let ambiguous = same_key > 1;
             let key = if ambiguous {
                 // Give each ambiguous light a key of its own for commands, but never use it for saved state.
-                let index = devices
-                    .iter()
-                    .position(|d| d.path() == device.path())
-                    .map_or(0, |i| i + 1);
+                let index = devices.iter().position(|d| d.path() == device.path()).map_or(0, |i| i + 1);
                 format!("{base_key}#{index}")
             } else {
                 base_key.clone()
             };
             let saved = if ambiguous { None } else { self.litra_saved.lock_recover().get(&key).copied() };
             let name = device.product_string().map(str::trim).filter(|s| !s.is_empty()).map(str::to_owned);
-            let result = device.open_device(api).map_err(Error::from).map(|hid| {
-                LitraTask::open_with_identity(Box::new(hid), key.clone(), model, name, saved, ambiguous)
-            });
+            let result = device
+                .open_device(api)
+                .map_err(Error::from)
+                .map(|hid| LitraTask::open_with_identity(Box::new(hid), key.clone(), model, name, saved, ambiguous));
             let path = device.path().to_owned();
             let mut slots = self.slots.lock_recover();
             match result {
