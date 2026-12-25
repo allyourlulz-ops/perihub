@@ -112,7 +112,7 @@ fn fuzz_commands() -> Vec<Command> {
 fn check_descriptor(descriptor: &[u8]) {
     let _ = peripheral::descriptor_carries_typing(descriptor);
     let plan = feature_reports::plan(descriptor);
-    assert!(plan.len() <= feature_reports::MAX_REPORTS, "{} requests", plan.len());
+    assert!(plan.len() <= feature_reports::MAX_REPORTS, "too many feature requests");
     let total: u32 = plan.iter().map(|r| r.length).sum();
     assert!(total <= feature_reports::MAX_BYTES, "{total} bytes planned");
     assert!(
@@ -298,7 +298,7 @@ fn fuzz_usb_capture_packets_transfers_and_summaries() {
         for link in [Link::UsbPcap, Link::UsbLinux, Link::UsbLinuxMmapped] {
             let packets: Vec<_> = frames.iter().filter_map(|frame| packet::parse(link, frame)).collect();
             let transfers = packet::transfers(packets);
-            assert!(transfers.len() <= frames.len(), "{} transfers from {} frames", transfers.len(), frames.len());
+            assert!(transfers.len() <= frames.len(), "more transfers than frames");
             let target = Target {
                 vendor_id: if rng.bool() { vendor } else { 0 },
                 product_id: if rng.bool() { product } else { 0 },
@@ -321,7 +321,7 @@ fn fuzz_usb_capture_packets_transfers_and_summaries() {
                 (0..rng.below(4)).map(|_| Step { at_ms: rng.next() as i64, name: rng.string(8) }).collect();
             let summary = summary::summarize(link, &frames, &target, &steps, "fuzz");
             assert!(summary.transfers <= frames.len(), "more transfers than frames");
-            assert!(summary.text.len() <= summary::MAX_TEXT + 400, "summary is {} chars", summary.text.len());
+            assert!(summary.text.len() <= summary::MAX_TEXT + 400, "the summary is too long");
             if !summary.found {
                 assert_eq!(summary.transfers, 0, "nothing found but transfers counted");
             }
@@ -355,7 +355,10 @@ fn fuzz_usb_descriptors_and_serial_hiding() {
         let ranges = serial::find(&data, &wanted);
         let mut last = 0;
         for range in &ranges {
-            assert!(range.start < range.end && range.end <= data.len(), "{range:?} outside {}", data.len());
+            assert!(
+                range.start < range.end && range.end <= data.len(),
+                "{range:?} outside the data"
+            );
             assert!(range.start >= last, "ranges overlap or are out of order");
             last = range.end;
         }

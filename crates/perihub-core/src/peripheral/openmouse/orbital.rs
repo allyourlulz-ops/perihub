@@ -939,7 +939,7 @@ mod tests {
             let third = next() as u8;
             let command = [first, second, third];
             finish_packet(&mut packet, routed, command);
-            assert_eq!(packet[0] & 0xbf, command[0]);
+            assert_eq!(packet[0], command[0] | if routed { 0x40 } else { 0 });
             assert_eq!((packet[2], packet[3]), (command[1], command[2]));
             let sum = packet[..63].iter().fold(0u8, |sum, byte| sum.wrapping_add(*byte));
             assert_eq!(packet[63], 0xa1u8.wrapping_sub(sum));

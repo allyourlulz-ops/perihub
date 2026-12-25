@@ -433,7 +433,8 @@ mod tests {
             assert!(kind.report_len() >= 3 + 3, "{kind:?}");
             for dpi in 0..=u16::MAX {
                 if limits.accepts(dpi) {
-                    assert!(dpi >= limits.min && dpi <= limits.max && (dpi - limits.min).is_multiple_of(limits.step));
+                    assert!((limits.min..=limits.max).contains(&dpi));
+                    assert!((dpi - limits.min).is_multiple_of(limits.step));
                 }
             }
         }

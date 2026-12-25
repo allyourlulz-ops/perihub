@@ -1784,7 +1784,7 @@ mod tests {
         for p in [ZAUN_M3K, ZAUN_M2K] {
             for word in 0..=u16::MAX {
                 let Ok(config) = zaun_decode(word, p) else { continue };
-                assert!(config.dpi >= p.dpi_step && config.dpi <= p.dpi_max);
+                assert!((p.dpi_step..=p.dpi_max).contains(&config.dpi));
                 assert!((1..=3).contains(&config.lift_off_mm));
                 let settings = zaun_settings(config, p);
                 assert!(settings.polling_hz.is_some());
