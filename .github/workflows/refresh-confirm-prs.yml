@@ -1,12 +1,11 @@
 name: Refresh confirmation pull requests
 
 # The "Confirm a device" bot opens a pull request from confirm/<id> for each clean test report. Two of them touch the
-# same lines of CHANGELOG.md, site/index.html and crates/perihub-core/src/confirmed.rs, so after one is merged the others
-# conflict, and the maintainer used to merge main into them by hand (once leaving a row of the website table unclosed,
-# which made "Website builds" fail). On every push to main this brings main into each open confirmation pull request
-# that is behind it (tools/refresh-confirm-prs.sh, with the merge of tools/merge-main.sh that Refresh test branches
-# uses): generated files written again by cargo xtask gen, the CHANGELOG line under Unreleased, and the website row
-# written again on main's page by cargo xtask carry-confirm, the way the confirmation wrote it, not merged by hand.
+# same lines of CHANGELOG.md and crates/perihub-core/src/confirmed.rs, so after one is merged the others conflict. On
+# every push to main this brings main into each open confirmation pull request that is behind it
+# (tools/refresh-confirm-prs.sh, with the merge of tools/merge-main.sh that Refresh test branches uses): generated
+# files written again by cargo xtask gen, the CHANGELOG line under Unreleased, and the entries of confirmed.rs put in
+# order again by cargo xtask carry-confirm, not merged by hand.
 # A pull request with conflicts it cannot solve, or with a commit of a person on its branch, is left alone (a warning
 # in the run). The merge is pushed with GITHUB_TOKEN, which starts no workflow, so CI is started on the branch with
 # `gh workflow run ci.yml`.

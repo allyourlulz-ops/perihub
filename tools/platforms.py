@@ -56,7 +56,7 @@ class Sibling:
 
 @dataclass(frozen=True)
 class Platform:
-    key: str  # the family in site/devices.json (or a name of its own when it has no table)
+    key: str  # the family in docs/devices.json (or a name of its own when it has no table)
     name: str  # as the answers say it
     driver: str  # the Rust file the signature comes from
     collections: tuple[Collection, ...]  # any of them

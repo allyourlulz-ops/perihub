@@ -1,12 +1,10 @@
 name: Screenshots
 
-# The README's and website's screenshots (docs/screenshots) and the social preview, made from the
-# interface with simulated devices (app/preview, npm run screenshots): by hand on any branch, and on
-# main when a release is published. The pictures are not kept on main: changed ones are committed to
-# the assets branch (screenshots/ and social-preview.png at its root), which the README links to and
-# the website build reads. That branch is not covered by the ruleset on main, so GITHUB_TOKEN can
-# push to it and no pull request is needed. A push made with GITHUB_TOKEN starts no workflow, so
-# the website is started here.
+# The README's screenshots (docs/screenshots) and the social preview, made from the interface with
+# simulated devices (app/preview, npm run screenshots): by hand on any branch, and on main when a
+# release is published. The pictures are not kept on main: changed ones are committed to the assets
+# branch (screenshots/ and social-preview.png at its root), which the README links to. That branch
+# is not covered by the ruleset on main, so GITHUB_TOKEN can push to it and no pull request is needed.
 on:
   release:
     types: [published]
@@ -28,7 +26,6 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: write  # push the assets branch
-      actions: write   # start the website workflow
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -81,4 +78,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Screenshots ($LABEL)"
           git push origin assets
-          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

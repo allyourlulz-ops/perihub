@@ -26,14 +26,14 @@
       Devices nobody has confirmed on real hardware yet are marked experimental or only read: each device page offers a test report.
     </p>
     <p>
-      PeriHub needs a udev rule to reach the devices, which a Flatpak cannot install by itself. The project
-      page gives the one-line command to install it.
+      PeriHub needs a udev rule to reach the devices, which a Flatpak cannot install by itself. The README
+      gives the one-line command to install it.
     </p>
   </description>
 
   <launchable type="desktop-id">io.github.hex_dump.perihub.desktop</launchable>
 
-  <url type="homepage">https://hex-dump.github.io/perihub/</url>
+  <url type="homepage">https://github.com/hex-dump/perihub</url>
   <url type="bugtracker">https://github.com/hex-dump/perihub/issues</url>
   <url type="vcs-browser">https://github.com/hex-dump/perihub</url>
   <url type="help">https://github.com/hex-dump/perihub#readme</url>

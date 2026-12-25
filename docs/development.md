@@ -129,9 +129,9 @@ cargo xtask check   # fails if one is out of date (cargo test runs it too, so CI
 |---|---|
 | `packaging/linux/70-perihub.rules` | the whole file: one rule per USB id, with the interface the table names |
 | `docs/devices.md`, `README.md` | the tables, lists and counts between `<!-- generated: … -->` and `<!-- end generated -->` |
-| `site/index.html` | the same, with a link to each model's page, and the `data-models` the search uses after each `data-catalog` |
 | `packaging/linux/…metainfo.xml` | `<modalias>` entries, so software centres suggest PeriHub for a supported device (the `<release>` entries are added by `release.py bump` and checked by `release.py lint`) |
-| `site/devices.json` | every device, its level, USB ids and page address, published with the website; `site/build.py` writes one page per model from it (`site/templates/device.html`), one page per brand (`site/templates/brand.html`) and `help-test.html`, then checks every link. The text of the brand pages and the extra facts of some model pages (settings, notes, test reports) are written by hand in `site/device-pages.json`: a brand or model it names that `devices.json` lacks, or a brand without its text, stops the build |
+| `docs/devices.json` | every device, its level, USB ids and stable id, for the tools and workflows that look up devices, test branches, releases and requests |
+| `app/src/lib/catalog-index.generated.json` | the searchable catalogue, imported by the app at build time |
 | `app/src/lib/devices.generated.json` | the brands and models Settings lists, imported by the app at build time |
 
 The text around the generated blocks is written by hand. What a block lists is a selector, described in
@@ -149,7 +149,7 @@ box, the read-back and the undo). It becomes supported when a tester's report sh
 (a `test/…` branch) lets a tester try it earlier; nothing waits for it. The confirmations are data, in one
 table: `crates/perihub-core/src/confirmed.rs`, which lists the USB ids of devices of other brands and
 Corsair devices, and the Logitech memory formats (profile format and sector size), each with the
-issue whose report confirmed it and the GitHub login of its author (`cargo xtask confirm` reads it with `gh`, or takes `--login`; the website thanks them from `site/devices.json`). The catalogue (`cargo xtask gen`) lists a confirmed id as supported,
+issue whose report confirmed it and the GitHub login of its author (`cargo xtask confirm` reads it with `gh`, or takes `--login`; `docs/devices.json` includes the credit). The catalogue (`cargo xtask gen`) lists a confirmed id as supported,
 the interface shows it as tested, and `mouse::support` reads the formats from the same table.
 
 ```sh
@@ -168,15 +168,15 @@ confirmed are added by hand. A confirmation must not break a test, since the wor
 `cargo test`, the mouse code reads a fixed set of tested memory formats (`TESTED_MEMORY_FOR_TESTS` in `mouse.rs`), not
 `confirmed::MEMORY`, so the mouse tests and the replays of the transcripts give the same result whatever is confirmed
 today. A test that needs a format nobody saved to takes one outside that set; the tests of `xtask` that edit files work on
-text of their own (`siterow_fixture.html`, strings), not on the live site.
+text of their own (strings), not on the live catalogue.
 
 The same happens by itself for a clean report: `tools/triage.py` (run on every new issue) says a test
 report confirms something only if it was made by the app (first line `PeriHub X.Y.Z on …`, from the
 test report form, with the report the **Test my device** wizard makes counting the same) from the
 latest version (or a test build of a branch, whose first line is `PeriHub X.Y.Z (test build test/x@abc1234) on …`
-and which is never told to update), the device is in the latest release's `site/devices.json` and not supported yet, there
+and which is never told to update), the device is in the latest release's `docs/devices.json` and not supported yet, there
 or on main (or, for a device that is in no release and not on main, only on a `test/*` branch: the branch is found by the USB id in the
-branch's `site/devices.json`, preferring the one the report's first line names; for a Logitech mouse: the memory format is not tested yet, PeriHub can write it, and the
+branch's `docs/devices.json`, preferring the one the report's first line names; for a Logitech mouse: the memory format is not tested yet, PeriHub can write it, and the
 mouse was saved to over the cable), no line of the report is an error (a transcript is skipped, a
 cut one confirms nothing), "Messages and errors" and "What is wrong or missing" are empty, and the
 tester said what PeriHub shows matches. Since the short test form, that comes from the block **Test my device** adds at
@@ -207,10 +207,9 @@ repository, it pushes the branch and comments with the link to open it. To run i
 decision.
 
 When one confirmation pull request is merged, the others are behind main and conflict on the same lines (CHANGELOG.md,
-the rows of `site/index.html`, the table in `confirmed.rs`). The `Refresh confirmation pull requests` workflow (below)
-brings main into each of them: `cargo xtask carry-confirm BASE_INDEX BRANCH_INDEX` writes the rows the branch added to
-the Supported group of `site/index.html` again on main's page, the way `confirm` wrote them (`crates/xtask/src/siterow.rs`,
-`carry_rows`), and puts the two tables of `confirmed.rs` in order again, so nobody merges the page by hand.
+the table in `confirmed.rs`). The `Refresh confirmation pull requests` workflow (below)
+brings main into each of them: `cargo xtask carry-confirm` puts the two tables of `confirmed.rs` in order
+again, so nobody merges them by hand.
 
 A device request gets its answer from the same script: the level when the latest release knows the
 device, "can be added directly" (label `ready to add`: the device goes into the next release as experimental, with a
@@ -256,7 +255,7 @@ release, checks every updater signature against the key in `tauri.conf.json` and
 against the files, attaches `SHA256SUMS.txt`, and writes the notes from the version's section of
 `CHANGELOG.md` (`python3 tools/release.py notes 0.8.5` shows them). It also builds the Microsoft Store
 package, an artifact of the run to upload in Partner Center by hand (`packaging/msix/README.md`). Publishing
-the draft is up to you; once it is published the website shows the new downloads, and the AUR workflow commits
+the draft is up to you; once it is published the AUR workflow commits
 the PKGBUILD and .SRCINFO for it to the `aur` branch. To publish on aur.archlinux.org, take those two
 files from that branch (`git clone --branch aur https://github.com/hex-dump/perihub.git`) into the AUR
 repository, check them with `makepkg`, and push by hand.
@@ -299,10 +298,9 @@ where `DIR` holds the five installers of the release.
 | Microsoft Store package | called by Release (once per release), a push to `store/…`, or by hand | the MSIX package of the commit as a run artifact, to upload in Partner Center by hand (`packaging/msix/README.md`); it submits nothing |
 | Release comment | a release is published | one comment on each open issue the notes or commits name, saying the version is out; nothing is closed |
 | AUR package | a release is published | PKGBUILD and .SRCINFO for it, committed to the `aur` branch (not main, which takes no pushes from bots) |
-| Website | main, a published release | builds and publishes `site/` |
 | Triage | a new issue | answers requests (and, when other issues open or closed in the last 60 days have the same USB id, adds one line "Same device as #X (open) and #Y."; the id is compared, never the titles; nothing is closed or labelled for it; the device's level; "ready to add" when a project documents it or its descriptors show the collection of a family PeriHub has a driver for, `tools/platforms.py`; else "needs captures" with what was checked), asks old test reports to retry, labels brand and kind; a clean test report starts Confirm a device, and an id that can be added without a person starts Auto-add a device |
 | Refresh test branches | a release is published, or by hand (one `test/…` branch or all) | every `test/…` branch whose own commits name an open issue with `Test: #N` gets main merged in (`tools/refresh-test-branches.sh`, the merge is `tools/merge-main.sh`: generated files from main and `cargo xtask gen`, files with generated blocks keep both sides' lines, the branch's CHANGELOG entries move under Unreleased with `tools/changelog_carry.py`), then its Test build is started, whose notify job posts the new link and deletes the old one. A branch with any other conflict is left alone and named in the run's summary with a warning: that is a state of the branch, and the run still succeeds (it fails only for an error of its own: git, gen, the push). A branch whose commits are all in main already (`git cherry` shows no `+`) is skipped with a log line |
-| Refresh confirmation pull requests | every push to main, or by hand (one `confirm/…` branch or all) | each open pull request to main from a `confirm/…` branch of the Confirm a device bot (its commits all the bot's: a person's commit on it leaves it alone) that is behind main gets main merged in (`tools/refresh-confirm-prs.sh`, the same `tools/merge-main.sh` as the test branches): generated files from `cargo xtask gen`, the CHANGELOG line under Unreleased, the website row and the `confirmed.rs` table written again by `cargo xtask carry-confirm` instead of merged by hand. The merge is pushed with `GITHUB_TOKEN`, which starts no workflow, so CI is started on the branch with `gh workflow run ci.yml` (its checks count for the ruleset's required checks, which are matched by name and by the GitHub Actions app). A pull request with conflicts it cannot solve is left as it is, with a warning in the run |
+| Refresh confirmation pull requests | every push to main, or by hand (one `confirm/…` branch or all) | each open pull request to main from a `confirm/…` branch of the Confirm a device bot (its commits all the bot's: a person's commit on it leaves it alone) that is behind main gets main merged in (`tools/refresh-confirm-prs.sh`, the same `tools/merge-main.sh` as the test branches): generated files from `cargo xtask gen`, the CHANGELOG line under Unreleased, and the `confirmed.rs` table put in order again by `cargo xtask carry-confirm` instead of merged by hand. The merge is pushed with `GITHUB_TOKEN`, which starts no workflow, so CI is started on the branch with `gh workflow run ci.yml` (its checks count for the ruleset's required checks, which are matched by name and by the GitHub Actions app). A pull request with conflicts it cannot solve is left as it is, with a warning in the run |
 | Clean test branches | Sundays, or by hand (a dry run unless `dry_run` is unticked) | `tools/clean_test_branches.py` deletes a `test/…` branch when every commit of it is in the latest release tag (`git cherry TAG BRANCH` shows no `+`), no open pull request has it as its head, and every issue named in the `Test: #N` lines of its own commits is closed (or it names none). One whose work is released but whose issue is still open is only listed in the summary. `main`, `assets`, `aur` and `confirm/…` are never touched; the summary gives the commit of each deleted branch (`git push origin SHA:refs/heads/NAME` makes it again). `python3 tools/clean_test_branches.py` alone says what it would do |
 | Auto-add a device | triage when a request is "ready to add" with an id that can be added without a person, or by hand (`issue`, `usb`, and `family` for a request whose collection matches but has no report descriptor) | two ways (`tools/auto_add.py`): OpenRazer's mice (`tools/triage.py` `MECHANICAL`, `GENERATORS`): the id goes in `tools/auto-add.json` and `tools/openrazer_facts.py` writes the table from the source at the commit the table names; a sibling id of a family whose configuration collection and reports the request shows (`tools/platforms.py`, checked again from the issue): the id goes into the family's table in its driver, read only, named after the request's Device model, and keeps the family's Linux rule. Then `cargo xtask gen`, a line under New devices in CHANGELOG.md, the checks, and the commit (`Test: #N`) on `test/auto-VVVV-PPPP`; the branch is pushed, Test build is started by hand (a push made with the workflow token starts nothing), and a pull request to main (not a draft) is opened for the maintainer to merge after CI (started on the branch with `gh workflow run ci.yml`: a pull request opened by a workflow starts no CI), so the device is in the next release; a clean test report makes it supported. If it cannot be written or a check fails, nothing is commented and the issue gets the label `needs maintainer`. Nothing is pushed to main |
 | Confirm a device | triage, or by hand | `cargo xtask confirm` for the report in an issue, checks, and a pull request that makes the device supported; for a device only on a `test/…` branch, the commit goes to that branch and the pull request is from it to main; then CI is started on the pushed branch by hand (`gh workflow run ci.yml`, a `workflow_dispatch` run), since a push or pull request made with `GITHUB_TOKEN` starts none |
@@ -310,10 +308,10 @@ where `DIR` holds the five installers of the release.
 | Reminders | every day | `tools/remind.py`: a reminder when an author has not answered the maintainer's question or request (`asks()` in `tools/notify.py`: a question mark, "if you can …", "it would help …", "tell me …", "paste the report here" …) for 7 days (device requests, test reports and unlabeled issues). Where closing is surely right it says so; a reminder sent when it was not (test branch, unsafe label) is followed by one more with the warning once it is, never more than two, and the issue is closed as "not planned" with the label `no answer` 14 days after the question and at least 7 after that warning. Only then: the label `waiting for reporter`, no label but device request, test report, needs captures, mouse, keyboard, question and `brand: …` (so never `ready to add`, `needs maintainer`, `keep open`, bugs, packaging), no open pull request or `test/…` branch names it, not the maintainer's own. When its author comments, Waiting for reporter reopens it |
 | Waiting for reporter | a new comment on an issue | the label `waiting for reporter` when the maintainer asks something, removed when the reporter answers |
 | Upstream device ids | Mondays | ids other projects know and PeriHub has not looked at, in one issue |
-| Links | Mondays | broken links in the README, docs and website, in one issue |
+| Links | Mondays | broken links in the README and docs, in one issue |
 | Security advisories | Mondays | known vulnerabilities in the Rust crates and npm packages |
 | Dependabot | weekly | one pull request per ecosystem (Cargo, npm, Actions) |
-| Screenshots | by hand, a published release | `docs/screenshots` and the social preview from the interface with simulated devices (`npm run screenshots`, `app/preview`; Chrome or Chromium, else Firefox, Zen or LibreWolf, see `FIREFOX`), committed to the `assets` branch (`screenshots/`, `social-preview.png`) when they change, then starts Website; the README and the website read them from there |
+| Screenshots | by hand, a published release | `docs/screenshots` and the social preview from the interface with simulated devices (`npm run screenshots`, `app/preview`; Chrome or Chromium, else Firefox, Zen or LibreWolf, see `FIREFOX`), committed to the `assets` branch (`screenshots/`, `social-preview.png`) when they change; the README and the AppStream metadata read them from there |
 
 ### Devices added without a person
 

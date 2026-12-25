@@ -1,4 +1,4 @@
-//! site/catalog-index.json: unified generated search and detail catalog index,
+//! app/src/lib/catalog-index.generated.json: unified generated search and detail catalog index,
 //! grouped by model with deterministic ordering and per-variant fidelity.
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -10,7 +10,7 @@ use serde::Serialize;
 use crate::catalog::{self, Access, Device, Kind, Level, Source};
 use crate::docs;
 
-pub const PATH: &str = "site/catalog-index.json";
+pub const PATH: &str = "app/src/lib/catalog-index.generated.json";
 pub const SCHEMA_VERSION: u32 = 1;
 
 #[derive(Serialize)]
@@ -38,7 +38,6 @@ struct ModelEntry {
     aliases: Vec<String>,
     kind: Kind,
     family: &'static str,
-    page: String,
     level: Level,
     ids: Vec<String>,
     variants: Vec<VariantEntry>,
@@ -376,8 +375,7 @@ pub fn render(devices: &[Device]) -> String {
 
     let mut models: Vec<ModelEntry> = Vec::with_capacity(grouped.len());
     for ((_, _, brand, name), group) in grouped {
-        let page = catalog::page(brand, &name);
-        let id = page.strip_prefix("devices/").unwrap_or(&page).strip_suffix(".html").unwrap_or(&page).to_owned();
+        let id = catalog::slug(brand, &name);
 
         let mut variant_pairs: Vec<(&Device, VariantEntry)> =
             group.into_iter().map(|d| (d, build_variant(d))).collect();
@@ -423,7 +421,6 @@ pub fn render(devices: &[Device]) -> String {
             aliases,
             kind,
             family,
-            page,
             level: summary_level,
             ids: ids.into_iter().collect(),
             variants,

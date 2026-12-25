@@ -136,7 +136,7 @@ fn extra(family: &str) -> Option<Column> {
     })
 }
 
-/// What is particular to one model, for its page on the website: the same facts as the extra column of
+/// What is particular to one model, for the catalogue: the same facts as the extra column of
 /// its family's table, for the families whose column is about the model and not about the driver.
 pub fn note(device: &Device) -> Option<String> {
     if !matches!(device.family, "razer" | "asus" | "razer-keyboard") {

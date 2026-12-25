@@ -1,4 +1,4 @@
-import { models } from "../../../site/catalog-index.json";
+import { models } from "./catalog-index.generated.json";
 import openrgbTsv from "../../../crates/perihub-core/data/openrgb-mice-keyboards.tsv?raw";
 import { t } from "./i18n/index.svelte";
 

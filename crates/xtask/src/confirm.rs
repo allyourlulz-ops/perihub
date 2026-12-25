@@ -4,8 +4,8 @@
 //!   cargo xtask confirm --memory-format 4:255 --issue 40    a Logitech memory format (profile format:sector size)
 //!
 //! It refuses what PeriHub does not know or has confirmed already, adds the entry to
-//! `perihub-core/src/confirmed.rs` (sorted, one per line), adds its row to the Supported group of site/index.html (siterow.rs), runs `cargo xtask gen` so the
-//! catalogue, README, docs and website follow, and adds the CHANGELOG line under "## Unreleased".
+//! `perihub-core/src/confirmed.rs` (sorted, one per line), runs `cargo xtask gen` so the
+//! catalogue, README and docs follow, and adds the CHANGELOG line under "## Unreleased".
 //!
 //!   cargo xtask confirm 1532:00b7 --issue 40 --report ISSUE_BODY.md
 //!
@@ -19,7 +19,6 @@ use perihub_core::confirmed;
 use perihub_core::mouse::{WRITABLE_PROFILE_FORMATS, WRITABLE_SECTOR_SIZES};
 
 use crate::catalog::{self, Device, Source};
-use crate::siterow;
 use crate::transcript;
 
 const TABLE_PATH: &str = "crates/perihub-core/src/confirmed.rs";
@@ -206,22 +205,13 @@ pub fn sort_table(source: &str, table: &str) -> Result<String, String> {
     Ok(out.join("\n") + "\n")
 }
 
-/// `cargo xtask carry-confirm BASE_INDEX BRANCH_INDEX`, for tools/refresh-confirm-prs.sh after main was merged into a
-/// confirmation branch: the rows the branch added to the Supported group of site/index.html (BASE_INDEX is the page
-/// at the merge base, BRANCH_INDEX the branch's) are written again on the page as it is now, the way `confirm` wrote
-/// them, and the tables of confirmed.rs are put in order again. Nothing changes when the merge left both right.
-pub fn carry(args: &[String]) -> Result<(), String> {
-    let [base, branch] = args else { return Err("usage: cargo xtask carry-confirm BASE_INDEX BRANCH_INDEX".into()) };
+/// `cargo xtask carry-confirm`, for tools/refresh-confirm-prs.sh after main was merged into a confirmation
+/// branch: the tables of confirmed.rs are put in order again. Nothing changes when the merge left both right.
+pub fn carry() -> Result<(), String> {
     let root = crate::root();
     let read = |path: &std::path::Path| {
         fs::read_to_string(path).map(|t| t.replace("\r\n", "\n")).map_err(|e| format!("{}: {e}", path.display()))
     };
-    let current = read(&root.join(crate::site::PATH))?;
-    let index = siterow::carry_rows(&read(base.as_ref())?, &read(branch.as_ref())?, &current)?;
-    if index != current {
-        fs::write(root.join(crate::site::PATH), index).map_err(|e| format!("{}: {e}", crate::site::PATH))?;
-        println!("{}: the rows of the branch are written again", crate::site::PATH);
-    }
     let table = read(&root.join(TABLE_PATH))?;
     let sorted = sort_table(&sort_table(&table, USB_TABLE)?, MEMORY_TABLE)?;
     if sorted != table {
@@ -323,7 +313,7 @@ fn split_login(args: &[String]) -> Result<(Vec<String>, Option<String>), String>
 }
 
 /// A GitHub login: letters, digits and single hyphens inside, at most 39 characters. A bot or anything else is refused,
-/// and nothing odd can get into the Rust source or the website.
+/// and nothing odd can get into the Rust source.
 pub fn check_login(login: &str) -> Result<(), String> {
     let ok = !login.is_empty()
         && login.len() <= 39
@@ -352,7 +342,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let (args, report) = split_report(args)?;
     let (args, login) = split_login(&args)?;
     let request = parse(&args)?;
-    // The tester is the author of the issue unless a login is given: it goes into the table for the website's thanks.
+    // The tester is the author of the issue unless a login is given: it goes into the table for the credit.
     let login = match login {
         Some(login) => login,
         None => issue_author(request.issue)?,
@@ -374,18 +364,6 @@ pub fn run(args: &[String]) -> Result<(), String> {
         add_changelog_line(&read(CHANGELOG_PATH)?.replace("\r\n", "\n"), &changelog_line(&request, &label))?;
     fs::write(root.join(TABLE_PATH), table_source).map_err(|e| format!("{TABLE_PATH}: {e}"))?;
     fs::write(root.join(CHANGELOG_PATH), changelog).map_err(|e| format!("{CHANGELOG_PATH}: {e}"))?;
-    // The website lists a supported device in its Supported group (site/build.py checks it).
-    if let Target::Usb { vendor_id, product_id } = request.target {
-        let os = report.as_deref().and_then(|r| fs::read_to_string(r).ok()).and_then(|b| siterow::os_of_report(&b));
-        let devices = catalog::devices();
-        let device = devices
-            .iter()
-            .find(|d| d.vendor_id == vendor_id && d.product_ids.contains(&product_id))
-            .ok_or("the device is not in the catalogue")?;
-        let index = read(crate::site::PATH)?.replace("\r\n", "\n");
-        let index = siterow::add_row(&index, device.brand, &device.name, device.kind, os)?;
-        fs::write(root.join(crate::site::PATH), index).map_err(|e| format!("{}: {e}", crate::site::PATH))?;
-    }
     regenerate()?;
     println!(
         "confirmed {label} (issue #{}): {TABLE_PATH}, {CHANGELOG_PATH} and the generated files are updated",

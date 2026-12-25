@@ -56,7 +56,7 @@ class Sources(unittest.TestCase):
         self.assertEqual(set(self.sources) - used, set(), "sources not used by any family")
 
     def test_every_catalogue_family_has_a_sources_entry(self) -> None:
-        catalogue = json.loads((ROOT / "site/devices.json").read_text(encoding="utf-8"))["devices"]
+        catalogue = json.loads((ROOT / "docs/devices.json").read_text(encoding="utf-8"))["devices"]
         families = {device["family"] for device in catalogue}
         self.assertEqual(families - self.family_ids, set(), "catalogue families missing from sources.json")
         # The extras are the families whose devices are not in the USB-id catalogue (QMK and Litra).

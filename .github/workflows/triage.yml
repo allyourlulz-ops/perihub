@@ -47,7 +47,7 @@ jobs:
             tools/platforms.py
             tools/upstream-seen.json
             tools/test-branch-devices.sh
-            site/devices.json
+            docs/devices.json
             crates/perihub-core/src/confirmed.rs
           sparse-checkout-cone-mode: false
 
@@ -60,7 +60,10 @@ jobs:
           latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
           # The devices the latest release knows, not the ones only on main: the answer says "PeriHub
           # {latest} recognizes this device" only for these (one only main has comes with the next release).
-          gh api "repos/$GITHUB_REPOSITORY/contents/site/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json"
+          # Earlier releases kept the catalogue at site/devices.json.
+          if ! gh api "repos/$GITHUB_REPOSITORY/contents/docs/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json" 2>/dev/null; then
+            gh api "repos/$GITHUB_REPOSITORY/contents/site/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json"
+          fi
           # The devices of the test/* branches: a device only they have is confirmed on its branch.
           bash tools/test-branch-devices.sh "$RUNNER_TEMP/branches.json"
           # The other requests and reports: the open ones, and those closed in the last 60 days, so that the answer can

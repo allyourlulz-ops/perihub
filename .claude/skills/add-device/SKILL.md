@@ -27,7 +27,7 @@ available for early testing, but nothing waits for it.
 ## 1. What the device is and what it can do
 
 - USB id (`vvvv:pppp`), interfaces and HID collections: from the device request ("What PeriHub
-  saw"), or ask for them. `site/devices.json` says whether PeriHub already knows it.
+  saw"), or ask for them. `docs/devices.json` says whether PeriHub already knows it.
 - **Everything** the official software can change on it, not only what the requester uses. Plan
   support for all of it; parts without a source wait for captures from a tester.
 
@@ -67,11 +67,11 @@ available for early testing, but nothing waits for it.
 ## 4. Everything generated from the table
 
 ```sh
-cargo xtask gen        # udev rule, devices.md tables and counts, website, AppStream modalias, devices.json
+cargo xtask gen        # udev rule, devices.md tables and counts, catalogues, AppStream modalias
 ```
 
 A new family needs a header in `crates/xtask/src/udev.rs` (what the rule opens, and why) and, for
-devices.md and the website, a generated block where the family is described:
+devices.md, a generated block where the family is described:
 `<!-- generated: table SELECTOR -->` … `<!-- end generated -->` (selectors: `crates/xtask/src/select.rs`).
 Write the text around it by hand: level, what PeriHub reads and changes, what is left out.
 udev files that use `uaccess` must sort before `73-seat-late.rules`.
@@ -139,7 +139,7 @@ confirm.yml for a device the latest release has: `cargo xtask confirm` on a bran
 request to main that the maintainer merges (CI does not start on a pull request a workflow opens: close and
 reopen it), or a comment with the link when Actions may not open pull requests. A device that only a `test/<name>`
 branch has (it is not on main yet) is confirmed on that branch, which the workflow finds by the device's USB id
-in the branch's `site/devices.json`, preferring the one the report's first line names; the commit goes to the
+in the branch's `docs/devices.json`, preferring the one the report's first line names; the commit goes to the
 branch and the pull request from it to main is opened or reused. A device that is on main but in no release yet
 is left to the maintainer until a release has it.
 By hand, for a device of another brand or a Corsair one, or a Logitech memory format:

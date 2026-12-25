@@ -7,7 +7,7 @@ sees that it runs from a package (`app/src-tauri/src/store.rs`) and then:
 - leaves updates to the Store (Settings says so, and PeriHub's own updater stays off);
 - starts with Windows through the package's startup task (`PeriHubStartup` in the manifest), in the tray;
 - does not offer the USB recorder: it installs USBPcap, a driver that is not Microsoft's, which the
-  Store's policies do not allow (10.2.4). PeriHub from the website still records;
+  Store's policies do not allow (10.2.4). PeriHub installed from GitHub releases still records;
 - shows the folders where Windows really keeps its settings and logs
   (`%LOCALAPPDATA%\Packages\<package>\LocalCache\…`).
 
@@ -56,7 +56,7 @@ in it, which the project does not have, so the workflow has no submit job. For e
 2. In Partner Center, open PeriHub (product `9PP9VPW4F327`) and start a new submission. Under Packages, remove
    the old package and upload `PeriHub_X.Y.Z_x64.msix`. The listing, screenshots and answers stay those of
    the last submission; each submission needs the privacy policy
-   (`https://hex-dump.github.io/perihub/privacy.html`), the age rating questionnaire, screenshots and the
+   (`https://github.com/hex-dump/perihub/blob/main/docs/privacy.md`), the age rating questionnaire, screenshots and the
    description.
 3. Submit it. Microsoft certifies it, usually within a day, and then the Store updates the installed copies by itself.
 

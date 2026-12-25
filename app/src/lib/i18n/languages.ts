@@ -1,4 +1,4 @@
-// The languages of the interface: the same as the website (site/i18n), with the name each one writes for itself.
+// The languages of the interface, each with the name it writes for itself.
 export const LANGUAGES = [
   { code: "en", name: "English" },
   { code: "de", name: "Deutsch" },

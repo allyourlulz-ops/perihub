@@ -74,8 +74,7 @@ jobs:
             tools/platforms.py
             tools/upstream-seen.json
             tools/test-branch-devices.sh
-            site/devices.json
-            site/catalog-index.json
+            docs/devices.json
             crates/perihub-core/src/confirmed.rs
           sparse-checkout-cone-mode: false
 
@@ -95,8 +94,11 @@ jobs:
           fi
           jq '{issue: .}' "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/event.json"
           latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
-          # The devices the latest release knows, as the triage workflow does.
-          gh api "repos/$GITHUB_REPOSITORY/contents/site/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json"
+          # The devices the latest release knows, as the triage workflow does. Earlier releases kept the
+          # catalogue at site/devices.json.
+          if ! gh api "repos/$GITHUB_REPOSITORY/contents/docs/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json" 2>/dev/null; then
+            gh api "repos/$GITHUB_REPOSITORY/contents/site/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json"
+          fi
           bash tools/test-branch-devices.sh "$RUNNER_TEMP/branches.json"
           python3 tools/triage.py "$RUNNER_TEMP/event.json" "${latest#v}" "$RUNNER_TEMP/released.json" "$RUNNER_TEMP/branches.json" > "$RUNNER_TEMP/triage.json"
 
@@ -114,7 +116,7 @@ jobs:
           memory=$(jq -r '(.confirm.memory_format // empty) | map(tostring) | join(":")' "$RUNNER_TEMP/triage.json")
           if [ -n "$usb" ]; then
             [[ "$usb" =~ ^[0-9a-f]{4}:[0-9a-f]{4}$ ]] || { echo "::error::Not a USB id."; exit 1; }
-            name=$(jq -r --arg id "$usb" '[.devices[] | select(.usb_ids | index($id))][0] | "\(.brand) \(.name)"' site/devices.json)
+            name=$(jq -r --arg id "$usb" '[.devices[] | select(.usb_ids | index($id))][0] | "\(.brand) \(.name)"' docs/devices.json)
             [ -z "$branch" ] || name=$(jq -r --arg id "$usb" '[.[][] | select(.usb_ids | index($id))][0] | "\(.brand) \(.name)"' "$RUNNER_TEMP/branches.json")
             { echo "kind=usb"; echo "target=$usb"; echo "name=$name"; echo "branch=$branch"; } >> "$GITHUB_OUTPUT"
           elif [ -n "$memory" ]; then

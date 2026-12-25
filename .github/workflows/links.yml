@@ -1,7 +1,7 @@
 name: Links
 
-# Every Monday, and by hand: the links of the README, the docs and the website (built as it is
-# published). Broken ones go in one open issue labelled "broken links", closed when they are fixed.
+# Every Monday, and by hand: the links of the README and the docs. Broken ones go in one open issue
+# labelled "broken links", closed when they are fixed.
 on:
   schedule:
     - cron: "53 6 * * 1"
@@ -18,16 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Build the website
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # The screenshots and social preview live on the assets branch, not on main (as in pages.yml).
-          git fetch --depth=1 origin assets
-          git archive FETCH_HEAD screenshots social-preview.png | tar -x -C docs
-          gh release view --repo "$GITHUB_REPOSITORY" --json tagName,assets > "$RUNNER_TEMP/release.json"
-          python3 site/build.py "$RUNNER_TEMP/release.json" _site
-
       - id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         env:
@@ -40,7 +30,7 @@ jobs:
             --no-progress --max-concurrency 8 --accept 200..=299,403,429
             --exclude '/issues/new' --exclude '/discussions/new' --exclude '/security/advisories/new'
             --exclude 'buymeacoffee\.com' --exclude 'localhost'
-            README.md CONTRIBUTING.md SUPPORT.md SECURITY.md 'docs/**/*.md' '_site/**/*.html'
+            README.md CONTRIBUTING.md SUPPORT.md SECURITY.md 'docs/**/*.md'
 
       - name: Open, update or close the issue
         env:
@@ -58,5 +48,5 @@ jobs:
             gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file lychee/out.md
           else
             gh label create "broken links" --repo "$GITHUB_REPOSITORY" --color e99695 --description "Links that no longer work" 2>/dev/null || true
-            gh issue create --repo "$GITHUB_REPOSITORY" --label "broken links" --title "Broken links in the docs or the website" --body-file lychee/out.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --label "broken links" --title "Broken links in the docs" --body-file lychee/out.md
           fi

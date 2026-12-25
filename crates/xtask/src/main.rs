@@ -12,8 +12,6 @@ mod metainfo;
 mod preview;
 mod search_index;
 mod select;
-mod site;
-mod siterow;
 mod transcript;
 mod udev;
 
@@ -36,7 +34,6 @@ fn generated() -> Vec<(&'static str, String)> {
         (udev::PATH, udev::render(&devices)),
         (docs::PATH, docs::render(docs::PATH, &read(docs::PATH), &devices)),
         ("README.md", docs::render("README.md", &read("README.md"), &devices)),
-        (site::PATH, site::render(&read(site::PATH), &devices)),
         (metainfo::PATH, metainfo::render(&read(metainfo::PATH), &devices)),
         (json::PATH, json::render(&devices)),
         (search_index::PATH, search_index::render(&devices)),
@@ -100,16 +97,13 @@ fn main() -> ExitCode {
                 }
             }
         }
-        Some("carry-confirm") => {
-            let args: Vec<String> = std::env::args().skip(2).collect();
-            match confirm::carry(&args) {
-                Ok(()) => ExitCode::SUCCESS,
-                Err(message) => {
-                    eprintln!("{message}");
-                    ExitCode::FAILURE
-                }
+        Some("carry-confirm") => match confirm::carry() {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(message) => {
+                eprintln!("{message}");
+                ExitCode::FAILURE
             }
-        }
+        },
         _ => {
             eprintln!(
                 "usage: cargo xtask gen | check | index [OUT] | confirm | carry-confirm (see docs/development.md)"

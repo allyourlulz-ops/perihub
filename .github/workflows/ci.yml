@@ -3,10 +3,7 @@ name: CI
 on:
   push:
     branches: [main, "test/**"]
-    # The website has its own workflow (pages.yml): no need to build the app for it.
-    paths-ignore: ["site/**", ".github/workflows/pages.yml"]
-  # Every pull request, also one that only changes the website: the required checks must run, and
-  # the "Website builds" job catches a site that would stop the Pages deploy.
+  # Every pull request: the required checks must run.
   pull_request:
   # Run by hand on a branch, or by a workflow that pushed one with GITHUB_TOKEN, which starts no push or pull
   # request run (confirm.yml, auto-add.yml: `gh workflow run ci.yml --ref <branch>`). The checks are on the branch's
@@ -37,25 +34,6 @@ jobs:
           arguments: --all-features
       - name: npm licenses
         run: python3 tools/check_npm_licenses.py
-
-  # The website, built as pages.yml builds it (site/build.py checks every model has its row and page).
-  site:
-    name: Website builds
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Build
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if git fetch --depth=1 origin assets 2>/dev/null; then
-            git archive FETCH_HEAD screenshots social-preview.png | tar -x -C docs
-          fi
-          if ! gh release view --repo "$GITHUB_REPOSITORY" --json tagName,assets > "$RUNNER_TEMP/release.json" 2>/dev/null; then
-            echo '{"tagName":"v0.17.0","assets":[{"name":"_x64-setup.exe","url":"https://github.com/allyourlulz-ops/perihub/releases/latest/download/_x64-setup.exe","size":1},{"name":"_x64_en-US.msi","url":"https://github.com/allyourlulz-ops/perihub/releases/latest/download/_x64_en-US.msi","size":1},{"name":"_amd64.AppImage","url":"https://github.com/allyourlulz-ops/perihub/releases/latest/download/_amd64.AppImage","size":1},{"name":"_amd64.deb","url":"https://github.com/allyourlulz-ops/perihub/releases/latest/download/_amd64.deb","size":1},{"name":".x86_64.rpm","url":"https://github.com/allyourlulz-ops/perihub/releases/latest/download/.x86_64.rpm","size":1},{"name":"_x86_64.flatpak","url":"https://github.com/allyourlulz-ops/perihub/releases/latest/download/_x86_64.flatpak","size":1},{"name":"SHA256SUMS.txt","url":"https://github.com/allyourlulz-ops/perihub/releases/latest/download/SHA256SUMS.txt","size":1}]}' > "$RUNNER_TEMP/release.json"
-          fi
-          python3 site/build.py "$RUNNER_TEMP/release.json" "$RUNNER_TEMP/_site"
 
   test:
     name: Test (${{ matrix.os }})
@@ -97,7 +75,7 @@ jobs:
           else
             echo "frontend=false" >> "$GITHUB_OUTPUT"
           fi
-          if [ -z "$changed" ] || echo "$changed" | grep -qE '^(Cargo\.(toml|lock)$|crates/|README\.md$|docs/devices\.md$|site/(index\.html|devices\.json|catalog-index\.json)$|app/src/lib/devices\.generated\.json$|app/preview/catalog\.generated\.ts$|packaging/linux/(70-perihub\.rules|io\.github\.hex_dump\.perihub\.metainfo\.xml)$|\.github/workflows/ci\.yml$)'; then
+          if [ -z "$changed" ] || echo "$changed" | grep -qE '^(Cargo\.(toml|lock)$|crates/|README\.md$|docs/devices\.md$|docs/devices\.json$|app/src/lib/(catalog-index|devices)\.generated\.json$|app/preview/catalog\.generated\.ts$|packaging/linux/(70-perihub\.rules|io\.github\.hex_dump\.perihub\.metainfo\.xml)$|\.github/workflows/ci\.yml$)'; then
             echo "generated=true" >> "$GITHUB_OUTPUT"
           else
             echo "generated=false" >> "$GITHUB_OUTPUT"

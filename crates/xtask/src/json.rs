@@ -1,5 +1,5 @@
-//! site/devices.json: every device PeriHub recognizes, for the website and for the workflow that
-//! answers device requests.
+//! docs/devices.json: every device PeriHub recognizes, for the tools and workflows that look up
+//! devices, test branches, releases and device requests.
 
 use std::collections::HashMap;
 
@@ -10,7 +10,7 @@ use perihub_core::confirmed;
 use crate::catalog::{self, Access, Device, Kind, Level};
 use crate::docs;
 
-pub const PATH: &str = "site/devices.json";
+pub const PATH: &str = "docs/devices.json";
 
 #[derive(Serialize)]
 struct Catalog<'a> {
@@ -48,8 +48,8 @@ struct Entry<'a> {
     name: &'a str,
     kind: Kind,
     level: Level,
-    /// The model's page on the website, relative to its root. Models with the same name share one.
-    page: String,
+    /// The model's stable identifier. Models with the same name share one.
+    id: String,
     /// "vvvv:pppp", as lsusb shows them, and then the id a mouse has over Bluetooth, which a device request and a test
     /// report give in the same form (Windows and the app call it a USB id too). Empty for a mouse reached only
     /// through a receiver.
@@ -63,7 +63,7 @@ struct Entry<'a> {
     /// What the Linux udev rule opens.
     linux: Access,
     /// Who tested a supported model on real hardware: a tester's GitHub login and the issue of the report, or the
-    /// maintainer (no login, no issue). The website thanks them (`perihub_core::confirmed`).
+    /// maintainer (no login, no issue) (`perihub_core::confirmed`).
     #[serde(skip_serializing_if = "Option::is_none")]
     confirmed_by: Option<ConfirmedBy>,
     /// What is particular to this model, when the driver's table says (Razer and ASUS mice).
@@ -72,12 +72,12 @@ struct Entry<'a> {
 }
 
 pub fn render(devices: &[Device]) -> String {
-    // Two models must never share a page: the address would show only one of them.
-    let mut pages: HashMap<String, (&str, &str)> = HashMap::new();
+    // Two models must never share an identifier.
+    let mut ids: HashMap<String, (&str, &str)> = HashMap::new();
     for d in devices {
-        let page = catalog::page(d.brand, &d.name);
-        let owner = pages.entry(page.clone()).or_insert((d.brand, &d.name));
-        assert_eq!(*owner, (d.brand, d.name.as_str()), "{page} is the page of two different models");
+        let id = catalog::slug(d.brand, &d.name);
+        let owner = ids.entry(id.clone()).or_insert((d.brand, &d.name));
+        assert_eq!(*owner, (d.brand, d.name.as_str()), "{id} is the identifier of two different models");
     }
     let catalog = Catalog {
         about: "Devices PeriHub recognizes, generated from its driver tables (cargo xtask gen). Levels: https://github.com/hex-dump/perihub/blob/main/docs/devices.md",
@@ -87,7 +87,7 @@ pub fn render(devices: &[Device]) -> String {
                 family: d.family,
                 brand: d.brand,
                 name: &d.name,
-                page: catalog::page(d.brand, &d.name),
+                id: catalog::slug(d.brand, &d.name),
                 kind: d.kind,
                 level: d.level,
                 usb_ids: d

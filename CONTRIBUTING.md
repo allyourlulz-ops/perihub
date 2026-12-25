@@ -51,7 +51,7 @@ cd app && npm run check && npx vitest run
 ```
 
 - After changing a device table, run `cargo xtask gen`: it rewrites the udev rule, the device list,
-  the website and the AppStream metadata. See [docs/development.md](docs/development.md#adding-a-device).
+  the generated catalogues and the AppStream metadata. See [docs/development.md](docs/development.md#adding-a-device).
 - Add a line to `CHANGELOG.md` under `## Unreleased`, in the right section (New devices, Added,
   Performance, Changed, Fixed…). The release notes are made from it.
 

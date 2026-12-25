@@ -3,8 +3,8 @@
 
   status_board.py RELEASED.json BRANCHES.json [--apply]
 
-RELEASED.json is site/devices.json of the latest release, BRANCHES.json the devices of each test/* branch
-(tools/test-branch-devices.sh); main's site/devices.json is read from the checkout. Without --apply the board is
+RELEASED.json is docs/devices.json of the latest release, BRANCHES.json the devices of each test/* branch
+(tools/test-branch-devices.sh); main's docs/devices.json is read from the checkout. Without --apply the board is
 printed (with two more sections: issues that share a USB id, and "Waiting on the maintainer", the open issues whose last
 comment by a person is not the maintainer's, read from every open issue's comments); with it, the issue with the marker is edited (made, pinned and locked the first time), only when its text
 changes, and a request whose device is written (in the latest release or on main) loses its "ready to add" label. Issue text is only parsed (tools/triage.py), never run. Uses gh, with GH_TOKEN in the workflow.
@@ -254,7 +254,7 @@ def main() -> None:
     apply = "--apply" in sys.argv[1:]
     released = json.loads(Path(args[0]).read_text())["devices"]
     branches = json.loads(Path(args[1]).read_text())
-    main_devices = json.loads((ROOT / "site/devices.json").read_text())["devices"]
+    main_devices = json.loads((ROOT / "docs/devices.json").read_text())["devices"]
     issues = gh_issues("device%20request")
     upstream = json.loads((ROOT / "tools/upstream-seen.json").read_text())
     now = datetime.now(timezone.utc)

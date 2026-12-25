@@ -35,7 +35,6 @@ The USB id and the issue number are checked for their shape, and are only passed
 """
 
 import argparse
-import html
 import json
 import re
 import secrets
@@ -53,7 +52,7 @@ import triage  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOW = "tools/auto-add.json"
-DEVICES = "site/devices.json"
+DEVICES = "docs/devices.json"
 BOT = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com")
 # (project, vendor id) -> how its table is made. "script" is run as: script SOURCE COMMIT > table.
 GENERATORS = {
@@ -330,33 +329,6 @@ def build(
     return build_sibling(usb, issue, request, repo, skip_checks, family, devices, branch=branch, created=created)
 
 
-def site_rows(repo: Path) -> set[tuple[str, str]]:
-    """The `(brand, name)` pairs the rows of site/index.html's device list hold (each `<details class="brand-row">`
-    block's `<span class="brand-name">` paired with every model in its `data-models`, which cargo xtask gen fills from
-    each row's data-catalog): site/build.py stops the website, and CI, when a model has no row."""
-    text = (repo / "site/index.html").read_text()
-    rows: set[tuple[str, str]] = set()
-    open_row = re.compile(r'<details class="brand-row"(?:>|\s)')
-    tag = re.compile(r"<details(?:>|\s)|</details>")
-    pos = 0
-    while m := open_row.search(text, pos):
-        start, depth, scan = m.start(), 1, m.end()
-        while depth and (t := tag.search(text, scan)):
-            depth += -1 if t.group(0) == "</details>" else 1
-            scan = t.end()
-        block = text[start:scan]
-        pos = scan
-        brand_match = re.search(r'<span class="brand-name">([^<]+)</span>', block)
-        if not brand_match:
-            continue
-        brand = html.unescape(brand_match.group(1))
-        for models in re.findall(r'data-models="([^"]*)"', block):
-            for n in models.split("|"):
-                if n:
-                    rows.add((brand, html.unescape(n)))
-    return rows
-
-
 def build_sibling(
     usb: str,
     issue: str,
@@ -401,8 +373,6 @@ def build_sibling(
     if len(named) != 1 or named[0]["family"] != platform.key or named[0]["level"] != "read_only":
         raise Fail(f"{DEVICES} does not have {usb} once, read only, in {platform.key}, after cargo xtask gen")
     brand, name = named[0]["brand"], named[0]["name"]
-    if (brand, name) not in site_rows(repo):
-        raise Fail(f"no row of site/index.html takes {brand} {name} (a row with data-catalog for {brand} is needed)")
     log = repo / CHANGELOG
     log.write_text(with_changelog_line(log.read_text(), sibling_line(brand, name, usb, issue, platform)))
     changed = run(["git", "diff", "--name-only"], repo, stdout=subprocess.PIPE).stdout.split()

@@ -1,4 +1,4 @@
-// Screenshots of the interface for the README and the website (docs/screenshots) and the social
+// Screenshots of the interface for the README (docs/screenshots) and the social
 // preview (docs/social-preview.png), from the preview build (vite.preview.config.ts, preview/fake.ts).
 // Output goes to SHOTS_DIR (default: docs/), created if missing: Chrome does not make folders.
 // Needs Chrome or Chromium (CHROME sets its path); if there is none, a Firefox-family browser is used (FIREFOX, else
@@ -24,9 +24,6 @@ const shots = [
   ["screenshots/mouse-dpi.png", "index.html#mouse:performance", 1160, 780],
   ["screenshots/mouse-buttons.png", "index.html#mouse:buttons", 1160, 780],
   ["screenshots/mouse-lighting.png", "index.html#mouse:lighting", 1160, 780],
-  // For the website's Razer and Corsair pages: experimental devices, from ?devices=more.
-  ["screenshots/razer-mouse.png", "index.html?devices=more&quiet#peripheral:1532-0084", 1160, 780],
-  ["screenshots/corsair-mouse.png", "index.html?devices=more&quiet#corsair:1b7a", 1160, 780],
   ["social-preview.png", "social.html", 1280, 640],
   // The README's picture at the top: the keyboard page with the mouse page in front of it.
   ["screenshots/hero.png", "hero.html", 1500, 990],

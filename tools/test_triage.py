@@ -207,7 +207,7 @@ Writes this session: 143 sent, 0 refused, last 2:
   09:31:39 Logitech G213 Prodigy: colour, whole keyboard, 20 bytes, ok
   09:32:06 Logitech G213 Prodigy: lighting off, 20 bytes, ok"""
 
-# What site/devices.json says of these (cargo xtask gen), at the time of writing.
+# What docs/devices.json says of these (cargo xtask gen), at the time of writing.
 DEVICES = [
     {"family": "asus", "brand": "ASUS", "name": "ROG Keris", "kind": "mouse", "level": "experimental", "usb_ids": ["0b05:195c"]},
     {"family": "razer", "brand": "Razer", "name": "Viper", "kind": "mouse", "level": "supported", "usb_ids": ["1532:0078"]},
@@ -1042,7 +1042,7 @@ class NoDocsButHidpp(unittest.TestCase):
         self.assertIn("libratbag", result["comment"])
 
     def test_the_g604_over_bluetooth_is_recognized_once_a_release_lists_its_bluetooth_id(self):
-        # Issue #43: the catalogue (site/devices.json) gives a Bluetooth id with the ids a request names, and as bluetooth_id.
+        # Issue #43: the catalogue (docs/devices.json) gives a Bluetooth id with the ids a request names, and as bluetooth_id.
         g604 = {
             "family": "logitech-onboard", "brand": "Logitech", "name": "G604", "kind": "mouse", "level": "by_memory_format",
             "usb_ids": ["046d:b024"], "wireless_id": "4085", "bluetooth_id": "b024",
@@ -1214,7 +1214,7 @@ class AutoAdd(unittest.TestCase):
 
     def test_the_real_example_viper_v3_pro_dongle(self):
         seen = json.loads((triage.ROOT / "tools/upstream-seen.json").read_text())
-        catalogue = json.loads((triage.ROOT / "site/devices.json").read_text())["devices"]
+        catalogue = json.loads((triage.ROOT / "docs/devices.json").read_text())["devices"]
         if any("1532:00c1" in d["usb_ids"] for d in catalogue):
             self.skipTest("1532:00c1 is in the catalogue now")
         self.assertTrue(triage.auto_addable("1532:00c1", seen, catalogue))
@@ -1339,7 +1339,7 @@ class KeyboardTakenForAMouse(unittest.TestCase):
         self.assertEqual(result["remove_labels"], ["mouse"])
 
     def test_with_the_real_catalogue_too(self):
-        catalogue = json.loads((ROOT / "site/devices.json").read_text())["devices"]
+        catalogue = json.loads((ROOT / "docs/devices.json").read_text())["devices"]
         if any("1038:1610" in d["usb_ids"] for d in catalogue):
             self.skipTest("1038:1610 is in the catalogue now")
         result = triage.triage(self.issue(labels=APEX_LABELS), "0.9.6", catalogue, catalogue, upstream=self.seen)
@@ -1386,7 +1386,7 @@ class Catalogue(unittest.TestCase):
         self.assertNotIn("needs captures", result["labels"])
 
     def test_a_vendor_mapped_to_a_project_has_a_driver_in_the_catalogue(self):
-        devices = json.loads((triage.ROOT / "site/devices.json").read_text())["devices"]
+        devices = json.loads((triage.ROOT / "docs/devices.json").read_text())["devices"]
         for vendors in triage.PROJECT_VENDORS.values():
             for vendor in vendors:
                 self.assertIsNotNone(triage.driver_brand(vendor, devices), vendor)
@@ -1808,7 +1808,7 @@ def request(body, number=7):
 
 
 def real_catalogue():
-    return json.loads((triage.ROOT / "site/devices.json").read_text())["devices"]
+    return json.loads((triage.ROOT / "docs/devices.json").read_text())["devices"]
 
 
 def real_upstream():

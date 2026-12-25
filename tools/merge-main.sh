@@ -16,18 +16,16 @@
 # Conflicts are solved only where there is one right answer: the generated files are taken from main and written again
 # by cargo xtask gen, the files with generated blocks keep the lines of both sides (the blocks are then written again),
 # and CHANGELOG.md is main's with the branch's own entries moved to "## Unreleased" (tools/changelog_carry.py: a
-# device on a branch is in no release yet). A confirm branch also has two files that every confirmation edits:
-# site/index.html is main's with the rows the branch added written again the way `cargo xtask confirm` writes them,
-# and crates/perihub-core/src/confirmed.rs keeps the lines of both and is put in order again (`cargo xtask
-# carry-confirm`, which also runs when git merged them by itself, and then changes nothing).
+# device on a branch is in no release yet). A confirm branch also edits crates/perihub-core/src/confirmed.rs, which
+# keeps the lines of both and is put in order again (`cargo xtask carry-confirm`, which also runs when git merged
+# them by itself, and then changes nothing).
 # Needs git, python3 and cargo; works on a detached HEAD.
 
 # Written whole by cargo xtask gen, and the files it writes blocks of (crates/xtask).
-merge_whole=(site/devices.json site/catalog-index.json packaging/linux/70-perihub.rules app/preview/data.json app/src/lib/devices.generated.json)
-merge_lines_of_both=(README.md docs/devices.md site/index.html packaging/linux/io.github.hex_dump.perihub.metainfo.xml)
-# What every confirmation edits too (MODE confirm): cargo xtask carry-confirm writes the rows of the page again.
+merge_whole=(docs/devices.json app/src/lib/catalog-index.generated.json packaging/linux/70-perihub.rules app/preview/data.json app/src/lib/devices.generated.json)
+merge_lines_of_both=(README.md docs/devices.md packaging/linux/io.github.hex_dump.perihub.metainfo.xml)
+# What every confirmation edits too (MODE confirm): cargo xtask carry-confirm puts the table in order.
 merge_confirm_lines_of_both=(crates/perihub-core/src/confirmed.rs)
-merge_confirm_page=site/index.html
 
 merge_in_list() { local f=$1; shift; for x in "$@"; do [ "$x" = "$f" ] && return 0; done; return 1; }
 
@@ -57,8 +55,6 @@ merge_main_into() {
       [ -z "$f" ] && continue
       if [ "$f" = CHANGELOG.md ]; then
         continue  # written below, from the three versions
-      elif [ "$mode" = confirm ] && [ "$f" = "$merge_confirm_page" ]; then
-        git checkout --quiet --theirs -- "$f"  # main's page: the rows of the branch are written again below
       elif merge_in_list "$f" "${merge_whole[@]}"; then
         git checkout --quiet --theirs -- "$f"
       elif merge_in_list "$f" "${merge_lines_of_both[@]}" || { [ "$mode" = confirm ] && merge_in_list "$f" "${merge_confirm_lines_of_both[@]}"; }; then
@@ -104,12 +100,10 @@ merge_main_into() {
     return 2
   fi
   if [ "$mode" = confirm ]; then
-    git show "$mb:$merge_confirm_page" > "$helpers/base-page.html"
-    git show "origin/$branch:$merge_confirm_page" > "$helpers/branch-page.html"
-    if ! cargo xtask carry-confirm "$helpers/base-page.html" "$helpers/branch-page.html" > "$helpers/carry.log" 2>&1; then
+    if ! cargo xtask carry-confirm > "$helpers/carry.log" 2>&1; then
       tail -n 5 "$helpers/carry.log" >&2
       merge_abort
-      merge_why="the confirmation could not be written again on main: $(tail -n 1 "$helpers/carry.log")"
+      merge_why="the confirmation table could not be put in order: $(tail -n 1 "$helpers/carry.log")"
       return 1
     fi
   fi

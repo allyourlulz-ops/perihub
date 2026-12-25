@@ -1,5 +1,5 @@
-//! Every device PeriHub recognizes by its USB id, gathered from the drivers' own tables. Each
-//! generated file (udev rule, device list, website, AppStream metadata) is written from this list.
+/// Every device PeriHub recognizes by its USB id, gathered from the drivers' own tables. Each
+//! generated file (udev rule, device list, catalogue, AppStream metadata) is written from this list.
 
 use perihub_core::confirmed;
 use perihub_core::corsair::models as corsair;
@@ -131,9 +131,9 @@ pub fn devices() -> Vec<Device> {
     devices_with(&confirmed::usb_confirmed)
 }
 
-/// The model's page on the website, relative to its root: `devices/razer-viper-v2-pro.html`. Lowercase
-/// ASCII, so the address stays the same whatever the name's punctuation.
-pub fn page(brand: &str, name: &str) -> String {
+/// The model's stable identifier in the catalogue: `razer-viper-v2-pro`. Lowercase ASCII, so it
+/// stays the same whatever the name's punctuation.
+pub fn slug(brand: &str, name: &str) -> String {
     let mut slug = String::new();
     for c in format!("{brand} {}", name.replace('+', " plus ")).chars() {
         if c.is_ascii_alphanumeric() {
@@ -142,7 +142,7 @@ pub fn page(brand: &str, name: &str) -> String {
             slug.push('-');
         }
     }
-    format!("devices/{}.html", slug.trim_end_matches('-'))
+    slug.trim_end_matches('-').to_string()
 }
 
 /// The catalogue, with `confirmed(vendor, product)` saying which USB ids testers confirmed.

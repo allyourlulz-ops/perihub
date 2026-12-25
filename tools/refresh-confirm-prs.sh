@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Keeps the confirmation pull requests of the "Confirm a device" bot up to date with main, so that two of them
-# that touch the same lines (CHANGELOG.md, the rows of site/index.html, the table in confirmed.rs) do not wait for the
-# maintainer to merge them by hand (a hand merge once left a row of the website unclosed, and "Website builds" failed).
-# Run by refresh-confirm-prs.yml on every push to main, or by hand:
+# that touch the same lines (CHANGELOG.md, the table in confirmed.rs) do not wait for the maintainer to merge them by
+# hand. Run by refresh-confirm-prs.yml on every push to main, or by hand:
 #
 #   tools/refresh-confirm-prs.sh [--push] [--list] [confirm/BRANCH]
 #
@@ -10,8 +9,7 @@
 # the github-actions bot, with commits of the bot only (a person's commit on the branch means a person is working on
 # it: it is left alone), and main is not in its branch yet. The merge is tools/merge-main.sh's, the one the test
 # branches get (generated files from `cargo xtask gen`, the CHANGELOG entries moved under Unreleased with
-# tools/changelog_carry.py), and the row the confirmation adds to the website is written again on main's page by
-# `cargo xtask carry-confirm` (crates/xtask/src/siterow.rs), the way `cargo xtask confirm` wrote it, not merged by hand.
+# tools/changelog_carry.py), and the table in confirmed.rs is put in order again by `cargo xtask carry-confirm`.
 # A pull request whose conflicts cannot be solved is left as it is, named in the log ("NEEDS A PERSON": the
 # workflow makes a warning of it) and the run still succeeds; any other problem is "FAILED" and exits 1.
 # With --push the merge is pushed and CI is started on the branch (`gh workflow run ci.yml`: a push made with
@@ -80,7 +78,7 @@ for branch in "${behind[@]}"; do
     *) failed+=("$branch: $merge_why"); continue ;;
   esac
   git "${BOT_GIT[@]}" commit --quiet --no-verify -m "Merge main into $branch" \
-    -m "Made by the refresh-confirm-prs workflow: the generated files written again, the CHANGELOG line under Unreleased, the website row written again by cargo xtask carry-confirm."
+    -m "Made by the refresh-confirm-prs workflow: the generated files written again, the CHANGELOG line under Unreleased, and the confirmed.rs table put in order again by cargo xtask carry-confirm."
   if $push; then
     if ! git push --quiet origin "HEAD:refs/heads/$branch"; then
       failed+=("$branch: the push was refused (the branch moved?)")

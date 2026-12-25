@@ -22,9 +22,8 @@ PERM_RANK = {"none": 0, "read": 1, "write": 2}
 GENERATED_OUTPUTS = [
     "README.md",
     "docs/devices.md",
-    "site/index.html",
-    "site/devices.json",
-    "site/catalog-index.json",
+    "docs/devices.json",
+    "app/src/lib/catalog-index.generated.json",
     "app/src/lib/devices.generated.json",
     "app/preview/catalog.generated.ts",
     "packaging/linux/70-perihub.rules",
@@ -441,13 +440,12 @@ class TestCiAndCheckShFilters(unittest.TestCase):
                 self.assertIsNotNone(self.ci_gen_re.search(path))
                 self.assertIsNotNone(self.sh_gen_re.search(path))
 
-    def test_docs_and_site_generated_outputs_do_not_trigger_full_rust_suite(self) -> None:
+    def test_docs_and_catalog_generated_outputs_do_not_trigger_full_rust_suite(self) -> None:
         non_rust_generated = [
             "README.md",
             "docs/devices.md",
-            "site/index.html",
-            "site/devices.json",
-            "site/catalog-index.json",
+            "docs/devices.json",
+            "app/src/lib/catalog-index.generated.json",
             "app/src/lib/devices.generated.json",
             "app/preview/catalog.generated.ts",
         ]
@@ -478,8 +476,8 @@ class TestCiAndCheckShFilters(unittest.TestCase):
 
     def test_ci_required_job_names_unchanged(self) -> None:
         self.assertEqual(self.ci_spec.jobs["licenses"].name, "Licenses and advisories")
-        self.assertEqual(self.ci_spec.jobs["site"].name, "Website builds")
         self.assertEqual(self.ci_spec.jobs["test"].name, "Test (${{ matrix.os }})")
+        self.assertNotIn("site", self.ci_spec.jobs)
         self.assertIn("os: [ubuntu-22.04, windows-latest]", self.ci_text)
 
     def test_ci_runs_xtask_check_and_toolchain_for_generated_on_linux(self) -> None:
@@ -632,7 +630,7 @@ class TestWorkflowSafetyAndIdempotency(unittest.TestCase):
         self.assertEqual(unpinned, [], "Unpinned actions found:\n" + "\n".join(unpinned))
 
     def test_every_non_caller_job_has_timeout_and_callers_do_not(self) -> None:
-        self.assertEqual(len(self.workflows), 25)
+        self.assertEqual(len(self.workflows), 24)
         missing: list[str] = []
         invalid_on_caller: list[str] = []
         for wf in self.workflows.values():
@@ -660,7 +658,6 @@ class TestWorkflowSafetyAndIdempotency(unittest.TestCase):
         expected_concurrent = [
             "ci.yml",
             "codeql.yml",
-            "pages.yml",
             "test-build.yml",
             "status-board.yml",
             "refresh-confirm-prs.yml",
@@ -678,10 +675,10 @@ class TestWorkflowSafetyAndIdempotency(unittest.TestCase):
                 has_any = wf.has_concurrency or any(j.has_concurrency for j in wf.jobs.values())
                 self.assertTrue(has_any, f"{wf_name} is missing a concurrency block")
 
-    def test_links_workflow_checks_site_subdirectories(self) -> None:
+    def test_links_workflow_checks_the_docs(self) -> None:
         links_text = self.workflows["links.yml"].text
-        self.assertIn("'_site/**/*.html'", links_text)
-        self.assertNotIn("'_site/*.html'", links_text)
+        self.assertIn("'docs/**/*.md'", links_text)
+        self.assertNotIn("_site", links_text)
 
 
 if __name__ == "__main__":

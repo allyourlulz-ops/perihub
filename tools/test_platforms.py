@@ -122,7 +122,7 @@ class TheDriversSaySo(unittest.TestCase):
     def test_the_families_are_the_catalogue_s(self):
         import json
 
-        families = {d["family"] for d in json.loads((ROOT / "site/devices.json").read_text())["devices"]}
+        families = {d["family"] for d in json.loads((ROOT / "docs/devices.json").read_text())["devices"]}
         for p in platforms.PLATFORMS:
             if p.sibling:
                 self.assertIn(p.key, families)

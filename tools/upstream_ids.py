@@ -5,7 +5,7 @@
   upstream_ids.py SRC_DIR --update   records every id found as looked at (tools/upstream-seen.json)
 
 SRC_DIR holds clones of libratbag, openrazer, rivalcfg and OpenRGB. Only facts are read from them:
-USB ids and device names. An id counts as new when it is neither in site/devices.json nor in
+USB ids and device names. An id counts as new when it is neither in docs/devices.json nor in
 tools/upstream-seen.json, which lists what was already looked at, supported or not.
 """
 
@@ -209,7 +209,7 @@ def main() -> None:
     if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--update"):
         sys.exit(__doc__)
     src = Path(sys.argv[1])
-    ours = {i for d in json.loads((ROOT / "site/devices.json").read_text())["devices"] for i in d["usb_ids"]}
+    ours = {i for d in json.loads((ROOT / "docs/devices.json").read_text())["devices"] for i in d["usb_ids"]}
     seen = json.loads(SEEN.read_text()) if SEEN.exists() else {}
     found = {name: sorted(set(read(src / name))) for name, read in READERS.items()}
 

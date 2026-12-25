@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEVICES_JSON = ROOT / "site/devices.json"
+DEVICES_JSON = ROOT / "docs/devices.json"
 
 
 def normalize(text: str) -> str:
@@ -63,12 +63,12 @@ class CatalogIndexTest(unittest.TestCase):
 
     def test_counts_match_devices_json_and_snapshot(self) -> None:
         self.assertEqual(self.index["schema_version"], 1)
-        expected_pages = {d["page"] for d in self.legacy_devices}
+        expected_ids = {d["id"] for d in self.legacy_devices}
         expected_usb_ids = {u.lower() for d in self.legacy_devices for u in d["usb_ids"]}
         expected_brands = {d["brand"] for d in self.legacy_devices}
 
         counts = self.index["counts"]
-        self.assertEqual(counts["models"], len(expected_pages))
+        self.assertEqual(counts["models"], len(expected_ids))
         self.assertEqual(counts["records"], len(self.legacy_devices))
         self.assertEqual(counts["usb_ids"], len(expected_usb_ids))
         self.assertEqual(counts["brands"], len(expected_brands))
@@ -79,35 +79,35 @@ class CatalogIndexTest(unittest.TestCase):
         self.assertGreaterEqual(counts["usb_ids"], 433)
 
     def test_all_models_and_usb_ids_are_searchable(self) -> None:
-        page_by_model: dict[tuple[str, str], str] = {}
-        pages_by_usb: dict[str, set[str]] = {}
+        id_by_model: dict[tuple[str, str], str] = {}
+        ids_by_usb: dict[str, set[str]] = {}
         for d in self.legacy_devices:
-            page_by_model[(d["brand"], d["name"])] = d["page"]
+            id_by_model[(d["brand"], d["name"])] = d["id"]
             for u in d["usb_ids"]:
-                pages_by_usb.setdefault(u.lower(), set()).add(d["page"])
+                ids_by_usb.setdefault(u.lower(), set()).add(d["id"])
 
-        self.assertEqual(len(page_by_model), self.index["counts"]["models"])
-        self.assertEqual(len(pages_by_usb), self.index["counts"]["usb_ids"])
+        self.assertEqual(len(id_by_model), self.index["counts"]["models"])
+        self.assertEqual(len(ids_by_usb), self.index["counts"]["usb_ids"])
 
-        # Every model name and every "brand + name" matches its exact expected page.
-        for (brand, name), expected_page in page_by_model.items():
-            by_name = {m["page"] for m in search_models(self.index, name)}
-            self.assertIn(expected_page, by_name, f"name query {name!r} missed {expected_page}")
+        # Every model name and every "brand + name" matches its exact expected id.
+        for (brand, name), expected_id in id_by_model.items():
+            by_name = {m["id"] for m in search_models(self.index, name)}
+            self.assertIn(expected_id, by_name, f"name query {name!r} missed {expected_id}")
 
             full_query = f"{brand} {name}"
-            by_full = {m["page"] for m in search_models(self.index, full_query)}
-            self.assertIn(expected_page, by_full, f"full query {full_query!r} missed {expected_page}")
+            by_full = {m["id"] for m in search_models(self.index, full_query)}
+            self.assertIn(expected_id, by_full, f"full query {full_query!r} missed {expected_id}")
 
-        # Every USB ID (full vvvv:pppp and last-4-hex) matches its expected page(s).
-        for usb, expected_pages in pages_by_usb.items():
-            by_full_id = {m["page"] for m in search_models(self.index, usb)}
-            self.assertEqual(by_full_id, expected_pages, f"full USB ID {usb} mismatch")
+        # Every USB ID (full vvvv:pppp and last-4-hex) matches its expected id(s).
+        for usb, expected_ids in ids_by_usb.items():
+            by_full_id = {m["id"] for m in search_models(self.index, usb)}
+            self.assertEqual(by_full_id, expected_ids, f"full USB ID {usb} mismatch")
 
             pid4 = usb.split(":")[1]
-            by_pid4 = {m["page"] for m in search_models(self.index, pid4)}
+            by_pid4 = {m["id"] for m in search_models(self.index, pid4)}
             self.assertTrue(
-                expected_pages <= by_pid4,
-                f"4-hex PID {pid4} for {usb} missed {expected_pages - by_pid4}",
+                expected_ids <= by_pid4,
+                f"4-hex PID {pid4} for {usb} missed {expected_ids - by_pid4}",
             )
 
     def test_negative_queries_return_empty(self) -> None:
@@ -146,7 +146,7 @@ class CatalogIndexTest(unittest.TestCase):
         g604 = by_id["logitech-g604"]
         self.assertEqual(g604["level"], "by_memory_format")
         self.assertIn("G604 LIGHTSPEED", g604["aliases"])
-        self.assertIn("devices/logitech-g604.html", {m["page"] for m in search_models(self.index, "G604 LIGHTSPEED")})
+        self.assertIn("logitech-g604", {m["id"] for m in search_models(self.index, "G604 LIGHTSPEED")})
         self.assertEqual(g604["variants"][0]["usb_ids"], [])
         self.assertEqual(g604["variants"][0]["wireless_id"], "4085")
         self.assertEqual(g604["variants"][0]["bluetooth_id"], "046d:b024")

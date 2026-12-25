@@ -6,8 +6,8 @@
 //!   size), not by its model: any mouse with a confirmed format counts as tested (see
 //!   `mouse::support`).
 //!
-//! Every entry names the GitHub issue whose report confirmed it, and the GitHub login of the tester who opened it
-//! (the website thanks them); 0 and an empty login mean the maintainer's own hardware, before issues were used.
+//! Every entry names the GitHub issue whose report confirmed it, and the GitHub login of the tester who opened it;
+//! 0 and an empty login mean the maintainer's own hardware, before issues were used.
 //! The tables are sorted and one entry per line (`cargo xtask confirm` keeps them so).
 
 /// A USB id a tester confirmed.
@@ -65,7 +65,7 @@ pub const BLUETOOTH: &[UsbConfirmation] = &[
 ];
 
 /// Models confirmed by hand, before `cargo xtask confirm` existed, whose support is written in the driver and not
-/// listed in the table above: the website credits the tester (or the maintainer). Sorted like the others.
+/// listed in the table above: the catalogue credits the tester (or the maintainer). Sorted like the others.
 #[rustfmt::skip]
 pub const BY_HAND: &[UsbConfirmation] = &[
     usb(0x046d, 0xc08b, 0, ""),

@@ -23,9 +23,9 @@ older version gets asked to try the latest one. A test report from the latest ve
 wrong in it, for a device or a Logitech memory format nobody had confirmed, says so in "confirm"
 ({"usb": "1532:00b7"} or {"memory_format": [4, 255]}): the confirm workflow takes it from there, and
 a person reviews what it opens. Anything doubtful confirms nothing. Everything else is left to a person.
-RELEASED_DEVICES.json is site/devices.json as of the latest release's tag: a device that is only on
+RELEASED_DEVICES.json is docs/devices.json as of the latest release's tag: a device that is only on
 main is not in it, and its request is told it is already added and comes with the next release. Without it,
-site/devices.json is used for both. A device is found by any id the catalogue gives it (its USB ids, the id it has behind
+docs/devices.json is used for both. A device is found by any id the catalogue gives it (its USB ids, the id it has behind
 a Logitech receiver, its Bluetooth id: catalogue_ids), and the ids of a request are read from PeriHub's own report and
 from the form's field, the report's first (request_ids). An id a project lists never gets "needs captures".
 "Ready to add" with a project and vendor whose table a generator writes (MECHANICAL: OpenRazer's mice), or with a
@@ -33,7 +33,7 @@ full match of a family's collection (platforms.py, "sibling"), says {"auto_add":
 build by itself and opens a pull request the maintainer merges after CI, and the answer says so. A new device goes into
 main and the next release as experimental without waiting for a tester; a test build (a test/<name> branch) is for
 trying it earlier, and its reports start "PeriHub 0.9.5 (test build test/x@abc1234) on ...".
-BRANCHES.json ({"test/x": [devices of site/devices.json on that branch]}, made by
+BRANCHES.json ({"test/x": [devices of docs/devices.json on that branch]}, made by
 tools/test-branch-devices.sh) lets a clean report of such a build confirm a device that only its branch has (not
 merged yet) on that branch: {"usb": ..., "branch": "test/x"}. A test build is never told to update (it is as new as its branch).
 With --others (the open issues and those closed in the last 60 days, labelled "device request" or "test report", as the GitHub
@@ -1537,7 +1537,7 @@ def main() -> None:
     if len(sys.argv) not in (3, 4, 5):
         sys.exit(__doc__)
     event = json.loads(Path(sys.argv[1]).read_text())
-    current = json.loads((ROOT / "site/devices.json").read_text())["devices"]
+    current = json.loads((ROOT / "docs/devices.json").read_text())["devices"]
     # With BRANCHES.json too (5 arguments, as in the workflow) RELEASED_DEVICES.json is still the third.
     released = json.loads(Path(sys.argv[3]).read_text())["devices"] if len(sys.argv) >= 4 else current
     upstream = json.loads((ROOT / "tools/upstream-seen.json").read_text())

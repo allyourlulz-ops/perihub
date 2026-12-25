@@ -27,9 +27,9 @@ name: Auto-add a device
 #      confirmation to the branch. Main is never pushed to.
 #
 # If the support cannot be written (a laptop, a keyboard, a mouse with no command PeriHub knows, an id
-# upstream added after the pinned commit, a request whose descriptors no longer match, a model with no row on the
-# website) or a check fails, nothing is commented and the issue gets the label "needs maintainer" for a person to
-# take over. A branch that exists already is left alone.
+# upstream added after the pinned commit, a request whose descriptors no longer match) or a check fails,
+# nothing is commented and the issue gets the label "needs maintainer" for a person to take over. A branch
+# that exists already is left alone.
 #
 # Started by the triage workflow, or by hand (Actions → Auto-add a device → Run workflow; "family" names the
 # family when the request shows its collection but no report descriptor, which the triage answer says). The inputs
