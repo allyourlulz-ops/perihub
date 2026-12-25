@@ -68,6 +68,9 @@ pub enum Op {
     FeatureSet,
     /// A feature report read: `report_id` is what was asked, `data` what came, number included.
     FeatureGet,
+    /// An input report read by control transfer: `report_id` is what was asked, `data` what came,
+    /// number included.
+    InputGet,
     /// The collection's report descriptor, which the system gives without asking the device.
     Descriptor,
     /// A note, such as where a reading starts.
@@ -454,6 +457,7 @@ struct State {
     classifier: Classifier,
     exchanges: Vec<Exchange>,
     features: Vec<FeatureAnswer>,
+    inputs: Vec<FeatureAnswer>,
     descriptors: BTreeMap<String, Vec<u8>>,
     pending: BTreeMap<String, VecDeque<Vec<u8>>>,
     /// HID++ feature indexes seen in the root feature's answers.
@@ -482,6 +486,7 @@ impl Replay {
     pub fn new(transcript: &Transcript, classifier: Classifier) -> Result<Self> {
         let mut exchanges: Vec<Exchange> = Vec::new();
         let mut features = Vec::new();
+        let mut inputs = Vec::new();
         let mut descriptors = BTreeMap::new();
         let mut pending: BTreeMap<String, VecDeque<Vec<u8>>> = BTreeMap::new();
         for event in &transcript.events {
@@ -509,6 +514,14 @@ impl Replay {
                     data: event.bytes()?,
                     used: 0,
                 }),
+                Op::InputGet => inputs.push(FeatureAnswer {
+                    collection: event.collection.clone(),
+                    report_id: event
+                        .report_id
+                        .ok_or_else(|| Error::Invalid("transcript: input_get without report_id".into()))?,
+                    data: event.bytes()?,
+                    used: 0,
+                }),
                 Op::Descriptor => {
                     let bytes = event.bytes()?;
                     descriptors.entry(event.collection.clone()).or_insert(bytes);
@@ -522,6 +535,7 @@ impl Replay {
             classifier,
             exchanges,
             features,
+            inputs,
             descriptors,
             pending,
             hidpp_index: BTreeMap::new(),
@@ -538,6 +552,7 @@ impl Replay {
         let s = self.0.lock().unwrap();
         s.exchanges.iter().any(|e| e.collection == name || e.answers.iter().any(|(c, _)| c == name))
             || s.features.iter().any(|f| f.collection == name)
+            || s.inputs.iter().any(|f| f.collection == name)
             || s.descriptors.contains_key(name)
     }
 
@@ -668,6 +683,24 @@ impl Hid for ReplayHid {
         };
         state.features[at].used += 1;
         let data = &state.features[at].data;
+        let n = data.len().min(buf.len());
+        buf[..n].copy_from_slice(&data[..n]);
+        Ok(n)
+    }
+    fn get_input_report(&self, buf: &mut [u8]) -> Result<usize> {
+        let mut state = self.state.lock().unwrap();
+        let id = buf[0];
+        let fits_here = |f: &FeatureAnswer| f.collection == self.collection && f.report_id == id;
+        let found = state
+            .inputs
+            .iter()
+            .position(|f| f.used == 0 && fits_here(f))
+            .or_else(|| state.inputs.iter().rposition(fits_here));
+        let Some(at) = found else {
+            fail(state, format!("input report {id} on {} is not in the transcript", self.collection))
+        };
+        state.inputs[at].used += 1;
+        let data = &state.inputs[at].data;
         let n = data.len().min(buf.len());
         buf[..n].copy_from_slice(&data[..n]);
         Ok(n)

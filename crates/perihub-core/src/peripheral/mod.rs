@@ -541,6 +541,12 @@ pub trait Hid: Send {
     fn read_timeout(&self, buf: &mut [u8], timeout_ms: i32) -> Result<usize>;
     fn send_feature(&self, data: &[u8]) -> Result<()>;
     fn get_feature(&self, buf: &mut [u8]) -> Result<usize>;
+    /// Gets an input report through a control transfer (GET_REPORT on an input report), for a
+    /// device whose input reports cannot be read from the interrupt endpoint (the Microsoft mice).
+    /// The first byte of `buf` is the report number; returns how many bytes came, number included.
+    fn get_input_report(&self, _buf: &mut [u8]) -> Result<usize> {
+        Err(Error::Invalid("input reports by control transfer are not supported on this connection".into()))
+    }
     /// The collection's report descriptor: asked of the system, nothing is sent to the device's
     /// configuration. Windows rebuilds it from what it parsed.
     fn report_descriptor(&self, _buf: &mut [u8]) -> Result<usize> {
@@ -560,6 +566,9 @@ impl Hid for hidapi::HidDevice {
     }
     fn get_feature(&self, buf: &mut [u8]) -> Result<usize> {
         Ok(self.get_feature_report(buf)?)
+    }
+    fn get_input_report(&self, buf: &mut [u8]) -> Result<usize> {
+        Ok(hidapi::HidDevice::get_input_report(self, buf)?)
     }
     fn report_descriptor(&self, buf: &mut [u8]) -> Result<usize> {
         Ok(self.get_report_descriptor(buf)?)
@@ -791,6 +800,17 @@ impl Io {
         let n = target.get_feature(buf)?;
         let shown = n.min(buf.len()).min(NUMBERED_SHOWN);
         self.note(format!("  ← feature {id}, {n} bytes: {}", hex(&buf[..shown])));
+        Ok(n)
+    }
+
+    /// Reads input report `id` through a control transfer into `buf`, whose first byte becomes the
+    /// report number (see [`Hid::get_input_report`]). Reading changes nothing on the device.
+    pub fn read_input_numbered(&mut self, id: u8, buf: &mut [u8]) -> Result<usize> {
+        buf.fill(0);
+        buf[0] = id;
+        let n = self.hid.get_input_report(buf)?;
+        let shown = n.min(buf.len()).min(NUMBERED_SHOWN);
+        self.note(format!("  ← input report {id}, {n} bytes: {}", hex(&buf[..shown])));
         Ok(n)
     }
 
@@ -1327,6 +1347,17 @@ pub(crate) mod fake {
                 }
                 None => Ok(0),
             }
+        }
+        fn get_input_report(&self, buf: &mut [u8]) -> Result<usize> {
+            let mut state = self.0.lock().unwrap();
+            let Some((_, get)) = state.numbered.as_mut() else {
+                return Err(Error::Invalid("this device has no numbered input reports".into()));
+            };
+            let id = buf[0];
+            let answer = get(id).ok_or_else(|| Error::Protocol(format!("no input report {id}")))?;
+            let n = answer.len().min(buf.len());
+            buf[..n].copy_from_slice(&answer[..n]);
+            Ok(answer.len())
         }
     }
 }

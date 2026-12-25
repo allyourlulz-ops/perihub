@@ -380,7 +380,7 @@ export const creditGroups: CreditGroup[] = [
         notes: [
           "The battery request of the YJX mice and where their settings hold the lift-off distance (docs/protocols/yjx-mice.md). " + NO_CODE,
           "(commit 7f0c253, fork addition) USB ids and figures only: the Logitech G102 LIGHTSYNC (046d:c089) and PRO X SUPERLIGHT 2 cable (046d:c09b) ids, the ASUS ROG Gladius III Wireless AimPoint and ROG Harpe Ace Mini, and its list of Razer wireless mice. " + NO_CODE,
-          "Clean-room protocol facts for Zaunkoenig, Finalmouse, Endgame Gear, Teevolution, VGN, Scyrox, WLMouse, Lamzu, moddoMOUSE, Ninjutso Sora V2 (legacy reports 5 and 4), Sora V3 and TEN / TEN AIR (report 6), Orbital Ghost / Pathfinder V2 (DMS v2) and Pathfinder V1 (DMS), ATK, Attack Shark, Keychron Launcher mice (8k 0xffc1, 1k 0x8c, 4K and 8K Nordic 0xff0a, Nape Pro 0xff60), Fantech, Microsoft, WALLHACK, Delux and Pulsar (docs/protocols/openmouse-drivers.md). " + NO_CODE,
+          "Clean-room protocol facts for Zaunkoenig, Finalmouse, Endgame Gear, Teevolution, VGN, Scyrox, WLMouse, Lamzu, moddoMOUSE, Ninjutso Sora V2 (legacy reports 5 and 4), Sora V3 and TEN / TEN AIR (report 6), Orbital Ghost / Pathfinder V2 (DMS v2) and Pathfinder V1 (DMS), Microsoft Classic / Pro IntelliMouse (report 0x24 requests and 0x27 input answers, DPI, polling and lift-off properties), ATK, Attack Shark, Keychron Launcher mice (8k 0xffc1, 1k 0x8c, 4K and 8K Nordic 0xff0a, Nape Pro 0xff60), Fantech, WALLHACK, Delux and Pulsar (docs/protocols/openmouse-drivers.md). " + NO_CODE,
         ],
       },
       {

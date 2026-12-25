@@ -108,6 +108,12 @@ impl Hid for Recorder {
         self.keep(Op::FeatureGet, Some(id), &buf[..n.min(buf.len())]);
         Ok(n)
     }
+    fn get_input_report(&self, buf: &mut [u8]) -> Result<usize> {
+        let id = buf.first().copied().unwrap_or(0);
+        let n = self.inner.get_input_report(buf)?;
+        self.keep(Op::InputGet, Some(id), &buf[..n.min(buf.len())]);
+        Ok(n)
+    }
     fn report_descriptor(&self, buf: &mut [u8]) -> Result<usize> {
         let n = self.inner.report_descriptor(buf)?;
         self.keep(Op::Descriptor, None, &buf[..n.min(buf.len())]);
@@ -162,7 +168,7 @@ pub fn anonymize(events: &mut [Event], rules: &[Private]) {
                     .find(|r| payload.get(r.at..).is_some_and(|p| p.starts_with(r.request)))
                     .map(|r| r.answer.clone());
             }
-            Op::Read | Op::FeatureGet => {
+            Op::Read | Op::FeatureGet | Op::InputGet => {
                 if let Some(range) = &hide {
                     super::hide(event, range);
                 }

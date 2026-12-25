@@ -10,6 +10,7 @@ use super::{Choice, Command, DpiLimits, Effect, Io, Kind, Model, Protocol, Readi
 use crate::error::{Error, Result};
 
 mod keychron;
+mod microsoft;
 mod ninjutso;
 mod orbital;
 
@@ -35,6 +36,8 @@ pub enum Family {
     NinjutsoCurrent,
     OrbitalDmsV1,
     OrbitalDmsV2,
+    MicrosoftClassic,
+    MicrosoftPro,
     Placeholder,
 }
 
@@ -388,8 +391,26 @@ pub const MODELS: &[Model] = &[
         Family::Wooting,
     ),
     // Microsoft.
-    placeholder(0x045e, &[0x0823], "Microsoft", "Classic mouse", Kind::Mouse, Some(0x000c), None),
-    placeholder(0x045e, &[0x082a], "Microsoft", "Pro mouse", Kind::Mouse, Some(0xff07), None),
+    openmouse(
+        0x045e,
+        &[0x0823],
+        "Microsoft",
+        "Classic mouse",
+        Kind::Mouse,
+        None,
+        Some(0x000c),
+        Family::MicrosoftClassic,
+    ),
+    openmouse(
+        0x045e,
+        &[0x082a],
+        "Microsoft",
+        "Pro mouse",
+        Kind::Mouse,
+        None,
+        Some(0xff07),
+        Family::MicrosoftPro,
+    ),
     // WALLHACK.
     openmouse(0x3879, &[0x1110], "WALLHACK", "M-001", Kind::Mouse, None, Some(0xff1c), Family::WallhackMouse),
     placeholder(0x3879, &[0x0806], "WALLHACK", "K-001", Kind::Keyboard, Some(0xffa0), None),
@@ -416,6 +437,9 @@ fn finish(family: &Family) -> &'static str {
             "OpenMouse / Ninjutso protocol facts (AGPL-3.0, clean-room)"
         }
         Family::OrbitalDmsV1 | Family::OrbitalDmsV2 => "OpenMouse / Orbital protocol facts (AGPL-3.0, clean-room)",
+        Family::MicrosoftClassic | Family::MicrosoftPro => {
+            "OpenMouse / Microsoft protocol facts (AGPL-3.0, clean-room)"
+        }
         Family::Placeholder => "OpenMouse protocol catalogue (clean-room)",
     }
 }
@@ -434,6 +458,7 @@ pub struct OpenMouse {
     keychron: Option<keychron::Driver>,
     ninjutso: Option<ninjutso::Driver>,
     orbital: Option<orbital::Driver>,
+    microsoft: Option<microsoft::Driver>,
     source: &'static str,
 }
 
@@ -457,6 +482,11 @@ impl OpenMouse {
             Family::OrbitalDmsV2 => Some(orbital::Driver::new(orbital::Kind::DmsV2)),
             _ => None,
         };
+        let microsoft = match params.family {
+            Family::MicrosoftClassic => Some(microsoft::Driver::new(microsoft::Kind::Classic)),
+            Family::MicrosoftPro => Some(microsoft::Driver::new(microsoft::Kind::Pro)),
+            _ => None,
+        };
         Self {
             params,
             zaun: None,
@@ -467,6 +497,7 @@ impl OpenMouse {
             keychron,
             ninjutso,
             orbital,
+            microsoft,
             source: finish(&params.family),
         }
     }
@@ -790,6 +821,9 @@ impl Driver for OpenMouse {
         if let Some(orbital) = &self.orbital {
             return orbital.commands();
         }
+        if let Some(microsoft) = &self.microsoft {
+            return microsoft.commands();
+        }
         match self.params.family {
             Family::Zaunkoenig(_) => vec![command_at(&[0x03], 0, Effect::Change, "write configuration")],
             Family::Finalmouse(_) => vec![
@@ -832,6 +866,8 @@ impl Driver for OpenMouse {
             | Family::NinjutsoCurrent
             | Family::OrbitalDmsV1
             | Family::OrbitalDmsV2
+            | Family::MicrosoftClassic
+            | Family::MicrosoftPro
             | Family::Placeholder => Vec::new(),
         }
     }
@@ -874,6 +910,9 @@ impl Driver for OpenMouse {
         if let Some(orbital) = &mut self.orbital {
             return orbital.read(io);
         }
+        if let Some(microsoft) = &mut self.microsoft {
+            return microsoft.read(io);
+        }
         match self.params.family {
             Family::Zaunkoenig(p) => self.read_zaunkoenig(io, p),
             Family::Finalmouse(p) => self.read_finalmouse(io, p),
@@ -891,6 +930,7 @@ impl Driver for OpenMouse {
             | Family::KeychronNape => unreachable!("keychron driver"),
             Family::NinjutsoLegacy | Family::NinjutsoCurrent => unreachable!("ninjutso driver"),
             Family::OrbitalDmsV1 | Family::OrbitalDmsV2 => unreachable!("orbital driver"),
+            Family::MicrosoftClassic | Family::MicrosoftPro => unreachable!("microsoft driver"),
             Family::Placeholder => Ok(Reading {
                 details: vec![("Protocol".into(), "OpenMouse protocol, settings read not implemented yet".into())],
                 problem: Some("this OpenMouse model is recognized but its settings are not implemented yet".into()),
@@ -908,6 +948,9 @@ impl Driver for OpenMouse {
         }
         if let Some(orbital) = &mut self.orbital {
             return orbital.apply(io, from, to);
+        }
+        if let Some(microsoft) = &mut self.microsoft {
+            return microsoft.apply(io, from, to);
         }
         match self.params.family {
             Family::Zaunkoenig(p) => self.apply_zaunkoenig(io, from, to, p),
@@ -928,6 +971,8 @@ impl Driver for OpenMouse {
             | Family::NinjutsoCurrent
             | Family::OrbitalDmsV1
             | Family::OrbitalDmsV2
+            | Family::MicrosoftClassic
+            | Family::MicrosoftPro
             | Family::Placeholder => Ok(()),
         }
     }
@@ -1664,6 +1709,8 @@ mod tests {
             (0x1915, 0x080b, Family::OrbitalDmsV2, 0xff0a),
             (0x1915, 0x0747, Family::OrbitalDmsV1, 0xff0a),
             (0x1915, 0x0746, Family::OrbitalDmsV1, 0xff0a),
+            (0x045e, 0x0823, Family::MicrosoftClassic, 0x000c),
+            (0x045e, 0x082a, Family::MicrosoftPro, 0xff07),
         ];
         for &(vendor, product, family, usage) in cases {
             let model = crate::peripheral::find(vendor, product).expect("registered model");
@@ -1676,7 +1723,7 @@ mod tests {
         // The 4K receiver is not one of the wired product ids: its driver takes the receiver path.
         let receiver = crate::peripheral::find(0x3434, 0xd038).unwrap();
         assert_eq!(receiver.product_ids, &[0xd038]);
-        let placeholder = crate::peripheral::find(0x045e, 0x0823).expect("Microsoft placeholder");
+        let placeholder = crate::peripheral::find(0x3879, 0x0806).expect("WALLHACK K-001 placeholder");
         let mut driver = crate::peripheral::task::driver(placeholder);
         let hid = crate::peripheral::fake::FakeHid::new(|_| Vec::new());
         let mut io = Io::new(Box::new(hid), driver.commands(), true);

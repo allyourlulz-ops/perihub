@@ -4,8 +4,8 @@ How PeriHub talks to the mice and keyboards OpenMouse Bridge supports, written f
 protocol facts of [OpenMouse mouse-protocol](https://github.com/OpenMouse-Project/mouse-protocol)
 and [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol)
 (AGPL-3.0; facts only, no code copied). The drivers live in
-`crates/perihub-core/src/peripheral/openmouse.rs` and its `keychron.rs`, `ninjutso.rs` and
-`orbital.rs` submodules; **none has been tried with PeriHub yet**.
+`crates/perihub-core/src/peripheral/openmouse.rs` and its `keychron.rs`, `ninjutso.rs`,
+`orbital.rs` and `microsoft.rs` submodules; **none has been tried with PeriHub yet**.
 
 ## Which brands
 
@@ -93,6 +93,23 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
     `[0x04, 0, 0x90, 0x04]` for the system block, each followed by `[0x0a, 0, 0x81, 0x01]`.
   PeriHub changes DPI stages, polling rate and lift-off distance only, preserving the other
   fields on write, and reads back the settings after every change. No pairing commands.
+- **Microsoft Classic and Pro IntelliMouse** (`045e:0823` Classic on the Consumer Control
+  collection, usage page `000c`, usage `1`; `045e:082a` Pro on the vendor collection, usage page
+  `ff07`, usage `212`): requests are feature reports with report id `24`, holding a property id,
+  a length or read-marker byte and the data. Read requests use the read property id with byte
+  `01`; the answers come in input report `27`, fetched by a control transfer of that input
+  report. The Classic is on a Consumer Control collection whose interrupt report Windows hides,
+  and the Pro's descriptor declares report `27` as an input report whose event payload is only
+  an acknowledgement; both answer the control transfer, so PeriHub reads it through the native
+  HID call. Property `97`/`96` reads/writes DPI as a little-endian 16-bit value (the Classic
+  writes a leading zero byte and two value bytes, 400–3200 in steps of 200; the Pro writes the
+  two value bytes, 200–16000 in steps of 50). `84`/`83` reads/writes polling on the Pro (code
+  `02`/`01`/`00` for 125/500/1000 Hz; the Classic is fixed at 1000 Hz); `b6`/`b8` reads/writes
+  lift-off on the Pro (`00` reads Low, any higher value reads High; writes `00` or `01`; the
+  Classic has no lift-off setting). `b3`/`b2` are the documented colour read/write, not used by
+  PeriHub. Write reports are 32 bytes on the Classic and 73 on the Pro, report id included. The
+  facts give no firmware or battery property (both mice are wired), so PeriHub leaves those
+  unread. No pairing commands.
 - **Keychron Launcher mice** (`3434`): Launcher picks one of four HID collections, and PeriHub's
   clean-room driver handles each of them. Reads are firmware, battery, active DPI, polling rate and
   lift-off distance; changes are DPI stage values, polling rate and lift-off distance only (no pairing
@@ -177,7 +194,7 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
   stage write feature report `3` pauses the sensor with `[27, 26, 0, 0, 1]` and resumes it with
   `[28, 27, 0, 0, 1]`. Each write is confirmed by reading it back (up to 16 attempts) before it
   counts as done.
-- **Placeholder drivers** (read-only identification): Microsoft Classic/Pro (`045e:0823`, `082a`),
-  the Attack Shark GearHub ids (`25a7`) and WALLHACK K-001 (`3879:0806`, `1caa:0806`, `ffa0`).
-  They are listed so the device is recognised while its settings reads wait for hardware captures.
+- **Placeholder drivers** (read-only identification): the Attack Shark GearHub ids (`25a7`) and
+  WALLHACK K-001 (`3879:0806`, `1caa:0806`, `ffa0`). They are listed so the device is recognised
+  while its settings reads wait for hardware captures.
 
