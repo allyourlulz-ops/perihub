@@ -22376,7 +22376,7 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1915:080c"
       ],
@@ -22392,13 +22392,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -22413,7 +22413,7 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1915:080b"
       ],
@@ -22429,13 +22429,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -22450,7 +22450,7 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1915:0747"
       ],
@@ -22466,13 +22466,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]
@@ -22487,7 +22487,7 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "level": "read_only",
+      "level": "experimental",
       "ids": [
         "1915:0746"
       ],
@@ -22503,13 +22503,13 @@
             "kind": "whole",
             "open_by_default": true
           },
-          "level": "read_only",
+          "level": "experimental",
           "feature_evidence": {
             "read": "supported_by_driver",
-            "write_observed": "not_applicable",
-            "readback": "not_applicable",
-            "persistence_after_replug": "not_applicable",
-            "restore": "not_applicable"
+            "write_observed": "unknown",
+            "readback": "unknown",
+            "persistence_after_replug": "unknown",
+            "restore": "unknown"
           }
         }
       ]

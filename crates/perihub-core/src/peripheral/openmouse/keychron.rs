@@ -542,7 +542,9 @@ impl Driver {
         };
         supported.sort_unstable();
         supported.dedup();
-        if supported.is_empty() && let Some(rate) = active_rate {
+        if supported.is_empty()
+            && let Some(rate) = active_rate
+        {
             supported.push(rate);
         }
         reading.settings.polling_hz = active_rate;

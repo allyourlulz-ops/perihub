@@ -2992,22 +2992,22 @@
         {
           "name": "Ghost / Pathfinder V2",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Ghost / Pathfinder V2 receiver",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Pathfinder V1",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Pathfinder V1 receiver",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         }
       ]
     },
