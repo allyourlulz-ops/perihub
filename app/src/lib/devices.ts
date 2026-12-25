@@ -114,20 +114,23 @@ function openRgbRows(text: string): OpenRgbRow[] {
 
 for (const row of openRgbRows(openrgbTsv)) {
   const key = `${row.brand.toLowerCase()}\0${row.name.toLowerCase()}`;
-  if (knownNames.has(key) || row.usbIds.some((id) => knownIds.has(id))) continue;
-  let group = brands.find((b) => b.brand === row.brand);
-  if (!group) {
-    group = { brand: row.brand, models: [] };
-    brands.push(group);
+  const missing = row.usbIds.filter((id) => !knownIds.has(id));
+  if (!missing.length) continue;
+  if (!knownNames.has(key)) {
+    let group = brands.find((b) => b.brand === row.brand);
+    if (!group) {
+      group = { brand: row.brand, models: [] };
+      brands.push(group);
+    }
+    group.models.push({ name: row.name, kind: row.kind, level: "recognized" });
+    knownNames.add(key);
   }
-  group.models.push({ name: row.name, kind: row.kind, level: "recognized" });
-  knownNames.add(key);
-  for (const id of row.usbIds) {
+  for (const id of missing) {
     knownIds.add(id);
     const keys = [id.replace(":", ""), id.slice(-4)];
     for (const lookup of keys) {
       const entries = revisions.get(lookup) ?? [];
-      entries.push({ brand: row.brand, name: row.name, level: "recognized", linux: { kind: "whole" } });
+      entries.push({ brand: row.brand, name: row.name, level: "recognized", linux: { kind: "closed" } });
       revisions.set(lookup, entries);
     }
   }

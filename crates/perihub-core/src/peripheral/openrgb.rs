@@ -3,12 +3,11 @@
 //! None has been tried with PeriHub.
 //!
 //! Both families are direct-only: they take a numbered feature report with the
-//! colours and answer no read command. PeriHub therefore sends one LED colour at
-//! a time, behind the warning of every setting that cannot be read back, and
-//! keeps each LED's last colour to build the next report.
+//! colours and answer no read command. PeriHub therefore shows the read-only reason
+//! instead of write-only controls: it cannot read the current colours back or undo them.
 
 use super::task::Driver;
-use super::{BlindKind, BlindSetting, BlindValue, Command, Effect, Io, Kind, Model, Protocol, Reading, Settings};
+use super::{BlindSetting, BlindValue, Command, Effect, Io, Kind, Model, Protocol, Reading, Settings};
 use crate::color::Rgb;
 use crate::error::{Error, Result};
 
@@ -194,25 +193,13 @@ impl Driver for OpenRgb {
         COMMANDS.to_vec()
     }
 
-    /// Neither family answers a read command: the page shows one colour setting
-    /// for each LED, sent with the warning that the device cannot read it back.
+    /// Neither family answers a read command: the page shows the reason instead of offering write-only controls.
     fn readable(&self) -> bool {
         false
     }
 
     fn blind_settings(&self) -> Vec<BlindSetting> {
-        let count = match self.p {
-            Params::Mouse => MOUSE_LEDS,
-            Params::MouseMat => MOUSEMAT_LEDS,
-            Params::Keyboard => KEYBOARD_KEYS,
-        };
-        (0..count)
-            .map(|i| {
-                let id: &'static str = Box::leak(format!("led-{i}").into_boxed_str());
-                let label: &'static str = Box::leak(format!("LED {}", i + 1).into_boxed_str());
-                BlindSetting::new(id, label, BlindKind::Color)
-            })
-            .collect()
+        Vec::new()
     }
 
     fn send_blind(&mut self, io: &mut Io, id: &str, value: &BlindValue) -> Result<()> {
@@ -231,27 +218,40 @@ impl Driver for OpenRgb {
         if index >= colors {
             return Err(Error::Invalid(format!("{id}: unknown lighting")));
         }
-        match self.p {
-            Params::Mouse | Params::MouseMat => self.mouse[index] = *color,
-            Params::Keyboard => self.keyboard[index] = *color,
-        }
         self.initialise(io)?;
         match self.p {
             Params::Mouse | Params::MouseMat => {
+                let previous = self.mouse[index];
+                self.mouse[index] = *color;
                 let report = self.mouse_report(0x02);
-                io.send_numbered(&report)
+                if let Err(error) = io.send_numbered(&report) {
+                    self.mouse[index] = previous;
+                    return Err(error);
+                }
             }
             Params::Keyboard => {
+                let previous = self.keyboard[index];
+                self.keyboard[index] = *color;
                 for report in self.keyboard_reports() {
-                    io.send_numbered(&report)?;
+                    if let Err(error) = io.send_numbered(&report) {
+                        self.keyboard[index] = previous;
+                        return Err(error);
+                    }
                 }
-                Ok(())
             }
         }
+        Ok(())
     }
 
     fn read(&mut self, _io: &mut Io) -> Result<Reading> {
-        Ok(Reading::default())
+        Ok(Reading {
+            details: vec![(
+                "Protocol".into(),
+                "Bloody lighting reports are write-only: PeriHub cannot read the colours back yet".into(),
+            )],
+            problem: Some("read-only: its lighting cannot be read back, so PeriHub sends nothing".into()),
+            ..Default::default()
+        })
     }
 
     fn apply(&mut self, _io: &mut Io, _from: &Settings, _to: &Settings) -> Result<()> {

@@ -104,6 +104,7 @@ pub struct LitraInfo {
     pub state: LightState,
     pub brightness_min: u16,
     pub brightness_max: u16,
+    pub brightness_step: u16,
     pub temperature_min: u16,
     pub temperature_max: u16,
     pub temperature_step: u16,
@@ -127,6 +128,7 @@ impl LitraInfo {
             state: saved.unwrap_or_else(|| LightState::default_for(model)),
             brightness_min: min,
             brightness_max: max,
+            brightness_step: 1,
             temperature_min: Model::TEMPERATURE_MIN,
             temperature_max: Model::TEMPERATURE_MAX,
             temperature_step: Model::TEMPERATURE_STEP,
@@ -457,6 +459,12 @@ impl Litra {
                     if self.state.on != on {
                         self.illumination_call(1, &[u8::from(on), 0, 0], "set light power")?;
                         self.state.on = self.illumination_call(0, &[], "read light power")?[0] & 1 != 0;
+                        if self.state.on != on {
+                            return Err(Error::Protocol(format!(
+                                "the light answered {} instead of the requested power state",
+                                if self.state.on { "on" } else { "off" }
+                            )));
+                        }
                     }
                 } else {
                     let report = raw_report(self.model, change)?;
@@ -477,6 +485,12 @@ impl Litra {
                         self.illumination_call(4, &[hi, lo, 0], "set light brightness")?;
                         let read = self.illumination_call(3, &[], "read light brightness")?;
                         self.state.brightness_lumens = u16::from_be_bytes([read[0], read[1]]);
+                        if self.state.brightness_lumens != lumens {
+                            return Err(Error::Protocol(format!(
+                                "the light answered {} lumens instead of {lumens}",
+                                self.state.brightness_lumens
+                            )));
+                        }
                     }
                 } else {
                     let report = raw_report(self.model, change)?;
@@ -497,6 +511,12 @@ impl Litra {
                         self.illumination_call(9, &[hi, lo, 0], "set light colour temperature")?;
                         let read = self.illumination_call(8, &[], "read light colour temperature")?;
                         self.state.temperature_kelvin = u16::from_be_bytes([read[0], read[1]]);
+                        if self.state.temperature_kelvin != kelvin {
+                            return Err(Error::Protocol(format!(
+                                "the light answered {} K instead of {kelvin}",
+                                self.state.temperature_kelvin
+                            )));
+                        }
                     }
                 } else {
                     let report = raw_report(self.model, change)?;
@@ -513,6 +533,7 @@ impl Litra {
             state: self.state,
             brightness_min: self.brightness.map_or(0, |r| r.min),
             brightness_max: self.brightness.map_or(0, |r| r.max),
+            brightness_step: self.brightness.map_or(1, |r| r.step),
             temperature_min: self.temperature.map_or(0, |r| r.min),
             temperature_max: self.temperature.map_or(0, |r| r.max),
             temperature_step: self.temperature.map_or(0, |r| r.step),
@@ -531,12 +552,39 @@ pub struct LitraTask {
 
 impl LitraTask {
     pub fn open(hid: Box<dyn Hid>, key: String, model: Model, name: Option<String>, saved: Option<LightState>) -> Self {
+        Self::open_with_identity(hid, key, model, name, saved, false)
+    }
+
+    /// `ambiguous`: two lights share this identity (no usable serial), so changes and saved state are refused.
+    pub fn open_with_identity(
+        hid: Box<dyn Hid>,
+        key: String,
+        model: Model,
+        name: Option<String>,
+        saved: Option<LightState>,
+        ambiguous: bool,
+    ) -> Self {
         let name = name.filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("Logitech {}", model.name()));
         let mut info = LitraInfo::default_for(key, model, name, saved);
+        if ambiguous {
+            info.editable = false;
+            info.problem = Some(
+                "two identical Logitech Litra lights have no usable serial number: PeriHub cannot tell them apart, so changes and saved state are disabled"
+                    .into(),
+            );
+        }
         let state = info.state;
         let label = format!("Logitech {}", model.name());
         let mut light = Litra::new(hid, model, state, label);
         light.connect(&mut info);
+        if ambiguous {
+            info.editable = false;
+            let why = "two identical Logitech Litra lights have no usable serial number: PeriHub cannot tell them apart, so changes and saved state are disabled";
+            info.problem = Some(match info.problem.take() {
+                Some(problem) => format!("{why} ({problem})"),
+                None => why.into(),
+            });
+        }
         let base = light.info(&info);
         Self { base, light }
     }
@@ -556,6 +604,11 @@ impl LitraTask {
 
     pub fn set(&mut self, change: Change) -> Result<LitraInfo> {
         crate::writes::refuse_if_read_only()?;
+        if !self.base.editable {
+            return Err(Error::Invalid(
+                self.base.problem.clone().unwrap_or_else(|| "this light can only be read".into()),
+            ));
+        }
         self.light.apply(change)?;
         let info = self.light.info(&self.base);
         self.base.state = info.state;

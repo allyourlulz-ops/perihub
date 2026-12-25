@@ -553,8 +553,8 @@ SOFTWARE.
 
 <https://github.com/AprilNEA/OpenLogi>, MIT license (the project is dual-licensed MIT or Apache-2.0;
 this fork takes its MIT code under MIT; its `openlogi-hidpp` subcrate is 0BSD and its `openlogi-device-registry` and
-`openlogi-hidpp-derive` subcrates are MIT OR Apache-2.0): the pairing state machine and the parser of the receivers' pairing notifications
-(`crates/openlogi-device/src/pairing.rs`, `pairing/notification.rs`, `pairing/registers.rs`), ported to
+`openlogi-hidpp-derive` subcrates are MIT OR Apache-2.0): the receiver information-register reader
+(`crates/openlogi-device/src/pairing/registers.rs` and the parser of the receivers' pairing notifications), adapted to
 `crates/perihub-core/src/hidpp/pairing.rs` with their copyright header kept, and the receiver registers it documents
 (see `docs/protocols/logitech-receiver-pairing.md`); the Easy-Switch host details, host switching, backlight writes,
 Fn lock host addressing, SmartShift Enhanced force and polling-rate handling, and the Litra light report and state

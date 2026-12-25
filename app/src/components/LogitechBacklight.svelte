@@ -25,6 +25,7 @@
   let automatic = $state(false);
   let level = $state<number | null>(0);
   let seconds = $state<number | null>(5);
+  let synced = "";
   let busy = $state<string | null>(null);
   let error = $state<string | null>(null);
   let message = $state<string | null>(null);
@@ -32,6 +33,9 @@
   let understood = $state(false);
 
   $effect(() => {
+    const signature = `${backlight.enabled}:${backlight.mode}:${backlight.level}:${backlight.hands_out_s}`;
+    if (signature === synced) return;
+    synced = signature;
     enabled = backlight.enabled;
     automatic = backlight.mode === 1 || backlight.mode === 2;
     level = backlight.level;

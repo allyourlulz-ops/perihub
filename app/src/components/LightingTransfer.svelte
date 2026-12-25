@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api, type LightingBatch, type LightingPreset, type LogitechPreset, type LightsLook } from "../lib/api";
+  import { api, errorText, type LightingBatch, type LightingPreset, type LogitechPreset, type LightsLook } from "../lib/api";
   import { t } from "../lib/i18n/index.svelte";
   import { previewDetails } from "../lib/lightingPresets";
 
@@ -41,7 +41,7 @@
         message = t("devices.presets.imported");
       }
     } catch (e) {
-      error = action === "preview" ? t("devices.presets.invalid", { reason: String(e) }) : String(e);
+      error = action === "preview" ? t("devices.presets.invalid", { reason: errorText(e) }) : errorText(e);
     } finally {
       busy = false;
     }

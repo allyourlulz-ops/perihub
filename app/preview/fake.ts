@@ -198,9 +198,8 @@ export const answers: Record<string, unknown> = {
   update_just_installed: null,
   app_open_release_notes: null,
   game_lighting_get: gameLighting,
-  // Fork: the Receivers page (pairing); nothing connected in the screenshots.
-  receivers_pairing: { receivers: [], refused: [], session: null },
-  receiver_pair_cancel: null,
+  // Fork: the Receivers page (reads paired slots only); nothing connected in the screenshots.
+  receivers_pairing: { receivers: [], refused: [] },
   game_lighting_status: gameLighting.status,
 };
 

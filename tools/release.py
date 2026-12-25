@@ -521,8 +521,16 @@ def aur(version: str, deb: str, folder: str) -> None:
     text = pkgbuild.read_text()
     text = re.sub(r"^pkgver=.*$", f"pkgver={version}", text, flags=re.M)
     text = re.sub(r"^pkgrel=.*$", "pkgrel=1", text, flags=re.M)
-    license_source = '"LICENSE-$pkgver::https://raw.githubusercontent.com/hex-dump/perihub/v$pkgver/LICENSE"'
-    notices_source = '"THIRD-PARTY-NOTICES.md-$pkgver::https://raw.githubusercontent.com/hex-dump/perihub/v$pkgver/THIRD-PARTY-NOTICES.md"'
+    fork = "allyourlulz-ops/perihub"
+    text = re.sub(
+        r"https://raw\.githubusercontent\.com/[^/\s]+/perihub/v\$pkgver/(LICENSE|THIRD-PARTY-NOTICES\.md)",
+        rf"https://raw.githubusercontent.com/{fork}/v$pkgver/\g<1>",
+        text,
+    )
+    license_source = f'"LICENSE-$pkgver::https://raw.githubusercontent.com/{fork}/v$pkgver/LICENSE"'
+    notices_source = (
+        f'"THIRD-PARTY-NOTICES.md-$pkgver::https://raw.githubusercontent.com/{fork}/v$pkgver/THIRD-PARTY-NOTICES.md"'
+    )
     if not re.search(r"THIRD-PARTY-NOTICES\.md-(?:\$pkgver|[\d.]+)::", text):
         match = re.search(r"(?m)^(\s*)" + re.escape(license_source) + r"(\)?)\s*$", text)
         if not match:
@@ -561,6 +569,11 @@ def aur(version: str, deb: str, folder: str) -> None:
     s = re.sub(r"(pkgver = ).*", rf"\g<1>{version}", s)
     s = re.sub(r"(pkgrel = ).*", r"\g<1>1", s)
     s = re.sub(r"(download/v)[\d.]+(/PeriHub_)[\d.]+(_amd64\.deb)", rf"\g<1>{version}\g<2>{version}\g<3>", s)
+    s = re.sub(
+        r"https://raw\.githubusercontent\.com/[^/\s]+/perihub/v[\d.]+/(LICENSE|THIRD-PARTY-NOTICES\.md)",
+        rf"https://raw.githubusercontent.com/{fork}/v{version}/\g<1>",
+        s,
+    )
     s = re.sub(r"LICENSE-[\d.]+::(.*/v)[\d.]+(/LICENSE)", rf"LICENSE-{version}::\g<1>{version}\g<2>", s)
     notices_line = re.compile(r"(?m)^\tsource = THIRD-PARTY-NOTICES\.md-[\d.]+::(.*/v)[\d.]+(/THIRD-PARTY-NOTICES\.md)$")
     if notices_line.search(s):
@@ -569,7 +582,10 @@ def aur(version: str, deb: str, folder: str) -> None:
         match = re.search(r"(?m)^(\tsource = LICENSE-[\d.]+::.*/v[\d.]+/LICENSE)$", s)
         if not match:
             fail(".SRCINFO: LICENSE source line not found")
-        notices = f"\tsource = THIRD-PARTY-NOTICES.md-{version}::https://raw.githubusercontent.com/hex-dump/perihub/v{version}/THIRD-PARTY-NOTICES.md"
+        notices = (
+            f"\tsource = THIRD-PARTY-NOTICES.md-{version}::"
+            f"https://raw.githubusercontent.com/{fork}/v{version}/THIRD-PARTY-NOTICES.md"
+        )
         s = s[: match.end()] + "\n" + notices + s[match.end() :]
     lines = s.splitlines(keepends=True)
     sum_lines = [i for i, line in enumerate(lines) if line.startswith("\tsha256sums = ")]

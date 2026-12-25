@@ -22,9 +22,9 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::error::{Error, Result};
 use crate::hidpp::buttons::{self, ButtonAction, ButtonRule, Buttons, Effect};
@@ -282,12 +282,32 @@ pub struct LogitechTask {
     /// Where the buttons PeriHub took are written down, to give them back at the next start after a crash
     /// (a diversion lasts until the device resets); `None`: nowhere (tests that do not ask for it).
     taken_file: Option<std::path::PathBuf>,
+    /// Where an unkept save of the keyboard's lighting memory is written down, so it can be put back after a
+    /// disconnect or a restart; `None`: nowhere.
+    light_undo_file: Option<std::path::PathBuf>,
 }
 
 /// Where the buttons PeriHub took from the device with `key` are written down while it has them.
 fn taken_file(key: &str) -> std::path::PathBuf {
     let name: String = key.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' { c } else { '_' }).collect();
     crate::config::config_dir().join("taken-buttons").join(format!("{name}.json"))
+}
+
+/// Where a save to the keyboard's lighting memory that the user has not kept is written down while it waits.
+fn light_undo_file(key: &str) -> std::path::PathBuf {
+    let name: String = key.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' { c } else { '_' }).collect();
+    crate::config::config_dir().join("light-undo").join(format!("{name}.json"))
+}
+
+/// An unkept save waiting to be put back, with the Unix time at which it is due.
+#[derive(Serialize, Deserialize)]
+struct PendingLightUndo {
+    before: LightMemory,
+    deadline: u64,
+}
+
+fn unix_now() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
 
 /// PeriHub can drive the device's lights in host mode (see [`host::can_drive`]).
@@ -504,9 +524,16 @@ impl LogitechTask {
             gesture_min: GESTURE_MIN,
             last_focus: None,
             taken_file: None,
+            light_undo_file: None,
             light_undo: None,
         };
         task.taken_file = Some(taken_file(&task.device.settings_key()));
+        // Unit tests share one simulated device key, so keep the note in memory only there.
+        task.light_undo_file = if cfg!(test) {
+            None
+        } else {
+            Some(light_undo_file(&task.device.settings_key()))
+        };
         task.adopt_left_behind()?;
         task.apply_saved_controls()?;
         task.take_buttons()?;
@@ -517,6 +544,7 @@ impl LogitechTask {
                 Err(e) => log::warn!("{}: setting the DPI again failed: {e}", task.device.label()),
             }
         }
+        task.adopt_pending_light_undo();
         task.auto_take()?;
         Ok(task)
     }
@@ -873,19 +901,48 @@ impl LogitechTask {
         }
         let change = light_memory::check(&change)?;
         let before = light_memory::read(&mut self.dev, &change)?;
+        // Two saves in a row: the first one's state is the one to go back to. Arm the recovery before the write,
+        // and write it down so a disconnect or a restart can still put it back.
+        let armed = match self.light_undo.as_ref() {
+            Some((older, _)) => before.over(older),
+            None => before.clone(),
+        };
+        self.light_undo = Some((armed.clone(), Instant::now() + LIGHT_UNDO_AFTER));
+        self.remember_light_undo();
         match light_memory::write(&mut self.dev, &change) {
             Ok(kept) => {
                 log::info!("{}: lighting memory saved: {kept:?}", self.device.label());
                 self.apply_light_memory(&kept);
-                // Two saves in a row: the first one's state is the one to go back to.
-                let older = self.light_undo.take().map(|(older, _)| older);
-                let before = older.map_or(before.clone(), |older| before.over(&older));
-                self.light_undo = Some((before, Instant::now() + LIGHT_UNDO_AFTER));
+                self.light_undo = Some((armed, Instant::now() + LIGHT_UNDO_AFTER));
+                self.remember_light_undo();
             }
             Err(error) => {
+                if matches!(error, Error::ReadOnly) {
+                    // Nothing was sent: nothing to put back.
+                    self.light_undo = None;
+                    self.remember_light_undo();
+                    return Err(error);
+                }
+                if matches!(error, Error::Hid(_) | Error::Unreachable) {
+                    // The device went away mid-write: keep the armed recovery for when it is back.
+                    self.remember_light_undo();
+                    return Err(error);
+                }
                 log::warn!("{}: saving the lighting memory failed ({error}): putting it back", self.device.label());
-                if !matches!(error, Error::Hid(_) | Error::Unreachable | Error::ReadOnly) {
-                    let _ = light_memory::write(&mut self.dev, &before);
+                match light_memory::write(&mut self.dev, &armed) {
+                    Ok(kept) => {
+                        self.apply_light_memory(&kept);
+                        self.light_undo = None;
+                        self.remember_light_undo();
+                    }
+                    Err(restore) => {
+                        log::warn!(
+                            "{}: putting the lighting memory back failed ({restore}): it waits to be put back",
+                            self.device.label()
+                        );
+                        self.light_undo = Some((armed, Instant::now() + LIGHT_UNDO_AFTER));
+                        self.remember_light_undo();
+                    }
                 }
                 return Err(error);
             }
@@ -893,17 +950,60 @@ impl LogitechTask {
         self.light_memory_live().ok_or_else(|| Error::Invalid("the keyboard's lighting memory is not shown".into()))
     }
 
+    /// Writes down the pending put-back of the lighting memory, or removes the note when there is none.
+    fn remember_light_undo(&self) {
+        let Some(path) = &self.light_undo_file else { return };
+        let result = match &self.light_undo {
+            Some((before, at)) => {
+                let millis = at.saturating_duration_since(Instant::now()).as_millis().min(u128::from(u64::MAX)) as u64;
+                let deadline = unix_now().saturating_add(millis.div_ceil(1000));
+                let text = serde_json::to_string(&PendingLightUndo { before: before.clone(), deadline }).unwrap_or_default();
+                path.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|()| std::fs::write(path, text))
+            }
+            None => match std::fs::remove_file(path) {
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+                other => other,
+            },
+        };
+        if let Err(e) = result {
+            log::warn!("{}: cannot write down the lighting memory to put back: {e}", self.device.label());
+        }
+    }
+
+    /// Reads a pending put-back left by an earlier connection or run, and retries it at once when it is due.
+    fn adopt_pending_light_undo(&mut self) {
+        let Some(path) = self.light_undo_file.clone() else { return };
+        let Ok(text) = std::fs::read_to_string(&path) else { return };
+        let Ok(pending) = serde_json::from_str::<PendingLightUndo>(&text) else {
+            let _ = std::fs::remove_file(&path);
+            return;
+        };
+        let remaining = pending.deadline.saturating_sub(unix_now());
+        self.light_undo = Some((pending.before, Instant::now() + Duration::from_secs(remaining)));
+        log::info!("{}: a lighting memory save from before was not kept: it waits to be put back", self.device.label());
+        if remaining == 0 {
+            self.undo_light_memory_if_due();
+        }
+    }
+
     /// The user keeps what the last save wrote.
     pub fn keep_light_memory(&mut self) {
         self.light_undo = None;
+        self.remember_light_undo();
     }
 
     /// Puts back what the keyboard kept before the saves the user has not kept.
     pub fn undo_light_memory(&mut self) -> Result<LightMemoryLive> {
         // Refused first: the put-back is kept for when the mode is off, not given up with nothing sent.
         crate::writes::refuse_if_read_only()?;
-        let (before, _) = self.light_undo.take().ok_or_else(|| Error::Invalid("nothing to undo".into()))?;
+        let before = self
+            .light_undo
+            .as_ref()
+            .map(|(before, _)| before.clone())
+            .ok_or_else(|| Error::Invalid("nothing to undo".into()))?;
         let kept = light_memory::write(&mut self.dev, &before)?;
+        self.light_undo = None;
+        self.remember_light_undo();
         log::info!("{}: lighting memory put back: {kept:?}", self.device.label());
         self.apply_light_memory(&kept);
         self.light_memory_live().ok_or_else(|| Error::Invalid("the keyboard's lighting memory is not shown".into()))

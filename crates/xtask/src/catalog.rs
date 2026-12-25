@@ -299,8 +299,12 @@ pub fn devices_with(confirmed: &dyn Fn(u16, u16) -> bool) -> Vec<Device> {
         } else if matches!(m.protocol, Protocol::CorsairLegacyMouse(_)) {
             // Asked on interface 1 and answering on interface 0, which carries only the mouse's movements and clicks.
             Access::Whole
+        } else if let Some(interface) = m.interface {
+            Access::Interface(interface)
+        } else if kind == Kind::Mouse {
+            Access::Whole
         } else {
-            m.interface.map_or(Access::Whole, Access::Interface)
+            Access::Closed
         };
         list.push(device(
             family,

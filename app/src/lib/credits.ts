@@ -98,7 +98,7 @@ export const creditGroups: CreditGroup[] = [
         license: "MIT license (dual MIT or Apache-2.0, taken under MIT; openlogi-hidpp is 0BSD)",
         copyright: ["Copyright (c) 2026 AprilNEA", "Copyright (c) 2025 Lukas Schulte Pelkum"],
         notes: [
-          "(commit 51f444d, fork addition) The pairing state machine and the parser of the receivers' pairing notifications, ported to Rust, and the receiver registers it documents (docs/protocols/logitech-receiver-pairing.md).",
+          "(commit 51f444d, fork addition) The receiver information-register reader and the parser of the receivers' pairing notifications, adapted to Rust, and the receiver registers it documents (docs/protocols/logitech-receiver-pairing.md).",
           "The Easy-Switch hosts (0x1815), host switching, backlight writes, Fn lock host addressing, SmartShift force and polling-rate facts (docs/protocols/logitech-keyboard-state.md, docs/protocols/logitech-mouse-controls.md); protocol facts re-created clean-room from its 0BSD openlogi-hidpp and Apache-2.0 openlogi-device-registry subcrates, no code copied from those crates.",
           "The fixed Litra report, brightness ranges and light state handling (docs/protocols/litra.md). Its name, logo and brand assets are not used.",
         ],

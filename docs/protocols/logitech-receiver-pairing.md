@@ -1,16 +1,16 @@
-# Logitech receivers: pairing, unpairing and the office-device options (fork addition)
+# Logitech receivers: paired slots and the office-device options (fork addition)
 
-This page belongs to the `logitech-unifying` fork of PeriHub. It describes what the fork's **Receivers** page
-(`crates/perihub-core/src/hidpp/pairing.rs`, `app/src/pages/Receivers.svelte`) and the office-device options
-(`crates/perihub-core/src/hidpp/controls.rs`) send. Nothing here has been tried on a receiver by the fork yet:
-everything is experimental.
+This page belongs to the `logitech-unifying` fork of PeriHub. It describes what the fork's read-only **Receivers**
+page (`crates/perihub-core/src/hidpp/pairing.rs`, `app/src/pages/Receivers.svelte`) and the office-device options
+(`crates/perihub-core/src/hidpp/controls.rs`) read. PeriHub sends no pairing or unpairing commands. Nothing here has
+been tried on a receiver by the fork yet: everything is experimental.
 
 ## Sources
 
 - [OpenLogi](https://github.com/AprilNEA/OpenLogi) (MIT or Apache-2.0, taken under MIT), commit 51f444d:
-  `crates/openlogi-device/src/pairing.rs`, `pairing/notification.rs`, `pairing/registers.rs` (the pairing state
-  machine and the notification parser, ported to Rust that runs without async, with their copyright header kept) and
-  `crates/openlogi-hidpp/src/receiver/unifying.rs` (registers 0x00, 0x02 and 0xB5).
+  `crates/openlogi-device/src/pairing/notification.rs` and `pairing/registers.rs` (the notification parser and the
+  receiver information-register reader, adapted to Rust that runs without async, with their copyright header kept) and
+  `crates/openlogi-hidpp/src/receiver/unifying.rs` (registers 0x02 and 0xB5).
 - [Solaar](https://github.com/pwr-Solaar/Solaar) (GPL-2.0), facts only: which Nano receivers speak HID++ (`c534`
   with two slots, `c52f`), that they pair again but never unpair, the HID++ interface of the Nano receivers
   (interface 1), the Unifying pairing-information sub-registers (`0x20 + slot - 1`, wireless id at bytes 3–4 and kind
@@ -26,18 +26,18 @@ HID++ 1.0 messages to the receiver itself use device index `ff`:
 | Request | Bytes |
 |---|---|
 | read a short register | `10 ff 81 RR 00 00 00` → `10 ff 81 RR p0 p1 p2` |
-| write a short register | `10 ff 80 RR p0 p1 p2` → `10 ff 80 RR …` |
 | read a long register | `10 ff 83 RR SS 00 00` → `11 ff 83 RR SS …(15 bytes)` |
-| write a long register | `11 ff 82 RR …(16 bytes)` → `10 ff 82 RR …` |
-| refusal | `10 ff 8f SUB RR EE 00` (`EE` = error; `07` = every slot taken) |
+| refusal | `10 ff 8f SUB RR EE 00` (`EE` = error) |
 
-## Registers
+## Registers (reads only)
 
 | Register | Use |
 |---|---|
-| `00` notification flags | three bytes, big-endian: `000100` wireless (device connection), `000800` software present. A session reads them, adds both bits, and writes back what it read at the end. |
 | `02` connections | read: byte 1 is the number of paired devices. |
 | `b5` receiver information (long) | `03`: serial number (bytes 1–4). Unifying `20 + slot - 1`: pairing information; `40 + slot - 1`: name (`[sub, length, text]`). Bolt `50 + slot`: pairing information (kind at byte 1, wireless id little-endian at bytes 2–3). |
+
+The inventory also sends the receiver's HID++ 2.0 version query to each slot to tell an online, asleep or empty
+one apart. No configuration register (notification flags, pairing lock, discovery or unpair) is written.
 
 ### Devices that do not tell their wireless id (0.16.0-logi.3)
 
@@ -51,23 +51,6 @@ LIGHTSPEED ones) when a device lists no wireless id or kind, and names the devic
 0x0005 type. On Windows the request goes to the receiver's short HID++ collection and the long answer is read on the
 long one. Such a device is opened by its features as before: battery (0x1004, else 0x1000, else 0x1001), and the
 wheel, pointer and button features it lists.
-| `b2` (Unifying, Nano) | `01 00 SS`: open the pairing lock for `SS` seconds (30); `02 00 00`: close it; `03 NN 00`: unpair slot `NN` (Unifying only). |
-| `c0` (Bolt) | `SS 01 00`: start discovery; `SS 02 00`: stop it. |
-| `c1` (Bolt, long) | `01 00 ADDR(6) AUTH ENTROPY`: pair the device found (entropy 20 for a keyboard, 10 otherwise); `02`: cancel; `03 NN`: unpair slot `NN`. |
-
-## Notifications during a session
-
-| Sub-id | Meaning |
-|---|---|
-| `41` | a device linked (or its link went down: bit 6 of byte 1 set) in the slot named by the device index; kind in the low nibble of byte 1, wireless id little-endian at bytes 2–3 |
-| `4a` | Unifying lock state: bit 0 of the address byte open, byte 1 an error |
-| `4f` | Bolt discovery: two frames per device (address, kind and authentication; then the name), tied by a counter |
-| `4d` | Bolt passkey: six ASCII digits; a keyboard types them and Enter, a mouse clicks them as 10 bits, left for 0 and right for 1, most significant first |
-| `53`, `54` | Bolt discovery and pairing status: an error in byte 1; pairing done with the slot at byte 8 |
-
-A Unifying or Nano session is open only once the receiver confirms it with `4a`; it gives up after 2 seconds
-without it, and after 90 seconds in all. Any failure closes the lock (or stops the discovery) before the flags are
-put back.
 
 ## Office-device options (HID++ 2.0)
 

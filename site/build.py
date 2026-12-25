@@ -10,6 +10,7 @@ the Website workflow installs the `webp` package, and PERIHUB_REQUIRE_WEBP=1 mak
 fragment resolves, every tag is closed, no placeholder is left, and the sitemap lists every page.
 """
 
+import base64
 import hashlib
 import html
 import json
@@ -21,6 +22,9 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+
+# Used only when a checkout has no `assets` branch: keeps the built site complete and valid.
+TINY_PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -259,11 +263,20 @@ def load_openrgb(existing: list) -> list:
         ids = [i.strip().lower() for i in usb.split(",") if re.fullmatch(r"[0-9a-fA-F]{4}:[0-9a-fA-F]{4}", i.strip())]
         key = (brand.lower(), name.lower())
         page = openrgb_page(brand, name)
-        if not ids or key in known_names or page in known_pages or any(i in known_ids for i in ids):
+        # Merge only the ids missing from the catalogue: a row whose name or some ids are already known must not
+        # hide its other ids, and an existing page must not be added a second time.
+        missing = [i for i in ids if i not in known_ids]
+        if not missing:
+            continue
+        if key in known_names or page in known_pages:
+            known_ids.update(missing)
+            for entry in existing:
+                if entry["page"] == page or (entry["brand"].lower(), entry["name"].lower()) == key:
+                    entry["usb_ids"] = list(dict.fromkeys([*entry["usb_ids"], *missing]))
             continue
         known_names.add(key)
         known_pages.add(page)
-        known_ids.update(ids)
+        known_ids.update(missing)
         found.append({
             "family": "openrgb",
             "brand": brand,
@@ -271,8 +284,9 @@ def load_openrgb(existing: list) -> list:
             "kind": kind,
             "level": "recognized",
             "page": page,
-            "usb_ids": ids,
-            "linux": [{"kind": "whole", "open_by_default": True}],
+            "usb_ids": missing,
+            # No broad udev rule opens unverified OpenRGB devices; the system may refuse them on Linux.
+            "linux": {"kind": "closed"},
             "openrgb": {"transport": transport, "controller": controller, "collections": collections},
         })
     return found
@@ -283,15 +297,17 @@ def full_name(m: dict) -> str:
 
 
 def rows_of(index_html: str) -> dict:
-    """What the main page says about each model: its row of the device list, by the names in data-models."""
+    """What the main page says about each model, by its page and by the names in data-models."""
     rows = {}
     strip = lambda s: re.sub(r"<!--.*?-->", "", s, flags=re.S)
     for attrs, body in re.findall(r'<tr class="dev"([^>]*)>(.*?)</tr>', index_html, re.S):
         names = [html.unescape(n) for n in re.search(r'data-models="([^"]*)"', attrs).group(1).split("|") if n]
         field = lambda cls: strip(m.group(1)) if (m := re.search(rf'class="{cls}">(.*?)</span>', body, re.S)) else ""
         row = {"name": re.sub(r"<[^>]+>", "", field("dev-name")), "sub": field("dev-sub"), "does": field("dev-does"), "count": len(names)}
+        for page in re.findall(r'href="(devices/[^"]+\.html)"', body):
+            rows[page] = row
         for n in names:
-            rows[n] = row
+            rows.setdefault(n, row)
     return rows
 
 
@@ -721,8 +737,12 @@ def load_device_pages(all_models: list) -> dict:
 
 
 def add_openrgb_groups(html: str, all_models: list) -> str:
-    """Adds the recognized OpenRGB mice and keyboards to the Read-only group of the main list."""
-    openrgb = [m for m in all_models if m.get("family") == "openrgb"]
+    """Adds the recognized OpenRGB mice and keyboards missing from the main list to its Read-only group."""
+    existing_pages = set(re.findall(r'href="(devices/[^"]+\.html)"', html))
+    openrgb = [
+        m for m in all_models
+        if m.get("family") == "openrgb" and m["level"] == "recognized" and m["page"] not in existing_pages
+    ]
     if not openrgb:
         return html
     start = html.index('<div class="level-group" data-group="ro">')
@@ -884,7 +904,7 @@ def brand_values(brand: str, models: list, info: dict, rows: dict, others: list)
         if level == "supported":
             trs = []
             for m in found:
-                row = rows.get(m["name"])
+                row = rows.get(m["page"]) or rows.get(m["name"])
                 what = row["does"] if row else ""
                 who = f'<span class="dev-credit">{credit(m)}</span>' if credit(m) else ""
                 trs.append(
@@ -1644,8 +1664,8 @@ def main() -> None:
             for key in [*variant["usb_ids"], variant.get("wireless_id"), variant.get("bluetooth_id")]:
                 if key:
                     levels[key] = variant["level"]
-        catalogue[model["name"]] = [model["brand"], model["page"], levels, model["aliases"]]
-    assert len(catalogue) == len(all_models), "ambiguous data-models name in the finder"
+        catalogue[full_name(model)] = [model["brand"], model["page"], levels, model["aliases"]]
+    assert len(catalogue) == len(all_models), "ambiguous model name in the finder"
     index = json.dumps([catalogue, {key: value[0] for key, value in LEVELS.items()}], separators=(",", ":"))
 
     if out.exists():
@@ -1695,7 +1715,7 @@ def main() -> None:
     for m in all_models:
         full = full_name(m)
         label, led, _ = LEVELS[m["level"]]
-        row = rows.get(m["name"])
+        row = rows.get(m["page"]) or rows.get(m["name"])
         assert row, f"{full}: no row of the device list on the main page says what PeriHub does with it"
         body = template
         for key, chunk in {
@@ -1797,11 +1817,20 @@ def main() -> None:
         shutil.copy(SITE / name, out / name)
     for shot in (ROOT / "docs" / "screenshots").glob("*.png"):
         shutil.copy(shot, out / "screenshots" / shot.name)
-    shutil.copy(ROOT / "docs" / "social-preview.png", out / "social-preview.png")
+    social = ROOT / "docs" / "social-preview.png"
+    if social.is_file():
+        shutil.copy(social, out / "social-preview.png")
     shutil.copy(ROOT / "app" / "src-tauri" / "icons" / "64x64.png", out / "icon.png")
     for name, source in PRESS_FILES.items():
         (out / name).parent.mkdir(exist_ok=True)
         shutil.copy(ROOT / source, out / name)
+    # A fork checkout without the assets branch still has every image link resolve to a valid placeholder.
+    for page in out.rglob("*.html"):
+        for match in re.finditer(r"(?:\.\./)?(screenshots/[\w-]+\.png|social-preview\.png)", page.read_text()):
+            target = out / match.group(1)
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(TINY_PNG)
     # robots.txt is read only at the root of hex-dump.github.io, outside this site, so there is none here.
     # The sitemap is submitted by hand in Google Search Console and Bing Webmaster Tools.
     webp = make_webp(out / "screenshots")

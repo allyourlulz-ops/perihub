@@ -144,10 +144,10 @@ fn active_gear(settings: &KcSettings, work_mode: u8) -> u8 {
     (settings.levels[usize::from(work_mode.min(2))] >> 4) & 0x0f
 }
 
-fn encode_dpi(active: u8, stages: &[u16; DPI_STAGES], count: u8) -> [u8; 20] {
+fn encode_dpi(levels: [u8; 3], stages: &[u16; DPI_STAGES], count: u8) -> [u8; 20] {
     let mut p = [0u8; 20];
     p[0] = SET_DPI;
-    p[1..4].fill(active);
+    p[1..4].copy_from_slice(&levels);
     for (i, dpi) in stages.iter().enumerate() {
         write_le16(&mut p, 4 + i * 2, *dpi);
     }
@@ -630,7 +630,7 @@ impl Driver {
                 }
                 stages[index] = *dpi;
             }
-            let packet = encode_dpi(state.active_stage as u8, &stages, state.settings.stage_count as u8);
+            let packet = encode_dpi(state.settings.levels, &stages, state.settings.stage_count as u8);
             kc8k_write_settings(io, &packet)?;
         }
         if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
@@ -786,7 +786,7 @@ impl Driver {
                 stages[index] = *dpi;
             }
             let packet = encode_dpi(
-                active_stage(&state.settings, state.work_mode) as u8,
+                state.settings.levels,
                 &stages,
                 state.settings.stage_count as u8,
             );
@@ -912,6 +912,11 @@ impl Driver {
         if to.dpi_levels != from.dpi_levels {
             if to.dpi_levels.len() != state.stage_count {
                 return Err(Error::Invalid("DPI stage count".into()));
+            }
+            if state.stages[..state.stage_count].iter().any(|(x, y)| x != y) {
+                return Err(Error::Invalid(
+                    "this Keychron mouse has different X and Y DPI values; its DPI stages are not changed".into(),
+                ));
             }
             for (index, dpi) in to.dpi_levels.iter().enumerate() {
                 if from.dpi_levels.get(index) == Some(dpi) {
@@ -1095,6 +1100,11 @@ impl Driver {
             if to.dpi_levels.len() != sensor.stage_count {
                 return Err(Error::Invalid("DPI stage count".into()));
             }
+            if sensor.stages[..sensor.stage_count].iter().any(|(x, y)| x != y) {
+                return Err(Error::Invalid(
+                    "this Keychron mouse has different X and Y DPI values; its DPI stages are not changed".into(),
+                ));
+            }
             for (index, dpi) in to.dpi_levels.iter().enumerate() {
                 if from.dpi_levels.get(index) == Some(dpi) {
                     continue;
@@ -1272,17 +1282,26 @@ impl Driver {
         for index in 0..DPI_STAGES {
             levels.push(nape_dpi_value(io, index)?);
         }
-        let (rate, supported) = nape_polling(io).unwrap_or((1000, vec![1000]));
+        let polling = nape_polling(io);
+        let (rate, supported) = match &polling {
+            Ok((rate, supported)) => (Some(*rate), supported.clone()),
+            Err(_) => (None, Vec::new()),
+        };
         let battery = nape_query(io, &[0xa7, 0x31]).ok().and_then(|reply| {
             let percent = reply[2];
             let state = reply[3];
             (percent <= 100).then_some((percent, matches!(state, 1..=2)))
         });
-        let mut reading = Reading { firmware, battery, ..Default::default() };
+        let mut reading = Reading {
+            firmware,
+            battery,
+            problem: polling.err().map(|e| format!("Keychron polling rate: {e}")),
+            ..Default::default()
+        };
         reading.active_dpi = Some((stage + 1) as u8);
         reading.settings.dpi_levels = levels;
         reading.limits.dpi = Some(DpiLimits { min: 50, max: 4000, step: 50 });
-        reading.settings.polling_hz = Some(rate);
+        reading.settings.polling_hz = rate;
         reading.limits.polling_hz = supported;
         self.state = Some(State::Nape);
         Ok(reading)
@@ -1306,6 +1325,15 @@ impl Driver {
                 return Err(Error::Invalid("DPI stage count".into()));
             }
             let active = nape_dpi_stage(io)?;
+            if let Ok(custom) = nape_query(io, &[0xa7, 0x36]) {
+                let custom = le16(&custom, 2);
+                let stage_value = nape_dpi_value(io, active)?;
+                if (50..=4000).contains(&custom) && custom.is_multiple_of(50) && custom != stage_value {
+                    return Err(Error::Invalid(
+                        "this Nape Pro is using a custom DPI value; its DPI stages are not changed".into(),
+                    ));
+                }
+            }
             for (index, dpi) in to.dpi_levels.iter().enumerate() {
                 if from.dpi_levels.get(index) == Some(dpi) {
                     continue;

@@ -67,7 +67,9 @@
   function lumensFor(i: LitraInfo, p: number): number {
     const span = i.brightness_max - i.brightness_min;
     const raw = i.brightness_min + Math.round((span * p) / 100);
-    return Math.max(i.brightness_min, Math.min(i.brightness_max, raw));
+    const step = Math.max(1, i.brightness_step);
+    const snapped = i.brightness_min + Math.round((raw - i.brightness_min) / step) * step;
+    return Math.max(i.brightness_min, Math.min(i.brightness_max, snapped));
   }
 
   function kelvinFor(i: LitraInfo, k: number): number {

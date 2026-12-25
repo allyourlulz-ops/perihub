@@ -1,9 +1,0 @@
-# PeriHub: Logitech HID++ devices on their own connection (USB or Bluetooth).
-# 70-perihub.rules names the devices PeriHub knows by USB id; this rule lets the active session
-# open any other Logitech device so PeriHub can try its direct HID++ driver on it.
-# A USB / Bluetooth receiver's own interface and keyboards' typing collections share these nodes:
-# PeriHub still leaves a node closed when it carries typing on Linux (see docs/protocols/logitech-usb-hidpp.md).
-#   sudo cp 76-perihub-logitech.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
-# Remove with: sudo rm /etc/udev/rules.d/76-perihub-logitech.rules && sudo udevadm control --reload && sudo udevadm trigger
-KERNEL=="hidraw*", ATTRS{idVendor}=="046d", TAG+="uaccess"
-KERNEL=="hidraw*", KERNELS=="*:046D:*", TAG+="uaccess"

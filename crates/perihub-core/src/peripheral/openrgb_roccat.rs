@@ -241,6 +241,7 @@ impl RoccatLighting {
         self.last = Some(settings.clone());
         Ok(Reading {
             settings,
+            active_profile: Some(profile + 1),
             limits: Limits { options, leds: limits, ..Default::default() },
             details,
             ..Default::default()
