@@ -13,6 +13,8 @@ fragment resolves, every tag is closed, no placeholder is left, and the sitemap 
 import base64
 import hashlib
 import html
+from html import escape as escape_html
+from html import unescape as unescape_html
 import json
 import os
 import posixpath
@@ -745,7 +747,7 @@ def brand_segments(html: str):
         segment = html[start:stop]
         match = re.search(r'<span class="brand-name">([^<]+)</span>', segment)
         if match:
-            yield html.unescape(match.group(1)), segment
+            yield unescape_html(match.group(1)), segment
 
 
 def add_openrgb_groups(html: str, all_models: list) -> str:
@@ -754,7 +756,7 @@ def add_openrgb_groups(html: str, all_models: list) -> str:
     existing_names = set()
     for brand, segment in brand_segments(html):
         for attr in re.findall(r'data-models="([^"]*)"', segment):
-            for name in html.unescape(attr).split("|"):
+            for name in unescape_html(attr).split("|"):
                 if name:
                     existing_names.add((brand.lower(), name.lower()))
     openrgb = [
@@ -824,11 +826,11 @@ def link_missing_model_pages(html: str, all_models: list) -> str:
         stop = starts[i + 1] if i + 1 < len(starts) else end
         segment = html[start:stop]
         match = re.search(r'<span class="brand-name">([^<]+)</span>', segment)
-        brand = html.unescape(match.group(1)) if match else ""
+        brand = unescape_html(match.group(1)) if match else ""
         for m in by_brand.get(brand, []):
             if f'href="{m["page"]}"' in segment:
                 continue
-            name = html.escape(m["name"], quote=False)
+            name = escape_html(m["name"], quote=False)
             link = f'<span class="visually-hidden"><a href="{m["page"]}">{name}</a></span>'
             def add(row, m=m, link=link):
                 attrs, body = row.group(1), row.group(2)
@@ -837,7 +839,7 @@ def link_missing_model_pages(html: str, all_models: list) -> str:
                 attr = re.search(r'data-models="([^"]*)"', attrs)
                 if not attr:
                     return row.group(0)
-                if m["name"] not in [html.unescape(n) for n in attr.group(1).split("|")]:
+                if m["name"] not in [unescape_html(n) for n in attr.group(1).split("|")]:
                     return row.group(0)
                 return f'<tr class="dev"{attrs}>{body.replace("</th>", link + "</th>", 1)}</tr>'
             segment = row_re.sub(add, segment)
