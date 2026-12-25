@@ -149,7 +149,8 @@ impl Event {
                 } else {
                     None
                 };
-                let byte = parsed.ok_or_else(|| Error::Invalid(format!("transcript: {word:?} is not a byte in hex")))?;
+                let byte =
+                    parsed.ok_or_else(|| Error::Invalid(format!("transcript: {word:?} is not a byte in hex")))?;
                 bytes.push(Some(byte));
             }
         }

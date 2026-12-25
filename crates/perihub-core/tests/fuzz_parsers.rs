@@ -11,6 +11,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use perihub_core::Error;
 use perihub_core::color::Rgb;
 use perihub_core::config::AppConfig;
 use perihub_core::effects::{KeyboardLighting, NO_PRESSES};
@@ -29,13 +30,12 @@ use perihub_core::quick::QuickAction;
 use perihub_core::replay::{
     self, Access, Classifier, Device, Event, FORMAT, Family, Op, Private, Recording, Transcript, VERSION,
 };
+use perihub_core::usbcap::Other;
 use perihub_core::usbcap::descriptors::{self, Interface};
 use perihub_core::usbcap::packet;
 use perihub_core::usbcap::pcap::{self, Frame, Link, PcapStream, UsbmonStream};
 use perihub_core::usbcap::serial;
 use perihub_core::usbcap::summary::{self, Step, Target};
-use perihub_core::usbcap::Other;
-use perihub_core::Error;
 use serde_json::{Value, json};
 
 /// A small deterministic PRNG (SplitMix64): the same seed gives the same cases on every run.
@@ -149,9 +149,9 @@ fn fuzz_hid_descriptors_and_feature_report_plans() {
         check_descriptor(&crafted);
         // A valid boot mouse with a few bytes corrupted.
         let mut valid = vec![
-            0x05, 0x01, 0x09, 0x02, 0xa1, 0x01, 0x09, 0x01, 0xa1, 0x00, 0x05, 0x09, 0x19, 0x01, 0x29, 0x03, 0x15,
-            0x00, 0x25, 0x01, 0x95, 0x03, 0x75, 0x01, 0x81, 0x02, 0x95, 0x01, 0x75, 0x05, 0x81, 0x01, 0x05, 0x01,
-            0x09, 0x30, 0x09, 0x31, 0x15, 0x81, 0x25, 0x7f, 0x75, 0x08, 0x95, 0x02, 0x81, 0x06, 0xc0, 0xc0,
+            0x05, 0x01, 0x09, 0x02, 0xa1, 0x01, 0x09, 0x01, 0xa1, 0x00, 0x05, 0x09, 0x19, 0x01, 0x29, 0x03, 0x15, 0x00,
+            0x25, 0x01, 0x95, 0x03, 0x75, 0x01, 0x81, 0x02, 0x95, 0x01, 0x75, 0x05, 0x81, 0x01, 0x05, 0x01, 0x09, 0x30,
+            0x09, 0x31, 0x15, 0x81, 0x25, 0x7f, 0x75, 0x08, 0x95, 0x02, 0x81, 0x06, 0xc0, 0xc0,
         ];
         for _ in 0..rng.below(4) {
             let at = rng.below(valid.len());
@@ -802,16 +802,12 @@ fn fuzz_hidpp_parsers() {
         let sector = rng.byte();
         let offset = rng.next() as u16;
         let _ = macros::parse(
-            |sector: u16| -> perihub_core::Result<Vec<u8>> {
-                Ok(sectors.get(&sector).cloned().unwrap_or_default())
-            },
+            |sector: u16| -> perihub_core::Result<Vec<u8>> { Ok(sectors.get(&sector).cloned().unwrap_or_default()) },
             sector,
             offset,
         );
         let _ = macros::sectors_used(
-            |sector: u16| -> perihub_core::Result<Vec<u8>> {
-                Ok(sectors.get(&sector).cloned().unwrap_or_default())
-            },
+            |sector: u16| -> perihub_core::Result<Vec<u8>> { Ok(sectors.get(&sector).cloned().unwrap_or_default()) },
             sector,
             offset,
         );

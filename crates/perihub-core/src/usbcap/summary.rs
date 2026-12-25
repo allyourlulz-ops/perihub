@@ -454,8 +454,7 @@ pub fn summarize(link: Link, frames: &[Frame], target: &Target, steps: &[Step], 
     }
 
     // The steps, in the order they started; what came before the first one is a step of its own.
-    let mut bounds: Vec<(i64, String)> =
-        steps.iter().map(|s| (s.at_ms.saturating_mul(1000), s.name.clone())).collect();
+    let mut bounds: Vec<(i64, String)> = steps.iter().map(|s| (s.at_ms.saturating_mul(1000), s.name.clone())).collect();
     bounds.sort_by_key(|b| b.0);
     let start = bounds.first().map_or(i64::MIN, |b| b.0);
     // Each section with the times it covers.
@@ -475,8 +474,7 @@ pub fn summarize(link: Link, frames: &[Frame], target: &Target, steps: &[Step], 
             .filter(|t| t.time_us >= *from && t.time_us < to)
             .map(|t| (t.time_us.saturating_sub(*from), line(t, &device)))
             .collect();
-        let title =
-            format!("Step {}: {name} (at {:.1} s)", n + 1, from.saturating_sub(start) as f64 / 1_000_000.0);
+        let title = format!("Step {}: {name} (at {:.1} s)", n + 1, from.saturating_sub(start) as f64 / 1_000_000.0);
         sections.push(Section { title, from: *from, to, lines });
     }
     let total: usize = sections.iter().map(|s| s.lines.len()).sum();
