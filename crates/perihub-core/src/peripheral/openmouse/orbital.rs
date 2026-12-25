@@ -135,16 +135,12 @@ fn orbital_exchange(
     Err(Error::Timeout)
 }
 
-fn orbital_request(io: &mut Io, command: [u8; 3], routed: bool, strict: bool) -> Result<[u8; 64]> {
+fn orbital_request(io: &mut Io, command: [u8; 3], routed: bool) -> Result<[u8; 64]> {
     let mut packet = [0u8; 64];
     finish_packet(&mut packet, routed, command);
     let attempts = if routed { 4 } else { 1 };
     orbital_exchange(io, &packet, attempts, |answer| {
-        if strict {
-            answer[0] == command[0] && answer[3] == command[2]
-        } else {
-            (answer[0] & 0xbf) == command[0] && answer[3] == command[2]
-        }
+        (answer[0] & 0xbf) == command[0] && answer[3] == command[2]
     })
 }
 
@@ -155,7 +151,7 @@ fn orbital_write(io: &mut Io, packet: &[u8; 64], answers: impl Fn(&[u8]) -> bool
 fn orbital_save(io: &mut Io, receiver: bool) -> Result<()> {
     let mut packet = [0u8; 64];
     finish_packet(&mut packet, receiver, [0x0a, 0x81, 0x01]);
-    orbital_write(io, &packet, |answer| answer[0] == 0x0a || answer[0] == 0x4a)
+    orbital_write(io, &packet, |answer| matches!(answer[0], 0x0a | 0x4a))
 }
 
 fn decode_rate_index(raw: u8) -> Option<u8> {
@@ -255,14 +251,18 @@ impl Driver {
     }
 
     fn handshake(&self, io: &mut Io) -> Result<[u8; 64]> {
-        orbital_request(io, [0x01, 0x81, 0x01], false, true)
+        let mut packet = [0u8; 64];
+        finish_packet(&mut packet, false, [0x01, 0x81, 0x01]);
+        orbital_exchange(io, &packet, 1, |answer| answer[0] == 0x01)
     }
 
     fn read_v1(&mut self, io: &mut Io) -> Result<Reading> {
         let receiver = self.receiver();
-        self.handshake(io)?;
-        let power = orbital_request(io, [0x01, 0x81, 0x01], receiver, false)?;
-        let reply = orbital_request(io, [0x04, 0x81, 0x01], receiver, false)?;
+        if self.state.is_none() {
+            self.handshake(io)?;
+        }
+        let power = orbital_request(io, [0x01, 0x81, 0x01], receiver)?;
+        let reply = orbital_request(io, [0x04, 0x81, 0x01], receiver)?;
         let mut problems = Vec::new();
         let flags = reply[4];
         let raw_rate = reply[5];
@@ -319,23 +319,24 @@ impl Driver {
 
     fn read_v2(&mut self, io: &mut Io) -> Result<Reading> {
         let receiver = self.receiver();
-        let handshake = self.handshake(io)?;
-        if receiver {
-            let vendor = le16(&handshake, 6);
-            let paired = le16(&handshake, 8);
-            if vendor != 0x1915 || paired != paired_product_id(self.kind) {
-                self.state = None;
-                return Ok(Reading {
-                    problem: Some(format!(
-                        "this Orbital receiver is paired to {vendor:04x}:{paired:04x}, not an Orbital mouse PeriHub knows"
-                    )),
-                    ..Default::default()
-                });
+        if self.state.is_none() {
+            let handshake = self.handshake(io)?;
+            if receiver {
+                let vendor = le16(&handshake, 6);
+                let paired = le16(&handshake, 8);
+                if vendor != 0x1915 || paired != paired_product_id(self.kind) {
+                    return Ok(Reading {
+                        problem: Some(format!(
+                            "this Orbital receiver is paired to {vendor:04x}:{paired:04x}, not an Orbital mouse PeriHub knows"
+                        )),
+                        ..Default::default()
+                    });
+                }
             }
         }
-        let power = orbital_request(io, [0x01, 0x81, 0x01], receiver, false)?;
-        let sensor = orbital_request(io, [0x04, 0x81, 0x01], receiver, false)?;
-        let system = orbital_request(io, [0x04, 0x83, 0x03], receiver, false)?;
+        let power = orbital_request(io, [0x01, 0x81, 0x01], receiver)?;
+        let sensor = orbital_request(io, [0x04, 0x81, 0x01], receiver)?;
+        let system = orbital_request(io, [0x04, 0x83, 0x03], receiver)?;
         let mut problems = Vec::new();
         let stage_count = count_stages(sensor[14]);
         let active = usize::from(sensor[13]).min(stage_count - 1);
