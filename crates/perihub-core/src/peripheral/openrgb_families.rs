@@ -258,11 +258,14 @@ fn transport(kind: Kind, controller: &str, vendor_id: u16, product_id: u16) -> (
     }
 }
 
+type UsbIds = HashSet<(u16, u16)>;
+type ModelNames = HashSet<(String, String)>;
+
 /// The ids and names already listed by the driver tables outside `peripheral::models()`: Corsair,
 /// Logitech HID++, the receivers, the G300 and the Apex keyboards.
-fn known_elsewhere() -> (HashSet<(u16, u16)>, HashSet<(String, String)>) {
-    let mut ids: HashSet<(u16, u16)> = HashSet::new();
-    let mut names: HashSet<(String, String)> = HashSet::new();
+fn known_elsewhere() -> (UsbIds, ModelNames) {
+    let mut ids: UsbIds = HashSet::new();
+    let mut names: ModelNames = HashSet::new();
     for m in crate::corsair::models::MODELS {
         ids.insert((0x1B1C, m.product_id));
         names.insert(("corsair".into(), m.name.to_lowercase()));
