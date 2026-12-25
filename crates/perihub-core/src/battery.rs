@@ -60,6 +60,20 @@ impl Entry {
     }
 }
 
+/// A device's battery as the sidebar shows it, from the same readings as the tray.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct Level {
+    pub percent: u8,
+    pub charging: bool,
+    pub full: bool,
+}
+
+impl From<&Entry> for Level {
+    fn from(entry: &Entry) -> Self {
+        Self { percent: entry.percent, charging: entry.charging, full: entry.full }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Alert {
     Low,

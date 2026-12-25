@@ -4,8 +4,7 @@
 use std::sync::mpsc;
 
 use perihub_core::battery::{self, Alert, Entry, Tracker};
-use tauri::AppHandle;
-use tauri::Manager as _;
+use tauri::{AppHandle, Emitter, Manager as _};
 use tauri_plugin_notification::NotificationExt;
 
 use crate::tray_text::{Words, fill};
@@ -29,6 +28,10 @@ pub fn start(app: AppHandle) {
             if lines != shown {
                 crate::window::set_batteries(&app, entries.clone());
                 shown = lines;
+            }
+            // The sidebar shows the same readings as the tray, for the devices connected now.
+            if let Some(state) = app.try_state::<crate::AppState>() {
+                let _ = app.emit("devices-changed", state.manager.status());
             }
             let alerts = app.state::<crate::AppState>().config.lock().unwrap().battery;
             for entry in &entries {

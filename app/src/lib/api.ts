@@ -349,6 +349,14 @@ export interface Battery {
   state: "discharging" | "charging" | "full";
 }
 
+/** A device's battery for the sidebar, from the same readings as the tray. */
+export interface DeviceBattery {
+  percent: number;
+  charging: boolean;
+  /** The device says it is full, or it is at 100% on the charger. */
+  full: boolean;
+}
+
 /** What changes without PeriHub: active profile and DPI (the mouse's buttons), the battery. */
 export interface MouseLive {
   active_profile: number;
@@ -585,6 +593,8 @@ export interface DeviceStatus {
   /** Connected Logitech Litra lights. */
   litra?: LitraInfo[];
   litra_error?: string | null;
+  /** Battery readings of the connected devices, by the sidebar's device key. */
+  batteries?: Record<string, DeviceBattery>;
   /** Running programs that set Logitech devices' settings themselves, such as "Solaar". */
   logitech_programs: string[];
   /** PeriHub runs as a Flatpak and cannot see the other programs running. */

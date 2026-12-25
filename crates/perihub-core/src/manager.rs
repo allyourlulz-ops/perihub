@@ -1,6 +1,6 @@
 //! Detects supported devices when they are plugged in or unplugged.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ffi::{CStr, CString};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -11,6 +11,7 @@ use hidapi::{BusType, DeviceInfo, HidApi};
 use serde::Serialize;
 
 use crate::apex::Apex3Tkl;
+use crate::battery;
 use crate::config::KeyboardConfig;
 use crate::conflicts::{self, Conflict};
 use crate::corsair::device::{CorsairInfo, CorsairTask};
@@ -878,6 +879,9 @@ pub struct DeviceStatus {
     /// Connected Logitech Litra lights.
     pub litra: Vec<LitraInfo>,
     pub litra_error: Option<String>,
+    /// Battery readings of the devices connected now, by the key the sidebar names them with
+    /// ("mouse:…", "logitech:…", "peripheral:…", "corsair:…"), from the same readings as the tray.
+    pub batteries: BTreeMap<String, battery::Level>,
     /// Running programs that set their own DPI and other settings on Logitech devices (Solaar,
     /// logiops): they may undo what PeriHub sets on the devices it knows by their features.
     pub logitech_programs: Vec<String>,
@@ -2001,8 +2005,46 @@ impl Manager {
         slots.report_devices.clone()
     }
 
+    /// The battery readings the sidebar shows, by its device keys. Only devices connected now are
+    /// included, and nothing here reads a device: the values come from [`battery::entries`].
+    fn sidebar_batteries(slots: &Slots, readings: &[battery::Entry]) -> BTreeMap<String, battery::Level> {
+        let mut levels = BTreeMap::new();
+        let level = |id: &str| readings.iter().find(|entry| entry.id == id).map(battery::Level::from);
+        if let Some((_, info)) = &slots.mouse {
+            let id = format!("mouse:{:04x}", info.product_id);
+            if let Some(reading) = level(&id) {
+                levels.insert(id, reading);
+            }
+        }
+        for (_, _, info) in &slots.peripherals {
+            let id = format!("peripheral:{}", info.key);
+            if let Some(reading) = level(&id) {
+                levels.insert(id, reading);
+            }
+        }
+        for report in &slots.receivers {
+            for device in &report.unsupported {
+                let id = format!("logitech:{}", device.settings_key());
+                if let Some(reading) = level(&id) {
+                    levels.insert(format!("logitech:{:04x}-{}", report.product_id, device.slot), reading);
+                }
+            }
+        }
+        for (_, _, info) in &slots.corsair {
+            if let Some(percent) = info.battery {
+                levels.insert(
+                    format!("corsair:{:04x}", info.product_id),
+                    battery::Level { percent: percent.min(100), charging: false, full: false },
+                );
+            }
+        }
+        levels
+    }
+
     pub fn status(&self) -> DeviceStatus {
+        let readings = battery::entries();
         let slots = self.slots.lock_recover();
+        let batteries = Self::sidebar_batteries(&slots, &readings);
         DeviceStatus {
             keyboard: slots.keyboard.as_ref().map(|(_, info)| info.clone()),
             mouse: slots
@@ -2024,6 +2066,7 @@ impl Manager {
             receivers: slots.receivers.clone(),
             litra: slots.litra.iter().map(|(_, _, info)| info.clone()).collect(),
             litra_error: slots.litra_error.clone(),
+            batteries,
             logitech_programs: slots.logitech_programs.iter().map(|name| name.to_string()).collect(),
             sandboxed: conflicts::sandboxed(),
             scanned: slots.scanned,

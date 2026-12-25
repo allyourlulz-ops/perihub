@@ -25,6 +25,7 @@
   import MouseTester from "./pages/MouseTester.svelte";
   import Icon from "./components/Icon.svelte";
   import Status from "./components/Status.svelte";
+  import BatteryBadge from "./components/BatteryBadge.svelte";
   import Community from "./components/Community.svelte";
   import WhatsNewDialog from "./components/WhatsNewDialog.svelte";
   import type { ReleaseNotes } from "./lib/changelog";
@@ -148,12 +149,15 @@
     qmk: [],
     receivers: [],
     litra: [],
+    batteries: {},
     logitech_programs: [],
     sandboxed: false,
     scanned: false,
   });
 
   const hex = (id: number) => id.toString(16).padStart(4, "0");
+  /** A device's battery reading, when the backend has one for it (the tray's readings). */
+  const batteryFor = (key: string) => status.batteries?.[key];
   /** Logitech devices behind a receiver that PeriHub only reads, each with a page of its own, and those
    * on their own USB connection (`direct`). */
   const logitechKey = (receiver: ReceiverReport, device: UnsupportedReceiverDevice) =>
@@ -490,6 +494,7 @@
       </button>
     {/if}
     {#if mouseThere || page === "mouse"}
+      {@const battery = status.mouse ? batteryFor(`mouse:${hex(status.mouse.product_id)}`) : undefined}
       <button class:active={page === "mouse"} aria-current={page === "mouse" ? "page" : undefined} onclick={() => go("mouse")}>
         <Icon name="mouse" />
         <span class="col tight">
@@ -504,6 +509,7 @@
             <Status kind="idle" label={t("shell.status.notConnected")} />
           {/if}
         </span>
+        {#if battery}<span class="battery-slot"><BatteryBadge {battery} /></span>{/if}
       </button>
     {/if}
 
@@ -517,6 +523,9 @@
       </button>
     {/if}
     {#each logitechDevices as { receiver, device } (logitechKey(receiver, device))}
+      {@const battery = receiver.open_slots.includes(device.slot)
+        ? batteryFor(`logitech:${logitechKey(receiver, device)}`)
+        : undefined}
       <button
         class:active={page === "logitech" && logitechShown?.device === device}
         aria-current={page === "logitech" && logitechShown?.device === device ? "page" : undefined}
@@ -538,9 +547,11 @@
             <Status kind="readonly" label={t("shell.status.readOnly")} />
           {/if}
         </span>
+        {#if battery}<span class="battery-slot"><BatteryBadge {battery} /></span>{/if}
       </button>
     {/each}
     {#each status.corsair as device (device.product_id)}
+      {@const battery = batteryFor(`corsair:${hex(device.product_id)}`)}
       <button
         class:active={page === "corsair" && corsairShown?.product_id === device.product_id}
         aria-current={page === "corsair" && corsairShown?.product_id === device.product_id ? "page" : undefined}
@@ -556,9 +567,11 @@
               : device.tested ? t("shell.status.tested") : t("shell.status.experimental")}
           />
         </span>
+        {#if battery}<span class="battery-slot"><BatteryBadge {battery} /></span>{/if}
       </button>
     {/each}
     {#each status.peripherals as device (device.key)}
+      {@const battery = batteryFor(`peripheral:${device.key}`)}
       <button
         class:active={page === "peripheral" && peripheralShown?.key === device.key}
         aria-current={page === "peripheral" && peripheralShown?.key === device.key ? "page" : undefined}
@@ -573,6 +586,7 @@
             <Status kind={device.editable ? "experimental" : "readonly"} label={device.editable ? t("shell.status.experimental") : t("shell.status.readOnly")} />
           {/if}
         </span>
+        {#if battery}<span class="battery-slot"><BatteryBadge {battery} /></span>{/if}
       </button>
     {/each}
     {#each status.litra ?? [] as light (light.key)}
@@ -887,6 +901,13 @@
 
   .tight {
     gap: 1px;
+  }
+
+  .battery-slot {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    margin-left: auto;
   }
 
   .conflict {

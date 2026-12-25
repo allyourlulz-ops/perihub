@@ -43,6 +43,7 @@ const empty = (): DeviceStatus => ({
   peripheral_error: null,
   qmk: [],
   receivers: [],
+  batteries: {},
   logitech_programs: [],
   sandboxed: false,
   scanned: true,
@@ -345,6 +346,165 @@ describe("Sidebar", () => {
     await wait();
     expect(nav().textContent).toContain("Logitech MX Master 3S");
     expect(nav().textContent).not.toContain("Logitech mouse");
+  });
+});
+
+describe("Sidebar batteries", () => {
+  const mouse = (product_id = 0xc08b) =>
+    ({
+      product_id,
+      model: "G502 HERO",
+      name: "G502 HERO",
+      verified: true,
+      experimental: false,
+      pending_undo: false,
+      receiver: false,
+      bluetooth: null,
+      link: null,
+      host_mode: false,
+      firmware: [],
+      dpi: { list: [800], min: 0, max: 0, step: 0 },
+      report_rates_ms: [],
+      onboard: null,
+      led_zones: [],
+      features: [],
+      profile_list: "own",
+    }) as unknown as DeviceStatus["mouse"];
+  const logitechDevice = {
+    slot: 1,
+    name: "MX Master 3S",
+    kind: 3,
+    protocol: "4.5",
+    wireless_id: null,
+    device_info: null,
+    firmware: [],
+    features: [],
+    dpi: null,
+    report_rates_ms: [],
+    onboard: null,
+    lighting: null,
+    led_zones: [],
+    battery: null,
+    battery_reply: null,
+    read_only: false,
+    read_errors: [],
+  };
+  const receiver = {
+    product_id: 0xc548,
+    name: "Logi Bolt receiver",
+    collections: [],
+    bolt: true,
+    unifying: false,
+    direct: false,
+    reachable: true,
+    denied: false,
+    slots: [],
+    open_slots: [1],
+    unsupported: [logitechDevice],
+  };
+  const peripheral = {
+    key: "1532:0099",
+    brand: "Razer",
+    model: "Viper",
+    kind: "mouse",
+    tested: true,
+    editable: false,
+  } as unknown as DeviceStatus["peripherals"][number];
+
+  beforeEach(() => (location.hash = "#profiles"));
+
+  it("shows a connected mouse's battery, with a charging indicator while charging", async () => {
+    calls.status = vi.fn(async () => ({
+      ...empty(),
+      mouse: mouse(),
+      batteries: { "mouse:c08b": { percent: 80, charging: true, full: false } },
+    }));
+    render(App);
+    await wait();
+    const badge = nav().querySelector(".battery") as HTMLElement;
+    expect(badge.textContent?.trim()).toBe("80%");
+    expect(badge.classList.contains("low")).toBe(false);
+    expect(badge.getAttribute("aria-label")).toBe("Battery 80%, charging");
+    expect(badge.querySelector("svg")).toBeTruthy();
+  });
+
+  it("highlights 15% or below when not charging, follows changes and hides a disconnected device", async () => {
+    let send: (s: DeviceStatus) => void = () => {};
+    const base = { ...empty(), mouse: mouse() };
+    calls.status = vi.fn(async () => ({
+      ...base,
+      batteries: { "mouse:c08b": { percent: 15, charging: false, full: false } },
+    }));
+    calls.onStatus = vi.fn(async (handler: (s: DeviceStatus) => void) => {
+      send = handler;
+      return () => {};
+    });
+    render(App);
+    await wait();
+    let badge = nav().querySelector(".battery") as HTMLElement;
+    expect(badge.classList.contains("low")).toBe(true);
+    expect(badge.getAttribute("aria-label")).toBe("Battery low, 15%");
+    expect(badge.querySelector("svg")).toBeTruthy();
+    send({ ...base, batteries: { "mouse:c08b": { percent: 15, charging: true, full: false } } });
+    await wait();
+    badge = nav().querySelector(".battery") as HTMLElement;
+    expect(badge.classList.contains("low")).toBe(false);
+    expect(badge.getAttribute("aria-label")).toBe("Battery 15%, charging");
+    send({ ...base, batteries: { "mouse:c08b": { percent: 16, charging: false, full: false } } });
+    await wait();
+    badge = nav().querySelector(".battery") as HTMLElement;
+    expect(badge.classList.contains("low")).toBe(false);
+    send({
+      ...base,
+      mouse: null,
+      mouse_asleep: "G502 HERO",
+      batteries: { "mouse:c08b": { percent: 16, charging: false, full: false } },
+    });
+    await wait();
+    expect(nav().querySelector(".battery")).toBeNull();
+  });
+
+  it("shows batteries for Logitech devices behind a receiver, peripheral drivers and Corsair", async () => {
+    const corsair = {
+      product_id: 0x1b7a,
+      model: "M65 RGB ULTRA",
+      kind: "mouse",
+      tested: true,
+      receiver: 0xc539,
+      battery: 60,
+      read_errors: [],
+      lighting: null,
+    } as unknown as DeviceStatus["corsair"][number];
+    calls.status = vi.fn(async () => ({
+      ...empty(),
+      receivers: [receiver],
+      peripherals: [peripheral],
+      corsair: [corsair],
+      batteries: {
+        "logitech:c548-1": { percent: 70, charging: false, full: false },
+        "peripheral:1532:0099": { percent: 50, charging: true, full: false },
+        "corsair:1b7a": { percent: 60, charging: false, full: false },
+      },
+    }));
+    render(App);
+    await wait();
+    expect(nav().textContent).toContain("70%");
+    expect(nav().textContent).toContain("50%");
+    expect(nav().textContent).toContain("60%");
+    expect(nav().querySelectorAll(".battery")).toHaveLength(3);
+  });
+
+  it("hides the indicator when the battery is unknown or the Logitech device is not open", async () => {
+    calls.status = vi.fn(async () => ({
+      ...empty(),
+      receivers: [{ ...receiver, open_slots: [] }],
+      peripherals: [peripheral],
+      batteries: { "logitech:c548-1": { percent: 70, charging: false, full: false } },
+    }));
+    render(App);
+    await wait();
+    expect(nav().querySelector(".battery")).toBeNull();
+    expect(nav().textContent).not.toContain("70%");
   });
 });
 
