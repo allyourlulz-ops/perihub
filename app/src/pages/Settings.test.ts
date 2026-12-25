@@ -87,6 +87,11 @@ describe("Settings", () => {
     await waitFor(() => expect(screen.getAllByText("USB cable: connected")).toHaveLength(2));
   });
 
+  it("shows the supported devices list after the page opens", async () => {
+    render(Settings, { props: { status } });
+    expect(await screen.findByRole("heading", { name: "Supported devices" })).toBeTruthy();
+  });
+
   it("turns read-only mode on and shows the writes of this session", async () => {
     readOnly.on = false;
     api.setReadOnly.mockResolvedValue(true);

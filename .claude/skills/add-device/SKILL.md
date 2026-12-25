@@ -42,8 +42,8 @@ available for early testing, but nothing waits for it.
   (commands, bytes, answers, sources cited), then write the Rust from that page alone, never with their
   code open, never translated line by line, no GPL dependencies. MIT/BSD/WTFPL sources may be used
   with attribution.
-- Credit every source in `THIRD-PARTY-NOTICES.md` and in the credits of `app/src/pages/Settings.svelte`
-  ("Protocol documented by X. No code was copied." for facts-only sources).
+- Credit every source in `THIRD-PARTY-NOTICES.md` and in `app/src/lib/credits.ts` (shown in the
+  Credits dialog of Settings: "Protocol documented by X. No code was copied." for facts-only sources).
 
 ## 3. The driver
 
@@ -87,7 +87,7 @@ Run `tools/check.sh` (mirror of CI, also the Windows clippy); the same by hand:
 
 ```sh
 cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
-cd app && npm run check && npx vitest run
+cd app && npm run check && npm test && npm run build
 python3 tools/release.py lint
 cargo xtask check
 python3 -I -m unittest discover -s tools -p "test_*.py"
@@ -136,8 +136,9 @@ A clean report (made by the app from the latest version, or from a test build; n
 line, nothing under "Messages and errors" or "What is wrong or missing", the boxes ticked; the one
 from **Test my device** counts the same) is picked up by the triage workflow, which starts
 confirm.yml for a device the latest release has: `cargo xtask confirm` on a branch of its own, and a pull
-request to main that the maintainer merges (CI does not start on a pull request a workflow opens: close and
-reopen it), or a comment with the link when Actions may not open pull requests. A device that only a `test/<name>`
+request to main that the maintainer merges (CI does not start on a pull request a workflow opens: the
+workflow starts it on the branch itself with `gh workflow run ci.yml --ref <branch>`, see
+`docs/development.md`), or a comment with the link when Actions may not open pull requests. A device that only a `test/<name>`
 branch has (it is not on main yet) is confirmed on that branch, which the workflow finds by the device's USB id
 in the branch's `docs/devices.json`, preferring the one the report's first line names; the commit goes to the
 branch and the pull request from it to main is opened or reused. A device that is on main but in no release yet

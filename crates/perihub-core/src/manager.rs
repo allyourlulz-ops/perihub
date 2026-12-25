@@ -2159,12 +2159,17 @@ impl Manager {
         self.slots.lock_recover().serials.get(&connection).cloned()
     }
 
-    /// Keeps the status in step with what a device of another brand shows after a change.
-    pub fn peripheral_changed(&self, info: &PeripheralInfo) {
+    /// Keeps the status in step with what a device of another brand shows after a change. Returns
+    /// `true` if what the interface shows changed: the raw log, sent reports and transcript are kept
+    /// for test reports and can differ on every reading.
+    pub fn peripheral_changed(&self, info: &PeripheralInfo) -> bool {
         let mut slots = self.slots.lock_recover();
-        if let Some((_, _, current)) = slots.peripherals.iter_mut().find(|(_, _, i)| i.key == info.key) {
-            *current = info.clone();
-        }
+        let Some((_, _, current)) = slots.peripherals.iter_mut().find(|(_, _, i)| i.key == info.key) else {
+            return false;
+        };
+        let changed = peripheral_shown_changed(current, info);
+        *current = info.clone();
+        changed
     }
 
     /// Opens new devices of other brands and forgets the ones that went away. Returns `true` if
@@ -2749,6 +2754,19 @@ fn open_error_message(error: Error) -> String {
     }
 }
 
+/// Whether two readings of a device of another brand differ in what the interface shows, not counting
+/// the raw log, sent reports and transcript that are kept for test reports.
+fn peripheral_shown_changed(current: &PeripheralInfo, next: &PeripheralInfo) -> bool {
+    let shown = |info: &PeripheralInfo| {
+        let mut info = info.clone();
+        info.raw.clear();
+        info.sent.clear();
+        info.transcript.clear();
+        info
+    };
+    shown(current) != shown(next)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -3021,5 +3039,50 @@ mod tests {
         assert!(receiver_child_sysfs_path(child));
         assert!(receiver_child_sysfs_path(bolt_child));
         assert!(!receiver_child_sysfs_path("/sys/devices/pci0000:00/usb1/1-5/0003:1234:5678.0001"));
+    }
+
+    #[test]
+    fn a_peripheral_status_changes_only_in_what_the_interface_shows() {
+        let model = crate::peripheral::models().next().expect("a model");
+        let info = || PeripheralInfo {
+            key: format!("{:04x}:{:04x}", model.vendor_id, model.product_ids[0]),
+            vendor_id: model.vendor_id,
+            product_id: model.product_ids[0],
+            brand: model.brand.to_string(),
+            model: model.name.to_string(),
+            kind: model.kind,
+            family: crate::peripheral::family(&model.protocol),
+            source: "",
+            tested: false,
+            profiles: 1,
+            firmware: None,
+            battery: None,
+            active_profile: None,
+            active_dpi: None,
+            readable: false,
+            settings: Default::default(),
+            limits: Default::default(),
+            buttons: Vec::new(),
+            details: Vec::new(),
+            blind: Vec::new(),
+            sent: Vec::new(),
+            changes_stay: false,
+            editable: false,
+            can_save: false,
+            problem: None,
+            pending_undo: false,
+            raw: Vec::new(),
+            transcript: String::new(),
+            layout: None,
+            blind_order: Vec::new(),
+        };
+        let before = info();
+        let mut next = info();
+        next.raw.push("request".into());
+        next.sent.push("sent".into());
+        next.transcript = "{}".into();
+        assert!(!peripheral_shown_changed(&before, &next), "only the report fields changed");
+        next.firmware = Some("1.0".into());
+        assert!(peripheral_shown_changed(&before, &next));
     }
 }

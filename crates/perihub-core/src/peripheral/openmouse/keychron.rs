@@ -226,6 +226,18 @@ struct Kc8kPollingSet {
     table: [u8; 6],
 }
 
+fn eight_k_rate(polling: &Kc8kPollingSet) -> Option<u16> {
+    polling.table.get(usize::from(polling.level)).and_then(|index| POLLING_RATES.get(usize::from(*index))).copied()
+}
+
+fn one_k_rate(gear: u8) -> Option<u16> {
+    [125u16, 500, 1000].get(usize::from(gear)).copied()
+}
+
+fn nordic_rate(gears: KcNordicGears) -> Option<u16> {
+    gears.rates.get(usize::from(gears.level)).and_then(|index| POLLING_RATES.get(usize::from(*index))).copied()
+}
+
 #[derive(Clone)]
 struct Kc8kState {
     settings: KcSettings,
@@ -515,13 +527,10 @@ impl Driver {
             let level = active_gear(&settings, work_mode).min(count.saturating_sub(1) as u8);
             (None, 0, Kc8kPollingSet { level, count, table })
         };
-        let active_rate = polling
-            .table
-            .get(usize::from(polling.level))
-            .and_then(|index| POLLING_RATES.get(usize::from(*index)))
-            .copied()
-            .unwrap_or(1000);
-        let mut supported: Vec<u16> = if polling_gears && known_model.is_some() {
+        let active_rate = eight_k_rate(&polling);
+        let mut supported: Vec<u16> = if active_rate.is_none() {
+            Vec::new()
+        } else if polling_gears && known_model.is_some() {
             POLLING_RATES.iter().copied().filter(|rate| *rate <= model.max_polling).collect()
         } else {
             polling
@@ -533,10 +542,10 @@ impl Driver {
         };
         supported.sort_unstable();
         supported.dedup();
-        if supported.is_empty() {
-            supported.push(active_rate);
+        if supported.is_empty() && let Some(rate) = active_rate {
+            supported.push(rate);
         }
-        reading.settings.polling_hz = Some(active_rate);
+        reading.settings.polling_hz = active_rate;
         reading.limits.polling_hz = supported;
 
         let lod_level = status[61] & 0x0f;
@@ -726,13 +735,13 @@ impl Driver {
         reading.settings.dpi_levels = settings.stages[..settings.stage_count].to_vec();
         reading.limits.dpi = Some(DpiLimits { min: model.dpi_min, max: model.dpi_max, step: model.dpi_step });
         let gear = active_gear(&settings, work_mode);
-        let rate = [125u16, 500, 1000].get(usize::from(gear)).copied().unwrap_or(1000);
-        reading.settings.polling_hz = Some(rate);
-        reading.limits.polling_hz = vec![125, 500, 1000];
+        let rate = one_k_rate(gear);
+        reading.settings.polling_hz = rate;
+        let supported_polling = if rate.is_some() { vec![125, 500, 1000] } else { Vec::new() };
+        reading.limits.polling_hz = supported_polling.clone();
         let lod_choices: Vec<(u8, &'static str)> = model.lod.to_vec();
         add_lift_off(&mut reading, &lod_choices, settings.lod);
-        self.state =
-            Some(State::OneK(Kc1kState { settings, model, lod_choices, supported_polling: vec![125, 500, 1000] }));
+        self.state = Some(State::OneK(Kc1kState { settings, model, lod_choices, supported_polling }));
         Ok(reading)
     }
 
@@ -1051,12 +1060,7 @@ impl Driver {
         };
         let gear_set = if receiver && separate_rates { 1 } else { 0 };
         let active_gears = state.gears[gear_set];
-        let active_rate = active_gears
-            .rates
-            .get(usize::from(active_gears.level))
-            .copied()
-            .and_then(|idx| POLLING_RATES.get(usize::from(idx)))
-            .copied();
+        let active_rate = nordic_rate(active_gears);
         let mut reading = Reading { firmware: Some(firmware), ..Default::default() };
         let percent = power[11];
         let state_charge = if power[10] == 3 { 0 } else { power[10] };
@@ -1066,8 +1070,8 @@ impl Driver {
         reading.active_dpi = Some((active + 1) as u8);
         reading.settings.dpi_levels = sensor.stages[..stage_count].iter().map(|(x, _)| *x).collect();
         reading.limits.dpi = Some(DpiLimits { min: 100, max: 30_000, step: 50 });
-        reading.settings.polling_hz = Some(active_rate.unwrap_or(1000));
-        reading.limits.polling_hz = POLLING_RATES.to_vec();
+        reading.settings.polling_hz = active_rate;
+        reading.limits.polling_hz = if active_rate.is_some() { POLLING_RATES.to_vec() } else { Vec::new() };
         add_lift_off(&mut reading, LOD_NORDIC, sensor.lod);
         self.state = Some(State::Nordic(state));
         Ok(reading)
@@ -1646,5 +1650,17 @@ mod tests {
         task.change(&wanted, false, None).unwrap();
         assert_eq!(task.info.settings, wanted);
         let _ = std::fs::remove_dir_all(task.backups());
+    }
+
+    #[test]
+    fn unknown_keychron_polling_rate_is_left_unknown() {
+        assert_eq!(eight_k_rate(&Kc8kPollingSet { level: 2, count: 6, table: [0, 1, 2, 3, 4, 5] }), Some(1000));
+        assert_eq!(eight_k_rate(&Kc8kPollingSet { level: 2, count: 3, table: [0, 1, 9, 3, 4, 5] }), None);
+        assert_eq!(one_k_rate(2), Some(1000));
+        assert_eq!(one_k_rate(3), None);
+        let known = KcNordicGears { level: 0, count: 6, rates: [0, 1, 2, 5, 3, 4] };
+        assert_eq!(nordic_rate(known), Some(125));
+        let unknown = KcNordicGears { level: 1, count: 6, rates: [0, 9, 2, 5, 3, 4] };
+        assert_eq!(nordic_rate(unknown), None);
     }
 }

@@ -1046,6 +1046,7 @@ impl OpenMouse {
     }
 
     fn read_endgame(&self, io: &mut Io) -> Result<Reading> {
+        io.forbid_changes();
         let mut reading = Reading::default();
         let mut frame = [0u8; 17];
         frame[0] = 0x08;
@@ -1525,6 +1526,7 @@ impl OpenMouse {
     }
 
     fn read_wooting(&self, io: &mut Io) -> Result<Reading> {
+        io.forbid_changes();
         let request = [0xd1, 0xda, 0x01, 0, 0, 0, 0, 0];
         let mut reading = Reading::default();
         if let Ok(reply) = io.feature_query(&request, Duration::from_millis(100), |a| a[2] == 0x01 && a[3] == 0x88) {
@@ -1620,5 +1622,33 @@ mod tests {
         let hid = crate::peripheral::fake::FakeHid::new(|_| Vec::new());
         let mut io = Io::new(Box::new(hid), driver.commands(), true);
         assert!(driver.read(&mut io).unwrap().problem.is_some(), "unimplemented models are read-only");
+    }
+
+    #[test]
+    fn read_only_openmouse_families_forbid_changes() {
+        for (vendor, product) in [(0x3367, 0x1962), (0x31e3, 0x1100)] {
+            let model = crate::peripheral::find(vendor, product).expect("read-only model");
+            let mut driver = crate::peripheral::task::driver(model);
+            let hid = crate::peripheral::fake::FakeHid::new(|_| Vec::new());
+            {
+                let mut fake = hid.0.lock().unwrap();
+                if vendor == 0x3367 {
+                    // Endgame: accept the numbered request and answer at once.
+                    fake.numbered = Some((Box::new(|_: &[u8]| true), Box::new(|_: u8| None)));
+                    fake.pending.push_back(vec![0u8; 17]);
+                } else {
+                    // Wooting: a ready feature answer.
+                    fake.on_feature = Some(Box::new(|_: &[u8]| {
+                        let mut reply = vec![0u8; 8];
+                        reply[2] = 0x01;
+                        reply[3] = 0x88;
+                        reply
+                    }));
+                }
+            }
+            let mut io = Io::new(Box::new(hid), driver.commands(), true);
+            driver.read(&mut io).unwrap();
+            assert!(!io.changes_allowed(), "{vendor:04x}:{product:04x}");
+        }
     }
 }

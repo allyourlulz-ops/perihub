@@ -812,8 +812,9 @@ pub async fn g300_undo_last_write(state: State<'_, AppState>) -> CmdResult<G300I
 /// Keeps the status the interface shows in step with a device of another brand.
 pub(crate) fn peripheral_changed(app: &AppHandle, info: &PeripheralInfo) {
     let manager = &app.state::<AppState>().manager;
-    manager.peripheral_changed(info);
-    let _ = app.emit("devices-changed", manager.status());
+    if manager.peripheral_changed(info) {
+        let _ = app.emit("devices-changed", manager.status());
+    }
 }
 
 /// A device of another brand, read again now.

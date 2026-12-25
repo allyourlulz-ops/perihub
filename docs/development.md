@@ -132,7 +132,7 @@ cargo xtask check   # fails if one is out of date (cargo test runs it too, so CI
 | `packaging/linux/…metainfo.xml` | `<modalias>` entries, so software centres suggest PeriHub for a supported device (the `<release>` entries are added by `release.py bump` and checked by `release.py lint`) |
 | `docs/devices.json` | every device, its level, USB ids and stable id, for the tools and workflows that look up devices, test branches, releases and requests |
 | `app/src/lib/catalog-index.generated.json` | the searchable catalogue, imported by the app at build time |
-| `app/src/lib/devices.generated.json` | the brands and models Settings lists, imported by the app at build time |
+| `app/src/lib/devices.generated.json` | the brands and models by brand, each model once, used by the keyboard layout tests and tools (Settings loads `catalog-index.generated.json`) |
 
 The text around the generated blocks is written by hand. What a block lists is a selector, described in
 `crates/xtask/src/select.rs`: a family (`razer`), a brand (`Cooler Master`), a level
