@@ -181,7 +181,6 @@ impl Driver {
         let battery_reply = current_required(io, 0x12, profile, &[], READ_ATTEMPTS)?;
         let charging_reply = current_required(io, 0x11, profile, &[], READ_ATTEMPTS)?;
         let dpi_reply = current_required(io, 0x04, profile, &[stage as u8], READ_ATTEMPTS)?;
-        let dpi = current_decode_dpi(&dpi_reply, direct)?;
         let polling_reply = current_required(io, 0x06, profile, &[], READ_ATTEMPTS)?;
         let polling_hz = current_polling_rate(polling_reply.first().copied().unwrap_or(0)).unwrap_or(1000);
         let lod_reply = current_required(io, 0x08, profile, &[], READ_ATTEMPTS)?;
