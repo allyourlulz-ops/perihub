@@ -50,7 +50,7 @@
     direction: number;
   }
 
-  const name = $derived(device.name ?? "keyboard");
+  const name = $derived(device.name?.trim() || `Logitech ${device.wireless_id ? device.wireless_id.toString(16) : receiverId.toString(16)}`);
   const lighting = $derived(device.lighting!);
   const zones = $derived(lighting.effects?.zones ?? []);
   const groups = $derived(keyGroups(perKeyKeys(lighting)));
@@ -129,7 +129,7 @@
     presetError = presetName = "";
     api.logitechPresets(name).then(
       (items) => { if (active) { saved = items; ready = true; } },
-      (e) => { if (active) presetError = String(e); },
+      (e) => { if (active) presetError = errorText(e); },
     );
     return () => { active = false; };
   });
@@ -147,12 +147,11 @@
           presetError = t("devices.presets.incompatible");
           return;
         }
-        const batch = await api.importLightings(name, { keyboard: "logitech", presets: [{ name: presetName.trim(), look: current }] });
-        if (batch.keyboard === "logitech") saved = batch.presets;
+        saved = await api.saveLogitechPreset(name, presetName.trim(), current);
         presetName = "";
       }
     } catch (e) {
-      presetError = String(e);
+      presetError = errorText(e);
     } finally {
       saving = false;
     }

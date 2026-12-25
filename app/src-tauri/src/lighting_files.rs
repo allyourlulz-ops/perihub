@@ -14,6 +14,7 @@ use crate::AppState;
 const FORMAT: &str = "perihub-lighting-presets";
 const VERSION: u32 = 1;
 const MAX_BYTES: usize = 4 * 1024 * 1024;
+const MAX_PRESETS: usize = 500;
 const NAME_LIMIT: usize = 40;
 
 #[derive(Serialize, Deserialize)]
@@ -54,7 +55,10 @@ fn check_look(look: &Look) -> Result<(), &'static str> {
             effect::CYCLE | effect::WAVE if !matches!(z.period_ms, Some(1000..=30000)) => {
                 return Err("cycle or wave period must be 1000–30000 ms");
             }
-            effect::OFF | effect::FIXED | effect::RIPPLE if z.period_ms.is_some() => {
+            effect::RIPPLE if z.period_ms.is_some_and(|ms| !(20..=500).contains(&ms)) => {
+                return Err("ripple period must be 20–500 ms");
+            }
+            effect::OFF | effect::FIXED if z.period_ms.is_some() => {
                 return Err("unexpected period for this effect");
             }
             _ => {}
@@ -99,6 +103,9 @@ impl Batch {
             if items.is_empty() {
                 return Err("no lighting presets in this file".into());
             }
+            if items.len() > MAX_PRESETS {
+                return Err(format!("too many presets (at most {MAX_PRESETS})"));
+            }
             for (i, item) in items.iter().enumerate() {
                 check(item).map_err(|reason| format!("preset {}: {reason}", i + 1))?;
             }
@@ -137,6 +144,9 @@ impl Batch {
                 // Count UTF-16 units like the editor's maxlength, without splitting surrogate pairs.
                 let n = counters.entry(base.to_lowercase()).or_insert(1usize);
                 *n += 1;
+                if *n >= 10_000 {
+                    return Err(format!("could not find a free name for {name}"));
+                }
                 let suffix = format!(" ({n})");
                 let mut prefix = base.to_owned();
                 while prefix.encode_utf16().count() + suffix.len() > NAME_LIMIT {
@@ -209,6 +219,34 @@ pub fn logitech_presets(state: State<'_, AppState>, model: String) -> Result<Vec
     Ok(config.logitech_presets.get(&model).cloned().unwrap_or_default())
 }
 
+/// Saves a Logitech look under a name, replacing a preset with the same name.
+#[tauri::command]
+pub fn logitech_save_preset(
+    state: State<'_, AppState>,
+    model: String,
+    name: String,
+    look: Look,
+) -> Result<Vec<LogitechPreset>, String> {
+    let name = name.trim().to_string();
+    check_name(&name).map_err(String::from)?;
+    check_look(&look).map_err(String::from)?;
+    let key = name.to_lowercase();
+    let mut config = state.config.lock().map_err(|e| e.to_string())?;
+    let mut next = config.clone();
+    let saved = next.logitech_presets.entry(model).or_default();
+    match saved.iter_mut().find(|preset| preset.name.trim().to_lowercase() == key) {
+        Some(preset) => {
+            preset.name = name;
+            preset.look = look;
+        }
+        None => saved.push(LogitechPreset { name, look }),
+    }
+    let result = saved.clone();
+    next.save().map_err(|e| e.to_string())?;
+    *config = next;
+    Ok(result)
+}
+
 #[tauri::command]
 pub fn logitech_delete_preset(
     state: State<'_, AppState>,
@@ -232,7 +270,15 @@ pub async fn lighting_export(app: AppHandle, batch: Batch) -> Result<bool, Strin
         let dialog = app.dialog().file().add_filter("PeriHub", &["json"]).set_file_name("perihub-lighting.json");
         let Some(path) = dialog.blocking_save_file() else { return Ok(false) };
         let path = path.into_path().map_err(|e| e.to_string())?;
-        std::fs::write(path, bytes).map_err(|e| format!("cannot write lighting file: {e}"))?;
+        let temp = path.with_file_name(format!(
+            "{}.tmp",
+            path.file_name().and_then(|name| name.to_str()).unwrap_or("perihub-lighting.json")
+        ));
+        std::fs::write(&temp, &bytes).map_err(|e| format!("cannot write lighting file: {e}"))?;
+        if let Err(e) = std::fs::rename(&temp, &path) {
+            let _ = std::fs::remove_file(&temp);
+            return Err(format!("cannot write lighting file: {e}"));
+        }
         Ok(true)
     })
     .await

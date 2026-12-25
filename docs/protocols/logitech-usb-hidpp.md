@@ -13,8 +13,9 @@ A Logitech mouse or keyboard on its own connection that neither the table below 
 node (its sysfs path lies under a receiver's HID device), and pick its HID++ interface from the collections;
 its name comes from its product string until `0x0005` answers. Such a generic device is opened with the
 experimental writes enabled (`drive`), so its feature page offers the same controls as a device behind a
-receiver. `packaging/linux/76-perihub-logitech.rules` gives the active session access to those hidraw nodes
-on Linux; a node that also carries typing stays closed there as described below.
+receiver. `packaging/linux/70-perihub.rules` opens the verified Logitech configuration interfaces; generic
+Logitech devices are not opened by a broad rule, and a node that also carries typing stays closed there as
+described below.
 
 **Sources.** Facts only, no code copied. The HID collections each device reports, from its owner's device
 request on PeriHub's GitHub ([issue #40](https://github.com/hex-dump/perihub/issues/40)). The Linux kernel's

@@ -57,10 +57,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The screenshots and social preview live on the assets branch, not on main.
-          git fetch --depth=1 origin assets
-          git archive FETCH_HEAD screenshots social-preview.png | tar -x -C docs
-          gh release view --repo "$GITHUB_REPOSITORY" --json tagName,assets,publishedAt > "$RUNNER_TEMP/release.json"
+          # The screenshots and social preview live on the assets branch; a fork may not have it.
+          if git fetch --depth=1 origin assets 2>/dev/null; then
+            git archive FETCH_HEAD screenshots social-preview.png | tar -x -C docs
+          fi
+          if ! gh release view --repo "$GITHUB_REPOSITORY" --json tagName,assets,publishedAt > "$RUNNER_TEMP/release.json" 2>/dev/null; then
+            python3 -c 'import json,os,sys; r=os.environ["GITHUB_REPOSITORY"]; a=[("EXE","_x64-setup.exe"),("MSI","_x64_en-US.msi"),("APPIMAGE","_amd64.AppImage"),("DEB","_amd64.deb"),("RPM",".x86_64.rpm"),("FLATPAK","_x86_64.flatpak"),("SUMS","SHA256SUMS.txt")]; json.dump({"tagName":"v0.17.0","publishedAt":None,"assets":[{"name":k+s,"url":f"https://github.com/{r}/releases/latest/download/"+k+s,"size":1} for k,s in a]}, open(sys.argv[1],"w"))' "$RUNNER_TEMP/release.json"
+          fi
           PERIHUB_REQUIRE_WEBP=1 python3 site/build.py "$RUNNER_TEMP/release.json" _site
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6

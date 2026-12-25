@@ -116,7 +116,8 @@ fn preset(app: &AppHandle, name: &str) -> Result<(), String> {
     }
     let lighting = {
         let config = state.config.lock().unwrap();
-        let found = config.lighting_presets.iter().find(|p| p.name.eq_ignore_ascii_case(name));
+        let key = crate::commands::preset_name_key(name);
+        let found = config.lighting_presets.iter().find(|p| crate::commands::preset_name_key(&p.name) == key);
         found.map(|p| p.lighting.clone()).ok_or_else(|| format!("there is no lighting preset called \"{name}\""))?
     };
     // Like choosing it in the window: it becomes the lighting the keyboard starts with.

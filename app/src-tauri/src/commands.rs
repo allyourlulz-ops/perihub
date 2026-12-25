@@ -2,8 +2,9 @@
 //! so they run off the main thread to avoid freezing the window.
 
 use perihub_core::apex::{KeyBinding, keys};
+use perihub_core::app_profiles::AppProfileEngine;
 use perihub_core::color::Rgb;
-use perihub_core::config::{AppProfiles, BackupEntry, KeyboardConfig, LightingPreset};
+use perihub_core::config::{AppConfig, AppProfiles, BackupEntry, KeyboardConfig, LightingPreset};
 use perihub_core::corsair::device::CorsairInfo;
 use perihub_core::effects::KeyboardLighting;
 use perihub_core::focus::{self, FocusSupport};
@@ -23,11 +24,61 @@ use perihub_core::peripheral::{BlindValue, PeripheralInfo, Settings};
 use perihub_core::writes::WriteEntry;
 use perihub_core::{DeviceStatus, Error};
 use serde::{Deserialize, Serialize};
+use std::sync::{Arc, Mutex, mpsc};
 use tauri::{AppHandle, Emitter, Manager, State};
 
 use crate::AppState;
 
 type CmdResult<T> = Result<T, String>;
+
+/// Saves a clone of the settings with `change` applied, then replaces the live settings only when the save
+/// succeeded: a failed save leaves no half-applied change behind for a later unrelated save to persist.
+fn update_config<T>(
+    state: &AppState,
+    change: impl FnOnce(&mut AppConfig) -> CmdResult<T>,
+) -> CmdResult<(T, AppConfig)> {
+    let mut config = state.config.lock().unwrap();
+    let mut next = config.clone();
+    let value = change(&mut next)?;
+    next.save().map_err(|e| e.to_string())?;
+    *config = next.clone();
+    Ok((value, config.clone()))
+}
+
+type ProfileUpdate = (Arc<AppProfileEngine>, AppProfiles, Vec<LightingPreset>);
+static PROFILE_UPDATES: Mutex<Option<mpsc::Sender<ProfileUpdate>>> = Mutex::new(None);
+
+/// Applies preset and rule updates to the profile engine in order on one background thread, so an older
+/// snapshot cannot overtake a newer one.
+fn queue_profile_update(engine: &Arc<AppProfileEngine>, profiles: AppProfiles, presets: Vec<LightingPreset>) {
+    let mut slot = PROFILE_UPDATES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let sender = match slot.as_ref() {
+        Some(sender) => sender.clone(),
+        None => {
+            let (sender, receiver) = mpsc::channel::<ProfileUpdate>();
+            let spawned = std::thread::Builder::new()
+                .name("perihub-profiles".into())
+                .spawn(move || {
+                    while let Ok((engine, profiles, presets)) = receiver.recv() {
+                        engine.set_profiles(profiles, presets);
+                    }
+                });
+            if spawned.is_err() {
+                drop(slot);
+                engine.set_profiles(profiles, presets);
+                return;
+            }
+            *slot = Some(sender.clone());
+            sender
+        }
+    };
+    if let Err(err) = sender.send((engine.clone(), profiles, presets)) {
+        *slot = None;
+        drop(slot);
+        let (_, profiles, presets) = err.0;
+        engine.set_profiles(profiles, presets);
+    }
+}
 
 /// The forms on GitHub (the test report and the device request); the interface adds the fields it
 /// fills in.
@@ -80,10 +131,12 @@ pub fn kb_get_config(state: State<'_, AppState>) -> KeyboardConfig {
 
 /// Saves the keyboard settings (also while it is unplugged: they are applied when it is connected).
 pub(crate) fn update_keyboard_config(state: &AppState, change: impl FnOnce(&mut KeyboardConfig)) -> CmdResult<()> {
-    let mut config = state.config.lock().unwrap();
-    change(&mut config.keyboard);
-    state.manager.set_keyboard_config(config.keyboard.clone());
-    config.save().map_err(|e| e.to_string())
+    let (_, saved) = update_config(state, |next| {
+        change(&mut next.keyboard);
+        Ok(())
+    })?;
+    state.manager.set_keyboard_config(saved.keyboard);
+    Ok(())
 }
 
 /// Every command that changes a device starts here: in read-only mode it is refused before
@@ -197,15 +250,18 @@ pub fn kb_get_presets(state: State<'_, AppState>) -> Vec<LightingPreset> {
 
 /// Saves the presets and the rules, and passes them to the app profiles.
 fn save_profiles(state: &AppState, change: impl FnOnce(&mut Vec<LightingPreset>, &mut AppProfiles)) -> CmdResult<()> {
-    let mut config = state.config.lock().unwrap();
-    let config = &mut *config;
-    change(&mut config.lighting_presets, &mut config.app_profiles);
-    config.save().map_err(|e| e.to_string())?;
+    let (_, saved) = update_config(state, |next| {
+        change(&mut next.lighting_presets, &mut next.app_profiles);
+        Ok(())
+    })?;
     // Applying may talk to the devices: not on the thread that runs the window.
-    let (engine, profiles, presets) =
-        (state.profiles.clone(), config.app_profiles.clone(), config.lighting_presets.clone());
-    std::thread::spawn(move || engine.set_profiles(profiles, presets));
+    queue_profile_update(&state.profiles, saved.app_profiles, saved.lighting_presets);
     Ok(())
+}
+
+/// One identity rule for lighting preset names everywhere (editor, tray, import): trimmed, case-insensitive.
+pub(crate) fn preset_name_key(name: &str) -> String {
+    name.trim().to_lowercase()
 }
 
 /// Saves a lighting under a name, replacing a preset with the same name.
@@ -219,9 +275,20 @@ pub fn kb_save_preset(
     if name.is_empty() {
         return Err("the preset needs a name".into());
     }
-    save_profiles(&state, |presets, _| match presets.iter_mut().find(|p| p.name == name) {
-        Some(preset) => preset.lighting = lighting,
-        None => presets.push(LightingPreset { name, lighting }),
+    let key = preset_name_key(&name);
+    save_profiles(&state, |presets, profiles| {
+        match presets.iter_mut().find(|p| preset_name_key(&p.name) == key) {
+            Some(preset) => {
+                let old = std::mem::replace(&mut preset.name, name.clone());
+                preset.lighting = lighting;
+                if old != name {
+                    for rule in profiles.rules.iter_mut().filter(|r| r.lighting.as_deref() == Some(old.as_str())) {
+                        rule.lighting = Some(name.clone());
+                    }
+                }
+            }
+            None => presets.push(LightingPreset { name, lighting }),
+        }
     })?;
     Ok(kb_get_presets(state))
 }
@@ -229,9 +296,10 @@ pub fn kb_save_preset(
 /// Deletes a preset; rules that used it keep the keyboard as it is.
 #[tauri::command]
 pub fn kb_delete_preset(state: State<'_, AppState>, name: String) -> CmdResult<Vec<LightingPreset>> {
+    let key = preset_name_key(&name);
     save_profiles(&state, |presets, profiles| {
-        presets.retain(|p| p.name != name);
-        for rule in profiles.rules.iter_mut().filter(|r| r.lighting.as_ref() == Some(&name)) {
+        presets.retain(|p| preset_name_key(&p.name) != key);
+        for rule in profiles.rules.iter_mut().filter(|r| r.lighting.as_ref().is_some_and(|n| preset_name_key(n) == key)) {
             rule.lighting = None;
         }
     })?;
@@ -380,14 +448,16 @@ pub async fn logitech_drive_lights(
     let manager = state.manager.clone();
     let kept = look.clone();
     let key = blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.drive_lights(look))).await?;
-    state.manager.set_logitech_look(key.clone(), Some(kept.clone()));
+    update_config(&state, |next| {
+        if !next.logitech_drive.contains(&key) {
+            next.logitech_drive.push(key.clone());
+        }
+        next.logitech_looks.insert(key.clone(), kept.clone());
+        Ok(())
+    })?;
+    state.manager.set_logitech_look(key, Some(kept));
     crate::window::refresh_menu(&app);
-    let mut config = state.config.lock().unwrap();
-    if !config.logitech_drive.contains(&key) {
-        config.logitech_drive.push(key.clone());
-    }
-    config.logitech_looks.insert(key, kept);
-    config.save().map_err(|e| e.to_string())
+    Ok(())
 }
 
 /// Gives the keyboard its own lights back, and stops taking them when it connects.
@@ -400,11 +470,13 @@ pub async fn logitech_give_back_lights(
 ) -> CmdResult<()> {
     let manager = state.manager.clone();
     let key = blocking(move || manager.logitech(receiver_id, slot)?.call(|d| d.give_back_lights())).await?;
-    state.manager.set_logitech_look(key.clone(), None);
+    update_config(&state, |next| {
+        next.logitech_drive.retain(|k| *k != key);
+        Ok(())
+    })?;
+    state.manager.set_logitech_look(key, None);
     crate::window::refresh_menu(&app);
-    let mut config = state.config.lock().unwrap();
-    config.logitech_drive.retain(|k| *k != key);
-    config.save().map_err(|e| e.to_string())
+    Ok(())
 }
 
 /// Sets what the G keys, M keys and MR key of a keyboard PeriHub knows by its features run, and whether
@@ -421,10 +493,12 @@ pub async fn logitech_set_gkeys(
     let manager = state.manager.clone();
     let kept = settings.clone();
     let key = blocking(move || manager.logitech(receiver_id, slot)?.call(move |d| d.set_gkeys(settings))).await?;
-    let mut config = state.config.lock().unwrap();
-    config.logitech_gkeys.insert(key, kept);
-    state.manager.set_logitech_gkeys(config.logitech_gkeys.clone());
-    config.save().map_err(|e| e.to_string())
+    let (_, saved) = update_config(&state, |next| {
+        next.logitech_gkeys.insert(key, kept);
+        Ok(())
+    })?;
+    state.manager.set_logitech_gkeys(saved.logitech_gkeys);
+    Ok(())
 }
 
 /// Sets the brightness of a keyboard's lights (experimental); the keyboard keeps it, as with its key.
@@ -492,10 +566,11 @@ pub async fn litra_set(state: State<'_, AppState>, key: String, change: LitraCha
     writes_allowed()?;
     let manager = state.manager.clone();
     let info = blocking(move || manager.litra(&key)?.call(move |l| l.set(change))).await?;
-    let mut config = state.config.lock().unwrap();
-    config.litra.insert(info.key.clone(), info.state);
-    state.manager.set_litra_saved(config.litra.clone());
-    config.save().map_err(|e| e.to_string())?;
+    let (_, saved) = update_config(&state, |next| {
+        next.litra.insert(info.key.clone(), info.state);
+        Ok(())
+    })?;
+    state.manager.set_litra_saved(saved.litra);
     Ok(info)
 }
 
@@ -503,13 +578,15 @@ pub async fn litra_set(state: State<'_, AppState>, key: String, change: LitraCha
 /// opens it, or closes it, at its next look at the devices.
 #[tauri::command]
 pub fn qmk_set_enabled(state: State<'_, AppState>, key: String, on: bool) -> CmdResult<()> {
-    let mut config = state.config.lock().unwrap();
-    config.qmk_keyboards.retain(|k| *k != key);
-    if on {
-        config.qmk_keyboards.push(key.clone());
-    }
+    update_config(&state, |next| {
+        next.qmk_keyboards.retain(|k| *k != key);
+        if on {
+            next.qmk_keyboards.push(key.clone());
+        }
+        Ok(())
+    })?;
     state.manager.set_qmk_enabled(&key, on);
-    config.save().map_err(|e| e.to_string())
+    Ok(())
 }
 
 // ---- LED maps (see `perihub_core::ledmap`): which key each LED of a keyboard's per-key lighting is under. They only
@@ -541,9 +618,10 @@ pub fn led_map_get(state: State<'_, AppState>, id: String) -> CmdResult<perihub_
 #[tauri::command]
 pub fn led_map_select(state: State<'_, AppState>, key: String, id: Option<String>) -> CmdResult<()> {
     led_map_device(&key)?;
-    let mut config = state.config.lock().unwrap();
-    perihub_core::ledmap::choose(&mut config, perihub_core::ledmap::EVISION, &key, id.as_deref())?;
-    config.save().map_err(|e| e.to_string())
+    update_config(&state, |next| {
+        perihub_core::ledmap::choose(next, perihub_core::ledmap::EVISION, &key, id.as_deref())
+    })
+    .map(|_| ())
 }
 
 /// Keeps a map of the user's own (checked first) and picks it for the keyboard. Returns it as kept: its id may be new.
@@ -554,19 +632,22 @@ pub fn led_map_save(
     map: perihub_core::ledmap::LedMap,
 ) -> CmdResult<perihub_core::ledmap::LedMap> {
     led_map_device(&key)?;
-    let mut config = state.config.lock().unwrap();
-    let saved = perihub_core::ledmap::save_user(&mut config, map)?;
-    perihub_core::ledmap::choose(&mut config, perihub_core::ledmap::EVISION, &key, Some(&saved.id))?;
-    config.save().map_err(|e| e.to_string())?;
-    Ok(saved)
+    update_config(&state, |next| {
+        let saved = perihub_core::ledmap::save_user(next, map)?;
+        perihub_core::ledmap::choose(next, perihub_core::ledmap::EVISION, &key, Some(&saved.id))?;
+        Ok(saved)
+    })
+    .map(|(saved, _)| saved)
 }
 
 /// Deletes a map of the user's own.
 #[tauri::command]
 pub fn led_map_delete(state: State<'_, AppState>, id: String) -> CmdResult<()> {
-    let mut config = state.config.lock().unwrap();
-    perihub_core::ledmap::delete_user(&mut config, &id);
-    config.save().map_err(|e| e.to_string())
+    update_config(&state, |next| {
+        perihub_core::ledmap::delete_user(next, &id);
+        Ok(())
+    })
+    .map(|_| ())
 }
 
 /// Reads a map from text the user pasted, checked, without keeping it.
@@ -583,24 +664,28 @@ pub fn led_map_text(map: perihub_core::ledmap::LedMap) -> CmdResult<String> {
 }
 
 fn save_logitech_controls(state: &AppState, key: String, wanted: ControlsWanted) -> CmdResult<()> {
-    let mut config = state.config.lock().unwrap();
-    if wanted.is_empty() {
-        config.logitech_controls.remove(&key);
-    } else {
-        config.logitech_controls.insert(key.clone(), wanted.clone());
-    }
+    update_config(state, |next| {
+        if wanted.is_empty() {
+            next.logitech_controls.remove(&key);
+        } else {
+            next.logitech_controls.insert(key.clone(), wanted.clone());
+        }
+        Ok(())
+    })?;
     state.manager.set_logitech_controls(key, wanted);
-    config.save().map_err(|e| e.to_string())
+    Ok(())
 }
 
 pub(crate) fn save_logitech_dpi(state: &AppState, key: String, dpi: Option<u16>) -> CmdResult<()> {
-    let mut config = state.config.lock().unwrap();
-    match dpi {
-        Some(dpi) => config.logitech_dpi.insert(key.clone(), dpi),
-        None => config.logitech_dpi.remove(&key),
-    };
+    update_config(state, |next| {
+        match dpi {
+            Some(dpi) => next.logitech_dpi.insert(key.clone(), dpi),
+            None => next.logitech_dpi.remove(&key),
+        };
+        Ok(())
+    })?;
     state.manager.set_logitech_dpi(key, dpi);
-    config.save().map_err(|e| e.to_string())
+    Ok(())
 }
 
 #[tauri::command]
@@ -1036,15 +1121,15 @@ pub fn app_get_settings(app: AppHandle, state: State<'_, AppState>) -> AppSettin
 #[tauri::command]
 pub fn app_set_settings(app: AppHandle, state: State<'_, AppState>, settings: AppSettings) -> CmdResult<AppSettings> {
     crate::autostart::set_enabled(&app, settings.autostart).map_err(|e| format!("autostart: {e}"))?;
-    let mut config = state.config.lock().unwrap();
-    config.start_hidden = settings.start_hidden;
-    config.check_updates = settings.check_updates;
-    config.battery = perihub_core::battery::BatteryAlerts {
-        low_percent: settings.battery.low_percent.clamp(1, 100),
-        ..settings.battery
-    };
-    config.save().map_err(|e| e.to_string())?;
-    drop(config);
+    update_config(&state, |next| {
+        next.start_hidden = settings.start_hidden;
+        next.check_updates = settings.check_updates;
+        next.battery = perihub_core::battery::BatteryAlerts {
+            low_percent: settings.battery.low_percent.clamp(1, 100),
+            ..settings.battery
+        };
+        Ok(())
+    })?;
     Ok(app_get_settings(app, state))
 }
 
@@ -1078,11 +1163,11 @@ pub fn set_read_only(app: &AppHandle, on: bool) -> CmdResult<()> {
         // And the rule of the app in focus, which was not applied while it was on.
         state.profiles.read_only_off();
     }
-    let saved = {
-        let mut config = state.config.lock().unwrap();
-        config.read_only = on;
-        config.save().map_err(|e| e.to_string())
-    };
+    let saved = update_config(state, |next| {
+        next.read_only = on;
+        Ok(())
+    })
+    .map(|_| ());
     crate::window::refresh_menu(app);
     let _ = app.emit("read-only-changed", on);
     let _ = app.emit("devices-changed", state.manager.status());
@@ -1160,7 +1245,7 @@ pub fn app_open_protocol_note(doc: String) -> CmdResult<()> {
     let Some(name) = name else {
         return Err("not a protocol note".to_string());
     };
-    let url = format!("https://github.com/hex-dump/perihub/blob/main/docs/protocols/{name}.md");
+    let url = format!("https://github.com/allyourlulz-ops/perihub/blob/main/docs/protocols/{name}.md");
     perihub_core::softmacro::inject::open_target(&url).map_err(|e| e.to_string())
 }
 

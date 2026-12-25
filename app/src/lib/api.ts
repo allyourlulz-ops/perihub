@@ -654,6 +654,7 @@ export interface LitraInfo {
   state: LitraState;
   brightness_min: number;
   brightness_max: number;
+  brightness_step: number;
   temperature_min: number;
   temperature_max: number;
   temperature_step: number;
@@ -944,7 +945,7 @@ export type ControlChange =
   | { kind: "hires_scrolling"; on: boolean }
   | { kind: "fn_swap"; media_first: boolean };
 
-/** Fork: the Receivers page (pairing and unpairing). */
+/** Fork: the Receivers page (reads paired slots only). */
 export interface PairedSlot {
   slot: number;
   presence: "online" | "asleep" | "empty" | "unknown";
@@ -957,7 +958,6 @@ export interface ReceiverPairing {
   product_id: number;
   name: string;
   family: "unifying" | "nano" | "bolt";
-  can_unpair: boolean;
   slot_count: number;
   serial: string | null;
   paired: number | null;
@@ -968,28 +968,6 @@ export interface ReceiverPairing {
 export interface ReceiversPairing {
   receivers: ReceiverPairing[];
   refused: string[];
-  session: number | null;
-}
-
-export interface Discovered {
-  address: number[];
-  authentication: number;
-  kind: number;
-  name: string;
-}
-
-export type PairingError = { kind: string; code?: number | string };
-
-export type PairingEvent =
-  | { state: "searching" }
-  | { state: "found"; device: Discovered }
-  | { state: "passkey"; digits: string; clicks: string[] | null }
-  | { state: "paired"; slot: number; wireless_id: number | null }
-  | { state: "failed"; error: PairingError };
-
-export interface PairingProgress {
-  product_id: number;
-  event: PairingEvent;
 }
 
 export interface LightsLog {
@@ -1597,12 +1575,6 @@ export const api = {
   unifyingAccess: () => invoke<UnifyingAccess>("unifying_access"),
   /** Fork: what is paired with each Unifying, Nano and Logi Bolt receiver (reads only). */
   receiversPairing: () => invoke<ReceiversPairing>("receivers_pairing"),
-  receiverPairStart: (productId: number) => invoke<void>("receiver_pair_start", { productId }),
-  receiverPairSelect: (device: Discovered) => invoke<void>("receiver_pair_select", { device }),
-  receiverPairCancel: () => invoke<void>("receiver_pair_cancel"),
-  receiverUnpair: (productId: number, slot: number) => invoke<void>("receiver_unpair", { productId, slot }),
-  onPairing: (handler: (progress: PairingProgress) => void): Promise<UnlistenFn> =>
-    listen<PairingProgress>("pairing", (event) => handler(event.payload)),
   grantUnifyingAccess: () => invoke<void>("unifying_grant_access"),
   revokeUnifyingAccess: () => invoke<void>("unifying_revoke_access"),
   logitechLive: (receiverId: number, slot: number) =>
@@ -1642,6 +1614,8 @@ export const api = {
   logitechSetGkeys: (receiverId: number, slot: number, settings: GKeySettings) =>
     invoke<void>("logitech_set_gkeys", { receiverId, slot, settings }),
   logitechPresets: (model: string) => invoke<LogitechPreset[]>("logitech_presets", { model }),
+  saveLogitechPreset: (model: string, name: string, look: LightsLook) =>
+    invoke<LogitechPreset[]>("logitech_save_preset", { model, name, look }),
   deleteLogitechPreset: (model: string, name: string) => invoke<LogitechPreset[]>("logitech_delete_preset", { model, name }),
   exportLightings: (batch: LightingBatch) => invoke<boolean>("lighting_export", { batch }),
   previewLightings: (model: string | null) => invoke<LightingBatch | null>("lighting_preview", { model }),

@@ -108,12 +108,16 @@
   const index = new Map(Object.entries(catalogue).map(([name, [brand, page, levels, aliases]]) => [
     name, { page, full: norm(brand + name), aliases: aliases.map(norm), ids: Object.entries(levels) },
   ]));
-  const devices = [...document.querySelectorAll(".dev")].map((el) => ({
-    el,
-    models: el.dataset.models ? el.dataset.models.split("|") : [],
-    text: norm(el.closest(".brand-row").querySelector(".brand-name").textContent + el.textContent + el.dataset.keys),
-    match: el.querySelector(".dev-match"),
-  }));
+  const devices = [...document.querySelectorAll(".dev")].map((el) => {
+    const brand = el.closest(".brand-row").querySelector(".brand-name").textContent.trim();
+    return {
+      el,
+      brand,
+      models: el.dataset.models ? el.dataset.models.split("|") : [],
+      text: norm(brand + el.textContent + el.dataset.keys),
+      match: el.querySelector(".dev-match"),
+    };
+  });
   let announce;
 
   function update() {
@@ -123,10 +127,11 @@
     let shown = 0;
     for (const d of devices) {
       const models = query ? d.models.filter((name) => {
-        const entry = index.get(name);
+        const full = name.toLowerCase().startsWith(d.brand.toLowerCase()) ? name : `${d.brand} ${name}`;
+        const entry = index.get(full) ?? index.get(name);
         const variant = id && entry?.ids.find(([key]) => key.toLowerCase() === id || key.toLowerCase().endsWith(":" + id));
         if (!variant && !norm(name).includes(query) && !entry?.full.includes(query) && !entry?.aliases.some((alias) => alias.includes(query))) return false;
-        if (entry) hits.set(name, { page: entry.page, variant });
+        if (entry) hits.set(full, { page: entry.page, variant, label: name });
         return true;
       }) : [];
       const visible = !query || models.length > 0 || d.text.includes(query);
@@ -149,10 +154,10 @@
     status.classList.toggle("visually-hidden", exact);
     links.hidden = !hits.size || (hits.size > 6 && !exact);
     if (!links.hidden) {
-      for (const [name, { page, variant }] of hits) {
+      for (const [key, { page, variant, label }] of hits) {
         const link = document.createElement("a");
         link.href = page;
-        link.textContent = variant ? name + " · " + variant[0] + " · " + labels[variant[1]] : name;
+        link.textContent = variant ? label + " · " + variant[0] + " · " + labels[variant[1]] : label;
         links.append(link);
       }
     }

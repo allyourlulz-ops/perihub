@@ -23,7 +23,7 @@
       "link": "https://github.com/AprilNEA/OpenLogi",
       "license": "MIT license (dual MIT or Apache-2.0, taken under MIT; openlogi-hidpp is 0BSD)",
       "code": "reused",
-      "note": "Pairing state machine, Litra report layout and HID++ handling, ported under MIT; some protocol facts were re-created clean-room from its subcrates."
+      "note": "Receiver information-register reader, Litra report layout and HID++ handling, ported under MIT; some protocol facts were re-created clean-room from its subcrates."
     },
     "openmouse-bridge": {
       "credit": "OpenMouse Bridge",

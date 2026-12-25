@@ -2128,13 +2128,10 @@ impl Manager {
     /// the status changed.
     fn poll_peripherals(&self, api: &HidApi) -> bool {
         let qmk_found = |d: &DeviceInfo| qmk::classify(d.usage_page(), d.usage(), d.serial_number());
+        let vendors: Vec<u16> = peripheral::vendors().chain(peripheral::openrgb::vendors()).collect();
         let devices: Vec<DeviceInfo> = api
             .device_list()
-            .filter(|d| {
-                peripheral::vendors().any(|v| v == d.vendor_id())
-                    || peripheral::openrgb::vendors().any(|v| v == d.vendor_id())
-                    || qmk_found(d) != Found::No
-            })
+            .filter(|d| vendors.contains(&d.vendor_id()) || qmk_found(d) != Found::No)
             .cloned()
             .collect();
         let mut found = peripheral_collections(&devices);
@@ -2226,6 +2223,12 @@ impl Manager {
         if found.is_empty() && slots.peripheral_error.take().is_some() {
             changed = true;
         }
+        let mut unit_counts: std::collections::HashMap<(u16, u16, Option<String>), usize> =
+            std::collections::HashMap::new();
+        for (device, _) in &found {
+            let unit = unit_serial(device.vendor_id(), device.product_id(), device.serial_number());
+            *unit_counts.entry((device.vendor_id(), device.product_id(), unit)).or_default() += 1;
+        }
         let new: Vec<_> = found
             .into_iter()
             .filter(|(d, _)| {
@@ -2237,9 +2240,17 @@ impl Manager {
             .collect();
         drop(slots);
         for (device, model) in new {
-            let changes = self.untested_saves;
             let is_qmk = matches!(model.protocol, Protocol::Qmk(_));
-            let who = if is_qmk { qmk_identity(&device, model) } else { Identity::of(model, device.product_id()) };
+            let unit = unit_serial(device.vendor_id(), device.product_id(), device.serial_number());
+            let ambiguous =
+                unit_counts.get(&(device.vendor_id(), device.product_id(), unit.clone())).copied().unwrap_or(0) > 1;
+            let who = if is_qmk {
+                qmk_identity(&device, model)
+            } else {
+                Identity::of(model, device.product_id())
+            }
+            .with_unit(unit);
+            let changes = self.untested_saves && !ambiguous;
             let result = if matches!(model.protocol, Protocol::Sinowealth(_)) {
                 open_sinowealth(api, &devices, &device)
                     .and_then(|(dev, short)| PeripheralTask::open(dev, short, model, who, changes))
@@ -2535,7 +2546,7 @@ impl Manager {
                 changed = true;
             }
         }
-        for device in devices {
+        for device in &devices {
             {
                 let slots = self.slots.lock_recover();
                 if slots.litra.iter().any(|(p, _, _)| p.as_c_str() == device.path())
@@ -2546,13 +2557,31 @@ impl Manager {
             }
             let Some(model) = litra::find(device.product_id()) else { continue };
             let serial = unit_serial(litra::VENDOR_ID, device.product_id(), device.serial_number());
-            let key = litra::device_key(device.product_id(), serial.as_deref());
-            let saved = self.litra_saved.lock_recover().get(&key).copied();
+            let base_key = litra::device_key(device.product_id(), serial.as_deref());
+            let same_key = devices
+                .iter()
+                .filter(|d| litra::find(d.product_id()).is_some())
+                .filter(|d| {
+                    let unit = unit_serial(litra::VENDOR_ID, d.product_id(), d.serial_number());
+                    litra::device_key(d.product_id(), unit.as_deref()) == base_key
+                })
+                .count();
+            let ambiguous = same_key > 1;
+            let key = if ambiguous {
+                // Give each ambiguous light a key of its own for commands, but never use it for saved state.
+                let index = devices
+                    .iter()
+                    .position(|d| d.path() == device.path())
+                    .map_or(0, |i| i + 1);
+                format!("{base_key}#{index}")
+            } else {
+                base_key.clone()
+            };
+            let saved = if ambiguous { None } else { self.litra_saved.lock_recover().get(&key).copied() };
             let name = device.product_string().map(str::trim).filter(|s| !s.is_empty()).map(str::to_owned);
-            let result = device
-                .open_device(api)
-                .map_err(Error::from)
-                .map(|hid| LitraTask::open(Box::new(hid), key.clone(), model, name, saved));
+            let result = device.open_device(api).map_err(Error::from).map(|hid| {
+                LitraTask::open_with_identity(Box::new(hid), key.clone(), model, name, saved, ambiguous)
+            });
             let path = device.path().to_owned();
             let mut slots = self.slots.lock_recover();
             match result {

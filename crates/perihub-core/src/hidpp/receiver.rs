@@ -2,8 +2,7 @@
 //! with the receiver's slot (1–6) as the HID++ device index.
 //!
 //! PeriHub only talks to the mice behind a receiver, with the same rules as for a mouse on a
-//! cable. Outside the fork's Receivers page (`super::pairing`, which pairs and unpairs only when the
-//! user asks) it sends the receiver's own commands (HID++ 1.0 registers) only to read a Unifying or Nano
+//! cable. It sends the receiver's own commands (HID++ 1.0 registers) only to read a Unifying or Nano
 //! receiver's pairing information for a slot whose device does not tell its wireless id itself (fork addition,
 //! see [`UnsupportedDevice::complete_from_receiver`]): a read, never a write. Receiver ids: Linux's
 //! hid-logitech-dj and Solaar (ids only, no code).

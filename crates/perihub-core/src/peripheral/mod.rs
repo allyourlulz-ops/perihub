@@ -44,6 +44,7 @@ pub mod wraith;
 pub mod yjx;
 
 use std::collections::BTreeMap;
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
@@ -157,63 +158,81 @@ pub struct Model {
     pub protocol: Protocol,
 }
 
+/// Every model of every driver, built once and kept: looking up a device on every HID collection must
+/// not allocate and sort the tables again.
+fn all_models() -> &'static [&'static Model] {
+    static ALL: OnceLock<Vec<&'static Model>> = OnceLock::new();
+    ALL.get_or_init(|| {
+        let base: Vec<&'static Model> = asus::MODELS
+            .iter()
+            .chain(steelseries_models::MODELS)
+            .chain(steelseries_apex::MODELS)
+            .chain(razer_models::MODELS)
+            .chain(razer_keyboard_models::MODELS)
+            .chain(razer_keyboard::KEYPADS)
+            .chain(sinowealth::MODELS)
+            .chain(logitech_g213::MODELS)
+            .chain(logitech_g600::MODELS)
+            .chain(logitech_hidpp10::MODELS)
+            .chain(logitech_pro_kda::MODELS)
+            .chain(roccat::MODELS)
+            .chain(pulsar::MODELS)
+            .chain(coolermaster::MODELS)
+            .chain(corsair_legacy::MODELS)
+            .chain(corsair_legacy_mouse::MODELS)
+            .chain(nordic::MODELS)
+            .chain(openmouse::MODELS)
+            .chain(evga::MODELS)
+            .chain(evision::MODELS)
+            .chain(yjx::MODELS)
+            .chain(wraith::MODELS)
+            .chain(openrgb::MODELS)
+            .collect();
+        let generated = openrgb_families::models(&base);
+        base.into_iter().chain(generated).collect()
+    })
+    .as_slice()
+}
+
 /// Every model of every driver.
 pub fn models() -> impl Iterator<Item = &'static Model> {
-    let base: Vec<&'static Model> = asus::MODELS
-        .iter()
-        .chain(steelseries_models::MODELS)
-        .chain(steelseries_apex::MODELS)
-        .chain(razer_models::MODELS)
-        .chain(razer_keyboard_models::MODELS)
-        .chain(razer_keyboard::KEYPADS)
-        .chain(sinowealth::MODELS)
-        .chain(logitech_g213::MODELS)
-        .chain(logitech_g600::MODELS)
-        .chain(logitech_hidpp10::MODELS)
-        .chain(logitech_pro_kda::MODELS)
-        .chain(roccat::MODELS)
-        .chain(pulsar::MODELS)
-        .chain(coolermaster::MODELS)
-        .chain(corsair_legacy::MODELS)
-        .chain(corsair_legacy_mouse::MODELS)
-        .chain(nordic::MODELS)
-        .chain(openmouse::MODELS)
-        .chain(evga::MODELS)
-        .chain(evision::MODELS)
-        .chain(yjx::MODELS)
-        .chain(wraith::MODELS)
-        .chain(openrgb::MODELS)
-        .collect();
-    let generated = openrgb_families::models(&base);
-    base.into_iter().chain(generated)
+    all_models().iter().copied()
 }
 
 pub fn find(vendor_id: u16, product_id: u16) -> Option<&'static Model> {
-    models()
+    let mut models = all_models().iter().copied();
+    models
         .find(|m| m.vendor_id == vendor_id && m.product_ids.contains(&product_id))
-        .or_else(|| models().find(|m| m.vendor_id == vendor_id && m.product_ids.is_empty()))
+        .or_else(|| models.find(|m| m.vendor_id == vendor_id && m.product_ids.is_empty()))
 }
 
 /// Whether 70-perihub.rules opens the model's configuration interface on Linux. Where it does not,
 /// PeriHub does not open the model there either: the Wraith W60, whose collection can carry how far
 /// each key is pressed, the Razer keyboards whose interface may also carry typed keys, the EVision keyboards,
-/// whose vendor collection shares its interface with a keyboard collection, and the Logitech G213 and PRO K/DA, whose
-/// vendor collections are on interface 1 with keyboard collections.
+/// whose vendor collection shares its interface with a keyboard collection, the Logitech G213 and PRO K/DA, whose
+/// vendor collections are on interface 1 with keyboard collections, and any keyboard whose configuration collection
+/// no source places on a named interface (whole-keyboard access would expose what is typed).
 pub fn opened_on_linux(model: &Model) -> bool {
     match model.protocol {
         Protocol::Wraith(_) | Protocol::Evision(_) | Protocol::LogitechG213 | Protocol::LogitechProKda => false,
         Protocol::RazerKeyboard(p) => p.linux,
         Protocol::OpenRgbFamily(p) => p.linux,
-        _ => true,
+        _ => !(model.kind == Kind::Keyboard && model.interface.is_none()),
     }
 }
 
 /// The vendors with a driver: only their devices are looked at.
 pub fn vendors() -> impl Iterator<Item = u16> {
-    let mut ids: Vec<u16> = models().map(|m| m.vendor_id).collect();
-    ids.sort_unstable();
-    ids.dedup();
-    ids.into_iter()
+    static VENDORS: OnceLock<Vec<u16>> = OnceLock::new();
+    VENDORS
+        .get_or_init(|| {
+            let mut ids: Vec<u16> = models().map(|m| m.vendor_id).collect();
+            ids.sort_unstable();
+            ids.dedup();
+            ids
+        })
+        .iter()
+        .copied()
 }
 
 /// The settings PeriHub can show and change, the same for every driver. A driver fills what its

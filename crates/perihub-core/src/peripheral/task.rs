@@ -135,6 +135,8 @@ pub struct Identity {
     pub product_id: u16,
     pub brand: String,
     pub name: String,
+    /// Hashed serial number of the physical unit, when the device gives a usable one.
+    pub unit: Option<String>,
     /// The folder of its backups.
     pub folder: String,
 }
@@ -146,8 +148,18 @@ impl Identity {
             product_id,
             brand: model.brand.to_string(),
             name: model.name.to_string(),
+            unit: None,
             folder: format!("{}-{product_id:04x}", model.brand.to_lowercase()),
         }
+    }
+
+    /// Keeps this unit's backups and pending undo apart from another device of the same model.
+    pub fn with_unit(mut self, unit: Option<String>) -> Self {
+        if let Some(unit) = unit {
+            self.folder = format!("{}-{unit}", self.folder);
+            self.unit = Some(unit);
+        }
+        self
     }
 
     /// A QMK keyboard, by its USB ids and strings.
@@ -159,7 +171,14 @@ impl Identity {
         product: Option<&str>,
     ) -> Self {
         let (brand, name) = qmk::names(manufacturer, product, model);
-        Self { vendor_id, product_id, brand, name, folder: format!("qmk-{vendor_id:04x}-{product_id:04x}") }
+        Self {
+            vendor_id,
+            product_id,
+            brand,
+            name,
+            unit: None,
+            folder: format!("qmk-{vendor_id:04x}-{product_id:04x}"),
+        }
     }
 }
 
@@ -242,8 +261,12 @@ impl PeripheralTask {
         } else {
             who.name
         };
+        let key = match &who.unit {
+            Some(unit) => format!("{:04x}:{:04x}#{unit}", who.vendor_id, who.product_id),
+            None => format!("{:04x}:{:04x}", who.vendor_id, who.product_id),
+        };
         let info = PeripheralInfo {
-            key: format!("{:04x}:{:04x}", who.vendor_id, who.product_id),
+            key,
             vendor_id: who.vendor_id,
             product_id: who.product_id,
             brand: who.brand,
@@ -622,11 +645,11 @@ impl PeripheralTask {
         self.io.set_changes(allowed);
         sent?;
         self.read()?;
-        self.undo.done();
-        self.undo_waits_for = None;
         if self.info.settings != saved {
             return Err(Error::Protocol(format!("after the undo the device reads {:?}", self.info.settings)));
         }
+        self.undo.done();
+        self.undo_waits_for = None;
         log::info!("{} {}: last change undone, backup {id} put back", self.info.brand, self.info.model);
         Ok(self.info.clone())
     }

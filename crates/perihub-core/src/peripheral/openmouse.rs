@@ -13,7 +13,7 @@ mod keychron;
 
 const TIMEOUT: Duration = Duration::from_millis(700);
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Family {
     Zaunkoenig(ZaunParams),
     Finalmouse(FinalParams),
@@ -32,12 +32,12 @@ pub enum Family {
     Placeholder,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Params {
     family: Family,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ZaunParams {
     dpi_step: u16,
     dpi_max: u16,
@@ -46,7 +46,7 @@ pub struct ZaunParams {
     name: &'static str,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct FinalParams {
     out_id: u8,
     in_id: u8,
@@ -54,7 +54,7 @@ pub struct FinalParams {
     dpi_max: u16,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CompxParams {
     dpi_max: u16,
 }
@@ -290,6 +290,8 @@ pub const MODELS: &[Model] = &[
         Some(0xff60),
         Family::KeychronNape,
     ),
+    openmouse(0x3434, &[0xd030], "Keychron", "Link 1K receiver", Kind::Mouse, None, Some(0x8c), Family::Keychron1K),
+    openmouse(0x3434, &[0xd038], "Keychron", "4K Link receiver", Kind::Mouse, None, Some(0xff0a), Family::Keychron4K),
     // Fantech.
     openmouse(
         0x3151,
@@ -302,7 +304,7 @@ pub const MODELS: &[Model] = &[
         Family::Fantech,
     ),
     // Wooting keyboards.
-    placeholder(
+    openmouse(
         0x31e3,
         &[
             0x1100, 0x1200, 0x1210, 0x1220, 0x1230, 0x1300, 0x1310, 0x1320, 0x1322, 0x1340, 0x1400, 0x1410, 0x1500,
@@ -311,8 +313,9 @@ pub const MODELS: &[Model] = &[
         "Wooting",
         "Analog keyboard",
         Kind::Keyboard,
-        Some(0xff55),
         None,
+        Some(0xff55),
+        Family::Wooting,
     ),
     // Microsoft.
     placeholder(0x045e, &[0x0823], "Microsoft", "Classic mouse", Kind::Mouse, Some(0x000c), None),
@@ -353,6 +356,7 @@ pub struct OpenMouse {
     finalmouse: Option<FinalmouseState>,
     compx_profile: Vec<u8>,
     wallhack_stage: Option<u8>,
+    fantech_slot: Option<u8>,
     keychron: Option<keychron::Driver>,
     source: &'static str,
 }
@@ -373,6 +377,7 @@ impl OpenMouse {
             finalmouse: None,
             compx_profile: Vec::new(),
             wallhack_stage: None,
+            fantech_slot: None,
             keychron,
             source: finish(&params.family),
         }
@@ -776,6 +781,7 @@ impl Driver for OpenMouse {
             | Family::KeychronNape => unreachable!("keychron driver"),
             Family::Placeholder => Ok(Reading {
                 details: vec![("Protocol".into(), "OpenMouse protocol, settings read not implemented yet".into())],
+                problem: Some("this OpenMouse model is recognized but its settings are not implemented yet".into()),
                 ..Default::default()
             }),
         }
@@ -1282,7 +1288,9 @@ impl OpenMouse {
         }
         reading.settings.dpi_levels = vec![x];
         reading.settings.polling_hz = (hz != 0).then_some(hz);
-        reading.active_dpi = Some(1);
+        reading.active_dpi = Some(slot as u8 + 1);
+        reading.active_profile = Some(slot as u8 + 1);
+        self.fantech_slot = Some(slot as u8);
         if x > 0 && x == y {
             reading.limits.dpi = Some(DpiLimits { min: 100, max: 42_000, step: 50 });
         }
@@ -1312,6 +1320,12 @@ impl OpenMouse {
             }
             let current = self.fantech_query(io, 0x90, &[0])?;
             let slot = usize::from(current[2].min(7));
+            if self.fantech_slot.is_some_and(|expected| usize::from(expected) != slot) {
+                return Err(Error::Invalid(format!(
+                    "the mouse switched to DPI slot {} since the page was edited: nothing was changed, check the page and try again",
+                    slot + 1
+                )));
+            }
             let slots = current[3].clamp(1, 8);
             let mut request = [0u8; 64];
             request[0] = 0x10;
@@ -1347,6 +1361,7 @@ impl OpenMouse {
         let rank_reply = wallhack_read(io, 12, 1)?;
         let stage = rank_reply[7].min(7);
         self.wallhack_stage = Some(stage);
+        reading.active_profile = Some(stage + 1);
         let record = wallhack_read(io, 77 + u16::from(stage) * 9, 9)?;
         let dpi = u16::from_le_bytes([record[9], record[10]]);
         if (100..=30_000).contains(&dpi) {
@@ -1372,7 +1387,14 @@ impl OpenMouse {
             if !(100..=30_000).contains(&dpi) || !(dpi - 100).is_multiple_of(50) {
                 return Err(Error::Invalid(format!("{dpi} DPI")));
             }
-            let stage = self.wallhack_stage.ok_or_else(|| Error::Invalid("WALLHACK stage was not read".into()))?;
+            let rank_reply = wallhack_read(io, 12, 1)?;
+            let stage = rank_reply[7].min(7);
+            if self.wallhack_stage.is_some_and(|expected| expected != stage) {
+                return Err(Error::Invalid(format!(
+                    "the mouse switched to DPI stage {} since the page was edited: nothing was changed, check the page and try again",
+                    stage + 1
+                )));
+            }
             let [lo, hi] = dpi.to_le_bytes();
             let _ = wallhack_write(io, 77 + u16::from(stage) * 9, &[1, 0, lo, hi, 0x90, 1, 0xff, 0xff, 0])?;
         }
@@ -1382,29 +1404,41 @@ impl OpenMouse {
     fn read_x11(&mut self, io: &mut Io) -> Result<Reading> {
         let mut buf = [0u8; 64];
         let mut reading = Reading::default();
-        if io.read_numbered(0x06, &mut buf).is_err() {
-            reading.problem = Some("the X11 polling feature report did not answer".into());
+        let n = match io.read_numbered(0x06, &mut buf) {
+            Ok(n) if n >= 5 => n.min(buf.len()),
+            Ok(_) => {
+                reading.problem = Some("the X11 polling feature report was too short".into());
+                return Ok(reading);
+            }
+            Err(_) => {
+                reading.problem = Some("the X11 polling feature report did not answer".into());
+                return Ok(reading);
+            }
+        };
+        let bytes = if buf[0] == 0x06 { &buf[1..n] } else { &buf[..n] };
+        let payload =
+            if bytes.len() >= 4 && bytes[0] == 0x09 && bytes[1] == 0x01 { &bytes[2..] } else { bytes };
+        let Some(&[code, inverse]) = payload.get(..2) else {
+            reading.problem = Some("the X11 polling feature report was too short".into());
+            return Ok(reading);
+        };
+        let hz = if inverse != code ^ 0xff {
+            None
+        } else {
+            match code {
+                0x08 => Some(125u16),
+                0x04 => Some(250),
+                0x02 => Some(500),
+                0x01 => Some(1000),
+                _ => None,
+            }
+        };
+        if hz.is_none() {
+            reading.problem = Some("the X11 polling report has an unknown rate code".into());
             return Ok(reading);
         }
-        let n = buf.iter().position(|b| *b == 0).unwrap_or(buf.len()).min(buf.len());
-        let bytes = if buf[0] == 0x06 { &buf[1..n.max(1)] } else { &buf[..n.max(1)] };
-        let code = [0x08u8, 0x04, 0x02, 0x01]
-            .into_iter()
-            .find(|code| bytes.windows(2).any(|w| w[0] == *code && w[1] == (*code ^ 0xff)))
-            .or_else(|| bytes.get(3).copied())
-            .unwrap_or(0);
-        let hz = match code {
-            0x08 => Some(125u16),
-            0x04 => Some(250),
-            0x02 => Some(500),
-            0x01 => Some(1000),
-            _ => None,
-        };
         reading.settings.polling_hz = hz;
         reading.limits.polling_hz = vec![125, 250, 500, 1000];
-        if hz.is_none() {
-            reading.details.push(("Report".into(), format!("X11 polling reply code {code:02x}")));
-        }
         Ok(reading)
     }
 
@@ -1487,5 +1521,34 @@ mod tests {
         assert!(finalmouse_battery_percent(3880) >= 50);
         assert_eq!(WALLHACK_POLLING[3], 1000);
         assert_eq!(WALLHACK_POLLING[17], 8000);
+    }
+
+    #[test]
+    fn registry_models_select_their_driver_family_and_collection() {
+        let cases: &[(u16, u16, Family, u16)] = &[
+            (0x3434, 0xd060, Family::Keychron8K, 0xffc1),
+            (0x3434, 0xd030, Family::Keychron1K, 0x8c),
+            (0x3434, 0xd040, Family::Keychron4K, 0xff0a),
+            (0x3434, 0xd038, Family::Keychron4K, 0xff0a),
+            (0x3434, 0xd077, Family::Keychron8KNordic, 0xff0a),
+            (0x3434, 0x0440, Family::KeychronNape, 0xff60),
+            (0x31e3, 0x1100, Family::Wooting, 0xff55),
+        ];
+        for &(vendor, product, family, usage) in cases {
+            let model = crate::peripheral::find(vendor, product).expect("registered model");
+            assert_eq!(model.usage_page, Some(usage), "{vendor:04x}:{product:04x}");
+            match model.protocol {
+                Protocol::OpenMouse(params) => assert_eq!(params.family, family, "{vendor:04x}:{product:04x}"),
+                _ => panic!("{vendor:04x}:{product:04x} is not an OpenMouse model"),
+            }
+        }
+        // The 4K receiver is not one of the wired product ids: its driver takes the receiver path.
+        let receiver = crate::peripheral::find(0x3434, 0xd038).unwrap();
+        assert_eq!(receiver.product_ids, &[0xd038]);
+        let placeholder = crate::peripheral::find(0x045e, 0x0823).expect("Microsoft placeholder");
+        let mut driver = crate::peripheral::task::driver(placeholder);
+        let hid = crate::peripheral::fake::FakeHid::new(|_| Vec::new());
+        let mut io = Io::new(Box::new(hid), driver.commands(), true);
+        assert!(driver.read(&mut io).unwrap().problem.is_some(), "unimplemented models are read-only");
     }
 }

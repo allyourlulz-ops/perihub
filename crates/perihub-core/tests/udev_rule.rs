@@ -281,3 +281,46 @@ fn udev_rule_never_opens_a_razer_keyboard_whose_interface_may_carry_typing() {
         }
     }
 }
+
+#[test]
+fn keyboards_without_a_known_configuration_interface_stay_closed() {
+    use perihub_core::peripheral::{Kind, models, opened_on_linux};
+    let mut closed = 0;
+    for model in models().filter(|m| m.kind == Kind::Keyboard && m.interface.is_none()) {
+        closed += 1;
+        assert!(!opened_on_linux(model), "{} is opened whole on Linux", model.name);
+        for id in model.product_ids {
+            let tag = format!(r#"ATTRS{{idVendor}}=="{:04x}", ATTRS{{idProduct}}=="{id:04x}""#, model.vendor_id);
+            assert!(
+                !RULE.lines().any(|l| !l.trim_start().starts_with('#') && l.contains(&tag)),
+                "{} {id:04x} has a rule",
+                model.name
+            );
+        }
+    }
+    assert!(closed > 0, "the keyboard models without an interface were not found");
+}
+
+#[test]
+fn packaged_rules_install_only_the_verified_interface_rules() {
+    let conf: serde_json::Value =
+        serde_json::from_str(include_str!("../../../app/src-tauri/tauri.conf.json")).unwrap();
+    for target in ["deb", "rpm"] {
+        let files = conf["bundle"]["linux"][target]["files"].as_object().expect("tauri rules");
+        let mut names: Vec<&str> = files.keys().map(|path| path.rsplit('/').next().unwrap()).collect();
+        names.sort_unstable();
+        assert_eq!(names, ["70-perihub.rules", "75-perihub-litra.rules"], "{target}");
+        for source in files.values() {
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../app/src-tauri")
+                .join(source.as_str().unwrap());
+            assert!(path.is_file(), "{} is missing", path.display());
+        }
+    }
+    for removed in ["74-perihub-openrgb.rules", "76-perihub-logitech.rules"] {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../packaging/linux")
+            .join(removed);
+        assert!(!path.exists(), "{removed} is still packaged or present");
+    }
+}

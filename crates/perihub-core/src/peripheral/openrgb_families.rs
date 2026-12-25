@@ -300,7 +300,6 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
         known_ids.insert((0x1038, id));
         known_names.insert(("steelseries".into(), name.to_lowercase()));
     }
-    let mut generated: HashSet<(String, String)> = HashSet::new();
     let mut generated_ids: HashSet<(u16, u16)> = HashSet::new();
     let mut out: Vec<&'static Model> = Vec::new();
     for line in TABLE.lines() {
@@ -320,59 +319,63 @@ fn build(base: &[&'static Model]) -> Vec<&'static Model> {
         if brand.is_empty() || name.is_empty() || controller.is_empty() {
             continue;
         }
-        let mut ids = Vec::new();
+        let key = (brand.to_lowercase(), name.to_lowercase());
+        if known_names.contains(&key) {
+            continue;
+        }
+        // A row can list one model under more than one USB vendor id (e.g. Anne Pro 2 and HyperX Pulsefire
+        // Dart): keep each complete vendor/product pair in its own model so a lookup never invents a VID.
+        let mut pairs: Vec<(u16, u16)> = Vec::new();
         for token in usb.split(',') {
             let token = token.trim().to_ascii_lowercase();
             let Some((v, p)) = token.split_once(':') else { continue };
             let (Ok(v), Ok(p)) = (u16::from_str_radix(v, 16), u16::from_str_radix(p, 16)) else { continue };
-            if v == 0 || ids.contains(&p) {
+            if v == 0 || pairs.contains(&(v, p)) {
                 continue;
             }
-            ids.push(p);
+            pairs.push((v, p));
         }
-        if ids.is_empty() {
-            continue;
+        let mut vendors: Vec<u16> = pairs.iter().map(|(v, _)| *v).collect();
+        vendors.sort_unstable();
+        vendors.dedup();
+        for vendor_id in vendors {
+            let mut ids: Vec<u16> = pairs
+                .iter()
+                .filter(|(v, p)| *v == vendor_id && !known_ids.contains(&(*v, *p)) && !generated_ids.contains(&(*v, *p)))
+                .map(|(_, p)| *p)
+                .collect();
+            ids.sort_unstable();
+            ids.dedup();
+            if ids.is_empty() {
+                continue;
+            }
+            let controller_static = leak(controller.to_string());
+            let family = match (controller, kind) {
+                ("QMK Keychron", _) => Family::QmkKeychron,
+                ("Roccat Kone XP Mouse", _) => Family::RoccatKoneXp,
+                ("Roccat Burst Mouse", _) => {
+                    Family::RoccatBurst { leds: if ids.contains(&0x2DE1) { 2 } else { 1 } }
+                }
+                ("Roccat Kone Pro Mouse", _) => Family::RoccatKonePro { leds: 2 },
+                _ => Family::ReadOnly,
+            };
+            let (interface, usage_page, linux) = transport(kind, controller_static, vendor_id, ids[0]);
+            let product_ids: &'static [u16] = Box::leak(ids.into_boxed_slice());
+            let model = Model {
+                vendor_id,
+                product_ids,
+                brand: leak(brand.to_string()),
+                name: leak(name.to_string()),
+                kind,
+                interface,
+                usage_page,
+                protocol: Protocol::OpenRgbFamily(Params { family, controller: controller_static, linux }),
+            };
+            for &id in product_ids {
+                generated_ids.insert((vendor_id, id));
+            }
+            out.push(Box::leak(Box::new(model)));
         }
-        let vendor_id = {
-            let first = usb.split(',').next().unwrap_or("").trim().to_ascii_lowercase();
-            let Some((v, _)) = first.split_once(':') else { continue };
-            let Ok(v) = u16::from_str_radix(v, 16) else { continue };
-            v
-        };
-        if vendor_id == 0
-            || ids.iter().any(|&id| known_ids.contains(&(vendor_id, id)) || generated_ids.contains(&(vendor_id, id)))
-        {
-            continue;
-        }
-        let key = (brand.to_lowercase(), name.to_lowercase());
-        if known_names.contains(&key) || generated.contains(&key) {
-            continue;
-        }
-        let controller_static = leak(controller.to_string());
-        let family = match (controller, kind) {
-            ("QMK Keychron", _) => Family::QmkKeychron,
-            ("Roccat Kone XP Mouse", _) => Family::RoccatKoneXp,
-            ("Roccat Burst Mouse", _) => Family::RoccatBurst { leds: if ids.contains(&0x2DE1) { 2 } else { 1 } },
-            ("Roccat Kone Pro Mouse", _) => Family::RoccatKonePro { leds: 2 },
-            _ => Family::ReadOnly,
-        };
-        let (interface, usage_page, linux) = transport(kind, controller_static, vendor_id, ids[0]);
-        let product_ids: &'static [u16] = Box::leak(ids.into_boxed_slice());
-        let model = Model {
-            vendor_id,
-            product_ids,
-            brand: leak(brand.to_string()),
-            name: leak(name.to_string()),
-            kind,
-            interface,
-            usage_page,
-            protocol: Protocol::OpenRgbFamily(Params { family, controller: controller_static, linux }),
-        };
-        generated.insert(key);
-        for &id in product_ids {
-            generated_ids.insert((vendor_id, id));
-        }
-        out.push(Box::leak(Box::new(model)));
     }
     out
 }
@@ -399,16 +402,21 @@ mod tests {
             }
             let controller = fields[5];
             families.insert(controller);
-            if controller == "BloodyMouse"
-                || controller == "A4Tech Bloody B820R"
-                || controller == "Corsair Peripherals V2 Hardware"
-            {
+            if matches!(controller, "BloodyMouse" | "A4Tech Bloody B820R" | "Corsair Peripherals V2 Hardware") {
                 continue;
             }
-            let usb = fields[3].split(',').next().unwrap_or("").trim().to_ascii_lowercase();
-            let Some((v, p)) = usb.split_once(':') else { continue };
-            let (Ok(v), Ok(p)) = (u16::from_str_radix(v, 16), u16::from_str_radix(p, 16)) else { continue };
-            let _ = all.iter().find(|m| m.vendor_id == v && m.product_ids.contains(&p));
+            let usb = fields[3].trim().to_ascii_lowercase();
+            for token in usb.split(',') {
+                let Some((v, p)) = token.trim().split_once(':') else { continue };
+                let (Ok(v), Ok(p)) = (u16::from_str_radix(v, 16), u16::from_str_radix(p, 16)) else { continue };
+                if v == 0 || p == 0 {
+                    continue;
+                }
+                assert!(
+                    all.iter().any(|m| m.vendor_id == v && m.product_ids.contains(&p)),
+                    "no model for {v:04x}:{p:04x} ({controller})"
+                );
+            }
         }
         for controller in families {
             assert!(!reason(controller).is_empty(), "{controller}");
