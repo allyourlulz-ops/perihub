@@ -255,7 +255,7 @@
       "link": "https://github.com/OpenMouse-Project/mouse-protocol",
       "license": "AGPL-3.0",
       "code": "clean-room",
-      "note": "Protocol facts for Zaunkoenig, Finalmouse, Endgame Gear, CompX brands, moddoMOUSE, Ninjutso Sora V2 (legacy reports 5 and 4), Sora V3 and TEN / TEN AIR (report 6), Orbital, ATK, Attack Shark, Delux, Pulsar, YJX and the Keychron Launcher 8k (0xffc1), 1k (0x8c), 4K and 8K Nordic (0xff0a) and Nape Pro (0xff60) protocols; no code copied."
+      "note": "Protocol facts for Zaunkoenig, Finalmouse, Endgame Gear, CompX brands, moddoMOUSE, Ninjutso Sora V2 (legacy reports 5 and 4), Sora V3 and TEN / TEN AIR (report 6), Orbital Ghost / Pathfinder V2 (DMS v2) and Pathfinder V1 (DMS), ATK, Attack Shark, Delux, Pulsar, YJX and the Keychron Launcher 8k (0xffc1), 1k (0x8c), 4K and 8K Nordic (0xff0a) and Nape Pro (0xff60) protocols; no code copied."
     },
     "openmouse-keyboard": {
       "credit": "OpenMouse keyboard-protocol",

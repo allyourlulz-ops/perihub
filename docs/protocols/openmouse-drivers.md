@@ -4,8 +4,8 @@ How PeriHub talks to the mice and keyboards OpenMouse Bridge supports, written f
 protocol facts of [OpenMouse mouse-protocol](https://github.com/OpenMouse-Project/mouse-protocol)
 and [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol)
 (AGPL-3.0; facts only, no code copied). The drivers live in
-`crates/perihub-core/src/peripheral/openmouse.rs` and its `keychron.rs` and `ninjutso.rs`
-submodules; **none has been tried with PeriHub yet**.
+`crates/perihub-core/src/peripheral/openmouse.rs` and its `keychron.rs`, `ninjutso.rs` and
+`orbital.rs` submodules; **none has been tried with PeriHub yet**.
 
 ## Which brands
 
@@ -58,6 +58,40 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
   stage at 12, and the 9-byte DPI record at `77 + stage × 9` (u16le DPI at bytes 2–3).
 - **Wooting** (`31e3`, usage page `ff55`): 8-byte feature command framing with magic `d1 da` and
   `get_version` command `0x01`; PeriHub reads the version string read-only.
+- **Orbital** (`1915`, usage page `ff0a`, usage `1`, 64-byte report 0): Ghost / Pathfinder V2
+  (`080c`) and its receiver (`080b`) use the DMS v2 protocol; Pathfinder V1 (`0747`) and its
+  receiver (`0746`) use the DMS protocol. A request has its command family in byte 0 (bit 6,
+  `0x40`, routes it through the receiver to the mouse), an opcode in byte 2, a subcommand in
+  byte 3, payload from byte 4 and a checksum in byte 63: `0xa1 − Σ bytes 0–62`, computed after
+  the route bit is set. Replies keep the family and subcommand, with `0x40` added on the
+  receiver. The handshake and power query is `[0x01, 0, 0x81, 0x01]` (sent unrouted first for
+  the handshake, where a DMS v2 receiver reports its paired mouse's vendor and product ids in
+  bytes 6–9; the power read is routed): byte 3 is `1`, battery state and percent are at bytes
+  5/6 on DMS and 10/11 on DMS v2 (state 1 or 2 charging/full, 3 treated as normal on DMS v2),
+  and the active profile is at byte 7 or 12. The protocol facts have no firmware version
+  command, so PeriHub shows the protocol revision (`DMS protocol` or `DMS v2 protocol`) as
+  firmware, as OpenMouse does. DPI is 50–30000 in steps of 50 across five X/Y stages, polling
+  is 125/500/1000/2000/4000/8000 Hz (DMS: 125/500/1000), and lift-off is 0/1/2 (Low/Medium/High).
+  - **DMS (Pathfinder V1)** reads `[0x04, 0, 0x81, 0x01]`: byte 4 flags (bit 0 angle snapping,
+    bit 1 high performance, bit 4 ripple control, bit 5 motion sync, bit 6 full speed, bit 7
+    wheel reverse), byte 5 the polling code (0 or 1 for 125 Hz, 2 for 500, 3 for 1000), byte 6
+    the enabled-stage mask, byte 7 the active stage (0-based), bytes 8–27 five X/Y little-endian
+    16-bit stages (X then Y), byte 43 lift-off code, byte 44 signed angle tuning, bytes 52–53
+    sleep seconds and byte 54 debounce. Changes write `[0x04, 0, 0xb5, 0x02]` with the same
+    layout, `[0x04, 0, 0x84, 0x04]` polling code at byte 4, `[0x04, 0, 0x84, 0x0a]` flags,
+    lift-off and angle at bytes 4–6, and `[0x04, 0, 0x86, 0x0e]` sleep at bytes 4–7 and
+    debounce at byte 8, each followed by the save command `[0x0a, 0, 0x81, 0x01]`.
+  - **DMS v2 (Ghost / Pathfinder V2)** splits the settings. `[0x04, 0, 0x81, 0x01]` carries
+    bytes 4–10 angle snapping, ripple control, motion sync, full speed, max speed (high
+    performance), lift-down and glass; byte 11 lift-off; byte 12 signed angle; byte 13 active
+    stage; byte 14 enabled-stage mask; bytes 15–35 five X/Y 16-bit stages; bytes 43–57 five
+    RGB stage colours. `[0x04, 0, 0x83, 0x03]` carries sleep seconds in bytes 4–5 and 6–7,
+    polling code in byte 8 (0 or 1 for 125 Hz, then `index + 1`), debounce in byte 9, quick
+    response in byte 10, wake flags in bytes 11–13, wheel reverse in byte 14 and pass-through
+    bytes 15–19. Changes write `[0x04, 0, 0xbc, 0x02]` for the sensor block and
+    `[0x04, 0, 0x90, 0x04]` for the system block, each followed by `[0x0a, 0, 0x81, 0x01]`.
+  PeriHub changes DPI stages, polling rate and lift-off distance only, preserving the other
+  fields on write, and reads back the settings after every change. No pairing commands.
 - **Keychron Launcher mice** (`3434`): Launcher picks one of four HID collections, and PeriHub's
   clean-room driver handles each of them. Reads are firmware, battery, active DPI, polling rate and
   lift-off distance; changes are DPI stage values, polling rate and lift-off distance only (no pairing
@@ -142,8 +176,7 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
   stage write feature report `3` pauses the sensor with `[27, 26, 0, 0, 1]` and resumes it with
   `[28, 27, 0, 0, 1]`. Each write is confirmed by reading it back (up to 16 attempts) before it
   counts as done.
-- **Placeholder drivers** (read-only identification): Orbital (`1915`, usage page `ff0a`),
-  Microsoft Classic/Pro (`045e:0823`, `082a`), the Attack Shark GearHub ids (`25a7`) and WALLHACK
-  K-001 (`3879:0806`, `1caa:0806`, `ffa0`). They are listed so the device is recognised while its
-  settings reads wait for hardware captures.
+- **Placeholder drivers** (read-only identification): Microsoft Classic/Pro (`045e:0823`, `082a`),
+  the Attack Shark GearHub ids (`25a7`) and WALLHACK K-001 (`3879:0806`, `1caa:0806`, `ffa0`).
+  They are listed so the device is recognised while its settings reads wait for hardware captures.
 

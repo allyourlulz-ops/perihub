@@ -681,7 +681,7 @@ was copied.
   were then added through OpenRazer's facts and `tools/auto-add.json`. Its published protocol facts were used clean-room
   for PeriHub's own drivers covering Zaunkoenig, Finalmouse, Endgame Gear, Teevolution, VGN, Scyrox, WLMouse, Lamzu,
   moddoMOUSE, Ninjutso Sora V2 (legacy reports 5 and 4), Sora V3 and TEN / TEN AIR (report 6),
-  Orbital, ATK, Attack Shark, Keychron Launcher mice (8k `0xffc1`, 1k `0x8c`, 4K and 8K Nordic
+  Orbital Ghost / Pathfinder V2 (DMS v2) and Pathfinder V1 (DMS), ATK, Attack Shark, Keychron Launcher mice (8k `0xffc1`, 1k `0x8c`, 4K and 8K Nordic
   `0xff0a`, Nape Pro `0xff60`), Fantech, Microsoft, WALLHACK, Delux and Pulsar (see
   `docs/protocols/openmouse-drivers.md`). No code was copied.
 - [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol) (AGPL-3.0): the Wooting

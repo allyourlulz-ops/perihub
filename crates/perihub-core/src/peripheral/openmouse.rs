@@ -11,6 +11,7 @@ use crate::error::{Error, Result};
 
 mod keychron;
 mod ninjutso;
+mod orbital;
 
 const TIMEOUT: Duration = Duration::from_millis(700);
 
@@ -32,6 +33,7 @@ pub enum Family {
     KeychronNape,
     NinjutsoLegacy,
     NinjutsoCurrent,
+    Orbital(orbital::Kind),
     Placeholder,
 }
 
@@ -253,10 +255,46 @@ pub const MODELS: &[Model] = &[
         Family::NinjutsoCurrent,
     ),
     // Orbital.
-    placeholder(0x1915, &[0x080c], "Orbital", "Ghost / Pathfinder V2", Kind::Mouse, Some(0xff0a), None),
-    placeholder(0x1915, &[0x080b], "Orbital", "Ghost / Pathfinder V2 receiver", Kind::Mouse, Some(0xff0a), None),
-    placeholder(0x1915, &[0x0747], "Orbital", "Pathfinder V1", Kind::Mouse, Some(0xff0a), None),
-    placeholder(0x1915, &[0x0746], "Orbital", "Pathfinder V1 receiver", Kind::Mouse, Some(0xff0a), None),
+    openmouse(
+        0x1915,
+        &[0x080c],
+        "Orbital",
+        "Ghost / Pathfinder V2",
+        Kind::Mouse,
+        None,
+        Some(0xff0a),
+        Family::Orbital(orbital::Kind::DmsV2),
+    ),
+    openmouse(
+        0x1915,
+        &[0x080b],
+        "Orbital",
+        "Ghost / Pathfinder V2 receiver",
+        Kind::Mouse,
+        None,
+        Some(0xff0a),
+        Family::Orbital(orbital::Kind::DmsV2),
+    ),
+    openmouse(
+        0x1915,
+        &[0x0747],
+        "Orbital",
+        "Pathfinder V1",
+        Kind::Mouse,
+        None,
+        Some(0xff0a),
+        Family::Orbital(orbital::Kind::DmsV1),
+    ),
+    openmouse(
+        0x1915,
+        &[0x0746],
+        "Orbital",
+        "Pathfinder V1 receiver",
+        Kind::Mouse,
+        None,
+        Some(0xff0a),
+        Family::Orbital(orbital::Kind::DmsV1),
+    ),
     // ATK / VXE.
     compx(0x373b, &[0x1014], "ATK", "F1 PRO"),
     compx(0x373b, &[0x1015], "ATK", "F1 PRO MAX"),
@@ -385,6 +423,7 @@ fn finish(family: &Family) -> &'static str {
         Family::NinjutsoLegacy | Family::NinjutsoCurrent => {
             "OpenMouse / Ninjutso protocol facts (AGPL-3.0, clean-room)"
         }
+        Family::Orbital(_) => "OpenMouse / Orbital protocol facts (AGPL-3.0, clean-room)",
         Family::Placeholder => "OpenMouse protocol catalogue (clean-room)",
     }
 }
@@ -402,6 +441,7 @@ pub struct OpenMouse {
     fantech_slot: Option<u8>,
     keychron: Option<keychron::Driver>,
     ninjutso: Option<ninjutso::Driver>,
+    orbital: Option<orbital::Driver>,
     source: &'static str,
 }
 
@@ -420,6 +460,10 @@ impl OpenMouse {
             Family::NinjutsoCurrent => Some(ninjutso::Driver::new(ninjutso::Kind::Current)),
             _ => None,
         };
+        let orbital = match params.family {
+            Family::Orbital(kind) => Some(orbital::Driver::new(kind)),
+            _ => None,
+        };
         Self {
             params,
             zaun: None,
@@ -429,6 +473,7 @@ impl OpenMouse {
             fantech_slot: None,
             keychron,
             ninjutso,
+            orbital,
             source: finish(&params.family),
         }
     }
@@ -749,6 +794,9 @@ impl Driver for OpenMouse {
         if let Some(ninjutso) = &self.ninjutso {
             return ninjutso.commands();
         }
+        if let Some(orbital) = &self.orbital {
+            return orbital.commands();
+        }
         match self.params.family {
             Family::Zaunkoenig(_) => vec![command_at(&[0x03], 0, Effect::Change, "write configuration")],
             Family::Finalmouse(_) => vec![
@@ -789,6 +837,7 @@ impl Driver for OpenMouse {
             | Family::KeychronNape
             | Family::NinjutsoLegacy
             | Family::NinjutsoCurrent
+            | Family::Orbital(_)
             | Family::Placeholder => Vec::new(),
         }
     }
@@ -799,6 +848,9 @@ impl Driver for OpenMouse {
         }
         if let Some(ninjutso) = &mut self.ninjutso {
             ninjutso.identify(product_id);
+        }
+        if let Some(orbital) = &mut self.orbital {
+            orbital.identify(product_id);
         }
     }
 
@@ -825,6 +877,9 @@ impl Driver for OpenMouse {
         if let Some(ninjutso) = &mut self.ninjutso {
             return ninjutso.read(io);
         }
+        if let Some(orbital) = &mut self.orbital {
+            return orbital.read(io);
+        }
         match self.params.family {
             Family::Zaunkoenig(p) => self.read_zaunkoenig(io, p),
             Family::Finalmouse(p) => self.read_finalmouse(io, p),
@@ -841,6 +896,7 @@ impl Driver for OpenMouse {
             | Family::Keychron8KNordic
             | Family::KeychronNape => unreachable!("keychron driver"),
             Family::NinjutsoLegacy | Family::NinjutsoCurrent => unreachable!("ninjutso driver"),
+            Family::Orbital(_) => unreachable!("orbital driver"),
             Family::Placeholder => Ok(Reading {
                 details: vec![("Protocol".into(), "OpenMouse protocol, settings read not implemented yet".into())],
                 problem: Some("this OpenMouse model is recognized but its settings are not implemented yet".into()),
@@ -855,6 +911,9 @@ impl Driver for OpenMouse {
         }
         if let Some(ninjutso) = &mut self.ninjutso {
             return ninjutso.apply(io, from, to);
+        }
+        if let Some(orbital) = &mut self.orbital {
+            return orbital.apply(io, from, to);
         }
         match self.params.family {
             Family::Zaunkoenig(p) => self.apply_zaunkoenig(io, from, to, p),
@@ -873,6 +932,7 @@ impl Driver for OpenMouse {
             | Family::KeychronNape
             | Family::NinjutsoLegacy
             | Family::NinjutsoCurrent
+            | Family::Orbital(_)
             | Family::Placeholder => Ok(()),
         }
     }
@@ -1605,6 +1665,10 @@ mod tests {
             (0x1915, 0xae8c, Family::NinjutsoLegacy, 0xff00),
             (0x093a, 0xe010, Family::NinjutsoCurrent, 0xff00),
             (0x093a, 0xeb01, Family::NinjutsoCurrent, 0xff00),
+            (0x1915, 0x080c, Family::Orbital(orbital::Kind::DmsV2), 0xff0a),
+            (0x1915, 0x080b, Family::Orbital(orbital::Kind::DmsV2), 0xff0a),
+            (0x1915, 0x0747, Family::Orbital(orbital::Kind::DmsV1), 0xff0a),
+            (0x1915, 0x0746, Family::Orbital(orbital::Kind::DmsV1), 0xff0a),
         ];
         for &(vendor, product, family, usage) in cases {
             let model = crate::peripheral::find(vendor, product).expect("registered model");
