@@ -1296,12 +1296,12 @@ devices; read-only entries are marked in the list.
 | Attack Shark X11 | `1d57:fa55`, `1d57:fa60`, `1d57:fa61` | interface 2 | 🧪 Experimental |
 | Delux M600 Pro | `1d57:fa71` | interface 2 | 🧪 Experimental |
 | Delux M800 Pro | `248a:5b2e`, `248a:5b2f` | whole mouse | 👁 Read-only |
-| Ninjutso Sora V2 | `1915:ae11`, `1915:ae12`, `1915:ae13`, `1915:ae14`, `1915:ae15`, `1915:ae16` | whole mouse | 👁 Read-only |
-| Ninjutso Sora V2 receiver | `1915:ae1c`, `1915:ae8c`, `1915:ae8a` | whole mouse | 👁 Read-only |
-| Ninjutso Sora V3 | `093a:e010` | whole mouse | 👁 Read-only |
-| Ninjutso Sora V3 receiver | `093a:eb02` | whole mouse | 👁 Read-only |
-| Ninjutso TEN / TEN AIR | `093a:e020`, `093a:ea01` | whole mouse | 👁 Read-only |
-| Ninjutso TEN / TEN AIR receiver | `093a:eb01` | whole mouse | 👁 Read-only |
+| Ninjutso Sora V2 | `1915:ae11`, `1915:ae12`, `1915:ae13`, `1915:ae14`, `1915:ae15`, `1915:ae16` | whole mouse | 🧪 Experimental |
+| Ninjutso Sora V2 receiver | `1915:ae1c`, `1915:ae8c`, `1915:ae8a` | whole mouse | 🧪 Experimental |
+| Ninjutso Sora V3 | `093a:e010` | whole mouse | 🧪 Experimental |
+| Ninjutso Sora V3 receiver | `093a:eb02` | whole mouse | 🧪 Experimental |
+| Ninjutso TEN / TEN AIR | `093a:e020`, `093a:ea01` | whole mouse | 🧪 Experimental |
+| Ninjutso TEN / TEN AIR receiver | `093a:eb01` | whole mouse | 🧪 Experimental |
 | Orbital Ghost / Pathfinder V2 | `1915:080c` | whole mouse | 👁 Read-only |
 | Orbital Ghost / Pathfinder V2 receiver | `1915:080b` | whole mouse | 👁 Read-only |
 | Orbital Pathfinder V1 | `1915:0747` | whole mouse | 👁 Read-only |

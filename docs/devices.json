@@ -7325,7 +7325,7 @@
       "brand": "Ninjutso",
       "name": "Sora V2",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "ninjutso-sora-v2",
       "usb_ids": [
         "1915:ae11",
@@ -7344,7 +7344,7 @@
       "brand": "Ninjutso",
       "name": "Sora V2 receiver",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "ninjutso-sora-v2-receiver",
       "usb_ids": [
         "1915:ae1c",
@@ -7360,7 +7360,7 @@
       "brand": "Ninjutso",
       "name": "Sora V3",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "ninjutso-sora-v3",
       "usb_ids": [
         "093a:e010"
@@ -7374,7 +7374,7 @@
       "brand": "Ninjutso",
       "name": "Sora V3 receiver",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "ninjutso-sora-v3-receiver",
       "usb_ids": [
         "093a:eb02"
@@ -7388,7 +7388,7 @@
       "brand": "Ninjutso",
       "name": "TEN / TEN AIR",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "ninjutso-ten-ten-air",
       "usb_ids": [
         "093a:e020",
@@ -7403,7 +7403,7 @@
       "brand": "Ninjutso",
       "name": "TEN / TEN AIR receiver",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "ninjutso-ten-ten-air-receiver",
       "usb_ids": [
         "093a:eb01"

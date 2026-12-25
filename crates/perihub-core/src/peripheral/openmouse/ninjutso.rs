@@ -137,11 +137,8 @@ impl Driver {
         let polling_hz = if high_rate { legacy_polling_rate(data[24]) } else { 1000 };
         let firmware = if wireless { legacy_firmware(io, 0).ok() } else { legacy_firmware(io, 4).ok() };
         let receiver_firmware = if wireless { legacy_firmware(io, 4).ok() } else { None };
-        let mut reading = Reading {
-            firmware,
-            battery: Some((data[7].min(100), wireless && data[8] == 1)),
-            ..Default::default()
-        };
+        let mut reading =
+            Reading { firmware, battery: Some((data[7].min(100), wireless && data[8] == 1)), ..Default::default() };
         if let Some(firmware) = receiver_firmware {
             reading.details.push(("Receiver firmware".into(), firmware));
         }
@@ -310,14 +307,7 @@ fn legacy_exchange(io: &mut Io, report_id: u8, command: u8, length: usize) -> Re
     normalize_legacy(bytes, report_id, command)
 }
 
-fn legacy_send(
-    io: &mut Io,
-    report: &[u8],
-    wait_ms: u64,
-    report_id: u8,
-    command: u8,
-    length: usize,
-) -> Result<Vec<u8>> {
+fn legacy_send(io: &mut Io, report: &[u8], wait_ms: u64, report_id: u8, command: u8, length: usize) -> Result<Vec<u8>> {
     io.send_numbered(report)?;
     std::thread::sleep(Duration::from_millis(wait_ms));
     legacy_exchange(io, report_id, command, length)
@@ -531,13 +521,7 @@ fn current_value(report: &[u8], command: u8) -> Option<Vec<u8>> {
     None
 }
 
-fn current_read(
-    io: &mut Io,
-    command: u8,
-    profile: u8,
-    args: &[u8],
-    attempts: usize,
-) -> Result<Option<Vec<u8>>> {
+fn current_read(io: &mut Io, command: u8, profile: u8, args: &[u8], attempts: usize) -> Result<Option<Vec<u8>>> {
     let profile = if current_uses_profile(command) { profile } else { 0 };
     let request = current_report(command, profile, args)?;
     for attempt in 0..attempts {
@@ -610,11 +594,7 @@ fn current_decode_dpi(value: &[u8], direct: bool) -> Result<u16> {
         return Err(Error::Protocol("short Ninjutso DPI reply".into()));
     }
     let encoded = u32::from(value[0]) | (u32::from(value[1]) << 8);
-    let dpi = if direct {
-        (encoded * 10 + u32::from(value[2]) + 5) / 10
-    } else {
-        (encoded + 1) * 50
-    };
+    let dpi = if direct { (encoded * 10 + u32::from(value[2]) + 5) / 10 } else { (encoded + 1) * 50 };
     u16::try_from(dpi).map_err(|_| Error::Protocol("Ninjutso DPI is out of range".into()))
 }
 
@@ -950,11 +930,8 @@ mod tests {
                             0x03 => {
                                 let stage = usize::from(args[0]).min(3);
                                 let encoded = u32::from(args[1]) | (u32::from(args[2]) << 8);
-                                let dpi = if state.direct {
-                                    encoded + u32::from(args[3]) / 10
-                                } else {
-                                    (encoded + 1) * 50
-                                };
+                                let dpi =
+                                    if state.direct { encoded + u32::from(args[3]) / 10 } else { (encoded + 1) * 50 };
                                 state.stages[stage] = u16::try_from(dpi).unwrap();
                                 state.busy_reads = 2;
                             }

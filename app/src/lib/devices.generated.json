@@ -2957,32 +2957,32 @@
         {
           "name": "Sora V2",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Sora V2 receiver",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Sora V3",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Sora V3 receiver",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "TEN / TEN AIR",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "TEN / TEN AIR receiver",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         }
       ]
     },

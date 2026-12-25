@@ -984,25 +984,25 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="1d57", ATTRS{idProduct}=="fa71", ENV{ID_USB
 # Delux M800 Pro (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="248a", ATTRS{idProduct}=="5b2e", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="248a", ATTRS{idProduct}=="5b2f", TAG+="uaccess"
-# Ninjutso Sora V2 (read only)
+# Ninjutso Sora V2
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae11", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae12", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae13", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae14", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae15", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae16", TAG+="uaccess"
-# Ninjutso Sora V2 receiver (read only)
+# Ninjutso Sora V2 receiver
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae1c", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae8c", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="ae8a", TAG+="uaccess"
-# Ninjutso Sora V3 (read only)
+# Ninjutso Sora V3
 KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="e010", TAG+="uaccess"
-# Ninjutso Sora V3 receiver (read only)
+# Ninjutso Sora V3 receiver
 KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="eb02", TAG+="uaccess"
-# Ninjutso TEN / TEN AIR (read only)
+# Ninjutso TEN / TEN AIR
 KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="e020", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="ea01", TAG+="uaccess"
-# Ninjutso TEN / TEN AIR receiver (read only)
+# Ninjutso TEN / TEN AIR receiver
 KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="eb01", TAG+="uaccess"
 # Orbital Ghost / Pathfinder V2 (read only)
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="080c", TAG+="uaccess"
