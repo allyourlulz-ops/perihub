@@ -731,12 +731,8 @@ impl Driver {
         reading.limits.polling_hz = vec![125, 500, 1000];
         let lod_choices: Vec<(u8, &'static str)> = model.lod.to_vec();
         add_lift_off(&mut reading, &lod_choices, settings.lod);
-        self.state = Some(State::OneK(Kc1kState {
-            settings,
-            model,
-            lod_choices,
-            supported_polling: vec![125, 500, 1000],
-        }));
+        self.state =
+            Some(State::OneK(Kc1kState { settings, model, lod_choices, supported_polling: vec![125, 500, 1000] }));
         Ok(reading)
     }
 
