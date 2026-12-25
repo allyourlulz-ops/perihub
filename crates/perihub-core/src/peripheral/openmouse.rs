@@ -221,16 +221,7 @@ pub const MODELS: &[Model] = &[
         Some(0xff00),
         Family::NinjutsoLegacy,
     ),
-    openmouse(
-        0x093a,
-        &[0xe010],
-        "Ninjutso",
-        "Sora V3",
-        Kind::Mouse,
-        None,
-        Some(0xff00),
-        Family::NinjutsoCurrent,
-    ),
+    openmouse(0x093a, &[0xe010], "Ninjutso", "Sora V3", Kind::Mouse, None, Some(0xff00), Family::NinjutsoCurrent),
     openmouse(
         0x093a,
         &[0xeb02],
