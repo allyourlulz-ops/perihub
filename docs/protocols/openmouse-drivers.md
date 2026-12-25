@@ -67,7 +67,8 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
   receiver. The handshake and power query is `[0x01, 0, 0x81, 0x01]` (sent unrouted first for
   the handshake, where a DMS v2 receiver reports its paired mouse's vendor and product ids in
   bytes 6–9; the power read is routed): byte 3 is `1`, battery state and percent are at bytes
-  5/6 on DMS and 10/11 on DMS v2 (state 1 or 2 charging/full, 3 treated as normal on DMS v2),
+  5/6 on DMS and 10/11 on DMS v2 (state 1 charging, 2 full, and state 3 charging on DMS and
+  normal on DMS v2),
   and the active profile is at byte 7 or 12. The protocol facts have no firmware version
   command, so PeriHub shows the protocol revision (`DMS protocol` or `DMS v2 protocol`) as
   firmware, as OpenMouse does. DPI is 50–30000 in steps of 50 across five X/Y stages, polling
