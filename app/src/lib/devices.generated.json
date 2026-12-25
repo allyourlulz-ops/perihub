@@ -3687,12 +3687,12 @@
         {
           "name": "Classic mouse",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         },
         {
           "name": "Pro mouse",
           "kind": "mouse",
-          "level": "read_only"
+          "level": "experimental"
         }
       ]
     },

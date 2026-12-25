@@ -401,16 +401,7 @@ pub const MODELS: &[Model] = &[
         Some(0x000c),
         Family::MicrosoftClassic,
     ),
-    openmouse(
-        0x045e,
-        &[0x082a],
-        "Microsoft",
-        "Pro mouse",
-        Kind::Mouse,
-        None,
-        Some(0xff07),
-        Family::MicrosoftPro,
-    ),
+    openmouse(0x045e, &[0x082a], "Microsoft", "Pro mouse", Kind::Mouse, None, Some(0xff07), Family::MicrosoftPro),
     // WALLHACK.
     openmouse(0x3879, &[0x1110], "WALLHACK", "M-001", Kind::Mouse, None, Some(0xff1c), Family::WallhackMouse),
     placeholder(0x3879, &[0x0806], "WALLHACK", "K-001", Kind::Keyboard, Some(0xffa0), None),

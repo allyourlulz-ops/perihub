@@ -1107,9 +1107,9 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d030", TAG+="uacc
 KERNEL=="hidraw*", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d038", TAG+="uaccess"
 # Fantech WG14P Yari Pro Wireless 8K
 KERNEL=="hidraw*", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="503d", TAG+="uaccess"
-# Microsoft Classic mouse (read only)
+# Microsoft Classic mouse
 KERNEL=="hidraw*", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="0823", TAG+="uaccess"
-# Microsoft Pro mouse (read only)
+# Microsoft Pro mouse
 KERNEL=="hidraw*", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="082a", TAG+="uaccess"
 # WALLHACK M-001
 KERNEL=="hidraw*", ATTRS{idVendor}=="3879", ATTRS{idProduct}=="1110", TAG+="uaccess"

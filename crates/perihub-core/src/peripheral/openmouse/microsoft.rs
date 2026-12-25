@@ -327,7 +327,13 @@ mod tests {
 
     #[test]
     fn classic_microsoft_mouse_reads_and_changes_dpi_only() {
-        let fake = Arc::new(Mutex::new(FakeMouse { kind: Kind::Classic, dpi: 1600, polling_code: 0, lod_code: 0, last_property: 0 }));
+        let fake = Arc::new(Mutex::new(FakeMouse {
+            kind: Kind::Classic,
+            dpi: 1600,
+            polling_code: 0,
+            lod_code: 0,
+            last_property: 0,
+        }));
         let hid = fake_hid(fake.clone());
         let sent = hid.clone();
         let model = find(0x045e, 0x0823).expect("Microsoft Classic mouse");
@@ -353,7 +359,13 @@ mod tests {
 
     #[test]
     fn pro_microsoft_mouse_reads_and_changes_dpi_polling_and_lift_off() {
-        let fake = Arc::new(Mutex::new(FakeMouse { kind: Kind::Pro, dpi: 800, polling_code: 0x01, lod_code: 0x04, last_property: 0 }));
+        let fake = Arc::new(Mutex::new(FakeMouse {
+            kind: Kind::Pro,
+            dpi: 800,
+            polling_code: 0x01,
+            lod_code: 0x04,
+            last_property: 0,
+        }));
         let hid = fake_hid(fake.clone());
         let sent = hid.clone();
         let model = find(0x045e, 0x082a).expect("Microsoft Pro mouse");

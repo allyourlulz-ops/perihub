@@ -8039,7 +8039,7 @@
       "brand": "Microsoft",
       "name": "Classic mouse",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "microsoft-classic-mouse",
       "usb_ids": [
         "045e:0823"
@@ -8053,7 +8053,7 @@
       "brand": "Microsoft",
       "name": "Pro mouse",
       "kind": "mouse",
-      "level": "read_only",
+      "level": "experimental",
       "id": "microsoft-pro-mouse",
       "usb_ids": [
         "045e:082a"
