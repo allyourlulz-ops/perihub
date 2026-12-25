@@ -169,8 +169,7 @@ impl Driver {
 
     pub(super) fn read(&mut self, io: &mut Io) -> Result<Reading> {
         let dpi = self.read_dpi(io)?;
-        let mut reading = Reading::default();
-        reading.active_dpi = Some(1);
+        let mut reading = Reading { active_dpi: Some(1), ..Default::default() };
         reading.settings.dpi_levels = vec![dpi];
         reading.limits.dpi = Some(self.kind.dpi_limits());
         match self.kind {
@@ -198,7 +197,7 @@ impl Driver {
         if !self.read {
             return Err(Error::Invalid("the Microsoft mouse was not read first".into()));
         }
-        if to.dpi_levels != from.dpi_levels {
+        let dpi = if to.dpi_levels != from.dpi_levels {
             if to.dpi_levels.len() != 1 {
                 return Err(Error::Invalid("DPI stage count".into()));
             }
@@ -210,27 +209,40 @@ impl Driver {
                     limits.min, limits.max, limits.step
                 )));
             }
-            self.write_dpi(io, dpi)?;
-        }
-        if to.polling_hz != from.polling_hz {
+            Some(dpi)
+        } else {
+            None
+        };
+        let polling = if to.polling_hz != from.polling_hz {
             if self.kind != Kind::Pro {
                 return Err(Error::Invalid("the polling rate of this device is not changed".into()));
             }
             let hz = to.polling_hz.ok_or_else(|| Error::Invalid("polling rate".into()))?;
-            let code = polling_code(hz).ok_or_else(|| Error::Invalid(format!("{hz} Hz")))?;
-            self.write_property(io, PROP_POLLING_WRITE, &[code])?;
-        }
-        if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
+            Some(polling_code(hz).ok_or_else(|| Error::Invalid(format!("{hz} Hz")))?)
+        } else {
+            None
+        };
+        let lift_off = if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
             if self.kind != Kind::Pro {
                 return Err(Error::Invalid("the lift-off distance of this device is not changed".into()));
             }
             let value =
                 to.options.get(LIFT_OFF_OPTION).copied().ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
-            let code = match value {
+            Some(match value {
                 0 => 0x00,
                 1 => 0x01,
                 _ => return Err(Error::Invalid("lift-off distance".into())),
-            };
+            })
+        } else {
+            None
+        };
+        if let Some(dpi) = dpi {
+            self.write_dpi(io, dpi)?;
+        }
+        if let Some(code) = polling {
+            self.write_property(io, PROP_POLLING_WRITE, &[code])?;
+        }
+        if let Some(code) = lift_off {
             self.write_property(io, PROP_DISTANCE_WRITE, &[code])?;
         }
         Ok(())
