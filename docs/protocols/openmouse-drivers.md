@@ -4,8 +4,8 @@ How PeriHub talks to the mice and keyboards OpenMouse Bridge supports, written f
 protocol facts of [OpenMouse mouse-protocol](https://github.com/OpenMouse-Project/mouse-protocol)
 and [OpenMouse keyboard-protocol](https://github.com/OpenMouse-Project/keyboard-protocol)
 (AGPL-3.0; facts only, no code copied). The drivers live in
-`crates/perihub-core/src/peripheral/openmouse.rs` and its `keychron.rs` submodule; **none has been
-tried with PeriHub yet**.
+`crates/perihub-core/src/peripheral/openmouse.rs` and its `keychron.rs` and `ninjutso.rs`
+submodules; **none has been tried with PeriHub yet**.
 
 ## Which brands
 
@@ -111,8 +111,39 @@ read-back and timed undo as PeriHub's other peripheral drivers. Read-only entrie
     50–4000 steps of 50, and `36`/`37` read/write the custom DPI used when an active stage refuses
     the 16-bit value. Nape Pro exposes no lift-off distance. Its Link receivers `d026` and `d029` are
     checked (orientation under 8, DPI in range) before anything is written.
-- **Placeholder drivers** (read-only identification): Ninjutso current/legacy families (`093a`,
-  `1915`), Orbital (`1915`, usage page `ff0a`), Microsoft Classic/Pro (`045e:0823`, `082a`), the
-  Attack Shark GearHub ids (`25a7`) and WALLHACK K-001 (`3879:0806`, `1caa:0806`, `ffa0`). They are
-  listed so the device is recognised while its settings reads wait for hardware captures.
+- **Ninjutso Sora V2** (`1915`, legacy protocol): feature report `5` carries a 31-byte payload
+  (`command, 0, 0, 1, 0, profile, 22, 0, value`). Command `13` reads the profile, `9` the firmware
+  (the four bytes at reply positions 12, 11, 10 and 9, as hex digits; selector `0` for a wireless
+  mouse and `4` for the receiver or a wired mouse), and `40` the paired mouse's USB product id
+  (little-endian at bytes 9–10) on a receiver. Feature report `4` carries command `38`: a settings
+  block of 703 bytes (73 on the 8K receivers `ae8c` and `ae8a`), with a 16-bit little-endian sum
+  of bytes 0–700 at bytes 702–703 (or bytes 0–70 at 72–73). Its data begins at byte 9: battery
+  percent at 7, charging at 8, stage count at 11 (1–4), four little-endian 16-bit DPI stages at 12
+  (encoded as `(value + 1) × 50`), active stage at 20 (0-based), lift-off code at 22 (`0`/`1`/`2` =
+  Low/Medium/High; Low only on the 3950 ids `ae14`, `ae15` and `ae16`), and polling code at 24
+  (`0`–`3` = 1000/2000/4000/8000 Hz on the 8K receivers, otherwise fixed at 1000 Hz). Command `5`
+  writes the whole DPI table (stage count at payload byte 8, four little-endian 16-bit stages
+  from payload byte 9), command `10` writes the polling code, and command `11` writes the lift-off
+  code. Each write is read back from the settings block.
+- **Ninjutso Sora V3 and TEN / TEN AIR** (`093a`, current protocol): feature report `6` carries a
+  15-byte payload (`command, 0, 0, 1, 0, argument count, profile, arguments`); the mouse answers
+  in feature report `6` after about 30 ms, with another attempt after 60 ms while it is busy. The
+  answer echoes the command at byte 1 and carries the value from byte 8 (or from byte 7 when the
+  host strips the report id). Reads use command `16` for the profile, `18`/`17` for battery
+  percent and charging, `21` for firmware (argument `0` for the mouse, `1` for the receiver; three
+  bytes shown in reverse order), `28` for the active DPI stage (0-based), `30` for the stage count
+  (1–4), `4` with the stage as argument for a stage's DPI (16-bit little-endian value and a
+  tenths byte), `6` for polling (`1`–`4` = 1000/2000/4000/8000 Hz), `8` for lift-off
+  (`0`/`1`/`2` = Low/Medium/High), and `167` for the paired mouse's USB product id on a receiver
+  (little-endian in the first two value bytes). Sora V3 (`e010`, or its receiver `eb02` when paired
+  with one) takes 1-DPI steps from 1 to 45000; TEN / TEN AIR (`e020`, `ea01`, `eb01`) encode DPI as
+  `(value + 1) × 50` from 50 to 30000 in steps of 50. Changes use command `3` with `[stage, low,
+  high, tenths]` for one DPI stage, command `5` for polling and `7` for lift-off; before a DPI
+  stage write feature report `3` pauses the sensor with `[27, 26, 0, 0, 1]` and resumes it with
+  `[28, 27, 0, 0, 1]`. Each write is confirmed by reading it back (up to 16 attempts) before it
+  counts as done.
+- **Placeholder drivers** (read-only identification): Orbital (`1915`, usage page `ff0a`),
+  Microsoft Classic/Pro (`045e:0823`, `082a`), the Attack Shark GearHub ids (`25a7`) and WALLHACK
+  K-001 (`3879:0806`, `1caa:0806`, `ffa0`). They are listed so the device is recognised while its
+  settings reads wait for hardware captures.
 

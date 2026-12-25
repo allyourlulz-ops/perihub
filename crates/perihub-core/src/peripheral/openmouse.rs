@@ -10,6 +10,7 @@ use super::{Choice, Command, DpiLimits, Effect, Io, Kind, Model, Protocol, Readi
 use crate::error::{Error, Result};
 
 mod keychron;
+mod ninjutso;
 
 const TIMEOUT: Duration = Duration::from_millis(700);
 
@@ -29,6 +30,7 @@ pub enum Family {
     Keychron4K,
     Keychron8KNordic,
     KeychronNape,
+    Ninjutso(ninjutso::Kind),
     Placeholder,
 }
 
@@ -198,20 +200,66 @@ pub const MODELS: &[Model] = &[
     openmouse(0x1d57, &[0xfa71], "Delux", "M600 Pro", Kind::Mouse, Some(2), None, Family::X11),
     placeholder(0x248a, &[0x5b2e, 0x5b2f], "Delux", "M800 Pro", Kind::Mouse, Some(0xff00), None),
     // Ninjutso.
-    placeholder(
+    openmouse(
         0x1915,
         &[0xae11, 0xae12, 0xae13, 0xae14, 0xae15, 0xae16],
         "Ninjutso",
         "Sora V2",
         Kind::Mouse,
-        Some(0xff00),
         None,
+        Some(0xff00),
+        Family::Ninjutso(ninjutso::Kind::Legacy),
     ),
-    placeholder(0x1915, &[0xae1c, 0xae8c, 0xae8a], "Ninjutso", "Sora V2 receiver", Kind::Mouse, Some(0xff00), None),
-    placeholder(0x093a, &[0xe010], "Ninjutso", "Sora V3", Kind::Mouse, Some(0xff00), None),
-    placeholder(0x093a, &[0xeb02], "Ninjutso", "Sora V3 receiver", Kind::Mouse, Some(0xff00), None),
-    placeholder(0x093a, &[0xe020, 0xea01], "Ninjutso", "TEN / TEN AIR", Kind::Mouse, Some(0xff00), None),
-    placeholder(0x093a, &[0xeb01], "Ninjutso", "TEN / TEN AIR receiver", Kind::Mouse, Some(0xff00), None),
+    openmouse(
+        0x1915,
+        &[0xae1c, 0xae8c, 0xae8a],
+        "Ninjutso",
+        "Sora V2 receiver",
+        Kind::Mouse,
+        None,
+        Some(0xff00),
+        Family::Ninjutso(ninjutso::Kind::Legacy),
+    ),
+    openmouse(
+        0x093a,
+        &[0xe010],
+        "Ninjutso",
+        "Sora V3",
+        Kind::Mouse,
+        None,
+        Some(0xff00),
+        Family::Ninjutso(ninjutso::Kind::Current),
+    ),
+    openmouse(
+        0x093a,
+        &[0xeb02],
+        "Ninjutso",
+        "Sora V3 receiver",
+        Kind::Mouse,
+        None,
+        Some(0xff00),
+        Family::Ninjutso(ninjutso::Kind::Current),
+    ),
+    openmouse(
+        0x093a,
+        &[0xe020, 0xea01],
+        "Ninjutso",
+        "TEN / TEN AIR",
+        Kind::Mouse,
+        None,
+        Some(0xff00),
+        Family::Ninjutso(ninjutso::Kind::Current),
+    ),
+    openmouse(
+        0x093a,
+        &[0xeb01],
+        "Ninjutso",
+        "TEN / TEN AIR receiver",
+        Kind::Mouse,
+        None,
+        Some(0xff00),
+        Family::Ninjutso(ninjutso::Kind::Current),
+    ),
     // Orbital.
     placeholder(0x1915, &[0x080c], "Orbital", "Ghost / Pathfinder V2", Kind::Mouse, Some(0xff0a), None),
     placeholder(0x1915, &[0x080b], "Orbital", "Ghost / Pathfinder V2 receiver", Kind::Mouse, Some(0xff0a), None),
@@ -342,6 +390,7 @@ fn finish(family: &Family) -> &'static str {
         | Family::Keychron4K
         | Family::Keychron8KNordic
         | Family::KeychronNape => "OpenMouse / Keychron Launcher protocol facts (AGPL-3.0, clean-room)",
+        Family::Ninjutso(_) => "OpenMouse / Ninjutso protocol facts (AGPL-3.0, clean-room)",
         Family::Placeholder => "OpenMouse protocol catalogue (clean-room)",
     }
 }
@@ -358,6 +407,7 @@ pub struct OpenMouse {
     wallhack_stage: Option<u8>,
     fantech_slot: Option<u8>,
     keychron: Option<keychron::Driver>,
+    ninjutso: Option<ninjutso::Driver>,
     source: &'static str,
 }
 
@@ -371,6 +421,10 @@ impl OpenMouse {
             Family::KeychronNape => Some(keychron::Driver::new(keychron::Kind::Nape)),
             _ => None,
         };
+        let ninjutso = match params.family {
+            Family::Ninjutso(kind) => Some(ninjutso::Driver::new(kind)),
+            _ => None,
+        };
         Self {
             params,
             zaun: None,
@@ -379,6 +433,7 @@ impl OpenMouse {
             wallhack_stage: None,
             fantech_slot: None,
             keychron,
+            ninjutso,
             source: finish(&params.family),
         }
     }
@@ -696,6 +751,9 @@ impl Driver for OpenMouse {
         if let Some(keychron) = &self.keychron {
             return keychron.commands();
         }
+        if let Some(ninjutso) = &self.ninjutso {
+            return ninjutso.commands();
+        }
         match self.params.family {
             Family::Zaunkoenig(_) => vec![command_at(&[0x03], 0, Effect::Change, "write configuration")],
             Family::Finalmouse(_) => vec![
@@ -734,6 +792,7 @@ impl Driver for OpenMouse {
             | Family::Keychron4K
             | Family::Keychron8KNordic
             | Family::KeychronNape
+            | Family::Ninjutso(_)
             | Family::Placeholder => Vec::new(),
         }
     }
@@ -741,6 +800,9 @@ impl Driver for OpenMouse {
     fn identify(&mut self, _vendor_id: u16, product_id: u16) {
         if let Some(keychron) = &mut self.keychron {
             keychron.identify(product_id);
+        }
+        if let Some(ninjutso) = &mut self.ninjutso {
+            ninjutso.identify(product_id);
         }
     }
 
@@ -764,6 +826,9 @@ impl Driver for OpenMouse {
         if let Some(keychron) = &mut self.keychron {
             return keychron.read(io);
         }
+        if let Some(ninjutso) = &mut self.ninjutso {
+            return ninjutso.read(io);
+        }
         match self.params.family {
             Family::Zaunkoenig(p) => self.read_zaunkoenig(io, p),
             Family::Finalmouse(p) => self.read_finalmouse(io, p),
@@ -779,6 +844,7 @@ impl Driver for OpenMouse {
             | Family::Keychron4K
             | Family::Keychron8KNordic
             | Family::KeychronNape => unreachable!("keychron driver"),
+            Family::Ninjutso(_) => unreachable!("ninjutso driver"),
             Family::Placeholder => Ok(Reading {
                 details: vec![("Protocol".into(), "OpenMouse protocol, settings read not implemented yet".into())],
                 problem: Some("this OpenMouse model is recognized but its settings are not implemented yet".into()),
@@ -790,6 +856,9 @@ impl Driver for OpenMouse {
     fn apply(&mut self, io: &mut Io, from: &Settings, to: &Settings) -> Result<()> {
         if let Some(keychron) = &mut self.keychron {
             return keychron.apply(io, from, to);
+        }
+        if let Some(ninjutso) = &mut self.ninjutso {
+            return ninjutso.apply(io, from, to);
         }
         match self.params.family {
             Family::Zaunkoenig(p) => self.apply_zaunkoenig(io, from, to, p),
@@ -806,6 +875,7 @@ impl Driver for OpenMouse {
             | Family::Keychron4K
             | Family::Keychron8KNordic
             | Family::KeychronNape
+            | Family::Ninjutso(_)
             | Family::Placeholder => Ok(()),
         }
     }
@@ -1532,6 +1602,10 @@ mod tests {
             (0x3434, 0xd077, Family::Keychron8KNordic, 0xff0a),
             (0x3434, 0x0440, Family::KeychronNape, 0xff60),
             (0x31e3, 0x1100, Family::Wooting, 0xff55),
+            (0x1915, 0xae11, Family::Ninjutso(ninjutso::Kind::Legacy), 0xff00),
+            (0x1915, 0xae8c, Family::Ninjutso(ninjutso::Kind::Legacy), 0xff00),
+            (0x093a, 0xe010, Family::Ninjutso(ninjutso::Kind::Current), 0xff00),
+            (0x093a, 0xeb01, Family::Ninjutso(ninjutso::Kind::Current), 0xff00),
         ];
         for &(vendor, product, family, usage) in cases {
             let model = crate::peripheral::find(vendor, product).expect("registered model");
