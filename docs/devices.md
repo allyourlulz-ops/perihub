@@ -1302,10 +1302,10 @@ devices; read-only entries are marked in the list.
 | Ninjutso Sora V3 receiver | `093a:eb02` | whole mouse | 🧪 Experimental |
 | Ninjutso TEN / TEN AIR | `093a:e020`, `093a:ea01` | whole mouse | 🧪 Experimental |
 | Ninjutso TEN / TEN AIR receiver | `093a:eb01` | whole mouse | 🧪 Experimental |
-| Orbital Ghost / Pathfinder V2 | `1915:080c` | whole mouse | 👁 Read-only |
-| Orbital Ghost / Pathfinder V2 receiver | `1915:080b` | whole mouse | 👁 Read-only |
-| Orbital Pathfinder V1 | `1915:0747` | whole mouse | 👁 Read-only |
-| Orbital Pathfinder V1 receiver | `1915:0746` | whole mouse | 👁 Read-only |
+| Orbital Ghost / Pathfinder V2 | `1915:080c` | whole mouse | 🧪 Experimental |
+| Orbital Ghost / Pathfinder V2 receiver | `1915:080b` | whole mouse | 🧪 Experimental |
+| Orbital Pathfinder V1 | `1915:0747` | whole mouse | 🧪 Experimental |
+| Orbital Pathfinder V1 receiver | `1915:0746` | whole mouse | 🧪 Experimental |
 | ATK F1 PRO | `373b:1014` | whole mouse | 🧪 Experimental |
 | ATK F1 PRO MAX | `373b:1015` | whole mouse | 🧪 Experimental |
 | ATK X1 PRO | `373b:1016` | whole mouse | 🧪 Experimental |

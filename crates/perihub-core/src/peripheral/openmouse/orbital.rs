@@ -439,7 +439,10 @@ fn apply_v1(io: &mut Io, from: &Settings, to: &Settings, state: &V1State) -> Res
     if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
         let value =
             to.options.get(LIFT_OFF_OPTION).copied().ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
-        lod = u8::try_from(value).ok().filter(|code| *code <= 2).ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
+        lod = u8::try_from(value)
+            .ok()
+            .filter(|code| *code <= 2)
+            .ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
         changed = true;
     }
     if !changed {
@@ -528,7 +531,10 @@ fn apply_v2(io: &mut Io, from: &Settings, to: &Settings, state: &V2State) -> Res
     if to.options.get(LIFT_OFF_OPTION) != from.options.get(LIFT_OFF_OPTION) {
         let value =
             to.options.get(LIFT_OFF_OPTION).copied().ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
-        lod = u8::try_from(value).ok().filter(|code| *code <= 2).ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
+        lod = u8::try_from(value)
+            .ok()
+            .filter(|code| *code <= 2)
+            .ok_or_else(|| Error::Invalid("lift-off distance".into()))?;
         sensor_changed = true;
     }
     if sensor_changed {

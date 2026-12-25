@@ -1004,13 +1004,13 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="e020", TAG+="uacc
 KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="ea01", TAG+="uaccess"
 # Ninjutso TEN / TEN AIR receiver
 KERNEL=="hidraw*", ATTRS{idVendor}=="093a", ATTRS{idProduct}=="eb01", TAG+="uaccess"
-# Orbital Ghost / Pathfinder V2 (read only)
+# Orbital Ghost / Pathfinder V2
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="080c", TAG+="uaccess"
-# Orbital Ghost / Pathfinder V2 receiver (read only)
+# Orbital Ghost / Pathfinder V2 receiver
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="080b", TAG+="uaccess"
-# Orbital Pathfinder V1 (read only)
+# Orbital Pathfinder V1
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="0747", TAG+="uaccess"
-# Orbital Pathfinder V1 receiver (read only)
+# Orbital Pathfinder V1 receiver
 KERNEL=="hidraw*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="0746", TAG+="uaccess"
 # ATK F1 PRO
 KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1014", TAG+="uaccess"
