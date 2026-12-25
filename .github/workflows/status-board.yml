@@ -54,9 +54,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
-          # Earlier releases kept the catalogue at site/devices.json.
-          if ! gh api "repos/$GITHUB_REPOSITORY/contents/docs/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json" 2>/dev/null; then
+          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || true)
+          if [ -z "$latest" ]; then
+            # Before the first release, every device on main counts as known.
+            cp docs/devices.json "$RUNNER_TEMP/released.json"
+          elif ! gh api "repos/$GITHUB_REPOSITORY/contents/docs/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json" 2>/dev/null; then
+            # Earlier releases kept the catalogue at site/devices.json.
             gh api "repos/$GITHUB_REPOSITORY/contents/site/devices.json?ref=$latest" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/released.json"
           fi
           bash tools/test-branch-devices.sh "$RUNNER_TEMP/branches.json"

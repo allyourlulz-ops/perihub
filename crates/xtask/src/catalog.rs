@@ -1,4 +1,4 @@
-/// Every device PeriHub recognizes by its USB id, gathered from the drivers' own tables. Each
+//! Every device PeriHub recognizes by its USB id, gathered from the drivers' own tables. Each
 //! generated file (udev rule, device list, catalogue, AppStream metadata) is written from this list.
 
 use perihub_core::confirmed;
