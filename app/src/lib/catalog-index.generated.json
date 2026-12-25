@@ -18,7 +18,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/advanced-gta-250-usb-gaming-mouse.html",
       "level": "read_only",
       "ids": [
         "30fa:1030"
@@ -55,7 +54,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/alienware-aw410k.html",
       "level": "read_only",
       "ids": [
         "04f2:1968"
@@ -92,7 +90,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/alienware-aw510k.html",
       "level": "read_only",
       "ids": [
         "04f2:1830"
@@ -131,7 +128,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/anko-km43243952-usb-gaming-mouse.html",
       "level": "read_only",
       "ids": [
         "30fa:1440"
@@ -170,7 +166,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/anko-km43277483-usb-gaming-mouse.html",
       "level": "read_only",
       "ids": [
         "30fa:1540"
@@ -207,7 +202,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/anne-pro-2.html",
       "level": "read_only",
       "ids": [
         "04d9:8008",
@@ -274,7 +268,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/antesports-gm600-usb-gaming-mouse.html",
       "level": "read_only",
       "ids": [
         "30fa:1040"
@@ -311,7 +304,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/aoc-gk500.html",
       "level": "read_only",
       "ids": [
         "3938:1178",
@@ -350,7 +342,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/aoc-gm500.html",
       "level": "read_only",
       "ids": [
         "3938:1179"
@@ -389,7 +380,6 @@
       ],
       "kind": "keyboard",
       "family": "wraith",
-      "page": "devices/artery-w669-keyboard-2e3c-c365.html",
       "level": "supported",
       "ids": [
         "2e3c:c365"
@@ -434,7 +424,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-aura-core.html",
       "level": "read_only",
       "ids": [
         "0b05:1854",
@@ -477,7 +466,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-cerberus-mech.html",
       "level": "read_only",
       "ids": [
         "195d:2047"
@@ -516,7 +504,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-azoth-2-4ghz.html",
       "level": "read_only",
       "ids": [
         "0b05:1a85"
@@ -555,7 +542,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-azoth-usb.html",
       "level": "read_only",
       "ids": [
         "0b05:1a83"
@@ -594,7 +580,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-chakram.html",
       "level": "experimental",
       "ids": [
         "0b05:18e3",
@@ -635,7 +620,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-chakram-core.html",
       "level": "experimental",
       "ids": [
         "0b05:1958"
@@ -674,7 +658,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-chakram-x.html",
       "level": "experimental",
       "ids": [
         "0b05:1a18",
@@ -716,7 +699,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-claymore.html",
       "level": "read_only",
       "ids": [
         "0b05:184d"
@@ -757,7 +739,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-falchion-wired.html",
       "level": "read_only",
       "ids": [
         "0b05:193c"
@@ -798,7 +779,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-falchion-wireless.html",
       "level": "read_only",
       "ids": [
         "0b05:193e"
@@ -837,7 +817,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-ii.html",
       "level": "experimental",
       "ids": [
         "0b05:1845"
@@ -876,7 +855,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-ii-core.html",
       "level": "experimental",
       "ids": [
         "0b05:18dd"
@@ -915,7 +893,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-ii-origin.html",
       "level": "experimental",
       "ids": [
         "0b05:1877"
@@ -954,7 +931,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-ii-origin-cod.html",
       "level": "experimental",
       "ids": [
         "0b05:18b1"
@@ -993,7 +969,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-ii-origin-pnk-ltd.html",
       "level": "experimental",
       "ids": [
         "0b05:18cd"
@@ -1032,7 +1007,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-ii-wireless.html",
       "level": "experimental",
       "ids": [
         "0b05:18a0"
@@ -1071,7 +1045,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-iii.html",
       "level": "experimental",
       "ids": [
         "0b05:197b"
@@ -1111,7 +1084,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-gladius-iii-core.html",
       "level": "read_only",
       "ids": [
         "0b05:1c8d"
@@ -1150,7 +1122,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-iii-wireless.html",
       "level": "experimental",
       "ids": [
         "0b05:197d",
@@ -1192,7 +1163,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gladius-iii-wireless-aimpoint.html",
       "level": "experimental",
       "ids": [
         "0b05:1a70",
@@ -1233,7 +1203,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-gladius-iii-wireless-bluetooth.html",
       "level": "read_only",
       "ids": [
         "0b05:1981"
@@ -1272,7 +1241,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-gx860-buzzard.html",
       "level": "experimental",
       "ids": [
         "0b05:1816"
@@ -1311,7 +1279,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-harpe-ace-mini.html",
       "level": "experimental",
       "ids": [
         "0b05:1b63"
@@ -1349,7 +1316,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-harpe-wireless.html",
       "level": "experimental",
       "ids": [
         "0b05:1a92"
@@ -1387,7 +1353,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-keris.html",
       "level": "experimental",
       "ids": [
         "0b05:195c"
@@ -1426,7 +1391,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-keris-wireless.html",
       "level": "experimental",
       "ids": [
         "0b05:195e",
@@ -1467,7 +1431,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-keris-wireless-aimpoint.html",
       "level": "experimental",
       "ids": [
         "0b05:1a66",
@@ -1508,7 +1471,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-keris-wireless-bluetooth.html",
       "level": "read_only",
       "ids": [
         "0b05:1962"
@@ -1547,7 +1509,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-pugio.html",
       "level": "experimental",
       "ids": [
         "0b05:1846"
@@ -1586,7 +1547,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-pugio-ii.html",
       "level": "experimental",
       "ids": [
         "0b05:1906",
@@ -1627,7 +1587,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-spatha-wired.html",
       "level": "read_only",
       "ids": [
         "0b05:181c"
@@ -1666,7 +1625,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-spatha-wireless.html",
       "level": "read_only",
       "ids": [
         "0b05:1824"
@@ -1705,7 +1663,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-spatha-x.html",
       "level": "experimental",
       "ids": [
         "0b05:1977",
@@ -1746,7 +1703,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-strix-carry.html",
       "level": "experimental",
       "ids": [
         "0b05:18b4"
@@ -1785,7 +1741,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-claw.html",
       "level": "read_only",
       "ids": [
         "195d:1016"
@@ -1824,7 +1779,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-evolve.html",
       "level": "read_only",
       "ids": [
         "0b05:185b"
@@ -1863,7 +1817,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-flare.html",
       "level": "read_only",
       "ids": [
         "0b05:1875"
@@ -1902,7 +1855,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-flare-cod-black-ops-4-edition.html",
       "level": "read_only",
       "ids": [
         "0b05:18af"
@@ -1941,7 +1893,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-flare-ii.html",
       "level": "read_only",
       "ids": [
         "0b05:19fe"
@@ -1980,7 +1931,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-flare-ii-animate.html",
       "level": "read_only",
       "ids": [
         "0b05:19fc"
@@ -2019,7 +1969,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-flare-pnk-ltd.html",
       "level": "read_only",
       "ids": [
         "0b05:18cf"
@@ -2058,7 +2007,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-strix-impact.html",
       "level": "experimental",
       "ids": [
         "0b05:1847"
@@ -2097,7 +2045,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-strix-impact-ii.html",
       "level": "experimental",
       "ids": [
         "0b05:18e1"
@@ -2136,7 +2083,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-strix-impact-ii-electro-punk.html",
       "level": "experimental",
       "ids": [
         "0b05:1956"
@@ -2175,7 +2121,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-impact-ii-gundam.html",
       "level": "read_only",
       "ids": [
         "0b05:189e"
@@ -2214,7 +2159,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-strix-impact-ii-moonlight-white.html",
       "level": "experimental",
       "ids": [
         "0b05:19d2"
@@ -2253,7 +2197,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-strix-impact-ii-wireless.html",
       "level": "experimental",
       "ids": [
         "0b05:1947",
@@ -2294,7 +2237,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-rog-strix-impact-iii.html",
       "level": "experimental",
       "ids": [
         "0b05:1a88"
@@ -2333,7 +2275,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope.html",
       "level": "read_only",
       "ids": [
         "0b05:18f8"
@@ -2372,7 +2313,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-ii.html",
       "level": "read_only",
       "ids": [
         "0b05:1ab3"
@@ -2411,7 +2351,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-ii-96-rx-wireless-usb.html",
       "level": "read_only",
       "ids": [
         "0b05:1b78"
@@ -2450,7 +2389,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-ii-96-wireless-usb.html",
       "level": "read_only",
       "ids": [
         "0b05:1aae"
@@ -2489,7 +2427,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-ii-rx.html",
       "level": "read_only",
       "ids": [
         "0b05:1ab5"
@@ -2528,7 +2465,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-nx-wireless-deluxe-2-4ghz.html",
       "level": "read_only",
       "ids": [
         "0b05:19f8"
@@ -2567,7 +2503,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-nx-wireless-deluxe-usb.html",
       "level": "read_only",
       "ids": [
         "0b05:19f6"
@@ -2606,7 +2541,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-rx.html",
       "level": "read_only",
       "ids": [
         "0b05:1951"
@@ -2647,7 +2581,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-rx-eva-02-edition.html",
       "level": "read_only",
       "ids": [
         "0b05:1b12"
@@ -2686,7 +2619,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-rx-tkl-wireless-deluxe.html",
       "level": "read_only",
       "ids": [
         "0b05:1a05"
@@ -2725,7 +2657,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-tkl.html",
       "level": "read_only",
       "ids": [
         "0b05:190c"
@@ -2764,7 +2695,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-rog-strix-scope-tkl-pnk-ltd.html",
       "level": "read_only",
       "ids": [
         "0b05:1954"
@@ -2803,7 +2733,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-sagaris-gk1100.html",
       "level": "read_only",
       "ids": [
         "0b05:1835"
@@ -2842,7 +2771,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-tuf-gaming-k1.html",
       "level": "read_only",
       "ids": [
         "0b05:1945"
@@ -2881,7 +2809,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-tuf-gaming-k3.html",
       "level": "read_only",
       "ids": [
         "0b05:194b"
@@ -2920,7 +2847,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-tuf-gaming-k3-gen-ii.html",
       "level": "read_only",
       "ids": [
         "0b05:1b30"
@@ -2959,7 +2885,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-tuf-gaming-k3-gen-ii-miku-edition.html",
       "level": "read_only",
       "ids": [
         "0b05:1c5e"
@@ -2998,7 +2923,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-tuf-gaming-k5.html",
       "level": "read_only",
       "ids": [
         "0b05:1899"
@@ -3037,7 +2961,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/asus-tuf-gaming-k7.html",
       "level": "read_only",
       "ids": [
         "0b05:18aa"
@@ -3076,7 +2999,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-tuf-gaming-m3.html",
       "level": "experimental",
       "ids": [
         "0b05:1910"
@@ -3115,7 +3037,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-tuf-gaming-m3-gen-ii.html",
       "level": "experimental",
       "ids": [
         "0b05:1a9b"
@@ -3154,7 +3075,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-tuf-gaming-m4-air.html",
       "level": "experimental",
       "ids": [
         "0b05:1a03"
@@ -3193,7 +3113,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-tuf-gaming-m5.html",
       "level": "experimental",
       "ids": [
         "0b05:1898"
@@ -3232,7 +3151,6 @@
       ],
       "kind": "mouse",
       "family": "asus",
-      "page": "devices/asus-tuf-gaming-mini-wl-mouse-miku.html",
       "level": "experimental",
       "ids": [
         "0b05:1c56",
@@ -3273,7 +3191,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-a9-pro-max.html",
       "level": "experimental",
       "ids": [
         "373b:1117"
@@ -3311,7 +3228,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-a9-ultra.html",
       "level": "experimental",
       "ids": [
         "373b:1119"
@@ -3349,7 +3265,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-duckbill-ultra.html",
       "level": "experimental",
       "ids": [
         "373b:11a6"
@@ -3387,7 +3302,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-f1-pro.html",
       "level": "experimental",
       "ids": [
         "373b:1014"
@@ -3425,7 +3339,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-f1-pro-max.html",
       "level": "experimental",
       "ids": [
         "373b:1015"
@@ -3463,7 +3376,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-f1-ultimate-2-0.html",
       "level": "experimental",
       "ids": [
         "373b:11e4",
@@ -3503,7 +3415,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-f1-ultra.html",
       "level": "experimental",
       "ids": [
         "373b:102e",
@@ -3543,7 +3454,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-phantom-ultimate.html",
       "level": "experimental",
       "ids": [
         "373b:1296",
@@ -3585,7 +3495,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-x1-pro.html",
       "level": "experimental",
       "ids": [
         "373b:1016"
@@ -3623,7 +3532,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-x1-pro-max.html",
       "level": "experimental",
       "ids": [
         "373b:1017"
@@ -3659,7 +3567,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/atk-zero.html",
       "level": "experimental",
       "ids": [
         "373b:1154",
@@ -3699,7 +3606,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/attack-shark-gearhub-mouse.html",
       "level": "read_only",
       "ids": [],
       "variants": [
@@ -3733,7 +3639,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/attack-shark-k86-usb-cable.html",
       "level": "read_only",
       "ids": [
         "3151:4015"
@@ -3772,7 +3677,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/attack-shark-r5-ultra.html",
       "level": "experimental",
       "ids": [
         "373e:0046",
@@ -3810,7 +3714,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/attack-shark-r6.html",
       "level": "experimental",
       "ids": [
         "373e:0021",
@@ -3848,7 +3751,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/attack-shark-r8.html",
       "level": "experimental",
       "ids": [
         "373e:003a",
@@ -3886,7 +3788,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/attack-shark-x11.html",
       "level": "experimental",
       "ids": [
         "1d57:fa55",
@@ -3927,7 +3828,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/bloody-b820r.html",
       "level": "experimental",
       "ids": [
         "09da:fa10"
@@ -3966,7 +3866,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/bloody-mp-50rs.html",
       "level": "experimental",
       "ids": [
         "09da:fa60"
@@ -4005,7 +3904,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/bloody-w60-pro.html",
       "level": "experimental",
       "ids": [
         "09da:37ea"
@@ -4044,7 +3942,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/bloody-w70-max.html",
       "level": "experimental",
       "ids": [
         "09da:79ef"
@@ -4083,7 +3980,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/bloody-w90-max.html",
       "level": "experimental",
       "ids": [
         "09da:3666"
@@ -4122,7 +4018,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/bloody-w90-pro.html",
       "level": "experimental",
       "ids": [
         "09da:39b6"
@@ -4161,7 +4056,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-ccf-mx-1-0-tkl-bl.html",
       "level": "read_only",
       "ids": [
         "046a:00ca"
@@ -4200,7 +4094,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-ccf-mx-1-0-tkl-nbl.html",
       "level": "read_only",
       "ids": [
         "046a:00cb"
@@ -4239,7 +4132,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-ccf-mx-8-0-tkl-bl.html",
       "level": "read_only",
       "ids": [
         "046a:00c9"
@@ -4280,7 +4172,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-g80-3000-tkl-nbl.html",
       "level": "read_only",
       "ids": [
         "046a:00c3"
@@ -4321,7 +4212,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-g80-3000-tkl-nbl-korean.html",
       "level": "read_only",
       "ids": [
         "046a:00cd"
@@ -4362,7 +4252,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-g80-3000-tkl-rgb.html",
       "level": "read_only",
       "ids": [
         "046a:00c5"
@@ -4405,7 +4294,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-g80-3000n-fl-rgb-eu.html",
       "level": "read_only",
       "ids": [
         "046a:00de"
@@ -4448,7 +4336,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-g80-3000n-fl-rgb-us.html",
       "level": "read_only",
       "ids": [
         "046a:00e1"
@@ -4491,7 +4378,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-g80-3000n-tkl-rgb-eu.html",
       "level": "read_only",
       "ids": [
         "046a:00dd"
@@ -4534,7 +4420,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-g80-3000n-tkl-rgb-us.html",
       "level": "read_only",
       "ids": [
         "046a:00e0"
@@ -4573,7 +4458,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mv-board-3-0-fl-rgb.html",
       "level": "read_only",
       "ids": [
         "046a:00c7"
@@ -4612,7 +4496,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-1-0-fl-bl.html",
       "level": "read_only",
       "ids": [
         "046a:00ab"
@@ -4651,7 +4534,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-1-0-fl-nbl.html",
       "level": "read_only",
       "ids": [
         "046a:00d2"
@@ -4690,7 +4572,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-1-0-fl-rgb.html",
       "level": "read_only",
       "ids": [
         "046a:00d3"
@@ -4729,7 +4610,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-1-0-tkl-rgb.html",
       "level": "read_only",
       "ids": [
         "046a:00ac"
@@ -4768,7 +4648,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-10-0-fl-rgb.html",
       "level": "read_only",
       "ids": [
         "046a:00bb"
@@ -4809,7 +4688,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-10-0n-fl-rgb-eu.html",
       "level": "read_only",
       "ids": [
         "046a:00df"
@@ -4850,7 +4728,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-10-0n-fl-rgb-us.html",
       "level": "read_only",
       "ids": [
         "046a:00e2"
@@ -4889,7 +4766,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-2-0s-fl-nbl.html",
       "level": "read_only",
       "ids": [
         "046a:00ce"
@@ -4930,7 +4806,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-2-0s-fl-rgb-eu.html",
       "level": "read_only",
       "ids": [
         "046a:01a6"
@@ -4971,7 +4846,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-2-0s-fl-rgb-us.html",
       "level": "read_only",
       "ids": [
         "046a:00c4"
@@ -5010,7 +4884,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-3-0s-fl-nbl.html",
       "level": "read_only",
       "ids": [
         "046a:0077"
@@ -5049,7 +4922,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-3-0s-fl-rgb.html",
       "level": "read_only",
       "ids": [
         "046a:0079"
@@ -5088,7 +4960,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-3-0s-fl-rgb-korean.html",
       "level": "read_only",
       "ids": [
         "046a:0083"
@@ -5127,7 +4998,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cherry-keyboard-mx-board-8-0-tkl-rgb.html",
       "level": "read_only",
       "ids": [
         "046a:00b7"
@@ -5166,7 +5036,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/clevo-clevo-keyboard.html",
       "level": "read_only",
       "ids": [
         "048d:600b"
@@ -5203,7 +5072,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-ck530.html",
       "level": "read_only",
       "ids": [
         "2516:009f"
@@ -5242,7 +5110,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-ck530-v2.html",
       "level": "read_only",
       "ids": [
         "2516:0147"
@@ -5281,7 +5148,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-ck550-v1-ck552.html",
       "level": "read_only",
       "ids": [
         "2516:007f"
@@ -5320,7 +5186,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-ck550-v2.html",
       "level": "read_only",
       "ids": [
         "2516:0145"
@@ -5359,7 +5224,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-masterkeys-pro-l.html",
       "level": "read_only",
       "ids": [
         "2516:003b"
@@ -5398,7 +5262,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-masterkeys-pro-l-white.html",
       "level": "read_only",
       "ids": [
         "2516:0047"
@@ -5437,7 +5300,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-masterkeys-pro-s.html",
       "level": "read_only",
       "ids": [
         "2516:003c"
@@ -5474,7 +5336,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-mk730.html",
       "level": "read_only",
       "ids": [
         "2516:008f"
@@ -5511,7 +5372,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-mk750.html",
       "level": "read_only",
       "ids": [
         "2516:0067"
@@ -5548,7 +5408,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-mk850.html",
       "level": "read_only",
       "ids": [
         "2516:0069"
@@ -5585,7 +5444,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "coolermaster",
-      "page": "devices/cooler-master-mm530.html",
       "level": "experimental",
       "ids": [
         "2516:0065"
@@ -5622,7 +5480,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "coolermaster",
-      "page": "devices/cooler-master-mm711.html",
       "level": "experimental",
       "ids": [
         "2516:0101"
@@ -5659,7 +5516,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/cooler-master-mm712.html",
       "level": "read_only",
       "ids": [
         "2516:0169"
@@ -5696,7 +5552,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "coolermaster",
-      "page": "devices/cooler-master-mm720.html",
       "level": "experimental",
       "ids": [
         "2516:0141"
@@ -5733,7 +5588,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "coolermaster",
-      "page": "devices/cooler-master-mm730.html",
       "level": "experimental",
       "ids": [
         "2516:0165"
@@ -5772,7 +5626,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/cooler-master-mp750-large.html",
       "level": "read_only",
       "ids": [
         "2516:0107"
@@ -5811,7 +5664,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/cooler-master-mp750-medium.html",
       "level": "read_only",
       "ids": [
         "2516:0105"
@@ -5850,7 +5702,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/cooler-master-mp750-xl.html",
       "level": "read_only",
       "ids": [
         "2516:0109"
@@ -5889,7 +5740,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk620-black.html",
       "level": "read_only",
       "ids": [
         "2516:0157"
@@ -5928,7 +5778,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk620-white.html",
       "level": "read_only",
       "ids": [
         "2516:0159"
@@ -5967,7 +5816,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk622-black.html",
       "level": "read_only",
       "ids": [
         "2516:0149"
@@ -6006,7 +5854,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk622-white.html",
       "level": "read_only",
       "ids": [
         "2516:014b"
@@ -6043,7 +5890,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk630.html",
       "level": "read_only",
       "ids": [
         "2516:0089"
@@ -6080,7 +5926,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk650.html",
       "level": "read_only",
       "ids": [
         "2516:008d"
@@ -6117,7 +5962,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk652.html",
       "level": "read_only",
       "ids": [
         "2516:015d"
@@ -6154,7 +5998,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cooler-master-sk653.html",
       "level": "read_only",
       "ids": [
         "2516:01ab"
@@ -6193,7 +6036,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-dark-core-rgb-pro.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b80"
@@ -6232,7 +6074,6 @@
       ],
       "kind": "receiver",
       "family": "corsair-receiver",
-      "page": "devices/corsair-dark-core-rgb-pro-receiver.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b81"
@@ -6271,7 +6112,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-dark-core-rgb-pro-se.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b7e"
@@ -6310,7 +6150,6 @@
       ],
       "kind": "receiver",
       "family": "corsair-receiver",
-      "page": "devices/corsair-dark-core-rgb-pro-se-receiver.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b7f"
@@ -6351,7 +6190,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-dark-core-rgb-se-wired.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b4b"
@@ -6390,7 +6228,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-darkstar-rgb-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bb2"
@@ -6429,7 +6266,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-glaive-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b34"
@@ -6468,7 +6304,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-glaive-rgb-pro.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b74"
@@ -6507,7 +6342,6 @@
       ],
       "kind": "mouse",
       "family": "scimitar-rgb",
-      "page": "devices/corsair-harpoon-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b3c"
@@ -6545,7 +6379,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-harpoon-rgb-pro.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b75"
@@ -6584,7 +6417,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-harpoon-rgb-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b5e"
@@ -6623,7 +6455,6 @@
       ],
       "kind": "receiver",
       "family": "corsair-receiver",
-      "page": "devices/corsair-harpoon-rgb-wireless-receiver.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b65"
@@ -6662,7 +6493,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-harpoon-v2.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b2e"
@@ -6701,7 +6531,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-ironclaw-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b5d"
@@ -6740,7 +6569,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-ironclaw-rgb-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b4c"
@@ -6779,7 +6607,6 @@
       ],
       "kind": "receiver",
       "family": "corsair-receiver",
-      "page": "devices/corsair-ironclaw-rgb-wireless-receiver.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b66"
@@ -6818,7 +6645,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-ironclaw-wireless-se.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b32"
@@ -6857,7 +6683,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k100-air-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bab"
@@ -6896,7 +6721,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k100-rgb.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b7c",
@@ -6979,7 +6803,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k55-core-rgb.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bfe",
@@ -7040,7 +6863,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k55-core-tkl-rgb.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b20"
@@ -7079,7 +6901,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k55-pro-rgb.html",
       "level": "experimental",
       "ids": [
         "1b1c:1ba4"
@@ -7118,7 +6939,6 @@
       ],
       "kind": "keyboard",
       "family": "k55-rgb",
-      "page": "devices/corsair-k55-rgb.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b3d"
@@ -7157,7 +6977,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k55-rgb-pro-xt.html",
       "level": "experimental",
       "ids": [
         "1b1c:1ba1"
@@ -7196,7 +7015,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k57-rgb-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b6e"
@@ -7235,7 +7053,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k60-rgb-pro.html",
       "level": "experimental",
       "ids": [
         "1b1c:1ba0"
@@ -7274,7 +7091,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k60-rgb-pro-lp.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bad"
@@ -7313,7 +7129,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k60-rgb-pro-tkl.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bc7",
@@ -7374,7 +7189,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k65-lux-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b37"
@@ -7413,7 +7227,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k65-plus-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b10",
@@ -7496,7 +7309,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k65-pro-mini.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bd7"
@@ -7535,7 +7347,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k65-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b17"
@@ -7574,7 +7385,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k65-rgb-mini.html",
       "level": "experimental",
       "ids": [
         "1b1c:1baf",
@@ -7657,7 +7467,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k65-rgb-rapidfire.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b39"
@@ -7696,7 +7505,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k68-red.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b3f"
@@ -7735,7 +7543,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k68-red-shadow.html",
       "level": "read_only",
       "ids": [
         "1b1c:1ba5"
@@ -7774,7 +7581,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k68-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b4f"
@@ -7813,7 +7619,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-core-rgb.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bfd",
@@ -7896,7 +7701,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-core-tkl.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b01"
@@ -7935,7 +7739,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-core-tkl-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b02"
@@ -7974,7 +7777,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k70-lux.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b36"
@@ -8013,7 +7815,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k70-lux-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b33"
@@ -8052,7 +7853,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-max.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bc0"
@@ -8091,7 +7891,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-pro.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bb3",
@@ -8196,7 +7995,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-pro-mini-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bb6",
@@ -8257,7 +8055,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-pro-tkl.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b14"
@@ -8296,7 +8093,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k70-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b13"
@@ -8335,7 +8131,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k70-rgb-mk-2.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b49"
@@ -8374,7 +8169,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k70-rgb-mk-2-low-profile.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b55"
@@ -8413,7 +8207,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k70-rgb-mk-2-se.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b6b"
@@ -8452,7 +8245,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k70-rgb-rapidfire.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b38"
@@ -8491,7 +8283,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-rgb-tkl.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b73"
@@ -8530,7 +8321,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k70-rgb-tkl-cs.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bb9"
@@ -8569,7 +8359,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k95-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b11"
@@ -8608,7 +8397,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k95-rgb-platinum.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b2d"
@@ -8647,7 +8435,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-k95-rgb-platinum-se.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b82"
@@ -8686,7 +8473,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-k95-rgb-platinum-xt.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b89"
@@ -8725,7 +8511,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-katar-pro.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b93"
@@ -8764,7 +8549,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-katar-pro-v2.html",
       "level": "read_only",
       "ids": [
         "1b1c:1bba"
@@ -8803,7 +8587,6 @@
       ],
       "kind": "receiver",
       "family": "corsair-receiver",
-      "page": "devices/corsair-katar-pro-wireless-gaming-dongle.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b94"
@@ -8842,7 +8625,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-katar-pro-xt.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bac"
@@ -8879,7 +8661,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-m55.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b03"
@@ -8918,7 +8699,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-m55-rgb-pro.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b70"
@@ -8955,7 +8735,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-m65.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b12"
@@ -8994,7 +8773,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-m65-pro.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b2e"
@@ -9033,7 +8811,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-m65-rgb-elite.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b5a"
@@ -9072,7 +8849,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-m65-rgb-ultra.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b9e"
@@ -9111,7 +8887,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-m65-rgb-ultra-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bb5",
@@ -9170,7 +8945,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-m75.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bf0"
@@ -9209,7 +8983,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-m75-air-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bf2"
@@ -9248,7 +9021,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-m75-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bf1",
@@ -9309,7 +9081,6 @@
       ],
       "kind": "keyboard",
       "family": "corsair-keyboard",
-      "page": "devices/corsair-makr-75.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b04"
@@ -9348,7 +9119,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-nightsabre-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bb8"
@@ -9385,7 +9155,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-nightsword.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b5c"
@@ -9424,7 +9193,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-sabre-pro-cs.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b7a"
@@ -9463,7 +9231,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-sabre-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b2f"
@@ -9502,7 +9269,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-sabre-rgb-pro.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b79"
@@ -9541,7 +9307,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-sabre-rgb-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1b98"
@@ -9580,7 +9345,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-sabre-v2-pro.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b28"
@@ -9619,7 +9383,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-sabre-v2-pro-cf.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b25"
@@ -9658,7 +9421,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-sabre-v2-pro-mg.html",
       "level": "experimental",
       "ids": [
         "1b1c:2b29"
@@ -9697,7 +9459,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-scimitar-elite-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b8b"
@@ -9736,7 +9497,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-scimitar-elite-wireless-se.html",
       "level": "supported",
       "ids": [
         "1b1c:2b22"
@@ -9782,7 +9542,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/corsair-scimitar-pro-rgb.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b3e"
@@ -9821,7 +9580,6 @@
       ],
       "kind": "mouse",
       "family": "scimitar-rgb",
-      "page": "devices/corsair-scimitar-rgb.html",
       "level": "supported",
       "ids": [
         "1b1c:1b1e"
@@ -9866,7 +9624,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-scimitar-rgb-elite.html",
       "level": "experimental",
       "ids": [
         "1b1c:1be3"
@@ -9905,7 +9662,6 @@
       ],
       "kind": "mouse",
       "family": "corsair-mouse",
-      "page": "devices/corsair-scimitar-rgb-elite-wireless.html",
       "level": "experimental",
       "ids": [
         "1b1c:1bdb"
@@ -9944,7 +9700,6 @@
       ],
       "kind": "receiver",
       "family": "corsair-receiver",
-      "page": "devices/corsair-slipstream-wireless-usb-receiver.html",
       "level": "experimental",
       "ids": [
         "1b1c:1ba6",
@@ -10025,7 +9780,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-strafe.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b20"
@@ -10064,7 +9818,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-strafe-mk-2.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b48"
@@ -10103,7 +9856,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/corsair-strafe-red.html",
       "level": "read_only",
       "ids": [
         "1b1c:1b44"
@@ -10142,7 +9894,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/cougar-700k-evo-gaming-keyboard.html",
       "level": "read_only",
       "ids": [
         "060b:7010"
@@ -10181,7 +9932,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/cougar-revenger-st.html",
       "level": "read_only",
       "ids": [
         "12cf:0412"
@@ -10222,7 +9972,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/crdrako-ko-one.html",
       "level": "experimental",
       "ids": [
         "373e:006a",
@@ -10262,7 +10011,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/dark-project-kd3b-v2.html",
       "level": "read_only",
       "ids": [
         "195d:2061"
@@ -10301,7 +10049,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/das-keyboard-q4-rgb.html",
       "level": "read_only",
       "ids": [
         "24f0:2037"
@@ -10340,7 +10087,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/das-keyboard-q5-rgb.html",
       "level": "read_only",
       "ids": [
         "24f0:2020"
@@ -10379,7 +10125,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/das-keyboard-q5s-rgb.html",
       "level": "read_only",
       "ids": [
         "24f0:209a"
@@ -10418,7 +10163,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/dell-g-series-led-controller.html",
       "level": "read_only",
       "ids": [
         "187c:0550",
@@ -10459,7 +10203,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/delux-m600-pro.html",
       "level": "experimental",
       "ids": [
         "1d57:fa71"
@@ -10498,7 +10241,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/delux-m800-pro.html",
       "level": "read_only",
       "ids": [
         "248a:5b2e",
@@ -10538,7 +10280,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/ducky-one-2-rgb-tkl.html",
       "level": "read_only",
       "ids": [
         "04d9:0356"
@@ -10577,7 +10318,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/ducky-shine-7-ducky-one-2-rgb.html",
       "level": "read_only",
       "ids": [
         "04d9:0348"
@@ -10616,7 +10356,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/endgame-gear-op1-8k.html",
       "level": "read_only",
       "ids": [
         "3367:1964",
@@ -10660,7 +10399,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/endgame-gear-op1we.html",
       "level": "read_only",
       "ids": [
         "3367:1962",
@@ -10700,7 +10438,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/endgame-gear-op1we-receiver.html",
       "level": "read_only",
       "ids": [
         "3367:1961",
@@ -10740,7 +10477,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/endgame-gear-xm2we-receiver.html",
       "level": "read_only",
       "ids": [
         "3367:1960",
@@ -10784,7 +10520,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/epomaker-th80-pro-usb-cable.html",
       "level": "read_only",
       "ids": [
         "3151:4010"
@@ -10825,7 +10560,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/everest-gt-100-rgb.html",
       "level": "read_only",
       "ids": [
         "258a:0029"
@@ -10862,7 +10596,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "evga",
-      "page": "devices/evga-x12.html",
       "level": "experimental",
       "ids": [
         "3842:2422"
@@ -10899,7 +10632,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "evga",
-      "page": "devices/evga-x20.html",
       "level": "read_only",
       "ids": [
         "3842:2420"
@@ -10938,7 +10670,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/evga-z15-keyboard.html",
       "level": "read_only",
       "ids": [
         "3842:2608",
@@ -10979,7 +10710,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/evga-z20-keyboard.html",
       "level": "read_only",
       "ids": [
         "3842:260a",
@@ -11020,7 +10750,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-5004.html",
       "level": "read_only",
       "ids": [
         "0c45:5004"
@@ -11058,7 +10787,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-5104.html",
       "level": "read_only",
       "ids": [
         "0c45:5104"
@@ -11096,7 +10824,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-5204.html",
       "level": "read_only",
       "ids": [
         "0c45:5204"
@@ -11134,7 +10861,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-652f.html",
       "level": "read_only",
       "ids": [
         "0c45:652f"
@@ -11172,7 +10898,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-7672.html",
       "level": "read_only",
       "ids": [
         "0c45:7672"
@@ -11210,7 +10935,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-7698.html",
       "level": "read_only",
       "ids": [
         "0c45:7698"
@@ -11248,7 +10972,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-8513.html",
       "level": "read_only",
       "ids": [
         "0c45:8513"
@@ -11286,7 +11009,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-0c45-8520.html",
       "level": "read_only",
       "ids": [
         "0c45:8520"
@@ -11324,7 +11046,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-5000.html",
       "level": "experimental",
       "ids": [
         "320f:5000"
@@ -11362,7 +11083,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-502a.html",
       "level": "read_only",
       "ids": [
         "320f:502a"
@@ -11400,7 +11120,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-5041.html",
       "level": "read_only",
       "ids": [
         "320f:5041"
@@ -11438,7 +11157,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-5055.html",
       "level": "read_only",
       "ids": [
         "320f:5055"
@@ -11476,7 +11194,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-505b.html",
       "level": "experimental",
       "ids": [
         "320f:505b"
@@ -11514,7 +11231,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-5064.html",
       "level": "supported",
       "ids": [
         "320f:5064"
@@ -11559,7 +11275,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-5078.html",
       "level": "read_only",
       "ids": [
         "320f:5078"
@@ -11597,7 +11312,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-5084.html",
       "level": "read_only",
       "ids": [
         "320f:5084"
@@ -11635,7 +11349,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-50f6.html",
       "level": "read_only",
       "ids": [
         "320f:50f6"
@@ -11675,7 +11388,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-511b-redragon-k708-pro-cable.html",
       "level": "experimental",
       "ids": [
         "320f:511b"
@@ -11715,7 +11427,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-320f-511c-redragon-k708-pro-2-4-ghz-dongle.html",
       "level": "experimental",
       "ids": [
         "320f:511c"
@@ -11753,7 +11464,6 @@
       ],
       "kind": "keyboard",
       "family": "evision",
-      "page": "devices/evision-rgb-keyboard-3299-0012.html",
       "level": "read_only",
       "ids": [
         "3299:0012"
@@ -11791,7 +11501,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/fantech-wg14p-yari-pro-wireless-8k.html",
       "level": "experimental",
       "ids": [
         "3151:503d"
@@ -11831,7 +11540,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/finalmouse-starlight-x-wired.html",
       "level": "experimental",
       "ids": [
         "361d:0310",
@@ -11873,7 +11581,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/finalmouse-starlight-x-wireless.html",
       "level": "experimental",
       "ids": [
         "361d:0300",
@@ -11915,7 +11622,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/finalmouse-ultralight-x-wired.html",
       "level": "experimental",
       "ids": [
         "361d:0102"
@@ -11955,7 +11661,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/finalmouse-ultralight-x-wireless.html",
       "level": "experimental",
       "ids": [
         "361d:0100"
@@ -11991,7 +11696,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/fnatic-ministreak.html",
       "level": "read_only",
       "ids": [
         "2f0e:0102"
@@ -12028,7 +11732,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/fnatic-streak.html",
       "level": "read_only",
       "ids": [
         "2f0e:0101"
@@ -12065,7 +11768,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/fnatic-streak65.html",
       "level": "read_only",
       "ids": [
         "2f0e:0105"
@@ -12104,7 +11806,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/genesis-thor-300.html",
       "level": "read_only",
       "ids": [
         "258a:0090"
@@ -12143,7 +11844,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/gigabyte-aorus-m2.html",
       "level": "read_only",
       "ids": [
         "1044:7a40"
@@ -12182,7 +11882,6 @@
       ],
       "kind": "mouse",
       "family": "glorious",
-      "page": "devices/glorious-model-d.html",
       "level": "experimental",
       "ids": [
         "258a:0033"
@@ -12220,7 +11919,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/glorious-model-i.html",
       "level": "read_only",
       "ids": [
         "22d4:1503"
@@ -12259,7 +11957,6 @@
       ],
       "kind": "mouse",
       "family": "glorious",
-      "page": "devices/glorious-model-o-eternal.html",
       "level": "experimental",
       "ids": [
         "3794:a000"
@@ -12299,7 +11996,6 @@
       ],
       "kind": "mouse",
       "family": "glorious",
-      "page": "devices/glorious-model-o-o.html",
       "level": "experimental",
       "ids": [
         "258a:0036"
@@ -12337,7 +12033,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-elite-2.html",
       "level": "read_only",
       "ids": [
         "0951:1711"
@@ -12378,7 +12073,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-elite-2-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:058f"
@@ -12417,7 +12111,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-elite-rgb.html",
       "level": "read_only",
       "ids": [
         "0951:16be"
@@ -12456,7 +12149,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-fps-rgb.html",
       "level": "read_only",
       "ids": [
         "0951:16dc"
@@ -12495,7 +12187,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-origins.html",
       "level": "read_only",
       "ids": [
         "0951:16e5"
@@ -12536,7 +12227,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-origins-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:0591"
@@ -12575,7 +12265,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-origins-60.html",
       "level": "read_only",
       "ids": [
         "0951:1734"
@@ -12616,7 +12305,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-origins-60-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:0c8e"
@@ -12657,7 +12345,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-origins-65-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:038f"
@@ -12696,7 +12383,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-origins-core.html",
       "level": "read_only",
       "ids": [
         "0951:16e6"
@@ -12737,7 +12423,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-alloy-origins-core-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:098f"
@@ -12778,7 +12463,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-eve-1800-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:08c2"
@@ -12819,7 +12503,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/hyperx-origins-2-65-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:0cc2"
@@ -12858,7 +12541,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-core.html",
       "level": "read_only",
       "ids": [
         "0951:16de"
@@ -12899,7 +12581,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-core-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:0d8f"
@@ -12940,7 +12621,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-dart-wired.html",
       "level": "read_only",
       "ids": [
         "03f0:088e",
@@ -13003,7 +12683,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-dart-wireless.html",
       "level": "read_only",
       "ids": [
         "03f0:068e",
@@ -13064,7 +12743,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-fps-pro.html",
       "level": "read_only",
       "ids": [
         "0951:16d7"
@@ -13103,7 +12781,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-haste.html",
       "level": "read_only",
       "ids": [
         "03f0:0f8f",
@@ -13164,7 +12841,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-raid.html",
       "level": "read_only",
       "ids": [
         "0951:16e4"
@@ -13203,7 +12879,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-surge.html",
       "level": "read_only",
       "ids": [
         "0951:16d3"
@@ -13244,7 +12919,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/hyperx-pulsefire-surge-hp.html",
       "level": "read_only",
       "ids": [
         "03f0:0490"
@@ -13283,7 +12957,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/ionico-ionico-keyboard.html",
       "level": "read_only",
       "ids": [
         "048d:ce00"
@@ -13322,7 +12995,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-4k-link-receiver.html",
       "level": "experimental",
       "ids": [
         "3434:d038"
@@ -13360,7 +13032,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-4k-mouse.html",
       "level": "experimental",
       "ids": [
         "3434:d037",
@@ -13408,7 +13079,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-8k-nordic-mouse.html",
       "level": "experimental",
       "ids": [
         "3434:2801",
@@ -13452,7 +13122,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c1-pro.html",
       "level": "experimental",
       "ids": [
         "3434:0510"
@@ -13490,7 +13159,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c1-pro-8k.html",
       "level": "experimental",
       "ids": [
         "3434:051d",
@@ -13532,7 +13200,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c1-pro-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0516"
@@ -13570,7 +13237,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c2-pro.html",
       "level": "experimental",
       "ids": [
         "3434:0520"
@@ -13608,7 +13274,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c2-pro-8k.html",
       "level": "experimental",
       "ids": [
         "3434:0522",
@@ -13648,7 +13313,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c2-pro-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0526"
@@ -13686,7 +13350,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c3-pro.html",
       "level": "experimental",
       "ids": [
         "3434:0433"
@@ -13724,7 +13387,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-c3-pro-8k.html",
       "level": "experimental",
       "ids": [
         "3434:0530",
@@ -13766,7 +13428,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-gaming-keyboard-1.html",
       "level": "read_only",
       "ids": [
         "05ac:024f"
@@ -13804,7 +13465,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k0-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a06"
@@ -13842,7 +13502,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k1-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a10",
@@ -13884,7 +13543,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k1-v6.html",
       "level": "experimental",
       "ids": [
         "3434:0d10",
@@ -13926,7 +13584,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k10-he.html",
       "level": "experimental",
       "ids": [
         "3434:0ea0",
@@ -13966,7 +13623,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k10-max.html",
       "level": "experimental",
       "ids": [
         "3434:0aa0",
@@ -14008,7 +13664,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k10-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0da0",
@@ -14050,7 +13705,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k11-max.html",
       "level": "experimental",
       "ids": [
         "3434:0ab3",
@@ -14092,7 +13746,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k13-max.html",
       "level": "experimental",
       "ids": [
         "3434:0ad0",
@@ -14134,7 +13787,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k15-max.html",
       "level": "experimental",
       "ids": [
         "3434:0af0",
@@ -14174,7 +13826,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k17-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a00",
@@ -14216,7 +13867,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k2-he.html",
       "level": "experimental",
       "ids": [
         "3434:0e20",
@@ -14258,7 +13908,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k2-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a20",
@@ -14300,7 +13949,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k2-v3.html",
       "level": "experimental",
       "ids": [
         "3434:0d20",
@@ -14342,7 +13990,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k3-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a30",
@@ -14384,7 +14031,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k3-v3.html",
       "level": "experimental",
       "ids": [
         "3434:0d30",
@@ -14426,7 +14072,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k4-he.html",
       "level": "experimental",
       "ids": [
         "3434:0e40",
@@ -14468,7 +14113,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k4-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a40",
@@ -14510,7 +14154,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k4-v3.html",
       "level": "experimental",
       "ids": [
         "3434:0d40",
@@ -14552,7 +14195,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k5-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a50",
@@ -14596,7 +14238,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k5-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0d50",
@@ -14638,7 +14279,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k6-he.html",
       "level": "experimental",
       "ids": [
         "3434:0e60"
@@ -14676,7 +14316,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k7-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a70",
@@ -14720,7 +14359,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k8-he.html",
       "level": "experimental",
       "ids": [
         "3434:0e80",
@@ -14762,7 +14400,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k8-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a80",
@@ -14804,7 +14441,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k8-pro.html",
       "level": "experimental",
       "ids": [
         "3434:0280",
@@ -14846,7 +14482,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k8-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0d80",
@@ -14888,7 +14523,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-k9-max.html",
       "level": "experimental",
       "ids": [
         "3434:0a90"
@@ -14926,7 +14560,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-link-1k-receiver.html",
       "level": "experimental",
       "ids": [
         "3434:d030"
@@ -14962,7 +14595,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m1.html",
       "level": "experimental",
       "ids": [
         "3434:d035",
@@ -15002,7 +14634,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m1-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d054"
@@ -15038,7 +14669,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m2.html",
       "level": "experimental",
       "ids": [
         "3434:d03b"
@@ -15076,7 +14706,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m2-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d052"
@@ -15114,7 +14743,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m2-mini.html",
       "level": "experimental",
       "ids": [
         "3434:d03d",
@@ -15154,7 +14782,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m2-mini-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d055"
@@ -15190,7 +14817,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m3.html",
       "level": "experimental",
       "ids": [
         "3434:d033"
@@ -15228,7 +14854,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m3-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d050",
@@ -15268,7 +14893,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m3-mini.html",
       "level": "experimental",
       "ids": [
         "3434:d036",
@@ -15308,7 +14932,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m3-mini-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d051"
@@ -15344,7 +14967,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m4.html",
       "level": "experimental",
       "ids": [
         "3434:d043"
@@ -15382,7 +15004,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m4-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d053"
@@ -15420,7 +15041,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m5-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d048"
@@ -15456,7 +15076,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m6.html",
       "level": "experimental",
       "ids": [
         "3434:d03f",
@@ -15500,7 +15119,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m6-8k.html",
       "level": "experimental",
       "ids": [
         "3434:d049"
@@ -15536,7 +15154,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-m7.html",
       "level": "experimental",
       "ids": [
         "3434:d044",
@@ -15576,7 +15193,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/keychron-nape-pro.html",
       "level": "experimental",
       "ids": [
         "3434:0440",
@@ -15616,7 +15232,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q0.html",
       "level": "experimental",
       "ids": [
         "3434:0130"
@@ -15654,7 +15269,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q0-max.html",
       "level": "experimental",
       "ids": [
         "3434:0800"
@@ -15692,7 +15306,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q0-plus.html",
       "level": "experimental",
       "ids": [
         "3434:0131"
@@ -15730,7 +15343,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q1-he.html",
       "level": "experimental",
       "ids": [
         "3434:0b10",
@@ -15772,7 +15384,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q1-max.html",
       "level": "experimental",
       "ids": [
         "3434:0810",
@@ -15814,7 +15425,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q1-v1.html",
       "level": "experimental",
       "ids": [
         "3434:0100",
@@ -15858,7 +15468,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q1-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0106",
@@ -15904,7 +15513,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q10.html",
       "level": "experimental",
       "ids": [
         "3434:01a1",
@@ -15944,7 +15552,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q10-max.html",
       "level": "experimental",
       "ids": [
         "3434:08a0",
@@ -15982,7 +15589,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q11.html",
       "level": "experimental",
       "ids": [
         "3434:01e0",
@@ -16020,7 +15626,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q12.html",
       "level": "experimental",
       "ids": [
         "3434:01d1",
@@ -16060,7 +15665,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q12-he.html",
       "level": "experimental",
       "ids": [
         "3434:0bc0",
@@ -16100,7 +15704,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q12-max.html",
       "level": "experimental",
       "ids": [
         "3434:08c3",
@@ -16140,7 +15743,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q13-max.html",
       "level": "experimental",
       "ids": [
         "3434:08d0",
@@ -16180,7 +15782,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q14-max.html",
       "level": "experimental",
       "ids": [
         "3434:08e0"
@@ -16218,7 +15819,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q15-max.html",
       "level": "experimental",
       "ids": [
         "3434:08f0"
@@ -16254,7 +15854,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q2.html",
       "level": "experimental",
       "ids": [
         "3434:0110",
@@ -16302,7 +15901,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q2-he.html",
       "level": "experimental",
       "ids": [
         "3434:0b20"
@@ -16340,7 +15938,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q2-max.html",
       "level": "experimental",
       "ids": [
         "3434:0820",
@@ -16378,7 +15975,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q3.html",
       "level": "experimental",
       "ids": [
         "3434:0120",
@@ -16426,7 +16022,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q3-he.html",
       "level": "experimental",
       "ids": [
         "3434:0b30",
@@ -16468,7 +16063,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q3-max.html",
       "level": "experimental",
       "ids": [
         "3434:0830",
@@ -16506,7 +16100,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q4.html",
       "level": "experimental",
       "ids": [
         "3434:0140",
@@ -16546,7 +16139,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q4-he.html",
       "level": "experimental",
       "ids": [
         "3434:0b40"
@@ -16582,7 +16174,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q5.html",
       "level": "experimental",
       "ids": [
         "3434:0150",
@@ -16626,7 +16217,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q5-he.html",
       "level": "experimental",
       "ids": [
         "3434:0b50",
@@ -16668,7 +16258,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q5-max.html",
       "level": "experimental",
       "ids": [
         "3434:0850",
@@ -16708,7 +16297,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q6.html",
       "level": "experimental",
       "ids": [
         "3434:0160",
@@ -16752,7 +16340,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q6-he.html",
       "level": "experimental",
       "ids": [
         "3434:0b60",
@@ -16794,7 +16381,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q6-max.html",
       "level": "experimental",
       "ids": [
         "3434:0860",
@@ -16834,7 +16420,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q60-max.html",
       "level": "experimental",
       "ids": [
         "3434:08c0"
@@ -16872,7 +16457,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q65-max.html",
       "level": "experimental",
       "ids": [
         "3434:08b0"
@@ -16908,7 +16492,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q7.html",
       "level": "experimental",
       "ids": [
         "3434:0170",
@@ -16946,7 +16529,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q8.html",
       "level": "experimental",
       "ids": [
         "3434:0180",
@@ -16990,7 +16572,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q8-max.html",
       "level": "experimental",
       "ids": [
         "3434:0880"
@@ -17026,7 +16607,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q9.html",
       "level": "experimental",
       "ids": [
         "3434:0190",
@@ -17070,7 +16650,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-q9-plus.html",
       "level": "experimental",
       "ids": [
         "3434:0194"
@@ -17106,7 +16685,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-s1.html",
       "level": "experimental",
       "ids": [
         "3434:0410"
@@ -17142,7 +16720,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v1.html",
       "level": "experimental",
       "ids": [
         "3434:0310",
@@ -17192,7 +16769,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v1-max.html",
       "level": "experimental",
       "ids": [
         "3434:0913",
@@ -17234,7 +16810,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v10.html",
       "level": "experimental",
       "ids": [
         "3434:03a1",
@@ -17274,7 +16849,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v10-max.html",
       "level": "experimental",
       "ids": [
         "3434:09a0",
@@ -17312,7 +16886,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0320",
@@ -17362,7 +16935,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v2-max.html",
       "level": "experimental",
       "ids": [
         "3434:0920",
@@ -17402,7 +16974,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v3.html",
       "level": "experimental",
       "ids": [
         "3434:0330",
@@ -17452,7 +17023,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v3-max.html",
       "level": "experimental",
       "ids": [
         "3434:0933",
@@ -17492,7 +17062,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v4.html",
       "level": "experimental",
       "ids": [
         "3434:0340",
@@ -17532,7 +17101,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v4-max.html",
       "level": "experimental",
       "ids": [
         "3434:0940",
@@ -17570,7 +17138,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v5.html",
       "level": "experimental",
       "ids": [
         "3434:0350",
@@ -17614,7 +17181,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v5-max.html",
       "level": "experimental",
       "ids": [
         "3434:0950",
@@ -17654,7 +17220,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v6.html",
       "level": "experimental",
       "ids": [
         "3434:0360",
@@ -17700,7 +17265,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v6-max.html",
       "level": "experimental",
       "ids": [
         "3434:0960",
@@ -17742,7 +17306,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v6-v2.html",
       "level": "experimental",
       "ids": [
         "3434:0368"
@@ -17778,7 +17341,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v7.html",
       "level": "experimental",
       "ids": [
         "3434:0370",
@@ -17816,7 +17378,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v8.html",
       "level": "experimental",
       "ids": [
         "3434:0380",
@@ -17860,7 +17421,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/keychron-v8-max.html",
       "level": "experimental",
       "ids": [
         "3434:0980",
@@ -17898,7 +17458,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "nordic",
-      "page": "devices/lamzu-atlantis.html",
       "level": "read_only",
       "ids": [
         "3554:f50f"
@@ -17937,7 +17496,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-atlantis-mini.html",
       "level": "experimental",
       "ids": [
         "37b0:0028",
@@ -17979,7 +17537,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-atlantis-og-champion.html",
       "level": "experimental",
       "ids": [
         "37b0:0025",
@@ -18019,7 +17576,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-inca-8k.html",
       "level": "experimental",
       "ids": [
         "37b0:0009",
@@ -18059,7 +17615,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-maya.html",
       "level": "experimental",
       "ids": [
         "37b0:0011",
@@ -18101,7 +17656,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-maya-x.html",
       "level": "experimental",
       "ids": [
         "373e:001c",
@@ -18143,7 +17697,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-maya-x-v2.html",
       "level": "experimental",
       "ids": [
         "373e:0016"
@@ -18181,7 +17734,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-paro-aurora.html",
       "level": "experimental",
       "ids": [
         "37b0:0007",
@@ -18221,7 +17773,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-tachi.html",
       "level": "experimental",
       "ids": [
         "37b0:0005",
@@ -18261,7 +17812,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lamzu-thorn.html",
       "level": "experimental",
       "ids": [
         "37b0:0017",
@@ -18303,7 +17853,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-5-2020.html",
       "level": "read_only",
       "ids": [
         "048d:c955"
@@ -18342,7 +17891,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-5-2021.html",
       "level": "read_only",
       "ids": [
         "048d:c965"
@@ -18381,7 +17929,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-5-2021-ideapad.html",
       "level": "read_only",
       "ids": [
         "048d:c963"
@@ -18420,7 +17967,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-5-2022.html",
       "level": "read_only",
       "ids": [
         "048d:c975"
@@ -18459,7 +18005,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-5-2022-ideapad.html",
       "level": "read_only",
       "ids": [
         "048d:c973"
@@ -18498,7 +18043,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-5-2023.html",
       "level": "read_only",
       "ids": [
         "048d:c985"
@@ -18537,7 +18081,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-5-2023-ideapad.html",
       "level": "read_only",
       "ids": [
         "048d:c984"
@@ -18576,7 +18119,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-5-gen-10.html",
       "level": "read_only",
       "ids": [
         "048d:c195"
@@ -18615,7 +18157,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7-gen-10.html",
       "level": "read_only",
       "ids": [
         "048d:c197"
@@ -18654,7 +18195,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7-gen-5.html",
       "level": "read_only",
       "ids": [
         "048d:c956"
@@ -18693,7 +18233,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7-gen-6.html",
       "level": "read_only",
       "ids": [
         "048d:c968"
@@ -18732,7 +18271,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7-gen-7.html",
       "level": "read_only",
       "ids": [
         "048d:c978"
@@ -18771,7 +18309,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7-gen-8.html",
       "level": "read_only",
       "ids": [
         "048d:c988"
@@ -18810,7 +18347,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7-gen-9.html",
       "level": "read_only",
       "ids": [
         "048d:c997",
@@ -18851,7 +18387,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7s-gen-5.html",
       "level": "read_only",
       "ids": [
         "048d:c957"
@@ -18890,7 +18425,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7s-gen-6.html",
       "level": "read_only",
       "ids": [
         "048d:c967"
@@ -18929,7 +18463,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7s-gen-7.html",
       "level": "read_only",
       "ids": [
         "048d:c977"
@@ -18968,7 +18501,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-7s-gen-8.html",
       "level": "read_only",
       "ids": [
         "048d:c987"
@@ -19007,7 +18539,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-k510-mini-pro.html",
       "level": "read_only",
       "ids": [
         "17ef:619a"
@@ -19046,7 +18577,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-m300.html",
       "level": "read_only",
       "ids": [
         "17ef:60e4"
@@ -19085,7 +18615,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/lenovo-legion-y740.html",
       "level": "read_only",
       "ids": [
         "048d:c935"
@@ -19124,7 +18653,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g-pro.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c085",
@@ -19185,7 +18713,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g-pro-wireless.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4079",
@@ -19229,7 +18756,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g-pro-x-superlight.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4093",
@@ -19269,7 +18795,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g102-g103-g203.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c084",
@@ -19370,7 +18895,6 @@
       ],
       "kind": "keyboard",
       "family": "g213",
-      "page": "devices/logitech-g213-prodigy.html",
       "level": "supported",
       "ids": [
         "046d:c336"
@@ -19413,7 +18937,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "g300",
-      "page": "devices/logitech-g300.html",
       "level": "supported",
       "ids": [
         "046d:c246"
@@ -19457,7 +18980,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g302.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c07f"
@@ -19493,7 +19015,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g303.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c080"
@@ -19533,7 +19054,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g303-shroud-edition.html",
       "level": "by_memory_format",
       "ids": [
         "046d:409e",
@@ -19575,7 +19095,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g304-x-lightspeed.html",
       "level": "by_memory_format",
       "ids": [
         "046d:40bc",
@@ -19618,7 +19137,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g305.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4074",
@@ -19656,7 +19174,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g309-lightspeed.html",
       "level": "by_memory_format",
       "ids": [
         "046d:40b1",
@@ -19698,7 +19215,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g316-x-75.html",
       "level": "read_only",
       "ids": [
         "046d:c36a"
@@ -19735,7 +19251,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g402.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c07e"
@@ -19771,7 +19286,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g403.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c083"
@@ -19809,7 +19323,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g403-hero.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c08f"
@@ -19849,7 +19362,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g403-wireless.html",
       "level": "by_memory_format",
       "ids": [
         "046d:405d",
@@ -19889,7 +19401,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-hidpp10",
-      "page": "devices/logitech-g500.html",
       "level": "read_only",
       "ids": [
         "046d:c068"
@@ -19926,7 +19437,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-hidpp10",
-      "page": "devices/logitech-g500s.html",
       "level": "experimental",
       "ids": [
         "046d:c24e"
@@ -19965,7 +19475,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g502-hero.html",
       "level": "supported",
       "ids": [
         "046d:c08b"
@@ -20009,7 +19518,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g502-lightspeed.html",
       "level": "by_memory_format",
       "ids": [
         "046d:407f",
@@ -20051,7 +19559,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g502-proteus-core.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c07d"
@@ -20089,7 +19596,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g502-proteus-spectrum.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c332"
@@ -20127,7 +19633,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g502-x.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c099"
@@ -20167,7 +19672,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g502-x-plus.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4099",
@@ -20211,7 +19715,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g502-x-wireless.html",
       "level": "supported",
       "ids": [
         "046d:409f",
@@ -20258,7 +19761,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g512.html",
       "level": "read_only",
       "ids": [
         "046d:c342"
@@ -20296,7 +19798,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g512-rgb.html",
       "level": "read_only",
       "ids": [
         "046d:c33c"
@@ -20334,7 +19835,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g515-ls-tkl.html",
       "level": "experimental",
       "ids": [
         "046d:c355"
@@ -20370,7 +19870,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "g600",
-      "page": "devices/logitech-g600.html",
       "level": "experimental",
       "ids": [
         "046d:c24a"
@@ -20410,7 +19909,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g603.html",
       "level": "by_memory_format",
       "ids": [
         "046d:406c",
@@ -20449,7 +19947,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g604.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4085",
@@ -20498,7 +19995,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g610-orion.html",
       "level": "read_only",
       "ids": [
         "046d:c333",
@@ -20555,7 +20051,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-hidpp10",
-      "page": "devices/logitech-g700.html",
       "level": "read_only",
       "ids": [
         "046d:c06b"
@@ -20592,7 +20087,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-hidpp10",
-      "page": "devices/logitech-g700s.html",
       "level": "experimental",
       "ids": [
         "046d:c07c"
@@ -20632,7 +20126,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g703.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4070",
@@ -20676,7 +20169,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g703-hero.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4086",
@@ -20719,7 +20211,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g705.html",
       "level": "by_memory_format",
       "ids": [
         "046d:409d",
@@ -20761,7 +20252,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g810-orion-spectrum.html",
       "level": "read_only",
       "ids": [
         "046d:c331",
@@ -20820,7 +20310,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/logitech-g813-rgb-mechanical-gaming-keyboard.html",
       "level": "read_only",
       "ids": [
         "046d:c232"
@@ -20856,7 +20345,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g815.html",
       "level": "experimental",
       "ids": [
         "046d:c33f"
@@ -20892,7 +20380,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-hidpp10",
-      "page": "devices/logitech-g9.html",
       "level": "read_only",
       "ids": [
         "046d:c048"
@@ -20932,7 +20419,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g900.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4053",
@@ -20975,7 +20461,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g903.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4067",
@@ -21019,7 +20504,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-g903-hero.html",
       "level": "by_memory_format",
       "ids": [
         "046d:4087",
@@ -21059,7 +20543,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g910.html",
       "level": "read_only",
       "ids": [
         "046d:c335"
@@ -21097,7 +20580,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g910-orion-spark.html",
       "level": "read_only",
       "ids": [
         "046d:c32b"
@@ -21133,7 +20615,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g915.html",
       "level": "read_only",
       "ids": [
         "046d:c33e"
@@ -21171,7 +20652,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g915-tkl.html",
       "level": "read_only",
       "ids": [
         "046d:c343"
@@ -21209,7 +20689,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-g915-x.html",
       "level": "read_only",
       "ids": [
         "046d:c359"
@@ -21246,7 +20725,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-hidpp10",
-      "page": "devices/logitech-g9x.html",
       "level": "read_only",
       "ids": [
         "046d:c066"
@@ -21287,7 +20765,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-hidpp10",
-      "page": "devices/logitech-g9x-call-of-duty-mw3-edition.html",
       "level": "read_only",
       "ids": [
         "046d:c249"
@@ -21328,7 +20805,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/logitech-hid-plus-plus-2-0-g515-ls-tkl-wireless.html",
       "level": "read_only",
       "ids": [
         "046d:40b4"
@@ -21366,7 +20842,6 @@
       ],
       "kind": "receiver",
       "family": "lightspeed",
-      "page": "devices/logitech-lightspeed-receiver.html",
       "level": "experimental",
       "ids": [
         "046d:c539",
@@ -21572,7 +21047,6 @@
       ],
       "kind": "receiver",
       "family": "bolt",
-      "page": "devices/logitech-logi-bolt-receiver.html",
       "level": "experimental",
       "ids": [
         "046d:c548"
@@ -21610,7 +21084,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-mx-keys-mini.html",
       "level": "read_only",
       "ids": [
         "046d:b369"
@@ -21646,7 +21119,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-mx518.html",
       "level": "by_memory_format",
       "ids": [
         "046d:c08e"
@@ -21684,7 +21156,6 @@
       ],
       "kind": "receiver",
       "family": "unifying",
-      "page": "devices/logitech-nano-receiver.html",
       "level": "experimental",
       "ids": [
         "046d:c52f",
@@ -21743,7 +21214,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-pro-2-lightspeed.html",
       "level": "by_memory_format",
       "ids": [
         "046d:40a8",
@@ -21785,7 +21255,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-pro-kda",
-      "page": "devices/logitech-pro-k-da.html",
       "level": "experimental",
       "ids": [
         "046d:c339"
@@ -21825,7 +21294,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-pro-x-2.html",
       "level": "by_memory_format",
       "ids": [
         "046d:40a9",
@@ -21869,7 +21337,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-onboard",
-      "page": "devices/logitech-pro-x-2-dex.html",
       "level": "by_memory_format",
       "ids": [
         "046d:40b8",
@@ -21911,7 +21378,6 @@
       ],
       "kind": "keyboard",
       "family": "logitech-direct",
-      "page": "devices/logitech-pro-x-rapid.html",
       "level": "read_only",
       "ids": [
         "046d:c35b"
@@ -21950,7 +21416,6 @@
       ],
       "kind": "mouse",
       "family": "logitech-direct",
-      "page": "devices/logitech-signature-m650-l.html",
       "level": "read_only",
       "ids": [
         "046d:b02a",
@@ -21988,7 +21453,6 @@
       ],
       "kind": "receiver",
       "family": "unifying",
-      "page": "devices/logitech-unifying-receiver.html",
       "level": "experimental",
       "ids": [
         "046d:c52b",
@@ -22045,7 +21509,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lunafury-luna33.html",
       "level": "experimental",
       "ids": [
         "373e:0032",
@@ -22083,7 +21546,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/lunafury-type33.html",
       "level": "experimental",
       "ids": [
         "373e:0054",
@@ -22123,7 +21585,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/microsoft-classic-mouse.html",
       "level": "read_only",
       "ids": [
         "045e:0823"
@@ -22161,7 +21622,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/microsoft-pro-mouse.html",
       "level": "read_only",
       "ids": [
         "045e:082a"
@@ -22199,7 +21659,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/mnt-pocket-reform-keyboard.html",
       "level": "read_only",
       "ids": [
         "1209:6d06"
@@ -22237,7 +21696,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/mnt-reform-keyboard.html",
       "level": "read_only",
       "ids": [
         "1209:6d02"
@@ -22273,7 +21731,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/moddomouse-moddomouse.html",
       "level": "experimental",
       "ids": [],
       "variants": [
@@ -22303,7 +21760,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/mountain-everest.html",
       "level": "read_only",
       "ids": [
         "3282:0001"
@@ -22344,7 +21800,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-3-zone-laptop.html",
       "level": "read_only",
       "ids": [
         "1770:ff00"
@@ -22383,7 +21838,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-keyboard-ms-1565.html",
       "level": "read_only",
       "ids": [
         "1462:1601"
@@ -22422,7 +21876,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-laptop-keyboard.html",
       "level": "read_only",
       "ids": [
         "1038:1122"
@@ -22460,7 +21913,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-laptop-lightbar.html",
       "level": "read_only",
       "ids": [
         "1038:1161"
@@ -22498,7 +21950,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-mystic-light-ms-1562.html",
       "level": "read_only",
       "ids": [
         "1462:1562"
@@ -22537,7 +21988,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-mystic-light-ms-1563.html",
       "level": "read_only",
       "ids": [
         "1462:1563"
@@ -22576,7 +22026,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-mystic-light-ms-1564.html",
       "level": "read_only",
       "ids": [
         "1462:1564"
@@ -22615,7 +22064,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/msi-vigor-gk30-controller.html",
       "level": "read_only",
       "ids": [
         "0db0:0b30"
@@ -22654,7 +22102,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/ninjutso-sora-v2.html",
       "level": "read_only",
       "ids": [
         "1915:ae11",
@@ -22702,7 +22149,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/ninjutso-sora-v2-receiver.html",
       "level": "read_only",
       "ids": [
         "1915:ae1c",
@@ -22744,7 +22190,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/ninjutso-sora-v3.html",
       "level": "read_only",
       "ids": [
         "093a:e010"
@@ -22782,7 +22227,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/ninjutso-sora-v3-receiver.html",
       "level": "read_only",
       "ids": [
         "093a:eb02"
@@ -22820,7 +22264,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/ninjutso-ten-ten-air.html",
       "level": "read_only",
       "ids": [
         "093a:e020",
@@ -22860,7 +22303,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/ninjutso-ten-ten-air-receiver.html",
       "level": "read_only",
       "ids": [
         "093a:eb01"
@@ -22896,7 +22338,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/nzxt-lift.html",
       "level": "read_only",
       "ids": [
         "1e71:2100"
@@ -22935,7 +22376,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/orbital-ghost-pathfinder-v2.html",
       "level": "read_only",
       "ids": [
         "1915:080c"
@@ -22973,7 +22413,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/orbital-ghost-pathfinder-v2-receiver.html",
       "level": "read_only",
       "ids": [
         "1915:080b"
@@ -23011,7 +22450,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/orbital-pathfinder-v1.html",
       "level": "read_only",
       "ids": [
         "1915:0747"
@@ -23049,7 +22487,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/orbital-pathfinder-v1-receiver.html",
       "level": "read_only",
       "ids": [
         "1915:0746"
@@ -23087,7 +22524,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/other-holtek-usb-gaming-mouse.html",
       "level": "read_only",
       "ids": [
         "04d9:a070"
@@ -23126,7 +22562,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/other-n5312a-usb-optical-mouse.html",
       "level": "read_only",
       "ids": [
         "4e53:5406"
@@ -23167,7 +22602,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/other-np93-alpha-gaming-mouse.html",
       "level": "read_only",
       "ids": [
         "04d8:fd0a"
@@ -23206,7 +22640,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/other-sinowealth-keyboard.html",
       "level": "read_only",
       "ids": [
         "258a:010c"
@@ -23245,7 +22678,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/other-winbond-gaming-keyboard.html",
       "level": "read_only",
       "ids": [
         "0416:b23c"
@@ -23284,7 +22716,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/patriot-viper-v550.html",
       "level": "read_only",
       "ids": [
         "0c45:7e18"
@@ -23323,7 +22754,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/pulsar-4k-wireless-receiver.html",
       "level": "experimental",
       "ids": [
         "3554:f509"
@@ -23361,7 +22791,6 @@
       ],
       "kind": "mouse",
       "family": "nordic",
-      "page": "devices/pulsar-x2-crazylight.html",
       "level": "experimental",
       "ids": [
         "3710:3414"
@@ -23400,7 +22829,6 @@
       ],
       "kind": "mouse",
       "family": "pulsar",
-      "page": "devices/pulsar-x2-wired.html",
       "level": "experimental",
       "ids": [
         "3710:1402"
@@ -23439,7 +22867,6 @@
       ],
       "kind": "mouse",
       "family": "pulsar",
-      "page": "devices/pulsar-x2a-medium-wired.html",
       "level": "experimental",
       "ids": [
         "3710:1404"
@@ -23478,7 +22905,6 @@
       ],
       "kind": "mouse",
       "family": "pulsar",
-      "page": "devices/pulsar-x2h-wired-medium.html",
       "level": "experimental",
       "ids": [
         "3710:1403"
@@ -23515,7 +22941,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "pulsar",
-      "page": "devices/pulsar-x3.html",
       "level": "experimental",
       "ids": [
         "3710:3409"
@@ -23554,7 +22979,6 @@
       ],
       "kind": "mouse",
       "family": "pulsar",
-      "page": "devices/pulsar-x3-lhd.html",
       "level": "experimental",
       "ids": [
         "3710:3410"
@@ -23593,7 +23017,6 @@
       ],
       "kind": "mouse",
       "family": "nordic",
-      "page": "devices/pulsar-x3-lhd-crazylight.html",
       "level": "experimental",
       "ids": [
         "3710:3527"
@@ -23632,7 +23055,6 @@
       ],
       "kind": "mouse",
       "family": "pulsar",
-      "page": "devices/pulsar-xlite-v4.html",
       "level": "experimental",
       "ids": [
         "3710:3401"
@@ -23671,7 +23093,6 @@
       ],
       "kind": "mouse",
       "family": "pulsar",
-      "page": "devices/pulsar-xlite-wired.html",
       "level": "experimental",
       "ids": [
         "3710:1401"
@@ -23710,7 +23131,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/rawm-leviathan-v4-gt.html",
       "level": "experimental",
       "ids": [
         "373e:0098",
@@ -23748,7 +23168,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-abyssus.html",
       "level": "experimental",
       "ids": [
         "1532:0042"
@@ -23788,7 +23207,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-abyssus-1800.html",
       "level": "experimental",
       "ids": [
         "1532:0020"
@@ -23828,7 +23246,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-abyssus-2000.html",
       "level": "experimental",
       "ids": [
         "1532:005e"
@@ -23870,7 +23287,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-abyssus-elite-d-va-edition.html",
       "level": "experimental",
       "ids": [
         "1532:006a"
@@ -23910,7 +23326,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-abyssus-essential.html",
       "level": "experimental",
       "ids": [
         "1532:006b"
@@ -23950,7 +23365,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-abyssus-v2.html",
       "level": "experimental",
       "ids": [
         "1532:005b"
@@ -23988,7 +23402,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-anansi.html",
       "level": "read_only",
       "ids": [
         "1532:010f"
@@ -24024,7 +23437,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk.html",
       "level": "experimental",
       "ids": [
         "1532:0064"
@@ -24064,7 +23476,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-essential.html",
       "level": "experimental",
       "ids": [
         "1532:0065"
@@ -24106,7 +23517,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-mobile-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00d3"
@@ -24146,7 +23556,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-ultimate.html",
       "level": "experimental",
       "ids": [
         "1532:0086"
@@ -24188,7 +23597,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-ultimate-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0088"
@@ -24228,7 +23636,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v2.html",
       "level": "experimental",
       "ids": [
         "1532:0085"
@@ -24268,7 +23675,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3.html",
       "level": "experimental",
       "ids": [
         "1532:0099"
@@ -24308,7 +23714,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-35k.html",
       "level": "experimental",
       "ids": [
         "1532:00cb"
@@ -24350,7 +23755,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00aa"
@@ -24392,7 +23796,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00ab"
@@ -24434,7 +23837,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-pro-35k-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00cc"
@@ -24476,7 +23878,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-pro-35k-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00cd"
@@ -24518,7 +23919,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-pro-35k-phantom-green-edition-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00d6"
@@ -24560,7 +23960,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-pro-35k-phantom-green-edition-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00d7"
@@ -24600,7 +23999,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-v3-x-hyperspeed.html",
       "level": "experimental",
       "ids": [
         "1532:00b9"
@@ -24640,7 +24038,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-basilisk-x-hyperspeed.html",
       "level": "experimental",
       "ids": [
         "1532:0083"
@@ -24682,7 +24079,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-classic.html",
       "level": "read_only",
       "ids": [
         "1532:011b"
@@ -24720,7 +24116,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-2019.html",
       "level": "experimental",
       "ids": [
         "1532:0241"
@@ -24759,7 +24154,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-chroma.html",
       "level": "read_only",
       "ids": [
         "1532:0203"
@@ -24799,7 +24193,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-chroma-overwatch.html",
       "level": "read_only",
       "ids": [
         "1532:0211"
@@ -24837,7 +24230,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-chroma-v2.html",
       "level": "read_only",
       "ids": [
         "1532:0221"
@@ -24875,7 +24267,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-elite.html",
       "level": "experimental",
       "ids": [
         "1532:0228"
@@ -24914,7 +24305,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-essential.html",
       "level": "read_only",
       "ids": [
         "1532:0237"
@@ -24952,7 +24342,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-lite.html",
       "level": "read_only",
       "ids": [
         "1532:0235"
@@ -24990,7 +24379,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-stealth-edition.html",
       "level": "read_only",
       "ids": [
         "1532:010e"
@@ -25028,7 +24416,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-tournament-edition-2014.html",
       "level": "read_only",
       "ids": [
         "1532:011c"
@@ -25066,7 +24453,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-tournament-edition-chroma.html",
       "level": "read_only",
       "ids": [
         "1532:0209"
@@ -25104,7 +24490,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-ultimate-2012.html",
       "level": "read_only",
       "ids": [
         "1532:010d"
@@ -25142,7 +24527,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-ultimate-2013.html",
       "level": "read_only",
       "ids": [
         "1532:011a"
@@ -25180,7 +24564,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-ultimate-2016.html",
       "level": "read_only",
       "ids": [
         "1532:0214"
@@ -25218,7 +24601,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v3.html",
       "level": "experimental",
       "ids": [
         "1532:024e"
@@ -25259,7 +24641,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v3-mini-hyperspeed-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0258"
@@ -25300,7 +24681,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v3-mini-hyperspeed-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0271"
@@ -25339,7 +24719,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v3-pro-2-4-ghz-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:025c"
@@ -25378,7 +24757,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v3-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:025a"
@@ -25417,7 +24795,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v3-tk.html",
       "level": "experimental",
       "ids": [
         "1532:0a24"
@@ -25456,7 +24833,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4.html",
       "level": "experimental",
       "ids": [
         "1532:0287"
@@ -25495,7 +24871,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-75.html",
       "level": "experimental",
       "ids": [
         "1532:02a5"
@@ -25538,7 +24913,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-low-profile-tenkeyless-hyperspeed-wired.html",
       "level": "experimental",
       "ids": [
         "1532:02d4"
@@ -25581,7 +24955,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-low-profile-tenkeyless-hyperspeed-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:02d2"
@@ -25620,7 +24993,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-mini-hyperspeed.html",
       "level": "experimental",
       "ids": [
         "1532:02b9"
@@ -25662,7 +25034,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-mini-hyperspeed-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:02ba"
@@ -25702,7 +25073,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-pro.html",
       "level": "experimental",
       "ids": [
         "1532:028d"
@@ -25743,7 +25113,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/razer-blackwidow-v4-pro-75-wired.html",
       "level": "read_only",
       "ids": [
         "1532:02b3"
@@ -25783,7 +25152,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/razer-blackwidow-v4-pro-75-wireless.html",
       "level": "read_only",
       "ids": [
         "1532:02b4"
@@ -25823,7 +25191,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-tenkeyless-hyperspeed-wired.html",
       "level": "experimental",
       "ids": [
         "1532:02d7"
@@ -25864,7 +25231,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-tenkeyless-hyperspeed-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:02d5"
@@ -25903,7 +25269,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-v4-x.html",
       "level": "experimental",
       "ids": [
         "1532:0293"
@@ -25942,7 +25307,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-x-chroma.html",
       "level": "read_only",
       "ids": [
         "1532:0216"
@@ -25980,7 +25344,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-x-tournament-edition-chroma.html",
       "level": "read_only",
       "ids": [
         "1532:021a"
@@ -26018,7 +25381,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-blackwidow-x-ultimate.html",
       "level": "read_only",
       "ids": [
         "1532:0217"
@@ -26054,7 +25416,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-cobra.html",
       "level": "experimental",
       "ids": [
         "1532:00a3"
@@ -26094,7 +25455,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-cobra-hyperspeed.html",
       "level": "experimental",
       "ids": [
         "1532:00da"
@@ -26136,7 +25496,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-cobra-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00af"
@@ -26178,7 +25537,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-cobra-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00b0"
@@ -26218,7 +25576,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-cynosa-chroma.html",
       "level": "experimental",
       "ids": [
         "1532:022a"
@@ -26257,7 +25614,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-cynosa-chroma-pro.html",
       "level": "read_only",
       "ids": [
         "1532:022c"
@@ -26295,7 +25651,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-cynosa-lite.html",
       "level": "read_only",
       "ids": [
         "1532:023f"
@@ -26333,7 +25688,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-cynosa-v2.html",
       "level": "experimental",
       "ids": [
         "1532:025e"
@@ -26372,7 +25726,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-1800.html",
       "level": "experimental",
       "ids": [
         "1532:0038"
@@ -26412,7 +25765,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-2000.html",
       "level": "experimental",
       "ids": [
         "1532:004f"
@@ -26452,7 +25804,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-2013.html",
       "level": "experimental",
       "ids": [
         "1532:0037"
@@ -26492,7 +25843,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-3500.html",
       "level": "experimental",
       "ids": [
         "1532:0054"
@@ -26532,7 +25882,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-chroma.html",
       "level": "supported",
       "ids": [
         "1532:0043"
@@ -26579,7 +25928,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-elite.html",
       "level": "experimental",
       "ids": [
         "1532:005c"
@@ -26619,7 +25967,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-essential.html",
       "level": "experimental",
       "ids": [
         "1532:006e"
@@ -26661,7 +26008,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-essential-2021.html",
       "level": "supported",
       "ids": [
         "1532:0098"
@@ -26710,7 +26056,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-essential-white-edition.html",
       "level": "experimental",
       "ids": [
         "1532:0071"
@@ -26750,7 +26095,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v2.html",
       "level": "experimental",
       "ids": [
         "1532:0084"
@@ -26790,7 +26134,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v2-lite.html",
       "level": "experimental",
       "ids": [
         "1532:00a1"
@@ -26830,7 +26173,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v2-mini.html",
       "level": "experimental",
       "ids": [
         "1532:008c"
@@ -26872,7 +26214,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v2-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:007c"
@@ -26914,7 +26255,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v2-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:007d"
@@ -26954,7 +26294,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v2-x-hyperspeed.html",
       "level": "experimental",
       "ids": [
         "1532:009c"
@@ -26994,7 +26333,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v3.html",
       "level": "experimental",
       "ids": [
         "1532:00b2"
@@ -27036,7 +26374,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v3-hyperspeed-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00c4"
@@ -27078,7 +26415,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v3-hyperspeed-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00c5"
@@ -27120,7 +26456,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v3-pro-wired.html",
       "level": "supported",
       "ids": [
         "1532:00b6",
@@ -27192,7 +26527,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v3-pro-wireless.html",
       "level": "supported",
       "ids": [
         "1532:00b7",
@@ -27264,7 +26598,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v4-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00be"
@@ -27306,7 +26639,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-deathadder-v4-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00bf"
@@ -27346,7 +26678,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-chroma.html",
       "level": "read_only",
       "ids": [
         "1532:0204"
@@ -27384,7 +26715,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-expert.html",
       "level": "read_only",
       "ids": [
         "1532:0202"
@@ -27422,7 +26752,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-v2.html",
       "level": "experimental",
       "ids": [
         "1532:0295"
@@ -27463,7 +26792,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-v2-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0292"
@@ -27504,7 +26832,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-v2-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0290"
@@ -27545,7 +26872,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-v2-pro-tkl-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0298"
@@ -27586,7 +26912,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-v2-pro-tkl-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0296"
@@ -27625,7 +26950,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-deathstalker-deathstalker-essential.html",
       "level": "read_only",
       "ids": [
         "1532:0118"
@@ -27663,7 +26987,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-diamondback-chroma.html",
       "level": "experimental",
       "ids": [
         "1532:004c"
@@ -27701,7 +27024,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman.html",
       "level": "experimental",
       "ids": [
         "1532:0227"
@@ -27740,7 +27062,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-elite.html",
       "level": "experimental",
       "ids": [
         "1532:0226"
@@ -27779,7 +27100,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-mini.html",
       "level": "experimental",
       "ids": [
         "1532:0257"
@@ -27818,7 +27138,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-mini-analog.html",
       "level": "experimental",
       "ids": [
         "1532:0282"
@@ -27857,7 +27176,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-mini-jp.html",
       "level": "experimental",
       "ids": [
         "1532:0269"
@@ -27896,7 +27214,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-tournament-edition.html",
       "level": "experimental",
       "ids": [
         "1532:0243"
@@ -27935,7 +27252,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v2.html",
       "level": "experimental",
       "ids": [
         "1532:026c"
@@ -27974,7 +27290,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v2-analog.html",
       "level": "experimental",
       "ids": [
         "1532:0266"
@@ -28013,7 +27328,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v2-tenkeyless.html",
       "level": "experimental",
       "ids": [
         "1532:026b"
@@ -28052,7 +27366,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v3-he-magnetic-tenkeyless-8khz.html",
       "level": "read_only",
       "ids": [
         "1532:02ea"
@@ -28090,7 +27403,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v3-pro.html",
       "level": "experimental",
       "ids": [
         "1532:02a6"
@@ -28129,7 +27441,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v3-pro-8khz.html",
       "level": "read_only",
       "ids": [
         "1532:02cf"
@@ -28167,7 +27478,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v3-pro-mini.html",
       "level": "experimental",
       "ids": [
         "1532:02b0"
@@ -28206,7 +27516,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-huntsman-v3-pro-tkl.html",
       "level": "experimental",
       "ids": [
         "1532:02a7"
@@ -28245,7 +27554,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-imperator-2012.html",
       "level": "experimental",
       "ids": [
         "1532:002f"
@@ -28283,7 +27591,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-joro.html",
       "level": "read_only",
       "ids": [
         "1532:02cd"
@@ -28323,7 +27630,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-lancehead-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0059"
@@ -28365,7 +27671,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-lancehead-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:005a"
@@ -28405,7 +27710,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-lancehead-tournament-edition.html",
       "level": "experimental",
       "ids": [
         "1532:0060"
@@ -28447,7 +27751,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-lancehead-wireless-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0070"
@@ -28489,7 +27792,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-lancehead-wireless-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:006f"
@@ -28531,7 +27833,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-2012-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0024"
@@ -28573,7 +27874,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-2012-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0025"
@@ -28615,7 +27915,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-chroma-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0044"
@@ -28657,7 +27956,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-chroma-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0045"
@@ -28697,7 +27995,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-elite.html",
       "level": "experimental",
       "ids": [
         "1532:006c"
@@ -28739,7 +28036,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/razer-mamba-hyperflux-wired.html",
       "level": "read_only",
       "ids": [
         "1532:0069"
@@ -28778,7 +28074,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-tournament-edition.html",
       "level": "experimental",
       "ids": [
         "1532:0046"
@@ -28820,7 +28115,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-wireless-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0073"
@@ -28862,7 +28156,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-mamba-wireless-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0072"
@@ -28900,7 +28193,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga.html",
       "level": "experimental",
       "ids": [
         "1532:0015"
@@ -28940,7 +28232,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-2012.html",
       "level": "experimental",
       "ids": [
         "1532:002e"
@@ -28980,7 +28271,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-2014.html",
       "level": "experimental",
       "ids": [
         "1532:0040"
@@ -29020,7 +28310,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-chroma.html",
       "level": "experimental",
       "ids": [
         "1532:0053"
@@ -29060,7 +28349,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/razer-naga-classic.html",
       "level": "read_only",
       "ids": [
         "1532:0093"
@@ -29099,7 +28387,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-epic.html",
       "level": "experimental",
       "ids": [
         "1532:001f"
@@ -29141,7 +28428,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-epic-chroma-wired.html",
       "level": "experimental",
       "ids": [
         "1532:003e"
@@ -29183,7 +28469,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-epic-chroma-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:003f"
@@ -29223,7 +28508,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-hex.html",
       "level": "experimental",
       "ids": [
         "1532:0041"
@@ -29265,7 +28549,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-hex-red.html",
       "level": "experimental",
       "ids": [
         "1532:0036"
@@ -29305,7 +28588,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-hex-v2.html",
       "level": "experimental",
       "ids": [
         "1532:0050"
@@ -29345,7 +28627,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-left-handed-edition-2020.html",
       "level": "experimental",
       "ids": [
         "1532:008d"
@@ -29387,7 +28668,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:008f"
@@ -29429,7 +28709,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:0090"
@@ -29469,7 +28748,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-trinity.html",
       "level": "supported",
       "ids": [
         "1532:0067"
@@ -29518,7 +28796,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-v2-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00a7"
@@ -29560,7 +28837,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-v2-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00a8"
@@ -29600,7 +28876,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-naga-x.html",
       "level": "experimental",
       "ids": [
         "1532:0096"
@@ -29638,7 +28913,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata.html",
       "level": "read_only",
       "ids": [
         "1532:021f"
@@ -29676,7 +28950,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata-chroma.html",
       "level": "experimental",
       "ids": [
         "1532:021e"
@@ -29715,7 +28988,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata-v2.html",
       "level": "experimental",
       "ids": [
         "1532:025d"
@@ -29754,7 +29026,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata-v3.html",
       "level": "experimental",
       "ids": [
         "1532:02a1"
@@ -29795,7 +29066,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata-v3-alternate.html",
       "level": "experimental",
       "ids": [
         "1532:028f"
@@ -29834,7 +29104,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata-v3-tenkeyless.html",
       "level": "experimental",
       "ids": [
         "1532:02a3"
@@ -29873,7 +29142,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata-v3-x.html",
       "level": "experimental",
       "ids": [
         "1532:0294"
@@ -29914,7 +29182,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-ornata-v3-x-alternate.html",
       "level": "experimental",
       "ids": [
         "1532:02a2"
@@ -29955,7 +29222,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-orochi-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0048"
@@ -29995,7 +29261,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-orochi-2011.html",
       "level": "experimental",
       "ids": [
         "1532:0013"
@@ -30035,7 +29300,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-orochi-2013.html",
       "level": "experimental",
       "ids": [
         "1532:0039"
@@ -30073,7 +29337,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-ouroboros.html",
       "level": "experimental",
       "ids": [
         "1532:0032"
@@ -30115,7 +29378,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-pro-click-wired.html",
       "level": "experimental",
       "ids": [
         "1532:0080"
@@ -30157,7 +29419,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-pro-click-v2-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00d0"
@@ -30199,7 +29460,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-pro-click-v2-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00d1"
@@ -30241,7 +29501,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-pro-click-v2-vertical-edition-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00c7"
@@ -30283,7 +29542,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-pro-click-v2-vertical-edition-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00c8"
@@ -30321,7 +29579,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-taipan.html",
       "level": "experimental",
       "ids": [
         "1532:0034"
@@ -30361,7 +29618,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/razer-tartarus-chroma.html",
       "level": "read_only",
       "ids": [
         "1532:0208"
@@ -30399,7 +29655,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/razer-tartarus-pro.html",
       "level": "read_only",
       "ids": [
         "1532:0244"
@@ -30437,7 +29692,6 @@
       ],
       "kind": "keyboard",
       "family": "razer-keyboard",
-      "page": "devices/razer-tartarus-v2.html",
       "level": "experimental",
       "ids": [
         "1532:022b"
@@ -30475,7 +29729,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper.html",
       "level": "experimental",
       "ids": [
         "1532:0078"
@@ -30515,7 +29768,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-8khz.html",
       "level": "experimental",
       "ids": [
         "1532:0091"
@@ -30555,7 +29807,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-mini.html",
       "level": "experimental",
       "ids": [
         "1532:008a"
@@ -30597,7 +29848,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-mini-se-wired.html",
       "level": "experimental",
       "ids": [
         "1532:009e"
@@ -30639,7 +29889,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-ultimate-wired.html",
       "level": "experimental",
       "ids": [
         "1532:007a"
@@ -30681,7 +29930,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-ultimate-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:007b"
@@ -30723,7 +29971,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-v2-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00a5"
@@ -30765,7 +30012,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-v2-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00a6"
@@ -30805,7 +30051,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-v3-hyperspeed.html",
       "level": "experimental",
       "ids": [
         "1532:00b8"
@@ -30847,7 +30092,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-v3-pro-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00c0"
@@ -30889,7 +30133,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-v3-pro-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00c1"
@@ -30931,7 +30174,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-v3-pro-se-wired.html",
       "level": "experimental",
       "ids": [
         "1532:00de"
@@ -30973,7 +30215,6 @@
       ],
       "kind": "mouse",
       "family": "razer",
-      "page": "devices/razer-viper-v3-pro-se-wireless.html",
       "level": "experimental",
       "ids": [
         "1532:00df"
@@ -31013,7 +30254,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/red-square-keyrox-tkl-classic.html",
       "level": "read_only",
       "ids": [
         "0416:c345"
@@ -31052,7 +30292,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m602-griffin.html",
       "level": "read_only",
       "ids": [
         "04d9:fc38"
@@ -31091,7 +30330,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m711-cobra.html",
       "level": "read_only",
       "ids": [
         "04d9:fc30"
@@ -31130,7 +30368,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m715-dagger.html",
       "level": "read_only",
       "ids": [
         "04d9:fc39"
@@ -31169,7 +30406,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m716-inquisitor.html",
       "level": "read_only",
       "ids": [
         "04d9:fc3a"
@@ -31208,7 +30444,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m801-sniper.html",
       "level": "read_only",
       "ids": [
         "04d9:fc58"
@@ -31247,7 +30482,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m808-storm.html",
       "level": "read_only",
       "ids": [
         "04d9:fc5f"
@@ -31286,7 +30520,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m810-taipan.html",
       "level": "read_only",
       "ids": [
         "04d9:fa7e"
@@ -31325,7 +30558,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m908-impact.html",
       "level": "read_only",
       "ids": [
         "04d9:fc4d"
@@ -31364,7 +30596,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m914-nix.html",
       "level": "read_only",
       "ids": [
         "25a7:fa7b"
@@ -31405,7 +30636,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m914-nix-wireless.html",
       "level": "read_only",
       "ids": [
         "25a7:fa7c"
@@ -31444,7 +30674,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m921-azzinoth.html",
       "level": "read_only",
       "ids": [
         "04d9:fc40"
@@ -31483,7 +30712,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/redragon-m987-reaping.html",
       "level": "read_only",
       "ids": [
         "04d9:fc69"
@@ -31522,7 +30750,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-burst-core.html",
       "level": "experimental",
       "ids": [
         "1e7d:2de6"
@@ -31561,7 +30788,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-burst-pro.html",
       "level": "experimental",
       "ids": [
         "1e7d:2de1"
@@ -31600,7 +30826,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-horde-aimo.html",
       "level": "read_only",
       "ids": [
         "1e7d:303e"
@@ -31639,7 +30864,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-kone-aimo.html",
       "level": "read_only",
       "ids": [
         "1e7d:2e27"
@@ -31678,7 +30902,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-kone-aimo-16k.html",
       "level": "read_only",
       "ids": [
         "1e7d:2e2c"
@@ -31717,7 +30940,6 @@
       ],
       "kind": "mouse",
       "family": "roccat",
-      "page": "devices/roccat-kone-emp.html",
       "level": "read_only",
       "ids": [
         "1e7d:2e24"
@@ -31756,7 +30978,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-kone-pro.html",
       "level": "experimental",
       "ids": [
         "1e7d:2c88"
@@ -31795,7 +31016,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-kone-pro-air.html",
       "level": "read_only",
       "ids": [
         "1e7d:2c8e"
@@ -31836,7 +31056,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-kone-pro-air-wired.html",
       "level": "read_only",
       "ids": [
         "1e7d:2c92"
@@ -31875,7 +31094,6 @@
       ],
       "kind": "mouse",
       "family": "roccat",
-      "page": "devices/roccat-kone-pure.html",
       "level": "read_only",
       "ids": [
         "1e7d:2dbe",
@@ -31916,7 +31134,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/roccat-kone-xp.html",
       "level": "experimental",
       "ids": [
         "1e7d:2c8b"
@@ -31955,7 +31172,6 @@
       ],
       "kind": "mouse",
       "family": "roccat",
-      "page": "devices/roccat-kone-xtd.html",
       "level": "read_only",
       "ids": [
         "1e7d:2e22"
@@ -31992,7 +31208,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-magma.html",
       "level": "read_only",
       "ids": [
         "1e7d:3124"
@@ -32031,7 +31246,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-magma-mini.html",
       "level": "read_only",
       "ids": [
         "1e7d:69a0"
@@ -32068,7 +31282,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-pyro.html",
       "level": "read_only",
       "ids": [
         "1e7d:314c"
@@ -32107,7 +31320,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-vulcan-100-aimo.html",
       "level": "read_only",
       "ids": [
         "1e7d:307a"
@@ -32148,7 +31360,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-vulcan-120-series-aimo.html",
       "level": "read_only",
       "ids": [
         "1e7d:3098"
@@ -32187,7 +31398,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-vulcan-ii.html",
       "level": "read_only",
       "ids": [
         "1e7d:2f4e"
@@ -32226,7 +31436,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-vulcan-ii-max.html",
       "level": "read_only",
       "ids": [
         "1e7d:2ee2"
@@ -32265,7 +31474,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-vulcan-pro.html",
       "level": "read_only",
       "ids": [
         "1e7d:30f7"
@@ -32304,7 +31512,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-vulcan-tkl.html",
       "level": "read_only",
       "ids": [
         "1e7d:2fee"
@@ -32343,7 +31550,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/roccat-vulcan-tkl-pro.html",
       "level": "read_only",
       "ids": [
         "1e7d:311a"
@@ -32380,7 +31586,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/sayodevice-e1.html",
       "level": "read_only",
       "ids": [
         "8089:0007"
@@ -32417,7 +31622,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/scyrox-v8.html",
       "level": "experimental",
       "ids": [
         "3554:f5f6"
@@ -32457,7 +31661,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/scyrox-v8-8k-receiver.html",
       "level": "experimental",
       "ids": [
         "3554:f5f7"
@@ -32493,7 +31696,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/scyrox-v8s.html",
       "level": "experimental",
       "ids": [
         "3554:f515"
@@ -32533,7 +31735,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/scyrox-v8s-turbo-8k-receiver.html",
       "level": "experimental",
       "ids": [
         "3554:f517"
@@ -32571,7 +31772,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-3.html",
       "level": "experimental",
       "ids": [
         "1038:1836"
@@ -32610,7 +31810,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-3-wireless.html",
       "level": "experimental",
       "ids": [
         "1038:183a",
@@ -32653,7 +31852,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-3-wireless-through-its-receiver.html",
       "level": "experimental",
       "ids": [
         "1038:1838",
@@ -32694,7 +31892,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-5.html",
       "level": "experimental",
       "ids": [
         "1038:1850"
@@ -32733,7 +31930,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-5-wireless.html",
       "level": "experimental",
       "ids": [
         "1038:1854",
@@ -32778,7 +31974,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-5-wireless-through-its-receiver.html",
       "level": "experimental",
       "ids": [
         "1038:1852",
@@ -32821,7 +32016,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-9-wireless.html",
       "level": "experimental",
       "ids": [
         "1038:185a",
@@ -32864,7 +32058,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-aerox-9-wireless-through-its-receiver.html",
       "level": "experimental",
       "ids": [
         "1038:1858",
@@ -32907,7 +32100,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-og-apex-fnatic.html",
       "level": "read_only",
       "ids": [
         "1038:1202"
@@ -32945,7 +32137,6 @@
       ],
       "kind": "keyboard",
       "family": "apex",
-      "page": "devices/steelseries-apex-3.html",
       "level": "recognized",
       "ids": [
         "1038:161a"
@@ -32983,7 +32174,6 @@
       ],
       "kind": "keyboard",
       "family": "apex",
-      "page": "devices/steelseries-apex-3-tkl.html",
       "level": "supported",
       "ids": [
         "1038:1622"
@@ -33028,7 +32218,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-350.html",
       "level": "read_only",
       "ids": [
         "1038:1206"
@@ -33066,7 +32255,6 @@
       ],
       "kind": "keyboard",
       "family": "steelseries-apex",
-      "page": "devices/steelseries-apex-5.html",
       "level": "experimental",
       "ids": [
         "1038:161c"
@@ -33105,7 +32293,6 @@
       ],
       "kind": "keyboard",
       "family": "steelseries-apex",
-      "page": "devices/steelseries-apex-7.html",
       "level": "experimental",
       "ids": [
         "1038:1612"
@@ -33144,7 +32331,6 @@
       ],
       "kind": "keyboard",
       "family": "steelseries-apex",
-      "page": "devices/steelseries-apex-7-tkl.html",
       "level": "experimental",
       "ids": [
         "1038:1618"
@@ -33183,7 +32369,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-9-mini.html",
       "level": "read_only",
       "ids": [
         "1038:1620"
@@ -33222,7 +32407,6 @@
       ],
       "kind": "keyboard",
       "family": "steelseries-apex",
-      "page": "devices/steelseries-apex-9-tkl.html",
       "level": "experimental",
       "ids": [
         "1038:1634"
@@ -33261,7 +32445,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-m750.html",
       "level": "read_only",
       "ids": [
         "1038:0616"
@@ -33300,7 +32483,6 @@
       ],
       "kind": "keyboard",
       "family": "steelseries-apex",
-      "page": "devices/steelseries-apex-pro.html",
       "level": "supported",
       "ids": [
         "1038:1610"
@@ -33346,7 +32528,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-pro-3.html",
       "level": "read_only",
       "ids": [
         "1038:1640"
@@ -33385,7 +32566,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-pro-tkl.html",
       "level": "read_only",
       "ids": [
         "1038:1614"
@@ -33424,7 +32604,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-pro-tkl-2023-wired.html",
       "level": "read_only",
       "ids": [
         "1038:1628"
@@ -33463,7 +32642,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-pro-tkl-2023-wireless.html",
       "level": "read_only",
       "ids": [
         "1038:1630",
@@ -33504,7 +32682,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-pro-tkl-gen-3-wired.html",
       "level": "read_only",
       "ids": [
         "1038:1642"
@@ -33543,7 +32720,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/steelseries-apex-pro-tkl-gen-3-wireless.html",
       "level": "read_only",
       "ids": [
         "1038:1644",
@@ -33584,7 +32760,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-kana-v2.html",
       "level": "experimental",
       "ids": [
         "1038:137a"
@@ -33623,7 +32798,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-kinzu-v2.html",
       "level": "experimental",
       "ids": [
         "1038:1366",
@@ -33662,7 +32836,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-prime.html",
       "level": "experimental",
       "ids": [
         "1038:182a",
@@ -33705,7 +32878,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-prime-mini.html",
       "level": "experimental",
       "ids": [
         "1038:184d"
@@ -33744,7 +32916,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-prime-wireless.html",
       "level": "experimental",
       "ids": [
         "1038:1842",
@@ -33787,7 +32958,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-prime-wireless-through-its-receiver.html",
       "level": "experimental",
       "ids": [
         "1038:1840",
@@ -33826,7 +32996,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-prime-plus.html",
       "level": "experimental",
       "ids": [
         "1038:182c"
@@ -33865,7 +33034,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-100-rival-105.html",
       "level": "experimental",
       "ids": [
         "1038:1702",
@@ -33912,7 +33080,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-110-rival-106.html",
       "level": "experimental",
       "ids": [
         "1038:1729",
@@ -33953,7 +33120,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-3.html",
       "level": "experimental",
       "ids": [
         "1038:1824",
@@ -33994,7 +33160,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-3-gen-2.html",
       "level": "experimental",
       "ids": [
         "1038:1870"
@@ -34033,7 +33198,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-3-wireless.html",
       "level": "experimental",
       "ids": [
         "1038:1830"
@@ -34072,7 +33236,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-3-wireless-gen-2.html",
       "level": "experimental",
       "ids": [
         "1038:1872"
@@ -34111,7 +33274,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-300-rival.html",
       "level": "experimental",
       "ids": [
         "1038:1384",
@@ -34168,7 +33330,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-300s.html",
       "level": "experimental",
       "ids": [
         "1038:1810"
@@ -34207,7 +33368,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-310.html",
       "level": "experimental",
       "ids": [
         "1038:171e",
@@ -34250,7 +33410,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-5.html",
       "level": "experimental",
       "ids": [
         "1038:183c",
@@ -34291,7 +33450,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-500.html",
       "level": "experimental",
       "ids": [
         "1038:170e"
@@ -34330,7 +33488,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-600.html",
       "level": "experimental",
       "ids": [
         "1038:1724",
@@ -34371,7 +33528,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-650-wireless.html",
       "level": "experimental",
       "ids": [
         "1038:1726",
@@ -34412,7 +33568,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-700-rival-710.html",
       "level": "supported",
       "ids": [
         "1038:1700",
@@ -34460,7 +33615,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-rival-95-rival-100-pc-bang.html",
       "level": "experimental",
       "ids": [
         "1038:1704",
@@ -34505,7 +33659,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-sensei-310.html",
       "level": "experimental",
       "ids": [
         "1038:1722"
@@ -34544,7 +33697,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-sensei-raw.html",
       "level": "experimental",
       "ids": [
         "1038:1362",
@@ -34593,7 +33745,6 @@
       ],
       "kind": "mouse",
       "family": "steelseries-mice",
-      "page": "devices/steelseries-sensei-ten.html",
       "level": "experimental",
       "ids": [
         "1038:1832",
@@ -34632,7 +33783,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/tecknet-m008.html",
       "level": "read_only",
       "ids": [
         "04d9:fc05"
@@ -34671,7 +33821,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/teevolution-terra-pro.html",
       "level": "experimental",
       "ids": [
         "3554:f520",
@@ -34711,7 +33860,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/teevolution-terra-pro-8k.html",
       "level": "experimental",
       "ids": [
         "3554:f5bb"
@@ -34749,7 +33897,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/teevolution-terra-pro-receiver.html",
       "level": "experimental",
       "ids": [
         "3554:f523"
@@ -34787,7 +33934,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/thermaltake-poseidon-z-rgb.html",
       "level": "read_only",
       "ids": [
         "264a:3006"
@@ -34826,7 +33972,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/trust-gxt-114.html",
       "level": "read_only",
       "ids": [
         "145f:026d"
@@ -34865,7 +34010,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/trust-gxt-180.html",
       "level": "read_only",
       "ids": [
         "145f:0248"
@@ -34904,7 +34048,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/turtle-beach-vulcan-ii.html",
       "level": "read_only",
       "ids": [
         "10f5:501b"
@@ -34943,7 +34086,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/turtle-beach-vulcan-ii-tkl.html",
       "level": "read_only",
       "ids": [
         "10f5:5023"
@@ -34982,7 +34124,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/turtle-beach-vulcan-ii-tkl-pro.html",
       "level": "read_only",
       "ids": [
         "10f5:5001"
@@ -35021,7 +34162,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/vancer-akitsu-3395.html",
       "level": "experimental",
       "ids": [
         "373e:0009",
@@ -35061,7 +34201,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/vancer-akitsu-medium-3950.html",
       "level": "experimental",
       "ids": [
         "373e:0066",
@@ -35101,7 +34240,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/vgn-dragonfly-f2-master-plus.html",
       "level": "experimental",
       "ids": [
         "3554:fb57"
@@ -35139,7 +34277,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/vgn-dragonfly-f2-master-plus-receiver.html",
       "level": "experimental",
       "ids": [
         "3554:fb56"
@@ -35175,7 +34312,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/vsg-mintaka.html",
       "level": "read_only",
       "ids": [
         "05ac:0256"
@@ -35211,7 +34347,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/vxe-r1.html",
       "level": "experimental",
       "ids": [
         "373b:1271"
@@ -35249,7 +34384,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/vxe-r1-pro.html",
       "level": "experimental",
       "ids": [
         "373b:1272"
@@ -35287,7 +34421,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/vxe-r1-pro-max.html",
       "level": "experimental",
       "ids": [
         "373b:1273"
@@ -35327,7 +34460,6 @@
       ],
       "kind": "keyboard",
       "family": "openmouse",
-      "page": "devices/wallhack-k-001.html",
       "level": "read_only",
       "ids": [
         "3879:0806"
@@ -35369,7 +34501,6 @@
       ],
       "kind": "keyboard",
       "family": "openmouse",
-      "page": "devices/wallhack-k-001-1caa.html",
       "level": "read_only",
       "ids": [
         "1caa:0806"
@@ -35409,7 +34540,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wallhack-m-001.html",
       "level": "experimental",
       "ids": [
         "3879:1110"
@@ -35447,7 +34577,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-1k-receiver.html",
       "level": "experimental",
       "ids": [
         "36a7:a882"
@@ -35485,7 +34614,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-g.html",
       "level": "experimental",
       "ids": [
         "36a7:a860",
@@ -35525,7 +34653,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-max.html",
       "level": "experimental",
       "ids": [
         "36a7:a880",
@@ -35565,7 +34692,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-miao.html",
       "level": "experimental",
       "ids": [
         "36a7:a866",
@@ -35605,7 +34731,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-mini.html",
       "level": "experimental",
       "ids": [
         "36a7:a885",
@@ -35645,7 +34770,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-mini-pro.html",
       "level": "experimental",
       "ids": [
         "36a7:a868",
@@ -35685,7 +34809,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-x.html",
       "level": "experimental",
       "ids": [
         "36a7:a883",
@@ -35725,7 +34848,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-x-pro.html",
       "level": "experimental",
       "ids": [
         "36a7:a870",
@@ -35765,7 +34887,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-beast-x-v2.html",
       "level": "experimental",
       "ids": [
         "36a7:a856",
@@ -35803,7 +34924,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-huan.html",
       "level": "experimental",
       "ids": [
         "36a7:a863",
@@ -35841,7 +34961,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-strider.html",
       "level": "experimental",
       "ids": [
         "36a7:a872",
@@ -35881,7 +35000,6 @@
       ],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-sword-x.html",
       "level": "experimental",
       "ids": [
         "36a7:a878",
@@ -35919,7 +35037,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/wlmouse-ying.html",
       "level": "experimental",
       "ids": [
         "36a7:a874",
@@ -35959,7 +35076,6 @@
       ],
       "kind": "keyboard",
       "family": "openmouse",
-      "page": "devices/wooting-analog-keyboard.html",
       "level": "read_only",
       "ids": [
         "31e3:1100",
@@ -36021,7 +35137,6 @@
       "aliases": [],
       "kind": "keyboard",
       "family": "wraith",
-      "page": "devices/wraith-w60.html",
       "level": "experimental",
       "ids": [
         "2e3c:c368"
@@ -36059,7 +35174,6 @@
       ],
       "kind": "keyboard",
       "family": "openrgb",
-      "page": "devices/xpg-summoner-gaming-keyboard.html",
       "level": "read_only",
       "ids": [
         "125f:9418"
@@ -36100,7 +35214,6 @@
       ],
       "kind": "mouse",
       "family": "yjx",
-      "page": "devices/yjx-mouse-yjx-receiver.html",
       "level": "read_only",
       "ids": [
         "a8a5:2255"
@@ -36141,7 +35254,6 @@
       ],
       "kind": "mouse",
       "family": "yjx",
-      "page": "devices/yjx-mouse-yjx-on-its-cable.html",
       "level": "read_only",
       "ids": [
         "a8a4:2255"
@@ -36178,7 +35290,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/zaunkoenig-m2k.html",
       "level": "experimental",
       "ids": [
         "0483:a3cf"
@@ -36214,7 +35325,6 @@
       "aliases": [],
       "kind": "mouse",
       "family": "openmouse",
-      "page": "devices/zaunkoenig-m3k.html",
       "level": "experimental",
       "ids": [
         "0483:a462"
@@ -36252,7 +35362,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/zet-gaming-edge-air-elit.html",
       "level": "read_only",
       "ids": [
         "25a7:fa49"
@@ -36293,7 +35402,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/zet-gaming-edge-air-elit-wireless.html",
       "level": "read_only",
       "ids": [
         "25a7:fa48"
@@ -36332,7 +35440,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/zet-gaming-edge-air-pro.html",
       "level": "read_only",
       "ids": [
         "25a7:fa40"
@@ -36373,7 +35480,6 @@
       ],
       "kind": "mouse",
       "family": "openrgb",
-      "page": "devices/zet-gaming-edge-air-pro-wireless.html",
       "level": "read_only",
       "ids": [
         "25a7:fa3f"
