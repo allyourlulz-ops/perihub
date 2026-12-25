@@ -355,10 +355,7 @@ fn fuzz_usb_descriptors_and_serial_hiding() {
         let ranges = serial::find(&data, &wanted);
         let mut last = 0;
         for range in &ranges {
-            assert!(
-                range.start < range.end && range.end <= data.len(),
-                "{range:?} outside the data"
-            );
+            assert!(range.start < range.end && range.end <= data.len(), "{range:?} outside the data");
             assert!(range.start >= last, "ranges overlap or are out of order");
             last = range.end;
         }
