@@ -213,7 +213,6 @@ fn finish_packet(packet: &mut [u8; 64], routed: bool, command: [u8; 3]) {
 
 #[derive(Clone)]
 struct Kc1kState {
-    work_mode: u8,
     settings: KcSettings,
     model: ModelFacts,
     lod_choices: Vec<(u8, &'static str)>,
@@ -233,7 +232,6 @@ struct Kc8kState {
     model: ModelFacts,
     dpi_limits: DpiLimits,
     polling_gears: bool,
-    active_stage: usize,
     polling: Kc8kPollingSet,
     polling_sets: Option<[Kc8kPollingSet; 2]>,
     polling_selected: usize,
@@ -558,7 +556,6 @@ impl Driver {
             model,
             dpi_limits,
             polling_gears,
-            active_stage: active,
             polling,
             polling_sets,
             polling_selected,
@@ -735,7 +732,6 @@ impl Driver {
         let lod_choices: Vec<(u8, &'static str)> = model.lod.to_vec();
         add_lift_off(&mut reading, &lod_choices, settings.lod);
         self.state = Some(State::OneK(Kc1kState {
-            work_mode,
             settings,
             model,
             lod_choices,

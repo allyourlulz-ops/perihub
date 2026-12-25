@@ -1163,7 +1163,7 @@ pub fn set_read_only(app: &AppHandle, on: bool) -> CmdResult<()> {
         // And the rule of the app in focus, which was not applied while it was on.
         state.profiles.read_only_off();
     }
-    let saved = update_config(state, |next| {
+    let saved = update_config(&state, |next| {
         next.read_only = on;
         Ok(())
     })

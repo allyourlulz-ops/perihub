@@ -736,12 +736,33 @@ def load_device_pages(all_models: list) -> dict:
     return data
 
 
+def brand_segments(html: str):
+    """Yield (brand, segment HTML) for each brand block of the main device list."""
+    end = html.index('class="finder-empty"')
+    starts = [m.start() for m in re.finditer(r'<details class="brand-row">', html[:end])]
+    for i, start in enumerate(starts):
+        stop = starts[i + 1] if i + 1 < len(starts) else end
+        segment = html[start:stop]
+        match = re.search(r'<span class="brand-name">([^<]+)</span>', segment)
+        if match:
+            yield html.unescape(match.group(1)), segment
+
+
 def add_openrgb_groups(html: str, all_models: list) -> str:
     """Adds the recognized OpenRGB mice and keyboards missing from the main list to its Read-only group."""
     existing_pages = set(re.findall(r'href="(devices/[^"]+\.html)"', html))
+    existing_names = set()
+    for brand, segment in brand_segments(html):
+        for attr in re.findall(r'data-models="([^"]*)"', segment):
+            for name in html.unescape(attr).split("|"):
+                if name:
+                    existing_names.add((brand.lower(), name.lower()))
     openrgb = [
         m for m in all_models
-        if m.get("family") == "openrgb" and m["level"] == "recognized" and m["page"] not in existing_pages
+        if m.get("family") == "openrgb"
+        and m["level"] == "recognized"
+        and m["page"] not in existing_pages
+        and (m["brand"].lower(), m["name"].lower()) not in existing_names
     ]
     if not openrgb:
         return html
@@ -786,6 +807,44 @@ def add_openrgb_groups(html: str, all_models: list) -> str:
             '              </details>'
         )
     return html[:close] + "\n" + "\n".join(blocks) + "\n            " + html[close:]
+
+
+def link_missing_model_pages(html: str, all_models: list) -> str:
+    """Adds a link for every model page that shares a row with another model, so each page is reachable from the list."""
+    by_brand = {}
+    for m in all_models:
+        by_brand.setdefault(m["brand"], []).append(m)
+    end = html.index('class="finder-empty"')
+    starts = [m.start() for m in re.finditer(r'<details class="brand-row">', html[:end])]
+    row_re = re.compile(r'<tr class="dev"([^>]*)>(.*?)</tr>', re.S)
+    out = []
+    last = 0
+    for i, start in enumerate(starts):
+        out.append(html[last:start])
+        stop = starts[i + 1] if i + 1 < len(starts) else end
+        segment = html[start:stop]
+        match = re.search(r'<span class="brand-name">([^<]+)</span>', segment)
+        brand = html.unescape(match.group(1)) if match else ""
+        for m in by_brand.get(brand, []):
+            if f'href="{m["page"]}"' in segment:
+                continue
+            name = html.escape(m["name"], quote=False)
+            link = f'<span class="visually-hidden"><a href="{m["page"]}">{name}</a></span>'
+            def add(row, m=m, link=link):
+                attrs, body = row.group(1), row.group(2)
+                if link in body:
+                    return row.group(0)
+                attr = re.search(r'data-models="([^"]*)"', attrs)
+                if not attr:
+                    return row.group(0)
+                if m["name"] not in [html.unescape(n) for n in attr.group(1).split("|")]:
+                    return row.group(0)
+                return f'<tr class="dev"{attrs}>{body.replace("</th>", link + "</th>", 1)}</tr>'
+            segment = row_re.sub(add, segment)
+        out.append(segment)
+        last = stop
+    out.append(html[last:])
+    return "".join(out)
 
 
 def with_openrgb_counts(html: str, all_models: list) -> str:
@@ -1598,6 +1657,7 @@ def main() -> None:
     all_models = models(devices)
     index_html = with_openrgb_counts(index_html, all_models)
     index_html = add_openrgb_groups(index_html, all_models)
+    index_html = link_missing_model_pages(index_html, all_models)
     tested = tested_memories()
     check_lgs_guide(all_models)
     counts = article_counts(all_models)
