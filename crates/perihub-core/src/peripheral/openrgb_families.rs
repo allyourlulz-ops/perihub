@@ -394,6 +394,8 @@ mod tests {
     #[test]
     fn every_family_in_the_facts_table_has_a_reason_and_a_model() {
         let all: Vec<&'static Model> = models().collect();
+        // Corsair's own driver table already covers its ids; the OpenRGB rows skip ids it knows.
+        let corsair: Vec<(u16, u16)> = crate::corsair::models::MODELS.iter().map(|m| (0x1B1C, m.product_id)).collect();
         let mut families = HashSet::new();
         for line in TABLE.lines().skip(1) {
             let fields: Vec<&str> = line.split('\t').collect();
@@ -402,9 +404,6 @@ mod tests {
             }
             let controller = fields[5];
             families.insert(controller);
-            if matches!(controller, "BloodyMouse" | "A4Tech Bloody B820R" | "Corsair Peripherals V2 Hardware") {
-                continue;
-            }
             let usb = fields[3].trim().to_ascii_lowercase();
             for token in usb.split(',') {
                 let Some((v, p)) = token.trim().split_once(':') else { continue };
@@ -412,10 +411,9 @@ mod tests {
                 if v == 0 || p == 0 {
                     continue;
                 }
-                assert!(
-                    all.iter().any(|m| m.vendor_id == v && m.product_ids.contains(&p)),
-                    "no model for {v:04x}:{p:04x} ({controller})"
-                );
+                let covered = all.iter().any(|m| m.vendor_id == v && m.product_ids.contains(&p))
+                    || corsair.contains(&(v, p));
+                assert!(covered, "no model for {v:04x}:{p:04x} ({controller})");
             }
         }
         for controller in families {
