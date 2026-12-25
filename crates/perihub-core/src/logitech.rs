@@ -528,8 +528,14 @@ impl LogitechTask {
             light_undo: None,
         };
         task.taken_file = Some(taken_file(&task.device.settings_key()));
-        // Unit tests share one simulated device key, so keep the note in memory only there.
-        task.light_undo_file = if cfg!(test) { None } else { Some(light_undo_file(&task.device.settings_key())) };
+        // Unit tests share one simulated device key: keep each test thread's pending note to itself.
+        task.light_undo_file = Some(if cfg!(test) {
+            let thread: String =
+                format!("{:?}", std::thread::current().id()).chars().filter(char::is_ascii_alphanumeric).collect();
+            light_undo_file(&format!("{}-t{thread}", task.device.settings_key()))
+        } else {
+            light_undo_file(&task.device.settings_key())
+        });
         task.adopt_left_behind()?;
         task.apply_saved_controls()?;
         task.take_buttons()?;

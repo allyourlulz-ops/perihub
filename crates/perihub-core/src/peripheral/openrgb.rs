@@ -345,6 +345,30 @@ mod tests {
     }
 
     #[test]
+    fn a_failed_send_does_not_keep_the_rejected_colour() {
+        let hid = FakeHid::new(|_| Vec::new());
+        let state = hid.0.clone();
+        let mut sends = 0;
+        state.lock().unwrap().numbered = Some((
+            Box::new(move |_: &[u8]| {
+                sends += 1;
+                sends != 4
+            }),
+            Box::new(|_| None),
+        ));
+        let mut driver = OpenRgb::new(Params::Mouse);
+        let mut io = Io::new(Box::new(hid.clone()), driver.commands(), true);
+        driver.send_blind(&mut io, "led-0", &BlindValue::Color(Rgb::new(0x11, 0, 0))).unwrap();
+        assert!(driver.send_blind(&mut io, "led-1", &BlindValue::Color(Rgb::WHITE)).is_err());
+        driver.send_blind(&mut io, "led-2", &BlindValue::Color(Rgb::new(0, 0, 0x22))).unwrap();
+        let sent = state.lock().unwrap().sent.clone();
+        let last = sent.last().expect("the later edit is sent");
+        assert_eq!(&last[8..11], &[0x11, 0, 0], "the first LED keeps its colour");
+        assert_eq!(&last[8 + 3..8 + 6], &[0, 0, 0], "the rejected edit is not sent again");
+        assert_eq!(&last[8 + 6..8 + 9], &[0, 0, 0x22], "the later edit is sent");
+    }
+
+    #[test]
     fn every_model_is_a_mouse_or_keyboard_on_the_documented_interface() {
         for model in MODELS {
             assert!(matches!(model.kind, Kind::Mouse | Kind::Keyboard));
