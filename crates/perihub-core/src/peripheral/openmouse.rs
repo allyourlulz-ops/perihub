@@ -276,16 +276,7 @@ pub const MODELS: &[Model] = &[
         Some(0xff0a),
         Family::OrbitalDmsV2,
     ),
-    openmouse(
-        0x1915,
-        &[0x0747],
-        "Orbital",
-        "Pathfinder V1",
-        Kind::Mouse,
-        None,
-        Some(0xff0a),
-        Family::OrbitalDmsV1,
-    ),
+    openmouse(0x1915, &[0x0747], "Orbital", "Pathfinder V1", Kind::Mouse, None, Some(0xff0a), Family::OrbitalDmsV1),
     openmouse(
         0x1915,
         &[0x0746],
@@ -424,9 +415,7 @@ fn finish(family: &Family) -> &'static str {
         Family::NinjutsoLegacy | Family::NinjutsoCurrent => {
             "OpenMouse / Ninjutso protocol facts (AGPL-3.0, clean-room)"
         }
-        Family::OrbitalDmsV1 | Family::OrbitalDmsV2 => {
-            "OpenMouse / Orbital protocol facts (AGPL-3.0, clean-room)"
-        }
+        Family::OrbitalDmsV1 | Family::OrbitalDmsV2 => "OpenMouse / Orbital protocol facts (AGPL-3.0, clean-room)",
         Family::Placeholder => "OpenMouse protocol catalogue (clean-room)",
     }
 }

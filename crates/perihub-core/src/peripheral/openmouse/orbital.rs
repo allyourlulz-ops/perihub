@@ -139,9 +139,7 @@ fn orbital_request(io: &mut Io, command: [u8; 3], routed: bool) -> Result<[u8; 6
     let mut packet = [0u8; 64];
     finish_packet(&mut packet, routed, command);
     let attempts = if routed { 4 } else { 1 };
-    orbital_exchange(io, &packet, attempts, |answer| {
-        (answer[0] & 0xbf) == command[0] && answer[3] == command[2]
-    })
+    orbital_exchange(io, &packet, attempts, |answer| (answer[0] & 0xbf) == command[0] && answer[3] == command[2])
 }
 
 fn orbital_write(io: &mut Io, packet: &[u8; 64], answers: impl Fn(&[u8]) -> bool) -> Result<()> {
