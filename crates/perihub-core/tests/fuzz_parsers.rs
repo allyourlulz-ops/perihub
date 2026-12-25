@@ -259,7 +259,7 @@ fn shaped_frame(rng: &mut Rng, bus: u16, address: u16) -> Vec<u8> {
         for byte in &mut d {
             *byte = rng.byte();
         }
-        d[8] = [b'S', b'C', b'E', b'x'][rng.below(4)];
+        d[8] = b"SCEx"[rng.below(4)];
         d[9] = rng.byte() % 4;
         d[11] = address as u8;
         d[12..14].copy_from_slice(&bus.to_le_bytes());
@@ -636,7 +636,7 @@ impl Hid for MicrosoftFake {
     }
     fn get_input_report(&self, buf: &mut [u8]) -> perihub_core::Result<usize> {
         let state = self.0.lock().unwrap();
-        let mut reply = vec![0u8; 73];
+        let mut reply = [0u8; 73];
         reply[0] = 0x27;
         reply[1] = state.last_property;
         let offset = if state.classic { 5 } else { 4 };
@@ -661,7 +661,7 @@ fn fuzz_microsoft_mouse_driver() {
     // Without a reading first, no change is sent.
     let pro = peripheral::find(0x045e, 0x082a).expect("Microsoft Pro mouse");
     let untouched = MicrosoftFake::new(false, 800, 0x01, 0x01);
-    let mut fresh = peripheral::task::driver(pro);
+    let mut fresh: Box<dyn Driver> = peripheral::task::driver(pro);
     let mut fresh_io = Io::new(Box::new(untouched.clone()), fresh.commands(), true);
     assert!(fresh.apply(&mut fresh_io, &Settings::default(), &Settings::default()).is_err());
     assert!(untouched.sent().is_empty(), "nothing is written before a reading");
@@ -673,7 +673,7 @@ fn fuzz_microsoft_mouse_driver() {
             let polling = rng.byte();
             let lod = rng.byte();
             let fake = MicrosoftFake::new(classic, dpi, polling, lod);
-            let mut driver = peripheral::task::driver(model);
+            let mut driver: Box<dyn Driver> = peripheral::task::driver(model);
             let mut io = Io::new(Box::new(fake.clone()), driver.commands(), true);
             let reading = driver.read(&mut io).unwrap_or_else(|e| panic!("read: {e}"));
             assert_eq!(reading.problem, None);
@@ -707,7 +707,7 @@ fn fuzz_microsoft_mouse_driver() {
         });
         fuzz("microsoft apply", 0x5eed_4d41 ^ u64::from(product_id), 2, |rng| {
             let fake = MicrosoftFake::new(classic, 800, 0x01, 0x01);
-            let mut driver = peripheral::task::driver(model);
+            let mut driver: Box<dyn Driver> = peripheral::task::driver(model);
             let mut io = Io::new(Box::new(fake.clone()), driver.commands(), true);
             let reading = driver.read(&mut io).unwrap_or_else(|e| panic!("read: {e}"));
             let from = reading.settings.clone();
